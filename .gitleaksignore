@@ -1,0 +1,3 @@
+# Public upstream commit SHA in a unit-test assertion; not a secret.
+# The assertion now reads upstream.json; this suppresses only the historical false positive.
+cf9823fd0c2b8b0cca754139185063d50253546f:tests/generator.test.mjs:generic-api-key:75

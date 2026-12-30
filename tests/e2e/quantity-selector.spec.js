@@ -63,9 +63,84 @@ for (const fixture of fixtures.states) {
     }
     await expect(input).toHaveAttribute('aria-invalid', String(fixture.stateId === 'invalid-quantity'));
 
-    const bodyColor = await page.evaluate(() => getComputedStyle(document.body).color);
-    expect(bodyColor).toBe('rgb(21, 53, 50)');
-    expect(bodyColor).not.toBe('rgb(0, 0, 255)');
+    const computed = await page.evaluate(() => {
+      const get = (selector) => {
+        const element = document.querySelector(selector);
+        if (!element) return null;
+        const style = getComputedStyle(element);
+        return {
+          background: style.backgroundColor,
+          color: style.color,
+          borderColor: style.borderTopColor,
+          borderWidth: style.borderTopWidth,
+          borderStyle: style.borderTopStyle,
+          boxShadow: style.boxShadow,
+          fontWeight: style.fontWeight,
+          width: style.width,
+          minHeight: style.minHeight,
+        };
+      };
+      return {
+        body: get('body'),
+        card: get('.quantity-card'),
+        input: get('.quantity-input'),
+        primary: get('.btn-primary'),
+        secondary: get('.btn-secondary'),
+        notice: get('.state-notice'),
+        disclaimer: get('.preview-disclaimer'),
+      };
+    });
+    expect(computed.body.color).toBe('rgb(3, 45, 96)');
+    expect(computed.body.background).toBe('rgb(243, 243, 243)');
+    expect(computed.card.background).toBe('rgb(255, 255, 255)');
+    expect(computed.card.borderStyle).toBe('none');
+    expect(computed.card.boxShadow).toBe('rgba(24, 24, 24, 0.08) 0px 0px 2px 0px, rgba(24, 24, 24, 0.157) 0px 2px 4px 1px');
+    expect(computed.disclaimer.background).toBe('rgb(238, 244, 255)');
+    expect(computed.disclaimer.color).toBe('rgb(3, 45, 96)');
+    expect(computed.input.width).toBe('88px');
+    expect(computed.input.minHeight).toBe('40px');
+    if (editable) {
+      expect(computed.input.background).toBe('rgb(255, 255, 255)');
+      expect(computed.input.borderColor).toBe(fixture.stateId === 'invalid-quantity' ? 'rgb(142, 3, 15)' : 'rgb(116, 116, 116)');
+      expect(computed.input.borderWidth).toBe('1px');
+    } else {
+      expect(computed.input.background).toBe('rgb(243, 243, 243)');
+      expect(computed.input.borderColor).toBe('rgb(201, 201, 201)');
+      expect(computed.input.color).toBe('rgb(92, 92, 92)');
+    }
+    if (fixture.actions.addToCartDisabled) {
+      expect(computed.primary.background).toBe('rgb(243, 243, 243)');
+      expect(computed.primary.borderColor).toBe('rgb(201, 201, 201)');
+      expect(computed.primary.color).toBe('rgb(92, 92, 92)');
+    } else {
+      expect(computed.primary.background).toBe('rgb(1, 118, 211)');
+      expect(computed.primary.borderColor).toBe('rgb(1, 118, 211)');
+      expect(computed.primary.color).toBe('rgb(255, 255, 255)');
+    }
+    if (fixture.actions.requestQuoteDisabled) {
+      expect(computed.secondary.background).toBe('rgb(243, 243, 243)');
+      expect(computed.secondary.borderColor).toBe('rgb(201, 201, 201)');
+      expect(computed.secondary.color).toBe('rgb(92, 92, 92)');
+    } else {
+      expect(computed.secondary.background).toBe('rgb(255, 255, 255)');
+      expect(computed.secondary.borderColor).toBe('rgb(116, 116, 116)');
+      expect(computed.secondary.color).toBe('rgb(1, 118, 211)');
+    }
+    const noticeTone = {
+      loading: ['rgb(238, 244, 255)', 'rgb(3, 45, 96)'],
+      'out-of-stock': ['rgb(254, 223, 208)', 'rgb(95, 62, 2)'],
+      'price-missing': ['rgb(254, 223, 208)', 'rgb(95, 62, 2)'],
+      'invalid-quantity': ['rgb(254, 222, 216)', 'rgb(142, 3, 15)'],
+      error: ['rgb(254, 222, 216)', 'rgb(142, 3, 15)'],
+      unavailable: ['rgb(254, 222, 216)', 'rgb(142, 3, 15)'],
+    };
+    if (fixture.stateId === 'available') {
+      expect(computed.notice).toBeNull();
+    } else {
+      expect(computed.notice.background).toBe(noticeTone[fixture.stateId][0]);
+      expect(computed.notice.color).toBe(noticeTone[fixture.stateId][1]);
+      expect(computed.notice.borderStyle).toBe('none');
+    }
 
     const accessibilityScanResults = await new AxeBuilder({ page }).analyze();
     expect(accessibilityScanResults.violations).toEqual([]);
@@ -111,4 +186,50 @@ test('InvalidQuantity: correcting the quantity returns to Available', async ({ p
   await input.fill('4');
   await expect(root).toHaveAttribute('data-state', 'available');
   await expect(page.getByRole('button', { name: labels.addToCart })).toBeEnabled();
+});
+
+test('Available: SLDS focus outline and button hover are visible and accessible', async ({ page }) => {
+  await openStory(page, 'Available');
+  const input = page.getByLabel(labels.quantity);
+  const primary = page.getByRole('button', { name: labels.addToCart });
+  const secondary = page.getByRole('button', { name: labels.requestQuote });
+
+  await input.focus();
+  const inputFocus = await input.evaluate((element) => {
+    const style = getComputedStyle(element);
+    return {
+      outlineColor: style.outlineColor,
+      outlineStyle: style.outlineStyle,
+      outlineWidth: style.outlineWidth,
+      borderColor: style.borderTopColor,
+    };
+  });
+  expect(inputFocus.outlineStyle).toBe('solid');
+  expect(inputFocus.outlineWidth).toBe('2px');
+  expect(inputFocus.outlineColor).toBe('rgb(11, 92, 171)');
+  expect(inputFocus.borderColor).toBe('rgb(11, 92, 171)');
+
+  await primary.focus();
+  await page.keyboard.press('Shift+Tab');
+  await page.keyboard.press('Tab');
+  const primaryFocus = await primary.evaluate((element) => {
+    const style = getComputedStyle(element);
+    return {
+      outlineColor: style.outlineColor,
+      outlineStyle: style.outlineStyle,
+      outlineWidth: style.outlineWidth,
+    };
+  });
+  expect(primaryFocus.outlineStyle).toBe('solid');
+  expect(primaryFocus.outlineWidth).toBe('2px');
+  expect(primaryFocus.outlineColor).toBe('rgb(11, 92, 171)');
+
+  await primary.hover();
+  await expect(primary).toHaveCSS('background-color', 'rgb(1, 68, 134)');
+  await secondary.hover();
+  await expect(secondary).toHaveCSS('background-color', 'rgb(243, 243, 243)');
+  await expect(secondary).toHaveCSS('color', 'rgb(1, 68, 134)');
+
+  const accessibilityScanResults = await new AxeBuilder({ page }).analyze();
+  expect(accessibilityScanResults.violations).toEqual([]);
 });

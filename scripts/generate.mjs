@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { QUANTITY_COPY_KEYS, QUANTITY_STATE_ORDER, QUANTITY_STORY_NAMES, formatQuantityRule, splitIds } from '../src/lib/quantity.js';
 import { validateFixtureData } from './lib/fixture-validator.mjs';
+import { assertNoLegacyPalette } from './lib/palette-guard.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -130,13 +131,15 @@ function renderJson(value) {
   return `${JSON.stringify(value, null, 2)}\n`;
 }
 
-function renderTokensCss(dxpHooks, previewFallback) {
+function renderTokensCss(dxpHooks, previewLayer) {
   const activeHooks = dxpHooks.filter((hook) => hook.tier === 'T2' || hook.tier === 'T3');
+  const previewFallback = previewLayer.tokens;
+  const sldsVersion = previewLayer?.source?.version || 'verified';
   const lines = [
     '/* GENERATED TOKEN LAYERS — from upstream DeliveryGuide/design/tokens.json and dxp-hook-inventory.json.',
     `   Upstream: ${upstream.repo} @ ${upstream.commit}.`,
     '   salesforce_standard: only T2 literal fallbacks and T3 dxp dependencies; 24 unknown U hooks stay unset.',
-    '   preview_fallback: explicitly temporary Storybook rendering values; not Salesforce standard. */',
+    `   preview_fallback: verified Salesforce Lightning Design System ${sldsVersion} preview values; not LWR runtime org values. */`,
     ':root {',
     '  /* salesforce_standard */',
   ];
@@ -144,12 +147,16 @@ function renderTokensCss(dxpHooks, previewFallback) {
     const kind = hook.tier === 'T2' ? 'literal fallback' : 'dependency';
     lines.push(`  ${hook.hook}: ${hook.cssValue}; /* ${hook.tier} ${kind} */`);
   }
-  lines.push('', '  /* preview_fallback (temporary) */');
+  lines.push('', '  /* preview_fallback (SLDS preview values) */');
   for (const key of Object.keys(previewFallback).sort()) {
-    lines.push(`  --${key}: ${previewFallback[key]}; /* preview fallback */`);
+    const source = previewLayer?.tokenSources?.[key];
+    const sourceNote = source ? ` — ${source}` : '';
+    lines.push(`  --${key}: ${previewFallback[key]}; /* SLDS ${sldsVersion}${sourceNote} */`);
   }
   lines.push('}');
-  return `${lines.join('\n')}\n`;
+  const css = `${lines.join('\n')}\n`;
+  assertNoLegacyPalette(css, 'src/styles/tokens.generated.css');
+  return css;
 }
 
 async function loadUpstream() {
@@ -264,9 +271,22 @@ function buildOutputs(input) {
   }
   if (dxpHooks.length !== 37) throw new Error(`expected 37 dxp hooks, got ${dxpHooks.length}`);
 
-  const previewLayerTokens = tokensJson?.dxpHooks?.layers?.preview_fallback?.tokens;
+  const previewLayer = tokensJson?.dxpHooks?.layers?.preview_fallback;
+  const previewLayerTokens = previewLayer?.tokens;
   if (!previewLayerTokens || typeof previewLayerTokens !== 'object' || !previewLayerTokens['color-ink']) {
     throw new Error('missing preview_fallback token layer');
+  }
+  if (!previewLayer?.source?.name?.includes('Salesforce Lightning Design System') || !previewLayer.source.version) {
+    throw new Error('preview_fallback must cite the verified Salesforce Lightning Design System source and version');
+  }
+  const requiredPreviewTokens = [
+    'color-bg', 'color-surface', 'color-surface-2', 'color-surface-3', 'color-ink', 'color-ink-muted',
+    'color-line', 'color-accent', 'color-accent-ink', 'color-on-accent', 'color-disabled-bg',
+    'color-disabled-ink', 'color-disabled-line', 'color-focus', 'color-amber-bg', 'color-amber-ink',
+    'color-positive-bg', 'color-positive-ink', 'color-negative-bg', 'color-negative-ink', 'shadow-card',
+  ];
+  for (const key of requiredPreviewTokens) {
+    if (!previewLayerTokens[key]) throw new Error(`missing required preview_fallback token ${key}`);
   }
   for (const [key, value] of Object.entries(previewLayerTokens)) {
     if (!/^[a-z0-9-]+$/.test(key) || typeof value !== 'string' || !value) {
@@ -276,20 +296,21 @@ function buildOutputs(input) {
       throw new Error(`green brand token is not allowed in preview fallback: ${key}`);
     }
   }
+  assertNoLegacyPalette(Object.values(previewLayerTokens).join(' '), 'preview_fallback tokens');
   if (tokensJson?.dxpHooks?.layers?.salesforce_standard?.standardValues !== null) {
     throw new Error('salesforce standard values must remain null until verified');
   }
 
   const tokensPayload = {
     schemaVersion: 2,
-    status: 'preview-fallback',
+    status: 'slds-preview',
     source: {
       repo: upstream.repo,
       commit: upstream.commit,
       path: 'DeliveryGuide/design/tokens.json',
       inventory: 'DeliveryGuide/design/dxp-hook-inventory.json',
     },
-    tokens: Object.fromEntries(flattenedTokens.map((token) => [token.path, token.value])),
+    tokens: Object.fromEntries(Object.keys(previewLayerTokens).sort().map((key) => [key, previewLayerTokens[key]])),
     dxpHooks: {
       source: dxpInventory.source,
       summary: dxpInventory.summary,
@@ -401,7 +422,7 @@ function buildOutputs(input) {
     { path: 'src/generated/quantity-selector.json', content: renderJson(quantitySelector) },
     { path: 'fixtures/quantity-selector.fixtures.json', content: renderJson(fixtures) },
     { path: 'src/generated/tokens.json', content: renderJson(tokensPayload) },
-    { path: 'src/styles/tokens.generated.css', content: renderTokensCss(dxpHooks, previewLayerTokens) },
+    { path: 'src/styles/tokens.generated.css', content: renderTokensCss(dxpHooks, previewLayer) },
   ];
 }
 
