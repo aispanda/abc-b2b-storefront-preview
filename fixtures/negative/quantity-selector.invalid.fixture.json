@@ -4,15 +4,17 @@
   "generatedBy": "scripts/generate.mjs",
   "upstream": {
     "repo": "aispanda/B2B-Commerce",
-    "commit": "dc23b17fda7fa473f10635e45146e3b7f0bac2bf"
+    "commit": "e5db2d2e3ee012b4211800b0a46f064e1e3a3ae4"
   },
   "screenId": "SCR-015",
   "componentId": "CMP-107",
   "rule": {
-    "minimum": 1,
-    "maximum": 9,
+    "minimum": 2,
+    "maximum": 10,
     "increment": 2,
     "candidate": true,
+    "copyKey": "storefront.pdp.quantity.rule",
+    "text": "Order 2 to 10, in steps of 2",
     "sourceDataPointIds": [
       "DP-110",
       "DP-111",
@@ -29,6 +31,8 @@
       "message": "Loading product details",
       "helperKey": "storefront.pdp.quantity.help",
       "helperText": "Enter a quantity allowed by the purchase rule",
+      "ruleKey": "storefront.pdp.quantity.rule",
+      "ruleText": "Order 2 to 10, in steps of 2",
       "disabledComponentIds": [
         "CMP-109",
         "CMP-110"
@@ -40,7 +44,8 @@
       "initialQuantity": null,
       "acIds": [
         "US-015-AC-01"
-      ]
+      ],
+      "gap": ""
     },
     {
       "storyName": "Available",
@@ -51,12 +56,14 @@
       "message": "Product is available",
       "helperKey": "storefront.pdp.quantity.help",
       "helperText": "Enter a quantity allowed by the purchase rule",
+      "ruleKey": "storefront.pdp.quantity.rule",
+      "ruleText": "Order 2 to 10, in steps of 2",
       "disabledComponentIds": [],
       "actions": {
         "addToCartDisabled": false,
         "requestQuoteDisabled": false
       },
-      "initialQuantity": 4,
+      "initialQuantity": 5,
       "acIds": [
         "US-001-AC-01",
         "US-015-AC-01",
@@ -66,7 +73,8 @@
         "US-023-AC-01",
         "US-016-AC-02",
         "US-016-AC-03"
-      ]
+      ],
+      "gap": ""
     },
     {
       "storyName": "OutOfStock",
@@ -77,6 +85,8 @@
       "message": "This product is out of stock",
       "helperKey": "storefront.pdp.quantity.help",
       "helperText": "Enter a quantity allowed by the purchase rule",
+      "ruleKey": "storefront.pdp.quantity.rule",
+      "ruleText": "Order 2 to 10, in steps of 2",
       "disabledComponentIds": [
         "CMP-109",
         "CMP-110"
@@ -85,10 +95,11 @@
         "addToCartDisabled": true,
         "requestQuoteDisabled": true
       },
-      "initialQuantity": 1,
+      "initialQuantity": 2,
       "acIds": [
         "US-015-AC-01"
-      ]
+      ],
+      "gap": ""
     },
     {
       "storyName": "InvalidQuantity",
@@ -99,6 +110,8 @@
       "message": "Enter a quantity that matches the purchase rule",
       "helperKey": "storefront.pdp.quantity.help",
       "helperText": "Enter a quantity allowed by the purchase rule",
+      "ruleKey": "storefront.pdp.quantity.rule",
+      "ruleText": "Order 2 to 10, in steps of 2",
       "disabledComponentIds": [
         "CMP-109"
       ],
@@ -106,10 +119,11 @@
         "addToCartDisabled": true,
         "requestQuoteDisabled": false
       },
-      "initialQuantity": 4,
+      "initialQuantity": 5,
       "acIds": [
         "US-001-AC-01"
-      ]
+      ],
+      "gap": ""
     },
     {
       "storyName": "Error",
@@ -120,6 +134,8 @@
       "message": "Product details could not be loaded",
       "helperKey": "storefront.pdp.quantity.help",
       "helperText": "Enter a quantity allowed by the purchase rule",
+      "ruleKey": "storefront.pdp.quantity.rule",
+      "ruleText": "Order 2 to 10, in steps of 2",
       "disabledComponentIds": [
         "CMP-109",
         "CMP-110"
@@ -128,20 +144,23 @@
         "addToCartDisabled": true,
         "requestQuoteDisabled": true
       },
-      "initialQuantity": 1,
+      "initialQuantity": 2,
       "acIds": [
         "US-015-AC-01"
-      ]
+      ],
+      "gap": ""
     },
     {
       "storyName": "Unavailable",
       "stateId": "unavailable",
-      "trigger": "The buyer is not entitled to the product or the price is missing.",
-      "nextAction": "Show the unavailable or missing price message and disable buy actions.",
+      "trigger": "The product is not returned for the buyer.",
+      "nextAction": "Show a not found message; no product detail or buy actions.",
       "messageKey": "storefront.pdp.unavailable.message",
       "message": "This product is not available for your account",
       "helperKey": "storefront.pdp.quantity.help",
       "helperText": "Enter a quantity allowed by the purchase rule",
+      "ruleKey": "storefront.pdp.quantity.rule",
+      "ruleText": "Order 2 to 10, in steps of 2",
       "disabledComponentIds": [
         "CMP-109",
         "CMP-110"
@@ -150,11 +169,35 @@
         "addToCartDisabled": true,
         "requestQuoteDisabled": true
       },
-      "initialQuantity": 1,
+      "initialQuantity": 2,
       "acIds": [
         "US-015-AC-03"
-      ]
+      ],
+      "gap": ""
+    },
+    {
+      "storyName": "PriceMissing",
+      "stateId": "price-missing",
+      "trigger": "The price is missing for the selected variation.",
+      "nextAction": "Show the missing price message and disable buy actions. Named gap: no acceptance criterion covers missing price.",
+      "messageKey": "storefront.pdp.price.missing",
+      "message": "Price unavailable for this product",
+      "helperKey": "storefront.pdp.quantity.help",
+      "helperText": "Enter a quantity allowed by the purchase rule",
+      "ruleKey": "storefront.pdp.quantity.rule",
+      "ruleText": "Order 2 to 10, in steps of 2",
+      "disabledComponentIds": [
+        "CMP-109",
+        "CMP-110"
+      ],
+      "actions": {
+        "addToCartDisabled": true,
+        "requestQuoteDisabled": true
+      },
+      "initialQuantity": 2,
+      "acIds": [],
+      "gap": "no acceptance criterion covers missing price."
     }
   ],
-  "seededFailure": "Available state uses off-increment quantity 4; fixture validator must reject it."
+  "seededFailure": "Available state uses off-increment quantity 5; fixture validator must reject it."
 }

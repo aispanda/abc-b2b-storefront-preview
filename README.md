@@ -18,8 +18,8 @@ The deterministic generator `scripts/generate.mjs` reads these upstream files at
 
 It writes:
 
-- `src/generated/quantity-selector.json` — CMP-107, its parent chain, related components, DP-110 to DP-113, all six SCR-015 states and referenced UI copy.
-- `fixtures/quantity-selector.fixtures.json` — six deterministic synthetic state fixtures: Loading, Available, OutOfStock, InvalidQuantity, Error, Unavailable.
+- `src/generated/quantity-selector.json` — CMP-107, its parent chain, related components, DP-110 to DP-113, all seven SCR-015 states and referenced UI copy (including `storefront.pdp.quantity.label`, `addToCart.label`, `requestQuote.label`, `quantity.rule`, `quantity.ruleNoMax` and missing-price copy).
+- `fixtures/quantity-selector.fixtures.json` — seven deterministic synthetic state fixtures: Loading, Available, OutOfStock, InvalidQuantity, Error, Unavailable, PriceMissing.
 - `src/generated/tokens.json` and `src/styles/tokens.generated.css` — candidate tokens marked as candidate; body text uses `color.ink` (`#153532`), never bright blue.
 - `fixtures/negative/quantity-selector.invalid.fixture.json` — seeded negative fixture with an off-increment available quantity; `scripts/validate-fixture.mjs` rejects it.
 
@@ -38,9 +38,11 @@ npm test                  # generator check, unit tests and Playwright proof
 node scripts/validate-fixture.mjs fixtures/negative/quantity-selector.invalid.fixture.json  # seeded failure; exits 1
 ```
 
-Storybook stories live in `src/stories/QuantitySelector.stories.jsx` under `SCR-015/CMP-107 Quantity Selector`: `Loading`, `Available`, `OutOfStock`, `InvalidQuantity`, `Error`, `Unavailable`. Each story has a play test; `tests/e2e/quantity-selector.spec.js` adds Playwright interaction and `@axe-core/playwright` accessibility checks for every story.
+Storybook stories live in `src/stories/QuantitySelector.stories.jsx` under `SCR-015/CMP-107 Quantity Selector`: `Loading`, `Available`, `OutOfStock`, `InvalidQuantity`, `Error`, `Unavailable`, `PriceMissing`. Each story has a play test; `tests/e2e/quantity-selector.spec.js` adds Playwright interaction and `@axe-core/playwright` accessibility checks for every story.
 
-The fixture quantity rule is synthetic candidate data: min 1, max 9, step 2 (allowed 1, 3, 5, 7, 9; invalid example 4). The generated JSON records its upstream data point IDs, and the UI labels the rule as a synthetic fixture rule.
+Component text comes from generated ui-copy keys and rule text; preview chrome (eyebrow, page h1, subtitle and synthetic fixture metadata) lives in the story decorator. The Available state shows no banner, while invalid, missing, error, loading and out-of-stock states show their notices. Request quote stays enabled for an invalid quantity.
+
+The fixture quantity rule is synthetic candidate data: min 2, max 10, step 2 (allowed 2, 4, 6, 8, 10; invalid example 5). The generated JSON records its upstream data point IDs and renders the buyer rule text from `storefront.pdp.quantity.rule`; the generator selects `storefront.pdp.quantity.ruleNoMax` when there is no maximum and removes the step phrase when the step is 1.
 
 ## Disclaimer
 

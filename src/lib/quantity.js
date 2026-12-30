@@ -5,6 +5,7 @@ export const QUANTITY_STORY_NAMES = {
   'invalid-quantity': 'InvalidQuantity',
   error: 'Error',
   unavailable: 'Unavailable',
+  'price-missing': 'PriceMissing',
 };
 
 export const QUANTITY_STATE_ORDER = [
@@ -14,7 +15,17 @@ export const QUANTITY_STATE_ORDER = [
   'invalid-quantity',
   'error',
   'unavailable',
+  'price-missing',
 ];
+
+export const QUANTITY_COPY_KEYS = {
+  quantityLabel: 'storefront.pdp.quantity.label',
+  addToCartLabel: 'storefront.pdp.addToCart.label',
+  requestQuoteLabel: 'storefront.pdp.requestQuote.label',
+  quantityHelp: 'storefront.pdp.quantity.help',
+  quantityRule: 'storefront.pdp.quantity.rule',
+  quantityRuleNoMax: 'storefront.pdp.quantity.ruleNoMax',
+};
 
 export function splitIds(value) {
   return String(value ?? '')
@@ -35,4 +46,19 @@ export function resolveQuantityState(requestedState, quantity, rule) {
     return validateQuantity(quantity, rule) ? 'available' : 'invalid-quantity';
   }
   return requestedState;
+}
+
+export function formatQuantityRule(copy, rule) {
+  const hasMaximum = rule.maximum !== null && rule.maximum !== undefined && rule.maximum !== '';
+  const key = hasMaximum ? QUANTITY_COPY_KEYS.quantityRule : QUANTITY_COPY_KEYS.quantityRuleNoMax;
+  const template = String(copy?.[key] ?? '');
+  if (!template) throw new Error(`Missing quantity rule copy key ${key}`);
+  let text = template;
+  if (Number(rule.increment) === 1) {
+    text = text.replace(/,\s*in steps of \{step\}/i, '');
+  }
+  return text
+    .replaceAll('{min}', String(rule.minimum))
+    .replaceAll('{max}', hasMaximum ? String(rule.maximum) : '')
+    .replaceAll('{step}', String(rule.increment));
 }

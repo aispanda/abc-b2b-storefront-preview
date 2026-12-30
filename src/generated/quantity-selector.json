@@ -3,7 +3,7 @@
   "generatedBy": "scripts/generate.mjs",
   "upstream": {
     "repo": "aispanda/B2B-Commerce",
-    "commit": "dc23b17fda7fa473f10635e45146e3b7f0bac2bf"
+    "commit": "e5db2d2e3ee012b4211800b0a46f064e1e3a3ae4"
   },
   "target": {
     "screenId": "SCR-015",
@@ -146,17 +146,30 @@
     {
       "screenId": "SCR-015",
       "stateId": "unavailable",
-      "trigger": "The buyer is not entitled to the product or the price is missing.",
+      "trigger": "The product is not returned for the buyer.",
       "disabledComponentIds": [
         "CMP-109",
         "CMP-110"
       ],
       "messageKey": "storefront.pdp.unavailable.message",
-      "nextAction": "Show the unavailable or missing price message and disable buy actions.",
+      "nextAction": "Show a not found message; no product detail or buy actions.",
       "acIds": [
         "US-015-AC-03"
       ],
       "message": "This product is not available for your account"
+    },
+    {
+      "screenId": "SCR-015",
+      "stateId": "price-missing",
+      "trigger": "The price is missing for the selected variation.",
+      "disabledComponentIds": [
+        "CMP-109",
+        "CMP-110"
+      ],
+      "messageKey": "storefront.pdp.price.missing",
+      "nextAction": "Show the missing price message and disable buy actions. Named gap: no acceptance criterion covers missing price.",
+      "acIds": [],
+      "message": "Price unavailable for this product"
     }
   ],
   "dataPoints": [
@@ -257,12 +270,18 @@
     }
   ],
   "uiCopy": {
+    "storefront.pdp.addToCart.label": "Add to cart",
     "storefront.pdp.available.message": "Product is available",
     "storefront.pdp.error.message": "Product details could not be loaded",
     "storefront.pdp.invalidQuantity.message": "Enter a quantity that matches the purchase rule",
     "storefront.pdp.loading.message": "Loading product details",
     "storefront.pdp.outOfStock.message": "This product is out of stock",
+    "storefront.pdp.price.missing": "Price unavailable for this product",
     "storefront.pdp.quantity.help": "Enter a quantity allowed by the purchase rule",
+    "storefront.pdp.quantity.label": "Quantity",
+    "storefront.pdp.quantity.rule": "Order {min} to {max}, in steps of {step}",
+    "storefront.pdp.quantity.ruleNoMax": "Order {min} or more, in steps of {step}",
+    "storefront.pdp.requestQuote.label": "Request quote",
     "storefront.pdp.unavailable.message": "This product is not available for your account"
   },
   "preview": {
@@ -272,13 +291,16 @@
       "out-of-stock": "OutOfStock",
       "invalid-quantity": "InvalidQuantity",
       "error": "Error",
-      "unavailable": "Unavailable"
+      "unavailable": "Unavailable",
+      "price-missing": "PriceMissing"
     },
     "fixtureRule": {
-      "minimum": 1,
-      "maximum": 9,
+      "minimum": 2,
+      "maximum": 10,
       "increment": 2,
       "candidate": true,
+      "copyKey": "storefront.pdp.quantity.rule",
+      "text": "Order 2 to 10, in steps of 2",
       "sourceDataPointIds": [
         "DP-110",
         "DP-111",

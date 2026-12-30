@@ -1,15 +1,8 @@
 import React, { useId, useState } from 'react';
-import { resolveQuantityState } from '../lib/quantity.js';
-
-const DEFAULT_LABELS = {
-  quantity: 'Quantity',
-  addToCart: 'Add to cart',
-  requestQuote: 'Request quote',
-};
+import { QUANTITY_COPY_KEYS, resolveQuantityState } from '../lib/quantity.js';
 
 function noticeTone(state) {
-  if (state === 'available') return 'positive';
-  if (state === 'out-of-stock') return 'warning';
+  if (state === 'out-of-stock' || state === 'price-missing') return 'warning';
   if (state === 'loading') return 'neutral';
   return 'negative';
 }
@@ -18,15 +11,16 @@ export function QuantitySelector({
   state = 'available',
   initialQuantity = 1,
   rule,
+  ruleText = '',
   statesById,
   copy = {},
-  labels = DEFAULT_LABELS,
   onAddToCart,
   onRequestQuote,
 }) {
   const [quantity, setQuantity] = useState(initialQuantity === null || initialQuantity === undefined ? '' : String(initialQuantity));
   const baseId = useId();
   const helpId = `${baseId}-help`;
+  const ruleId = `${baseId}-rule`;
   const messageId = `${baseId}-message`;
   const displayState = resolveQuantityState(state, quantity, rule);
   const stateInfo = statesById[displayState] || statesById[state] || {};
@@ -35,19 +29,19 @@ export function QuantitySelector({
   const requestQuoteDisabled = disabled.has('CMP-110');
   const editable = displayState === 'available' || displayState === 'invalid-quantity';
   const message = stateInfo.message || copy[stateInfo.messageKey] || '';
-  const helperText = copy['storefront.pdp.quantity.help'] || '';
+  const showNotice = displayState !== 'available' && Boolean(message);
   const role = displayState === 'invalid-quantity' ? 'alert' : 'status';
-  const mergedLabels = { ...DEFAULT_LABELS, ...labels };
+  const quantityLabel = copy[QUANTITY_COPY_KEYS.quantityLabel] || '';
+  const addToCartLabel = copy[QUANTITY_COPY_KEYS.addToCartLabel] || '';
+  const requestQuoteLabel = copy[QUANTITY_COPY_KEYS.requestQuoteLabel] || '';
+  const helperText = copy[QUANTITY_COPY_KEYS.quantityHelp] || '';
+  const describedBy = [helpId, editable && ruleText ? ruleId : null, showNotice ? messageId : null].filter(Boolean).join(' ');
 
   return (
     <section className="quantity-preview" data-state={displayState} aria-busy={displayState === 'loading'}>
       <div className="quantity-card">
-        <p className="preview-eyebrow">SCR-015 / CMP-107</p>
-        <h1 className="preview-title">Product purchase preview</h1>
-        <p className="preview-subtitle">Quantity selector fixture preview; synthetic data only.</p>
-
         <fieldset className="quantity-fieldset" disabled={!editable}>
-          <legend className="field-label">{mergedLabels.quantity}</legend>
+          <legend className="field-label">{quantityLabel}</legend>
           <div className="quantity-row">
             <input
               id={`${baseId}-input`}
@@ -60,28 +54,32 @@ export function QuantitySelector({
               value={quantity}
               onChange={(event) => setQuantity(event.target.value)}
               disabled={!editable}
-              aria-label={mergedLabels.quantity}
-              aria-describedby={`${helpId} ${messageId}`}
+              aria-label={quantityLabel}
+              aria-describedby={describedBy}
               aria-invalid={displayState === 'invalid-quantity'}
               data-testid="quantity-input"
             />
-            <span className="fixture-rule">
-              Fixture rule (synthetic): min {rule?.minimum}, max {rule?.maximum}, step {rule?.increment}
-            </span>
           </div>
           <p id={helpId} className="helper-text" data-testid="quantity-help">
             {helperText}
           </p>
+          {editable && ruleText ? (
+            <p id={ruleId} className="buyer-rule" data-testid="quantity-rule">
+              {ruleText}
+            </p>
+          ) : null}
         </fieldset>
 
-        <p
-          id={messageId}
-          className={`state-notice state-notice--${noticeTone(displayState)}`}
-          role={role}
-          data-testid="state-message"
-        >
-          {message}
-        </p>
+        {showNotice ? (
+          <p
+            id={messageId}
+            className={`state-notice state-notice--${noticeTone(displayState)}`}
+            role={role}
+            data-testid="state-message"
+          >
+            {message}
+          </p>
+        ) : null}
 
         <div className="actions">
           <button
@@ -91,7 +89,7 @@ export function QuantitySelector({
             onClick={onAddToCart}
             data-testid="add-to-cart"
           >
-            {mergedLabels.addToCart}
+            {addToCartLabel}
           </button>
           <button
             type="button"
@@ -100,7 +98,7 @@ export function QuantitySelector({
             onClick={onRequestQuote}
             data-testid="request-quote"
           >
-            {mergedLabels.requestQuote}
+            {requestQuoteLabel}
           </button>
         </div>
       </div>
