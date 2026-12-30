@@ -2,7 +2,9 @@
 
 Status: generator pilot for `SCR-015` / `CMP-107` product quantity selector (React + Storybook + Playwright).
 
-This repository holds the Storybook preview of the storefront screens specified in [aispanda/B2B-Commerce](https://github.com/aispanda/B2B-Commerce). The current pilot covers `CMP-107` (Quantity selector) inside `SCR-015` (Product detail), with synthetic fixtures only.
+Live Storybook preview: https://aispanda.github.io/abc-b2b-storefront-preview/
+
+This repository holds the Storybook preview of the storefront screens specified in [aispanda/B2B-Commerce](https://github.com/aispanda/B2B-Commerce). The current pilot covers `CMP-107` (Quantity selector) inside `SCR-015` (Product detail), with synthetic fixtures only. See [docs/PROOF.md](docs/PROOF.md) for the single proof matrix used by B2B and preview checks.
 
 ## Source of truth
 
@@ -32,7 +34,7 @@ npm install
 npm run generate          # regenerate deterministic outputs from the pinned upstream
 npm run generate:check    # fail if generated outputs drift
 npm run storybook         # Storybook at http://localhost:6006
-npm run test:generator    # generator output, fixture validator and candidate token tests
+npm run test:generator    # generator output, fixture validator, quantity rules, privacy scan and token tests
 npm run test:e2e          # build static Storybook and run Playwright + axe checks
 npm test                  # generator check, unit tests and Playwright proof
 node scripts/validate-fixture.mjs fixtures/negative/quantity-selector.invalid.fixture.json  # seeded failure; exits 1
