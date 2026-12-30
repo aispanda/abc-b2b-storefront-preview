@@ -5,6 +5,7 @@ import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { QUANTITY_COPY_KEYS, QUANTITY_STATE_ORDER, QUANTITY_STORY_NAMES, validateQuantity } from '../src/lib/quantity.js';
 import { validateFixtureData } from '../scripts/lib/fixture-validator.mjs';
+import { legacyPaletteHits } from '../scripts/lib/palette-guard.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const readJson = (relativePath) => JSON.parse(fs.readFileSync(path.join(root, relativePath), 'utf8'));
@@ -12,7 +13,7 @@ const readJson = (relativePath) => JSON.parse(fs.readFileSync(path.join(root, re
 test('generator captures CMP-107 on SCR-015 from the pinned upstream', () => {
   const data = readJson('src/generated/quantity-selector.json');
   assert.equal(data.upstream.repo, 'aispanda/B2B-Commerce');
-  assert.equal(data.upstream.commit, '0a9c5faa354be6647effdd48b9b53d9b005c0c4f');
+  assert.equal(data.upstream.commit, '35fa8d5183397e6350873785b54c9ed11b8885db');
   assert.equal(data.component.id, 'CMP-107');
   assert.equal(data.component.name, 'Quantity selector');
   assert.deepEqual(data.parentChain, ['CMP-108']);
@@ -67,20 +68,31 @@ test('seeded negative fixture fails validation with invalid quantity error', () 
   assert.ok(problems.some((line) => line.startsWith('ERROR fixture_invalid_quantity state Available:')));
 });
 
-test('dxp hooks and preview fallback layers exist and body ink is not bright blue', () => {
+test('dxp hooks stay verified and preview fallback uses labelled SLDS 2.264.3 values', () => {
   const css = fs.readFileSync(path.join(root, 'src/styles/tokens.generated.css'), 'utf8');
   const tokens = readJson('src/generated/tokens.json');
-  assert.equal(tokens.status, 'preview-fallback');
+  assert.equal(tokens.status, 'slds-preview');
+  assert.equal(tokens.source.commit, '35fa8d5183397e6350873785b54c9ed11b8885db');
+  assert.equal(tokens.layers.preview_fallback.source.name, 'Salesforce Lightning Design System');
+  assert.equal(tokens.layers.preview_fallback.source.version, '2.264.3');
   assert.equal(tokens.dxpHooks.summary.hooks, 37);
   assert.equal(tokens.dxpHooks.summary.T2_literal_fallbacks, 6);
   assert.equal(tokens.dxpHooks.summary.T3_variable_dependencies, 7);
   assert.equal(tokens.dxpHooks.summary.U_unknown, 24);
   assert.match(css, /GENERATED TOKEN LAYERS/);
-  assert.match(css, /--dxp-c-number-input-width: 5.5rem; \/\* T2 literal fallback \*\//);
+  assert.match(css, /preview_fallback: verified Salesforce Lightning Design System 2\.264\.3 preview values/);
+  assert.match(css, /--dxp-c-number-input-width: 5\.5rem; \/\* T2 literal fallback \*\//);
   assert.match(css, /--dxp-s-button-color: var\(--dxp-g-brand\); \/\* T3 dependency \*\//);
-  assert.match(css, /--color-ink: #153532; \/\* preview fallback \*\//);
+  assert.match(css, /--color-bg: #f3f3f3; \/\* SLDS 2\.264\.3 — color-neutral-base-95 \*\//);
+  assert.match(css, /--color-ink: #032d60; \/\* SLDS 2\.264\.3 — color-brand-base-20 \*\//);
+  assert.match(css, /--color-accent: #0176d3; \/\* SLDS 2\.264\.3 — color-brand-base-50 \/ button brand background \*\//);
+  assert.match(css, /--color-accent-ink: #014486; \/\* SLDS 2\.264\.3 — color-brand-base-30 \/ button brand hover \*\//);
+  assert.match(css, /--color-focus: #0b5cab; \/\* SLDS 2\.264\.3 — color-brand-base-40 \/ shadow-outline-focus-1 \*\//);
+  assert.match(css, /--color-disabled-bg: #f3f3f3;/);
+  assert.match(css, /--color-amber-bg: #fedfd0;/);
+  assert.match(css, /--color-positive-bg: #cdefc4;/);
+  assert.match(css, /--color-negative-bg: #feded8;/);
   assert.doesNotMatch(css, /--dxp-g-brand:/);
-  assert.doesNotMatch(css, /--color-accent: #266b56/);
   assert.doesNotMatch(css, /--color-ink: #(?:0000ff|1e90ff|0066ff)/i);
   for (const hook of Object.values(tokens.dxpHooks.hooks)) {
     if (hook.tier === 'U') {
@@ -88,5 +100,18 @@ test('dxp hooks and preview fallback layers exist and body ink is not bright blu
       assert.equal(hook.cssValue, null);
       assert.equal(hook.fallback, null);
     }
+  }
+});
+
+test('seeded green palette fixture is caught and generated or preview CSS contains no legacy palette', () => {
+  const seeded = fs.readFileSync(path.join(root, 'fixtures/negative/tokens.green-palette.css'), 'utf8');
+  const hits = legacyPaletteHits(seeded);
+  assert.ok(hits.includes('#3b4d61'));
+  assert.ok(hits.includes('#f6f5ed'));
+  assert.ok(hits.includes('#153532'));
+  assert.ok(hits.includes('rgba(21, 53, 50'));
+  for (const relative of ['src/styles/tokens.generated.css', 'src/styles/preview.css']) {
+    const text = fs.readFileSync(path.join(root, relative), 'utf8');
+    assert.deepEqual(legacyPaletteHits(text), [], `${relative} still contains retired green palette values`);
   }
 });
