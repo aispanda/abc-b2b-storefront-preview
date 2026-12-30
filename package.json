@@ -7,7 +7,7 @@
     "generate": "node scripts/generate.mjs",
     "generate:check": "node scripts/generate.mjs --check",
     "storybook": "storybook dev -p 6006",
-    "build:embed": "vite build --config vite.embed.config.js",
+    "build:embed": "node scripts/build-embed.mjs",
     "build-storybook": "storybook build && npm run build:embed",
     "validate-fixture": "node scripts/validate-fixture.mjs",
     "test:generator": "node --test tests/*.test.mjs",

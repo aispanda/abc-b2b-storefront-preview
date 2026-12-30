@@ -12,7 +12,12 @@ export default defineConfig({
     outDir: 'storybook-static',
     emptyOutDir: false,
     rollupOptions: {
-      input: path.resolve(root, 'embed.html'),
+      input: path.resolve(root, 'src/embed.jsx'),
+      output: {
+        entryFileNames: 'assets/embed.js',
+        chunkFileNames: 'assets/embed-[name].js',
+        assetFileNames: (assetInfo) => (String(assetInfo.name || '').endsWith('.css') ? 'assets/embed.css' : 'assets/[name][extname]'),
+      },
     },
   },
 });
