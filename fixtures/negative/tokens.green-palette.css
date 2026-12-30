@@ -1,0 +1,7 @@
+/* Seeded negative fixture: retired green preview palette must be caught by palette-guard. */
+:root {
+  --color-bg: #f6f5ed;
+  --color-ink: #153532;
+  --color-accent: #3b4d61;
+  --shadow-card: 0 8px 24px rgba(21, 53, 50, 0.08);
+}

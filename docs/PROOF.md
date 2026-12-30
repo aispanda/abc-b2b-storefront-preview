@@ -18,11 +18,12 @@ One proof matrix for the B2B upstream and the preview repo. A component is ready
 
 ## Current pilot evidence
 
-- Upstream pin: B2B Commerce `0a9c5faa354be6647effdd48b9b53d9b005c0c4f`.
+- Upstream pin: B2B Commerce `35fa8d5183397e6350873785b54c9ed11b8885db`.
 - Pilot: `SCR-015` / `CMP-107` quantity selector with seven stories: Loading, Available, OutOfStock, InvalidQuantity, Error, Unavailable, PriceMissing.
-- Unit and generator tests: 9 passing.
-- Playwright tests: 9 passing with axe 0 violations.
-- Synthetic-data notice: one banner in every story from `storefront.preview.synthetic.notice`; verified desktop and 390 px mobile with no horizontal overflow; scripted non-text contrast checks PASS (disabled secondary button remains the documented WCAG-exempt exception).
+- Unit and generator tests: 10 passing including the seeded green-palette fixture.
+- Playwright tests: 10 passing with axe 0 violations.
+- Semantic SLDS preview: page `#f3f3f3`, card `#ffffff` with SLDS shadow, input and secondary borders `#747474`, primary button `#0176d3` with white text and `#014486` hover, disabled controls `#f3f3f3`/`#5c5c5c`/`#c9c9c9`, pale status surfaces, focus outline `#0b5cab`; no legacy green palette remains in generated or built CSS.
+- Synthetic-data notice: one banner in every story from `storefront.preview.synthetic.notice`; verified desktop and 390 px mobile with no horizontal overflow.
 - Storybook static output uses relative asset and iframe paths for project-site GitHub Pages hosting.
 - Live URL: https://aispanda.github.io/abc-b2b-storefront-preview/
 
@@ -30,6 +31,6 @@ One proof matrix for the B2B upstream and the preview repo. A component is ready
 
 - Deterministic generator only: every component reads upstream CSVs at the pinned commit; no hand-edited generated JSON or fixtures.
 - Seeded negative fixture stays failing until fixed; a check without a failing fixture is not proof.
-- Preview emits only T2 literal fallbacks and T3 dxp variable dependencies from the 37-hook inventory; 24 unknown U hooks stay unset/null. Preview fallback values are explicitly temporary and not Salesforce standard until owner approval.
+- Preview emits only T2 literal fallbacks and T3 dxp variable dependencies from the 37-hook inventory; 24 unknown U hooks stay unset/null. Preview fallback values are verified Salesforce Lightning Design System 2.264.3 values with a source map, labelled as preview values and not claimed as LWR runtime org values.
 - No component skips Storybook play checks, Playwright interaction checks or axe accessibility checks.
 - GitHub Pages deploy waits for the full test job and verifies the live URL and story index.

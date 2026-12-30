@@ -1,7 +1,7 @@
 /* GENERATED TOKEN LAYERS — from upstream DeliveryGuide/design/tokens.json and dxp-hook-inventory.json.
-   Upstream: aispanda/B2B-Commerce @ 0a9c5faa354be6647effdd48b9b53d9b005c0c4f.
+   Upstream: aispanda/B2B-Commerce @ 35fa8d5183397e6350873785b54c9ed11b8885db.
    salesforce_standard: only T2 literal fallbacks and T3 dxp dependencies; 24 unknown U hooks stay unset.
-   preview_fallback: explicitly temporary Storybook rendering values; not Salesforce standard. */
+   preview_fallback: verified Salesforce Lightning Design System 2.264.3 preview values; not LWR runtime org values. */
 :root {
   /* salesforce_standard */
   --dxp-c-number-input-height: 2.5rem; /* T2 literal fallback */
@@ -18,33 +18,42 @@
   --dxp-s-button-color-hover-contrast: var(--dxp-g-brand-contrast-1); /* T3 dependency */
   --dxp-s-form-element-width-border: 1px; /* T2 literal fallback */
 
-  /* preview_fallback (temporary) */
-  --color-accent: #3b4d61; /* preview fallback */
-  --color-accent-ink: #2a3949; /* preview fallback */
-  --color-amber-bg: #f4ecd7; /* preview fallback */
-  --color-amber-ink: #7e5d16; /* preview fallback */
-  --color-amber-line: #d9c28e; /* preview fallback */
-  --color-bg: #f6f5ed; /* preview fallback */
-  --color-ink: #153532; /* preview fallback */
-  --color-ink-muted: #536f69; /* preview fallback */
-  --color-line: #cddad1; /* preview fallback */
-  --color-line-strong: #b3cfb4; /* preview fallback */
-  --color-negative-bg: #f8e3e1; /* preview fallback */
-  --color-negative-ink: #7c2a20; /* preview fallback */
-  --color-negative-line: #d9a79f; /* preview fallback */
-  --color-on-accent: #ffffff; /* preview fallback */
-  --color-positive-bg: #e5f0e4; /* preview fallback */
-  --color-positive-ink: #235c2a; /* preview fallback */
-  --color-positive-line: #a7caa1; /* preview fallback */
-  --color-surface: #fbfaf4; /* preview fallback */
-  --color-surface-2: #f1f5ec; /* preview fallback */
-  --color-surface-3: #f0f2e9; /* preview fallback */
-  --font-family-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; /* preview fallback */
-  --font-family-serif: Georgia, "Times New Roman", serif; /* preview fallback */
-  --font-size-md: 16px; /* preview fallback */
-  --font-size-sm: 14px; /* preview fallback */
-  --font-size-xs: 12px; /* preview fallback */
-  --radius-md: 6px; /* preview fallback */
-  --radius-sm: 4px; /* preview fallback */
-  --shadow-card: 0 8px 24px rgba(21, 53, 50, 0.08); /* preview fallback */
+  /* preview_fallback (SLDS preview values) */
+  --color-accent: #0176d3; /* SLDS 2.264.3 — color-brand-base-50 / button brand background */
+  --color-accent-ink: #014486; /* SLDS 2.264.3 — color-brand-base-30 / button brand hover */
+  --color-amber-bg: #fedfd0; /* SLDS 2.264.3 — color-warning-base-90 */
+  --color-amber-ink: #5f3e02; /* SLDS 2.264.3 — color-warning-base-30 */
+  --color-amber-line: #fe9339; /* SLDS 2.264.3 — color-warning-base-70 */
+  --color-bg: #f3f3f3; /* SLDS 2.264.3 — color-neutral-base-95 */
+  --color-disabled-bg: #f3f3f3; /* SLDS 2.264.3 — color-neutral-base-95 */
+  --color-disabled-ink: #5c5c5c; /* SLDS 2.264.3 — color-neutral-base-40 */
+  --color-disabled-line: #c9c9c9; /* SLDS 2.264.3 — color-neutral-base-80 */
+  --color-focus: #0b5cab; /* SLDS 2.264.3 — color-brand-base-40 / shadow-outline-focus-1 */
+  --color-ink: #032d60; /* SLDS 2.264.3 — color-brand-base-20 */
+  --color-ink-muted: #5c5c5c; /* SLDS 2.264.3 — color-neutral-base-40 */
+  --color-line: #747474; /* SLDS 2.264.3 — color-border-base-4 */
+  --color-line-strong: #aeaeae; /* SLDS 2.264.3 — color-border-base-2 */
+  --color-negative-bg: #feded8; /* SLDS 2.264.3 — color-error-base-90 */
+  --color-negative-ink: #8e030f; /* SLDS 2.264.3 — color-error-base-30 */
+  --color-negative-line: #feb8ab; /* SLDS 2.264.3 — color-error-base-80 */
+  --color-on-accent: #ffffff; /* SLDS 2.264.3 — color-brand-base-100 */
+  --color-on-accent-strong: #ffffff; /* SLDS 2.264.3 — color-brand-base-100 */
+  --color-positive-bg: #cdefc4; /* SLDS 2.264.3 — color-success-base-90 */
+  --color-positive-ink: #194e31; /* SLDS 2.264.3 — color-success-base-30 */
+  --color-positive-line: #91db8b; /* SLDS 2.264.3 — color-success-base-80 */
+  --color-surface: #ffffff; /* SLDS 2.264.3 — color-neutral-base-100 */
+  --color-surface-2: #eef4ff; /* SLDS 2.264.3 — color-brand-base-95 */
+  --color-surface-3: #f3f3f3; /* SLDS 2.264.3 — color-neutral-base-95 */
+  --font-family-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol"; /* SLDS 2.264.3 — font-family */
+  --font-size-md: 16px; /* SLDS 2.264.3 — font-size-base */
+  --font-size-sm: 14px; /* SLDS 2.264.3 — font-scale-neg-1 */
+  --font-size-xs: 12px; /* SLDS 2.264.3 — font-scale-neg-3 */
+  --radius-md: 0.25rem; /* SLDS 2.264.3 — radius-border-2 */
+  --radius-sm: 0.25rem; /* SLDS 2.264.3 — radius-border-2 */
+  --shadow-card: 0 0 2px 0 #18181814, 0 2px 4px 1px #18181828; /* SLDS 2.264.3 — shadow-1 */
+  --space-2: 0.5rem; /* SLDS 2.264.3 — spacing-2 */
+  --space-3: 0.75rem; /* SLDS 2.264.3 — spacing-3 */
+  --space-4: 1rem; /* SLDS 2.264.3 — spacing-4 */
+  --space-5: 1.5rem; /* SLDS 2.264.3 — spacing-5 */
+  --space-6: 2rem; /* SLDS 2.264.3 — spacing-6 */
 }
