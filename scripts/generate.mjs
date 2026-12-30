@@ -301,7 +301,19 @@ function buildOutputs(input) {
     preview: { storyNames: QUANTITY_STORY_NAMES, fixtureRule: rule, bodyTextToken: 'color.ink' },
   };
 
+  const previewNoticeKey = 'storefront.preview.synthetic.notice';
+  const previewNoticeRow = input.uiCopyRows.find((row) => row.key === previewNoticeKey);
+  if (!previewNoticeRow || !previewNoticeRow.text) {
+    throw new Error('missing ui copy key ' + previewNoticeKey);
+  }
+
   return [
+    { path: 'src/generated/preview-notice.json', content: renderJson({
+      schemaVersion: 1,
+      upstream: { repo: upstream.repo, commit: upstream.commit },
+      key: previewNoticeKey,
+      text: previewNoticeRow.text,
+    }) },
     { path: 'src/generated/quantity-selector.json', content: renderJson(quantitySelector) },
     { path: 'fixtures/quantity-selector.fixtures.json', content: renderJson(fixtures) },
     { path: 'src/generated/tokens.json', content: renderJson(tokensPayload) },

@@ -18,10 +18,11 @@ One proof matrix for the B2B upstream and the preview repo. A component is ready
 
 ## Current pilot evidence
 
-- Upstream pin: B2B Commerce `e5db2d2e3ee012b4211800b0a46f064e1e3a3ae4`.
+- Upstream pin: B2B Commerce `cb44f98aa5ef3a411559691aa57679b642dee43c`.
 - Pilot: `SCR-015` / `CMP-107` quantity selector with seven stories: Loading, Available, OutOfStock, InvalidQuantity, Error, Unavailable, PriceMissing.
-- Unit and generator tests: 8 passing.
+- Unit and generator tests: 9 passing.
 - Playwright tests: 9 passing with axe 0 violations.
+- Synthetic-data notice: one banner in every story from `storefront.preview.synthetic.notice`; verified desktop and 390 px mobile with no horizontal overflow; scripted non-text contrast checks PASS (disabled secondary button remains the documented WCAG-exempt exception).
 - Storybook static output uses relative asset and iframe paths for project-site GitHub Pages hosting.
 - Live URL: https://aispanda.github.io/abc-b2b-storefront-preview/
 

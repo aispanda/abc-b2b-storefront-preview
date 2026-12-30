@@ -12,7 +12,7 @@ const readJson = (relativePath) => JSON.parse(fs.readFileSync(path.join(root, re
 test('generator captures CMP-107 on SCR-015 from the pinned upstream', () => {
   const data = readJson('src/generated/quantity-selector.json');
   assert.equal(data.upstream.repo, 'aispanda/B2B-Commerce');
-  assert.equal(data.upstream.commit, 'e5db2d2e3ee012b4211800b0a46f064e1e3a3ae4');
+  assert.equal(data.upstream.commit, 'cb44f98aa5ef3a411559691aa57679b642dee43c');
   assert.equal(data.component.id, 'CMP-107');
   assert.equal(data.component.name, 'Quantity selector');
   assert.deepEqual(data.parentChain, ['CMP-108']);

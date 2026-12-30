@@ -99,7 +99,7 @@ body {
   width: 112px;
   min-height: 44px;
   padding: 10px 12px;
-  border: 1px solid var(--color-line-strong);
+  border: 1px solid var(--color-ink-muted);
   border-radius: var(--radius-sm, 4px);
   background: var(--color-surface);
   color: var(--color-ink);
@@ -114,8 +114,8 @@ body {
 }
 
 .quantity-input[aria-invalid="true"] {
-  border-color: var(--color-negative-line);
-  box-shadow: 0 0 0 1px var(--color-negative-line);
+  border-color: var(--color-negative-ink);
+  box-shadow: 0 0 0 1px var(--color-negative-ink);
 }
 
 .quantity-input:disabled {
@@ -193,13 +193,29 @@ body {
 
 .btn-secondary {
   background: var(--color-surface);
-  border: 1px solid var(--color-line-strong);
+  border: 1px solid var(--color-ink-muted);
   color: var(--color-accent-ink);
 }
 
 .btn:disabled {
   opacity: 0.55;
   cursor: not-allowed;
+}
+
+.preview-disclaimer {
+  margin: 0;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--color-line);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-sm, 14px);
+  line-height: 1.55;
+  text-align: center;
+}
+
+.preview-disclaimer p {
+  margin: 0;
 }
 
 @media (max-width: 640px) {

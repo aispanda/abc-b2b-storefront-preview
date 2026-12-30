@@ -1,8 +1,26 @@
 import '../src/styles/tokens.generated.css';
 import '../src/styles/preview.css';
+import React from 'react';
+import previewNotice from '../src/generated/preview-notice.json';
 
 /** @type { import('@storybook/react').Preview } */
 const preview = {
+  decorators: [
+    (Story) => React.createElement(
+      React.Fragment,
+      null,
+      React.createElement(
+        'header',
+        {
+          className: 'preview-disclaimer',
+          'data-ui': previewNotice.key,
+          'data-testid': 'preview-disclaimer',
+        },
+        React.createElement('p', null, previewNotice.text),
+      ),
+      React.createElement(Story),
+    ),
+  ],
   parameters: {
     layout: 'fullscreen',
     controls: { expanded: false },
