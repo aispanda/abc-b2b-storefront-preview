@@ -111,7 +111,7 @@ test('seeded green palette fixture is caught and generated or preview CSS contai
   assert.ok(hits.includes('#f6f5ed'));
   assert.ok(hits.includes('#153532'));
   assert.ok(hits.includes('rgba(21, 53, 50'));
-  for (const relative of ['src/styles/tokens.generated.css', 'src/styles/preview.css']) {
+  for (const relative of ['src/styles/tokens.generated.css', 'src/styles/preview.css', 'src/styles/embed.css']) {
     const text = fs.readFileSync(path.join(root, relative), 'utf8');
     assert.deepEqual(legacyPaletteHits(text), [], `${relative} still contains retired green palette values`);
   }
