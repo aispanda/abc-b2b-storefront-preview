@@ -1,9 +1,10 @@
 {
   "repo": "aispanda/B2B-Commerce",
-  "commit": "cb44f98aa5ef3a411559691aa57679b642dee43c",
+  "commit": "0a9c5faa354be6647effdd48b9b53d9b005c0c4f",
   "paths": [
     "DeliveryTemplate/screen-spec",
     "DeliveryGuide/data/source",
-    "DeliveryGuide/design/tokens.json"
+    "DeliveryGuide/design/tokens.json",
+    "DeliveryGuide/design/dxp-hook-inventory.json"
   ]
 }

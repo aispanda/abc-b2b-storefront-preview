@@ -18,6 +18,7 @@ const SOURCE_FILES = [
   'DeliveryGuide/data/source/screen-states.csv',
   'DeliveryGuide/data/source/ui-copy.csv',
   'DeliveryGuide/design/tokens.json',
+  'DeliveryGuide/design/dxp-hook-inventory.json',
 ];
 
 function parseCsv(text) {
@@ -119,19 +120,33 @@ function isBrightBlue(value) {
   return rgb.b > 180 && rgb.b > rgb.r + 45 && rgb.b > rgb.g + 25;
 }
 
+function isGreenBrandHex(value) {
+  const rgb = hexToRgb(value);
+  if (!rgb) return false;
+  return rgb.g > rgb.r + 20 && rgb.g > rgb.b + 10;
+}
+
 function renderJson(value) {
   return `${JSON.stringify(value, null, 2)}\n`;
 }
 
-function renderTokensCss(tokens) {
+function renderTokensCss(dxpHooks, previewFallback) {
+  const activeHooks = dxpHooks.filter((hook) => hook.tier === 'T2' || hook.tier === 'T3');
   const lines = [
-    '/* CANDIDATE TOKENS — generated from upstream DeliveryGuide/design/tokens.json.',
+    '/* GENERATED TOKEN LAYERS — from upstream DeliveryGuide/design/tokens.json and dxp-hook-inventory.json.',
     `   Upstream: ${upstream.repo} @ ${upstream.commit}.`,
-    '   Candidate, not final brand tokens. Body text uses --color-ink, never accent or bright blue. */',
+    '   salesforce_standard: only T2 literal fallbacks and T3 dxp dependencies; 24 unknown U hooks stay unset.',
+    '   preview_fallback: explicitly temporary Storybook rendering values; not Salesforce standard. */',
     ':root {',
+    '  /* salesforce_standard */',
   ];
-  for (const token of tokens) {
-    lines.push(`  --${token.cssName}: ${token.value}; /* candidate token */`);
+  for (const hook of activeHooks) {
+    const kind = hook.tier === 'T2' ? 'literal fallback' : 'dependency';
+    lines.push(`  ${hook.hook}: ${hook.cssValue}; /* ${hook.tier} ${kind} */`);
+  }
+  lines.push('', '  /* preview_fallback (temporary) */');
+  for (const key of Object.keys(previewFallback).sort()) {
+    lines.push(`  --${key}: ${previewFallback[key]}; /* preview fallback */`);
   }
   lines.push('}');
   return `${lines.join('\n')}\n`;
@@ -148,6 +163,7 @@ async function loadUpstream() {
     screenStates: csvObjects(texts['DeliveryGuide/data/source/screen-states.csv']),
     uiCopyRows: csvObjects(texts['DeliveryGuide/data/source/ui-copy.csv']),
     tokens: JSON.parse(texts['DeliveryGuide/design/tokens.json']),
+    dxpInventory: JSON.parse(texts['DeliveryGuide/design/dxp-hook-inventory.json']),
   };
 }
 
@@ -213,11 +229,79 @@ function buildOutputs(input) {
     throw new Error(`body text candidate token must not be bright blue: ${String(inkValue)}`);
   }
   const flattenedTokens = flattenTokens(tokensJson).sort((a, b) => a.cssName.localeCompare(b.cssName));
+
+  const dxpInventory = input.dxpInventory;
+  if (!dxpInventory || dxpInventory.schemaVersion !== 1 || !Array.isArray(dxpInventory.hooks)) {
+    throw new Error('missing or invalid dxp hook inventory');
+  }
+  const dxpHooks = [...dxpInventory.hooks].sort((a, b) => a.hook.localeCompare(b.hook));
+  const tierCounts = { T1: 0, T2: 0, T3: 0, U: 0, T4: 0 };
+  for (const hook of dxpHooks) {
+    if (!/^--dxp-[a-z0-9-]+$/.test(hook.hook)) throw new Error(`invalid dxp hook name: ${hook.hook}`);
+    if (!(hook.tier in tierCounts)) throw new Error(`invalid dxp tier for ${hook.hook}: ${hook.tier}`);
+    tierCounts[hook.tier] += 1;
+    if (hook.standardValue !== null) throw new Error(`unverified standard value for ${hook.hook}`);
+    if (hook.tier === 'U') {
+      if (hook.fallback !== null || hook.cssValue !== null || (hook.dependencies || []).length) {
+        throw new Error(`unknown hook must stay unset/null: ${hook.hook}`);
+      }
+    } else if (hook.tier === 'T2') {
+      if (!hook.fallback || hook.cssValue !== hook.fallback || /#[0-9a-f]{3,8}/i.test(hook.cssValue)) {
+        throw new Error(`invalid T2 literal fallback for ${hook.hook}`);
+      }
+    } else if (hook.tier === 'T3') {
+      const match = /^var\((--dxp-[a-z0-9-]+)\)$/.exec(hook.cssValue || '');
+      if (!match || !(hook.dependencies || []).includes(match[1])) {
+        throw new Error(`invalid T3 variable dependency for ${hook.hook}`);
+      }
+    } else {
+      throw new Error(`tier ${hook.tier} is not supported in this inventory: ${hook.hook}`);
+    }
+  }
+  const expectedTiers = { T1: 0, T2: 6, T3: 7, U: 24, T4: 0 };
+  for (const [tier, expected] of Object.entries(expectedTiers)) {
+    if (tierCounts[tier] !== expected) throw new Error(`dxp tier ${tier} expected ${expected}, got ${tierCounts[tier]}`);
+  }
+  if (dxpHooks.length !== 37) throw new Error(`expected 37 dxp hooks, got ${dxpHooks.length}`);
+
+  const previewLayerTokens = tokensJson?.dxpHooks?.layers?.preview_fallback?.tokens;
+  if (!previewLayerTokens || typeof previewLayerTokens !== 'object' || !previewLayerTokens['color-ink']) {
+    throw new Error('missing preview_fallback token layer');
+  }
+  for (const [key, value] of Object.entries(previewLayerTokens)) {
+    if (!/^[a-z0-9-]+$/.test(key) || typeof value !== 'string' || !value) {
+      throw new Error(`invalid preview_fallback token ${key}`);
+    }
+    if (key.includes('accent') && isGreenBrandHex(value)) {
+      throw new Error(`green brand token is not allowed in preview fallback: ${key}`);
+    }
+  }
+  if (tokensJson?.dxpHooks?.layers?.salesforce_standard?.standardValues !== null) {
+    throw new Error('salesforce standard values must remain null until verified');
+  }
+
   const tokensPayload = {
-    schemaVersion: 1,
-    status: 'candidate',
-    source: { repo: upstream.repo, commit: upstream.commit, path: 'DeliveryGuide/design/tokens.json' },
+    schemaVersion: 2,
+    status: 'preview-fallback',
+    source: {
+      repo: upstream.repo,
+      commit: upstream.commit,
+      path: 'DeliveryGuide/design/tokens.json',
+      inventory: 'DeliveryGuide/design/dxp-hook-inventory.json',
+    },
     tokens: Object.fromEntries(flattenedTokens.map((token) => [token.path, token.value])),
+    dxpHooks: {
+      source: dxpInventory.source,
+      summary: dxpInventory.summary,
+      hooks: Object.fromEntries(dxpHooks.map((hook) => [hook.hook, {
+        tier: hook.tier,
+        standardValue: hook.standardValue,
+        fallback: hook.fallback,
+        dependencies: hook.dependencies || [],
+        cssValue: hook.cssValue,
+      }])),
+    },
+    layers: tokensJson?.dxpHooks?.layers || {},
   };
 
   const rule = {
@@ -317,7 +401,7 @@ function buildOutputs(input) {
     { path: 'src/generated/quantity-selector.json', content: renderJson(quantitySelector) },
     { path: 'fixtures/quantity-selector.fixtures.json', content: renderJson(fixtures) },
     { path: 'src/generated/tokens.json', content: renderJson(tokensPayload) },
-    { path: 'src/styles/tokens.generated.css', content: renderTokensCss(flattenedTokens) },
+    { path: 'src/styles/tokens.generated.css', content: renderTokensCss(dxpHooks, previewLayerTokens) },
   ];
 }
 
