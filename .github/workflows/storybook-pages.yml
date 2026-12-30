@@ -1,0 +1,66 @@
+name: storybook-pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - name: Install dependencies
+        run: npm ci
+      - name: Check generated preview data
+        run: npm run generate:check
+      - name: Run generator and component tests
+        run: npm run test:generator
+      - name: Build Storybook and run Playwright with axe
+        run: npm run test:e2e
+      - name: Upload Storybook artifact
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: storybook-static
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      - name: Verify live Storybook
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          BASE="${PAGE_URL%/}"
+          for attempt in $(seq 1 18); do
+            if curl -fsS "$BASE/" -o /tmp/storybook.html \
+              && grep -q "Storybook" /tmp/storybook.html \
+              && curl -fsS "$BASE/index.json" -o /tmp/storybook-index.json \
+              && grep -q "scr-015-cmp-107-quantity-selector--available" /tmp/storybook-index.json; then
+              echo "Live Storybook verified: $BASE/"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "Live Storybook verification failed for $BASE/"
+          exit 1
