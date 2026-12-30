@@ -10,7 +10,6 @@ const data = JSON.parse(fs.readFileSync(path.join(root, 'src/generated/quantity-
 
 const storyIndex = JSON.parse(fs.readFileSync(path.join(root, 'storybook-static/index.json'), 'utf8'));
 const STORY_TITLE = 'SCR-015/CMP-107 Quantity Selector';
-
 const normalizeStoryName = (value) => String(value ?? '').replace(/[^a-z0-9]/gi, '').toLowerCase();
 
 function storyId(storyName) {
@@ -23,17 +22,18 @@ function storyId(storyName) {
 
 async function openStory(page, storyName) {
   await page.goto(`/iframe.html?id=${encodeURIComponent(storyId(storyName))}&viewMode=story`);
-  await expect(page.locator(`[data-state="${fixtures.states.find((state) => state.storyName === storyName).stateId}"]`)).toBeVisible();
+  const fixture = fixtures.states.find((state) => state.storyName === storyName);
+  await expect(page.locator(`[data-state="${fixture.stateId}"]`)).toBeVisible();
 }
 
 const labels = {
-  quantity: data.component.name.replace(/\s+selector$/i, ''),
-  addToCart: data.componentsById['CMP-109'].name.replace(/\s+action$/i, ''),
-  requestQuote: data.componentsById['CMP-110'].name.replace(/\s+action$/i, ''),
+  quantity: data.uiCopy['storefront.pdp.quantity.label'],
+  addToCart: data.uiCopy['storefront.pdp.addToCart.label'],
+  requestQuote: data.uiCopy['storefront.pdp.requestQuote.label'],
 };
 
 for (const fixture of fixtures.states) {
-  test(`${fixture.storyName}: renders expected state, copy and action flags with no axe violations`, async ({ page }) => {
+  test(`${fixture.storyName}: renders expected state, copy, action flags, rule and no axe violations`, async ({ page }) => {
     await openStory(page, fixture.storyName);
     const input = page.getByLabel(labels.quantity);
     const addToCart = page.getByRole('button', { name: labels.addToCart });
@@ -42,7 +42,11 @@ for (const fixture of fixtures.states) {
     const root = page.locator('[data-state]');
 
     await expect(root).toHaveAttribute('data-state', fixture.stateId);
-    await expect(notice).toHaveText(fixture.message);
+    if (fixture.stateId === 'available') {
+      await expect(notice).toHaveCount(0);
+    } else {
+      await expect(notice).toHaveText(fixture.message);
+    }
     await expect(page.getByTestId('quantity-help')).toHaveText(fixture.helperText);
     if (fixture.actions.addToCartDisabled) await expect(addToCart).toBeDisabled();
     else await expect(addToCart).toBeEnabled();
@@ -50,8 +54,13 @@ for (const fixture of fixtures.states) {
     else await expect(requestQuote).toBeEnabled();
 
     const editable = ['available', 'invalid-quantity'].includes(fixture.stateId);
-    if (editable) await expect(input).toBeEnabled();
-    else await expect(input).toBeDisabled();
+    if (editable) {
+      await expect(input).toBeEnabled();
+      await expect(page.getByTestId('quantity-rule')).toHaveText(fixtures.rule.text);
+    } else {
+      await expect(input).toBeDisabled();
+      await expect(page.getByTestId('quantity-rule')).toHaveCount(0);
+    }
     await expect(input).toHaveAttribute('aria-invalid', String(fixture.stateId === 'invalid-quantity'));
 
     const bodyColor = await page.evaluate(() => getComputedStyle(document.body).color);
@@ -70,34 +79,36 @@ test('Available: live input changes resolve invalid and valid states', async ({ 
   const addToCart = page.getByRole('button', { name: labels.addToCart });
   const requestQuote = page.getByRole('button', { name: labels.requestQuote });
 
-  await input.fill('5');
-  await expect(input).toHaveValue('5');
+  await input.fill('6');
+  await expect(input).toHaveValue('6');
   await expect(root).toHaveAttribute('data-state', 'available');
+  await expect(page.getByTestId('state-message')).toHaveCount(0);
   await expect(addToCart).toBeEnabled();
 
-  await input.fill('4');
+  await input.fill('5');
   await expect(root).toHaveAttribute('data-state', 'invalid-quantity');
   await expect(page.getByTestId('state-message')).toHaveText('Enter a quantity that matches the purchase rule');
   await expect(input).toHaveAttribute('aria-invalid', 'true');
   await expect(addToCart).toBeDisabled();
   await expect(requestQuote).toBeEnabled();
 
-  await input.fill('10');
+  await input.fill('11');
   await expect(root).toHaveAttribute('data-state', 'invalid-quantity');
 
-  await input.fill('9');
+  await input.fill('10');
   await expect(root).toHaveAttribute('data-state', 'available');
   await expect(addToCart).toBeEnabled();
   await expect(input).toHaveAttribute('aria-invalid', 'false');
+  await expect(page.getByTestId('state-message')).toHaveCount(0);
 });
 
 test('InvalidQuantity: correcting the quantity returns to Available', async ({ page }) => {
   await openStory(page, 'InvalidQuantity');
   const input = page.getByLabel(labels.quantity);
   const root = page.locator('[data-state]');
-  await expect(input).toHaveValue('4');
+  await expect(input).toHaveValue('5');
   await expect(root).toHaveAttribute('data-state', 'invalid-quantity');
-  await input.fill('3');
+  await input.fill('4');
   await expect(root).toHaveAttribute('data-state', 'available');
   await expect(page.getByRole('button', { name: labels.addToCart })).toBeEnabled();
 });

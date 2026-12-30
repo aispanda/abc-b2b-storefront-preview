@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { QUANTITY_STATE_ORDER, QUANTITY_STORY_NAMES, validateQuantity } from '../src/lib/quantity.js';
+import { QUANTITY_COPY_KEYS, QUANTITY_STATE_ORDER, QUANTITY_STORY_NAMES, validateQuantity } from '../src/lib/quantity.js';
 import { validateFixtureData } from '../scripts/lib/fixture-validator.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -12,7 +12,7 @@ const readJson = (relativePath) => JSON.parse(fs.readFileSync(path.join(root, re
 test('generator captures CMP-107 on SCR-015 from the pinned upstream', () => {
   const data = readJson('src/generated/quantity-selector.json');
   assert.equal(data.upstream.repo, 'aispanda/B2B-Commerce');
-  assert.equal(data.upstream.commit, 'dc23b17fda7fa473f10635e45146e3b7f0bac2bf');
+  assert.equal(data.upstream.commit, 'e5db2d2e3ee012b4211800b0a46f064e1e3a3ae4');
   assert.equal(data.component.id, 'CMP-107');
   assert.equal(data.component.name, 'Quantity selector');
   assert.deepEqual(data.parentChain, ['CMP-108']);
@@ -21,10 +21,16 @@ test('generator captures CMP-107 on SCR-015 from the pinned upstream', () => {
   for (const state of data.screenStates) {
     assert.ok(data.uiCopy[state.messageKey], `copy exists for ${state.messageKey}`);
   }
-  assert.equal(data.uiCopy['storefront.pdp.quantity.help'], 'Enter a quantity allowed by the purchase rule');
+  for (const key of Object.values(QUANTITY_COPY_KEYS)) {
+    assert.ok(data.uiCopy[key], `copy exists for ${key}`);
+  }
+  assert.equal(data.uiCopy[QUANTITY_COPY_KEYS.quantityLabel], 'Quantity');
+  assert.equal(data.uiCopy[QUANTITY_COPY_KEYS.addToCartLabel], 'Add to cart');
+  assert.equal(data.uiCopy[QUANTITY_COPY_KEYS.requestQuoteLabel], 'Request quote');
+  assert.equal(data.uiCopy['storefront.pdp.price.missing'], 'Price unavailable for this product');
 });
 
-test('generator emits six deterministic fixture states with correct action flags', () => {
+test('generator emits seven deterministic fixture states with correct copy, action flags and rule', () => {
   const data = readJson('fixtures/quantity-selector.fixtures.json');
   assert.equal(data.synthetic, true);
   assert.deepEqual(data.states.map((state) => state.storyName), [
@@ -34,13 +40,24 @@ test('generator emits six deterministic fixture states with correct action flags
     QUANTITY_STORY_NAMES['invalid-quantity'],
     QUANTITY_STORY_NAMES.error,
     QUANTITY_STORY_NAMES.unavailable,
+    QUANTITY_STORY_NAMES['price-missing'],
   ]);
+  assert.equal(data.rule.minimum, 2);
+  assert.equal(data.rule.maximum, 10);
+  assert.equal(data.rule.increment, 2);
+  assert.equal(data.rule.copyKey, QUANTITY_COPY_KEYS.quantityRule);
+  assert.equal(data.rule.text, 'Order 2 to 10, in steps of 2');
   const byState = Object.fromEntries(data.states.map((state) => [state.stateId, state]));
   assert.equal(validateQuantity(byState.available.initialQuantity, data.rule), true);
   assert.equal(validateQuantity(byState['invalid-quantity'].initialQuantity, data.rule), false);
   assert.deepEqual(byState.available.actions, { addToCartDisabled: false, requestQuoteDisabled: false });
   assert.deepEqual(byState['out-of-stock'].actions, { addToCartDisabled: true, requestQuoteDisabled: true });
   assert.deepEqual(byState['invalid-quantity'].actions, { addToCartDisabled: true, requestQuoteDisabled: false });
+  assert.deepEqual(byState.unavailable.actions, { addToCartDisabled: true, requestQuoteDisabled: true });
+  assert.deepEqual(byState['price-missing'].actions, { addToCartDisabled: true, requestQuoteDisabled: true });
+  assert.equal(byState['price-missing'].message, 'Price unavailable for this product');
+  assert.deepEqual(byState['price-missing'].acIds, []);
+  assert.match(byState['price-missing'].gap, /no acceptance criterion covers missing price/);
   assert.deepEqual(validateFixtureData(data), []);
 });
 

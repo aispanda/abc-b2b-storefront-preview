@@ -58,8 +58,10 @@ export function validateFixtureData(data, { requireAllStates = true } = {}) {
         problems.push(`ERROR fixture_actions ${label}: requestQuoteDisabled must match CMP-110 in disabledComponentIds`);
       }
     }
-    if (!Array.isArray(state?.acIds) || !state.acIds.length) {
-      problems.push(`ERROR fixture_acceptance ${label}: acIds must be a non-empty list`);
+    if (!Array.isArray(state?.acIds)) {
+      problems.push(`ERROR fixture_acceptance ${label}: acIds must be a list`);
+    } else if (!state.acIds.length && !String(state?.gap ?? '').trim()) {
+      problems.push(`ERROR fixture_acceptance ${label}: acIds must be non-empty or gap must name the missing acceptance criterion`);
     }
     if (rule && Number.isInteger(rule.minimum) && Number.isInteger(rule.maximum) && Number.isInteger(rule.increment) && rule.increment > 0) {
       if (stateId === 'available' && !validateQuantity(state?.initialQuantity, rule)) {

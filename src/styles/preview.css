@@ -24,8 +24,22 @@ body {
   justify-content: center;
 }
 
-.quantity-preview {
+.preview-page {
   width: min(100%, 680px);
+}
+
+.preview-header {
+  margin-bottom: 18px;
+}
+
+.story-meta {
+  margin: 8px 0 0;
+  color: var(--color-ink-muted);
+  font-size: var(--font-size-xs, 12px);
+}
+
+.quantity-preview {
+  width: 100%;
 }
 
 .quantity-card {
@@ -110,15 +124,17 @@ body {
   cursor: not-allowed;
 }
 
-.fixture-rule {
-  color: var(--color-ink-muted);
-  font-size: var(--font-size-xs, 12px);
-}
-
 .helper-text {
   margin: 8px 0 0;
   color: var(--color-ink-muted);
   font-size: var(--font-size-sm, 14px);
+}
+
+.buyer-rule {
+  margin: 6px 0 0;
+  color: var(--color-ink);
+  font-size: var(--font-size-sm, 14px);
+  font-weight: 650;
 }
 
 .state-notice {

@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { QUANTITY_STATE_ORDER, QUANTITY_STORY_NAMES, splitIds } from '../src/lib/quantity.js';
+import { QUANTITY_COPY_KEYS, QUANTITY_STATE_ORDER, QUANTITY_STORY_NAMES, formatQuantityRule, splitIds } from '../src/lib/quantity.js';
 import { validateFixtureData } from './lib/fixture-validator.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -199,7 +199,7 @@ function buildOutputs(input) {
     if (point.copyKey) uiCopyKeys.add(point.copyKey);
     if (point.helpTextKey) uiCopyKeys.add(point.helpTextKey);
   }
-  uiCopyKeys.add('storefront.pdp.quantity.help');
+  for (const key of Object.values(QUANTITY_COPY_KEYS)) uiCopyKeys.add(key);
   const uiCopy = {};
   for (const key of [...uiCopyKeys].sort()) {
     const row = input.uiCopyRows.find((item) => item.key === key);
@@ -221,19 +221,22 @@ function buildOutputs(input) {
   };
 
   const rule = {
-    minimum: 1,
-    maximum: 9,
+    minimum: 2,
+    maximum: 10,
     increment: 2,
     candidate: true,
+    copyKey: QUANTITY_COPY_KEYS.quantityRule,
+    text: formatQuantityRule(uiCopy, { minimum: 2, maximum: 10, increment: 2 }),
     sourceDataPointIds: ['DP-110', 'DP-111', 'DP-112'],
   };
   const fixtureQuantities = {
     loading: null,
-    available: 1,
-    'out-of-stock': 1,
-    'invalid-quantity': 4,
-    error: 1,
-    unavailable: 1,
+    available: 2,
+    'out-of-stock': 2,
+    'invalid-quantity': 5,
+    error: 2,
+    unavailable: 2,
+    'price-missing': 2,
   };
   const fixtures = {
     schemaVersion: 1,
@@ -246,6 +249,9 @@ function buildOutputs(input) {
     states: screenStates.map((state) => {
       const disabled = splitIds(state.disabledComponentIds);
       const storyName = QUANTITY_STORY_NAMES[state.stateId];
+      const acIds = splitIds(state.acIds);
+      const gapMatch = String(state.nextAction || '').match(/Named gap:\s*(.+)$/i);
+      const gap = acIds.length ? '' : (gapMatch ? gapMatch[1].trim() : '');
       return {
         storyName,
         stateId: state.stateId,
@@ -253,15 +259,18 @@ function buildOutputs(input) {
         nextAction: state.nextAction,
         messageKey: state.messageKey,
         message: uiCopy[state.messageKey],
-        helperKey: 'storefront.pdp.quantity.help',
-        helperText: uiCopy['storefront.pdp.quantity.help'],
+        helperKey: QUANTITY_COPY_KEYS.quantityHelp,
+        helperText: uiCopy[QUANTITY_COPY_KEYS.quantityHelp],
+        ruleKey: rule.copyKey,
+        ruleText: rule.text,
         disabledComponentIds: disabled,
         actions: {
           addToCartDisabled: disabled.includes('CMP-109'),
           requestQuoteDisabled: disabled.includes('CMP-110'),
         },
         initialQuantity: fixtureQuantities[state.stateId],
-        acIds: splitIds(state.acIds),
+        acIds,
+        gap,
       };
     }),
   };
