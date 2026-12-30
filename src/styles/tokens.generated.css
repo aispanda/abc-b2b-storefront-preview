@@ -1,180 +1,50 @@
-/* CANDIDATE TOKENS — generated from upstream DeliveryGuide/design/tokens.json.
-   Upstream: aispanda/B2B-Commerce @ cb44f98aa5ef3a411559691aa57679b642dee43c.
-   Candidate, not final brand tokens. Body text uses --color-ink, never accent or bright blue. */
+/* GENERATED TOKEN LAYERS — from upstream DeliveryGuide/design/tokens.json and dxp-hook-inventory.json.
+   Upstream: aispanda/B2B-Commerce @ 0a9c5faa354be6647effdd48b9b53d9b005c0c4f.
+   salesforce_standard: only T2 literal fallbacks and T3 dxp dependencies; 24 unknown U hooks stay unset.
+   preview_fallback: explicitly temporary Storybook rendering values; not Salesforce standard. */
 :root {
-  --border-heavy: 3px; /* candidate token */
-  --border-thick: 2px; /* candidate token */
-  --border-width: 1px; /* candidate token */
-  --breakpoint-md: 900px; /* candidate token */
-  --breakpoint-sm: 640px; /* candidate token */
-  --color-accent: #266b56; /* candidate token */
-  --color-accent-ink: #193f36; /* candidate token */
-  --color-amber: #8a641a; /* candidate token */
-  --color-amber-bg: #f4ecd7; /* candidate token */
-  --color-amber-ink: #7e5d16; /* candidate token */
-  --color-amber-line: #d9c28e; /* candidate token */
-  --color-bg: #f6f5ed; /* candidate token */
-  --color-boundary-bg: #f4ecd7; /* candidate token */
-  --color-boundary-ink: #7e5d16; /* candidate token */
-  --color-boundary-line: #d9c28e; /* candidate token */
-  --color-failure-bg: #f6e4dc; /* candidate token */
-  --color-failure-ink: #7a341c; /* candidate token */
-  --color-failure-line: #d9a88e; /* candidate token */
-  --color-focus: rgba(38, 107, 86, 0.14); /* candidate token */
-  --color-gap-banner-bg: #fbefe9; /* candidate token */
-  --color-gap-bg: #f8e7df; /* candidate token */
-  --color-gap-ink: #6a341e; /* candidate token */
-  --color-gap-line: #d9a88e; /* candidate token */
-  --color-grey-bg: #e8e9eb; /* candidate token */
-  --color-grey-ink: #46505c; /* candidate token */
-  --color-grey-line: #c0c4cb; /* candidate token */
-  --color-ink: #153532; /* candidate token */
-  --color-ink-muted: #536f69; /* candidate token */
-  --color-lime: #d5e9a7; /* candidate token */
-  --color-line: #cddad1; /* candidate token */
-  --color-line-strong: #b3cfb4; /* candidate token */
-  --color-negative-bg: #f8e3e1; /* candidate token */
-  --color-negative-ink: #7c2a20; /* candidate token */
-  --color-negative-line: #d9a79f; /* candidate token */
-  --color-ok-banner-bg: #edf5e8; /* candidate token */
-  --color-ok-bg: #e5f0e4; /* candidate token */
-  --color-ok-ink: #235c2a; /* candidate token */
-  --color-ok-line: #a7caa1; /* candidate token */
-  --color-on-accent: #f6f8eb; /* candidate token */
-  --color-on-accent-strong: #ffffff; /* candidate token */
-  --color-orange: #c7764d; /* candidate token */
-  --color-overlay: rgba(21, 53, 50, 0.45); /* candidate token */
-  --color-permission-bg: #e6edf4; /* candidate token */
-  --color-permission-ink: #274e6e; /* candidate token */
-  --color-permission-line: #a9c0d6; /* candidate token */
-  --color-positive-bg: #e5f0e4; /* candidate token */
-  --color-positive-ink: #235c2a; /* candidate token */
-  --color-positive-line: #a7caa1; /* candidate token */
-  --color-red: #9d3f2a; /* candidate token */
-  --color-soft: #e8eee4; /* candidate token */
-  --color-status-blocked-bg: #f8e7df; /* candidate token */
-  --color-status-blocked-ink: #6a341e; /* candidate token */
-  --color-status-blocked-line: #d9a88e; /* candidate token */
-  --color-status-built-bg: #e2efec; /* candidate token */
-  --color-status-built-ink: #1f5a4e; /* candidate token */
-  --color-status-built-line: #a9cfc4; /* candidate token */
-  --color-status-draft-bg: #e8e9eb; /* candidate token */
-  --color-status-draft-ink: #46505c; /* candidate token */
-  --color-status-draft-line: #c0c4cb; /* candidate token */
-  --color-status-ready-to-build-bg: #e6edf4; /* candidate token */
-  --color-status-ready-to-build-ink: #274e6e; /* candidate token */
-  --color-status-ready-to-build-line: #a9c0d6; /* candidate token */
-  --color-status-ready-to-design-bg: #f4ecd7; /* candidate token */
-  --color-status-ready-to-design-ink: #7e5d16; /* candidate token */
-  --color-status-ready-to-design-line: #d9c28e; /* candidate token */
-  --color-status-tested-bg: #e5f0e4; /* candidate token */
-  --color-status-tested-ink: #235c2a; /* candidate token */
-  --color-status-tested-line: #a7caa1; /* candidate token */
-  --color-surface: #fbfaf4; /* candidate token */
-  --color-surface-2: #f1f5ec; /* candidate token */
-  --color-surface-3: #f0f2e9; /* candidate token */
-  --color-transparent: transparent; /* candidate token */
-  --font-family-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; /* candidate token */
-  --font-family-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; /* candidate token */
-  --font-family-serif: Georgia, "Times New Roman", serif; /* candidate token */
-  --font-leading-body: 1.55; /* candidate token */
-  --font-leading-card: 1.2; /* candidate token */
-  --font-leading-display: 1.02; /* candidate token */
-  --font-leading-gherkin: 1.65; /* candidate token */
-  --font-leading-heading: 1.06; /* candidate token */
-  --font-leading-line: 1.5; /* candidate token */
-  --font-leading-none: 1; /* candidate token */
-  --font-leading-prose: 1.6; /* candidate token */
-  --font-leading-tight: 1.15; /* candidate token */
-  --font-letter-spacing-eyebrow: 0.16em; /* candidate token */
-  --font-letter-spacing-heading: -0.02em; /* candidate token */
-  --font-letter-spacing-label: 0.1em; /* candidate token */
-  --font-letter-spacing-normal: 0; /* candidate token */
-  --font-letter-spacing-snug: -0.03em; /* candidate token */
-  --font-letter-spacing-table: 0.08em; /* candidate token */
-  --font-letter-spacing-tight: -0.035em; /* candidate token */
-  --font-letter-spacing-wide: 0.02em; /* candidate token */
-  --font-size-2xl: 28px; /* candidate token */
-  --font-size-3xl: 36px; /* candidate token */
-  --font-size-brand: clamp(21px, 2.4vw, 28px); /* candidate token */
-  --font-size-detail: clamp(32px, 4.5vw, 54px); /* candidate token */
-  --font-size-display: clamp(36px, 5vw, 56px); /* candidate token */
-  --font-size-lg: 18px; /* candidate token */
-  --font-size-md: 16px; /* candidate token */
-  --font-size-md-plus: 17px; /* candidate token */
-  --font-size-section: clamp(26px, 3vw, 36px); /* candidate token */
-  --font-size-sm: 14px; /* candidate token */
-  --font-size-sm-plus: 15px; /* candidate token */
-  --font-size-stat: 34px; /* candidate token */
-  --font-size-title: 27px; /* candidate token */
-  --font-size-title-sm: 24px; /* candidate token */
-  --font-size-xl: 22px; /* candidate token */
-  --font-size-xl-plus: 23px; /* candidate token */
-  --font-size-xs: 12px; /* candidate token */
-  --font-size-xs-plus: 13px; /* candidate token */
-  --font-size-xxs: 11px; /* candidate token */
-  --font-weight-bold: 700; /* candidate token */
-  --font-weight-button: 650; /* candidate token */
-  --font-weight-extrabold: 800; /* candidate token */
-  --font-weight-label: 750; /* candidate token */
-  --font-weight-medium: 500; /* candidate token */
-  --font-weight-regular: 400; /* candidate token */
-  --font-weight-semibold: 600; /* candidate token */
-  --layout-card-grid: repeat(auto-fit, minmax(290px, 1fr)); /* candidate token */
-  --layout-detail-grid: minmax(0, 1.55fr) minmax(260px, .85fr); /* candidate token */
-  --layout-dialog: 900px; /* candidate token */
-  --layout-dialog-width: min(900px, 92vw); /* candidate token */
-  --layout-dot-column: 36px; /* candidate token */
-  --layout-hero-grid: 1.55fr .45fr; /* candidate token */
-  --layout-jstep-offset: -31px; /* candidate token */
-  --layout-kv-label: 140px; /* candidate token */
-  --layout-lead: 430px; /* candidate token */
-  --layout-max: 1180px; /* candidate token */
-  --layout-menu: 260px; /* candidate token */
-  --layout-offscreen: -9999px; /* candidate token */
-  --layout-search: 460px; /* candidate token */
-  --layout-search-min: min(460px, 100%); /* candidate token */
-  --layout-stat-grid: repeat(auto-fit, minmax(145px, 1fr)); /* candidate token */
-  --layout-step-dot: 28px; /* candidate token */
-  --layout-step-grid: 36px 1fr; /* candidate token */
-  --layout-story-title: 900px; /* candidate token */
-  --layout-text: 760px; /* candidate token */
-  --layout-toast: 360px; /* candidate token */
-  --layout-toast-width: min(360px, 85vw); /* candidate token */
-  --motion-base: 200ms; /* candidate token */
-  --motion-fast: 120ms; /* candidate token */
-  --radius-md: 6px; /* candidate token */
-  --radius-pill: 999px; /* candidate token */
-  --radius-sm: 4px; /* candidate token */
-  --radius-xs: 2px; /* candidate token */
-  --shadow-card: 0 16px 45px rgba(21, 53, 50, 0.16); /* candidate token */
-  --shadow-focus: 0 0 0 3px rgba(38, 107, 86, 0.14); /* candidate token */
-  --space-0-5: 2px; /* candidate token */
-  --space-1: 4px; /* candidate token */
-  --space-1-5: 6px; /* candidate token */
-  --space-10: 40px; /* candidate token */
-  --space-11: 44px; /* candidate token */
-  --space-12: 48px; /* candidate token */
-  --space-16: 64px; /* candidate token */
-  --space-2: 8px; /* candidate token */
-  --space-2-5: 10px; /* candidate token */
-  --space-20: 80px; /* candidate token */
-  --space-22: 88px; /* candidate token */
-  --space-3: 12px; /* candidate token */
-  --space-3-5: 14px; /* candidate token */
-  --space-4: 16px; /* candidate token */
-  --space-4-5: 18px; /* candidate token */
-  --space-5: 20px; /* candidate token */
-  --space-5-5: 22px; /* candidate token */
-  --space-6: 24px; /* candidate token */
-  --space-6-5: 26px; /* candidate token */
-  --space-7: 28px; /* candidate token */
-  --space-7-5: 30px; /* candidate token */
-  --space-8: 32px; /* candidate token */
-  --space-8-5: 34px; /* candidate token */
-  --space-9-5: 38px; /* candidate token */
-  --z-dialog: 30; /* candidate token */
-  --z-menu: 20; /* candidate token */
-  --z-sticky: 5; /* candidate token */
-  --z-toast: 40; /* candidate token */
+  /* salesforce_standard */
+  --dxp-c-number-input-height: 2.5rem; /* T2 literal fallback */
+  --dxp-c-number-input-width: 5.5rem; /* T2 literal fallback */
+  --dxp-c-strong-text-weight: 700; /* T2 literal fallback */
+  --dxp-g-spacing-medium: 1rem; /* T2 literal fallback */
+  --dxp-s-body-font-weight: 300; /* T2 literal fallback */
+  --dxp-s-button-color: var(--dxp-g-brand); /* T3 dependency */
+  --dxp-s-button-color-active: var(--dxp-g-brand-1); /* T3 dependency */
+  --dxp-s-button-color-active-contrast: var(--dxp-g-brand-contrast-1); /* T3 dependency */
+  --dxp-s-button-color-contrast: var(--dxp-g-brand-contrast); /* T3 dependency */
+  --dxp-s-button-color-focus: var(--dxp-g-brand-1); /* T3 dependency */
+  --dxp-s-button-color-hover: var(--dxp-g-brand-1); /* T3 dependency */
+  --dxp-s-button-color-hover-contrast: var(--dxp-g-brand-contrast-1); /* T3 dependency */
+  --dxp-s-form-element-width-border: 1px; /* T2 literal fallback */
+
+  /* preview_fallback (temporary) */
+  --color-accent: #3b4d61; /* preview fallback */
+  --color-accent-ink: #2a3949; /* preview fallback */
+  --color-amber-bg: #f4ecd7; /* preview fallback */
+  --color-amber-ink: #7e5d16; /* preview fallback */
+  --color-amber-line: #d9c28e; /* preview fallback */
+  --color-bg: #f6f5ed; /* preview fallback */
+  --color-ink: #153532; /* preview fallback */
+  --color-ink-muted: #536f69; /* preview fallback */
+  --color-line: #cddad1; /* preview fallback */
+  --color-line-strong: #b3cfb4; /* preview fallback */
+  --color-negative-bg: #f8e3e1; /* preview fallback */
+  --color-negative-ink: #7c2a20; /* preview fallback */
+  --color-negative-line: #d9a79f; /* preview fallback */
+  --color-on-accent: #ffffff; /* preview fallback */
+  --color-positive-bg: #e5f0e4; /* preview fallback */
+  --color-positive-ink: #235c2a; /* preview fallback */
+  --color-positive-line: #a7caa1; /* preview fallback */
+  --color-surface: #fbfaf4; /* preview fallback */
+  --color-surface-2: #f1f5ec; /* preview fallback */
+  --color-surface-3: #f0f2e9; /* preview fallback */
+  --font-family-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; /* preview fallback */
+  --font-family-serif: Georgia, "Times New Roman", serif; /* preview fallback */
+  --font-size-md: 16px; /* preview fallback */
+  --font-size-sm: 14px; /* preview fallback */
+  --font-size-xs: 12px; /* preview fallback */
+  --radius-md: 6px; /* preview fallback */
+  --radius-sm: 4px; /* preview fallback */
+  --shadow-card: 0 8px 24px rgba(21, 53, 50, 0.08); /* preview fallback */
 }

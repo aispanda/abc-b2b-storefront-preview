@@ -12,7 +12,7 @@ const readJson = (relativePath) => JSON.parse(fs.readFileSync(path.join(root, re
 test('generator captures CMP-107 on SCR-015 from the pinned upstream', () => {
   const data = readJson('src/generated/quantity-selector.json');
   assert.equal(data.upstream.repo, 'aispanda/B2B-Commerce');
-  assert.equal(data.upstream.commit, 'cb44f98aa5ef3a411559691aa57679b642dee43c');
+  assert.equal(data.upstream.commit, '0a9c5faa354be6647effdd48b9b53d9b005c0c4f');
   assert.equal(data.component.id, 'CMP-107');
   assert.equal(data.component.name, 'Quantity selector');
   assert.deepEqual(data.parentChain, ['CMP-108']);
@@ -67,11 +67,26 @@ test('seeded negative fixture fails validation with invalid quantity error', () 
   assert.ok(problems.some((line) => line.startsWith('ERROR fixture_invalid_quantity state Available:')));
 });
 
-test('candidate tokens exist and body ink is not bright blue', () => {
+test('dxp hooks and preview fallback layers exist and body ink is not bright blue', () => {
   const css = fs.readFileSync(path.join(root, 'src/styles/tokens.generated.css'), 'utf8');
   const tokens = readJson('src/generated/tokens.json');
-  assert.equal(tokens.status, 'candidate');
-  assert.match(css, /CANDIDATE TOKENS/);
-  assert.match(css, /--color-ink: #153532; \/\* candidate token \*\//);
+  assert.equal(tokens.status, 'preview-fallback');
+  assert.equal(tokens.dxpHooks.summary.hooks, 37);
+  assert.equal(tokens.dxpHooks.summary.T2_literal_fallbacks, 6);
+  assert.equal(tokens.dxpHooks.summary.T3_variable_dependencies, 7);
+  assert.equal(tokens.dxpHooks.summary.U_unknown, 24);
+  assert.match(css, /GENERATED TOKEN LAYERS/);
+  assert.match(css, /--dxp-c-number-input-width: 5.5rem; \/\* T2 literal fallback \*\//);
+  assert.match(css, /--dxp-s-button-color: var\(--dxp-g-brand\); \/\* T3 dependency \*\//);
+  assert.match(css, /--color-ink: #153532; \/\* preview fallback \*\//);
+  assert.doesNotMatch(css, /--dxp-g-brand:/);
+  assert.doesNotMatch(css, /--color-accent: #266b56/);
   assert.doesNotMatch(css, /--color-ink: #(?:0000ff|1e90ff|0066ff)/i);
+  for (const hook of Object.values(tokens.dxpHooks.hooks)) {
+    if (hook.tier === 'U') {
+      assert.equal(hook.standardValue, null);
+      assert.equal(hook.cssValue, null);
+      assert.equal(hook.fallback, null);
+    }
+  }
 });
