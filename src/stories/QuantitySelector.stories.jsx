@@ -1,34 +1,13 @@
 import React from 'react';
 import { expect, within } from '@storybook/test';
 import { QuantitySelector } from '../components/QuantitySelector.jsx';
-import { QUANTITY_COPY_KEYS } from '../lib/quantity.js';
-import quantitySelectorData from '../generated/quantity-selector.json';
-import quantitySelectorFixtures from '../../fixtures/quantity-selector.fixtures.json';
-
-const statesById = Object.fromEntries(
-  quantitySelectorData.screenStates.map((state) => [state.stateId, state]),
-);
-
-const labels = {
-  quantity: quantitySelectorData.uiCopy[QUANTITY_COPY_KEYS.quantityLabel],
-  addToCart: quantitySelectorData.uiCopy[QUANTITY_COPY_KEYS.addToCartLabel],
-  requestQuote: quantitySelectorData.uiCopy[QUANTITY_COPY_KEYS.requestQuoteLabel],
-};
-
-function propsFor(storyName) {
-  const fixture = quantitySelectorFixtures.states.find((state) => state.storyName === storyName);
-  if (!fixture) throw new Error(`Missing fixture for story ${storyName}`);
-  return {
-    state: fixture.stateId,
-    initialQuantity: fixture.initialQuantity,
-    rule: quantitySelectorFixtures.rule,
-    ruleText: quantitySelectorFixtures.rule.text,
-    copy: quantitySelectorData.uiCopy,
-    statesById,
-  };
-}
-
-const stateById = (stateId) => quantitySelectorFixtures.states.find((state) => state.stateId === stateId);
+import {
+  labels,
+  propsForStoryName as propsFor,
+  quantitySelectorData,
+  quantitySelectorFixtures,
+  stateById,
+} from '../lib/quantity-presentation.js';
 
 const meta = {
   title: 'SCR-015/CMP-107 Quantity Selector',

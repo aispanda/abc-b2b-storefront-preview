@@ -12,7 +12,8 @@ One proof matrix for the B2B upstream and the preview repo. A component is ready
 | Fixture and seed checks | Preview repo | `npm run test:generator` | Generator, fixture validator, seeded negative fixture, token and quantity rule tests PASS |
 | Storybook build | Preview repo | `npm run build-storybook` | `storybook-static/index.html` built; all stories indexed |
 | Story play tests | Preview repo | Storybook play functions in `src/stories/*.stories.jsx` | Play assertions cover each state, labels, notices and action flags |
-| Browser and accessibility | Preview repo | `npm run test:e2e` | Playwright tests PASS; `@axe-core/playwright` reports 0 violations; body ink not bright blue |
+| Browser and accessibility | Preview repo | `npm run test:e2e` | Playwright tests PASS for seven Storybook stories and seven compact embed states; `@axe-core/playwright` reports 0 violations; body ink not bright blue |
+| Compact embed | Preview repo | `embed.html?state=...` or `#state` + `tests/e2e/embed.spec.js` | Reuses QuantitySelector.jsx + fixtures, no Storybook heading/background/spacing, synthetic notice, seven states, query/hash routing, focus and height messaging PASS |
 | Live preview | GitHub Pages | `storybook-pages` workflow build and deploy jobs | Workflow verifies live URL and story index after deploy |
 | Component completion | Preview repo | One component manifest row + generated files + stories + tests + Pages live check | All rows above green before merge |
 
@@ -20,8 +21,8 @@ One proof matrix for the B2B upstream and the preview repo. A component is ready
 
 - Upstream pin: B2B Commerce `35fa8d5183397e6350873785b54c9ed11b8885db`.
 - Pilot: `SCR-015` / `CMP-107` quantity selector with seven stories: Loading, Available, OutOfStock, InvalidQuantity, Error, Unavailable, PriceMissing.
-- Unit and generator tests: 10 passing including the seeded green-palette fixture.
-- Playwright tests: 10 passing with axe 0 violations.
+- Unit and generator tests: 12 passing including embed route and seeded green-palette fixture.
+- Playwright tests: 21 passing with axe 0 violations: 10 Storybook/browser tests plus 11 compact embed tests covering all seven states, hash/query routing, validation, focus, mobile overflow and height messaging.
 - Semantic SLDS preview: page `#f3f3f3`, card `#ffffff` with SLDS shadow, input and secondary borders `#747474`, primary button `#0176d3` with white text and `#014486` hover, disabled controls `#f3f3f3`/`#5c5c5c`/`#c9c9c9`, pale status surfaces, focus outline `#0b5cab`; no legacy green palette remains in generated or built CSS.
 - Synthetic-data notice: one banner in every story from `storefront.preview.synthetic.notice`; verified desktop and 390 px mobile with no horizontal overflow.
 - Storybook static output uses relative asset and iframe paths for project-site GitHub Pages hosting.

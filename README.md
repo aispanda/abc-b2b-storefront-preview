@@ -4,6 +4,8 @@ Status: generator pilot for `SCR-015` / `CMP-107` product quantity selector (Rea
 
 Live Storybook preview: https://aispanda.github.io/abc-b2b-storefront-preview/
 
+Compact embed route: https://aispanda.github.io/abc-b2b-storefront-preview/embed.html?state=available (state query or hash; all seven fixture states supported).
+
 This repository holds the Storybook preview of the storefront screens specified in [aispanda/B2B-Commerce](https://github.com/aispanda/B2B-Commerce). The current pilot covers `CMP-107` (Quantity selector) inside `SCR-015` (Product detail), with synthetic fixtures only. See [docs/PROOF.md](docs/PROOF.md) for the single proof matrix used by B2B and preview checks.
 
 ## Source of truth
@@ -35,8 +37,9 @@ npm install
 npm run generate          # regenerate deterministic outputs from the pinned upstream
 npm run generate:check    # fail if generated outputs drift
 npm run storybook         # Storybook at http://localhost:6006
-npm run test:generator    # generator output, fixture validator, quantity rules, privacy scan and token tests
-npm run test:e2e          # build static Storybook and run Playwright + axe checks
+npm run build:embed       # build compact embed.html into storybook-static
+npm run test:generator    # generator output, fixture validator, embed route, quantity rules, privacy scan and token tests
+npm run test:e2e          # build Storybook + compact embed and run Playwright + axe checks
 npm test                  # generator check, unit tests and Playwright proof
 node scripts/validate-fixture.mjs fixtures/negative/quantity-selector.invalid.fixture.json  # seeded failure; exits 1
 ```
@@ -44,6 +47,8 @@ node scripts/validate-fixture.mjs fixtures/negative/quantity-selector.invalid.fi
 Storybook stories live in `src/stories/QuantitySelector.stories.jsx` under `SCR-015/CMP-107 Quantity Selector`: `Loading`, `Available`, `OutOfStock`, `InvalidQuantity`, `Error`, `Unavailable`, `PriceMissing`. Each story has a play test; `tests/e2e/quantity-selector.spec.js` adds Playwright interaction and `@axe-core/playwright` accessibility checks for every story.
 
 Component text comes from generated ui-copy keys and rule text; preview chrome (eyebrow, page h1, subtitle and synthetic fixture metadata) lives in the story decorator. The Available state shows no banner, while invalid, missing, error, loading and out-of-stock states show their notices. Request quote stays enabled for an invalid quantity.
+
+The compact embed (`embed.html`, built by `vite.embed.config.js`) reuses the same `QuantitySelector.jsx` component, generated ui-copy, fixtures and semantic tokens. It removes the Storybook story heading, page background and outer spacing, renders only the component plus the synthetic-data notice, accepts `?state=` or `#state` for all seven fixture states, and posts its content height to the parent frame for responsive sizing. Its Playwright tests cover all states, state switching by query/hash, validation behaviour, keyboard focus and axe.
 
 The fixture quantity rule is synthetic candidate data: min 2, max 10, step 2 (allowed 2, 4, 6, 8, 10; invalid example 5). The generated JSON records its upstream data point IDs and renders the buyer rule text from `storefront.pdp.quantity.rule`; the generator selects `storefront.pdp.quantity.ruleNoMax` when there is no maximum and removes the step phrase when the step is 1.
 
