@@ -9,7 +9,7 @@
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "validate-fixture": "node scripts/validate-fixture.mjs",
-    "test:generator": "node --test tests/generator.test.mjs",
+    "test:generator": "node --test tests/*.test.mjs",
     "test:e2e": "npm run build-storybook && playwright test",
     "test": "npm run generate:check && npm run test:generator && npm run test:e2e"
   },
