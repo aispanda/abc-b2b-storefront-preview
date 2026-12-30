@@ -34,7 +34,7 @@ npm install
 npm run generate          # regenerate deterministic outputs from the pinned upstream
 npm run generate:check    # fail if generated outputs drift
 npm run storybook         # Storybook at http://localhost:6006
-npm run test:generator    # generator output, fixture validator and candidate token tests
+npm run test:generator    # generator output, fixture validator, quantity rules, privacy scan and token tests
 npm run test:e2e          # build static Storybook and run Playwright + axe checks
 npm test                  # generator check, unit tests and Playwright proof
 node scripts/validate-fixture.mjs fixtures/negative/quantity-selector.invalid.fixture.json  # seeded failure; exits 1
