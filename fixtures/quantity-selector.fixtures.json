@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "synthetic": true,
+  "generatedBy": "scripts/generate.mjs",
+  "upstream": {
+    "repo": "aispanda/B2B-Commerce",
+    "commit": "dc23b17fda7fa473f10635e45146e3b7f0bac2bf"
+  },
+  "screenId": "SCR-015",
+  "componentId": "CMP-107",
+  "rule": {
+    "minimum": 1,
+    "maximum": 9,
+    "increment": 2,
+    "candidate": true,
+    "sourceDataPointIds": [
+      "DP-110",
+      "DP-111",
+      "DP-112"
+    ]
+  },
+  "states": [
+    {
+      "storyName": "Loading",
+      "stateId": "loading",
+      "trigger": "The page is fetching the product detail.",
+      "nextAction": "Wait for the product detail.",
+      "messageKey": "storefront.pdp.loading.message",
+      "message": "Loading product details",
+      "helperKey": "storefront.pdp.quantity.help",
+      "helperText": "Enter a quantity allowed by the purchase rule",
+      "disabledComponentIds": [
+        "CMP-109",
+        "CMP-110"
+      ],
+      "actions": {
+        "addToCartDisabled": true,
+        "requestQuoteDisabled": true
+      },
+      "initialQuantity": null,
+      "acIds": [
+        "US-015-AC-01"
+      ]
+    },
+    {
+      "storyName": "Available",
+      "stateId": "available",
+      "trigger": "The product is entitled and in stock.",
+      "nextAction": "Select a variation or quantity, then add to cart or request a quote.",
+      "messageKey": "storefront.pdp.available.message",
+      "message": "Product is available",
+      "helperKey": "storefront.pdp.quantity.help",
+      "helperText": "Enter a quantity allowed by the purchase rule",
+      "disabledComponentIds": [],
+      "actions": {
+        "addToCartDisabled": false,
+        "requestQuoteDisabled": false
+      },
+      "initialQuantity": 1,
+      "acIds": [
+        "US-001-AC-01",
+        "US-015-AC-01",
+        "US-015-AC-02",
+        "US-016-AC-01",
+        "US-016-AC-04",
+        "US-023-AC-01",
+        "US-016-AC-02",
+        "US-016-AC-03"
+      ]
+    },
+    {
+      "storyName": "OutOfStock",
+      "stateId": "out-of-stock",
+      "trigger": "Inventory is zero for the selected variation.",
+      "nextAction": "Review the notice and choose another variation or product. Add to cart and Request quote stay off (DEC-030).",
+      "messageKey": "storefront.pdp.outOfStock.message",
+      "message": "This product is out of stock",
+      "helperKey": "storefront.pdp.quantity.help",
+      "helperText": "Enter a quantity allowed by the purchase rule",
+      "disabledComponentIds": [
+        "CMP-109",
+        "CMP-110"
+      ],
+      "actions": {
+        "addToCartDisabled": true,
+        "requestQuoteDisabled": true
+      },
+      "initialQuantity": 1,
+      "acIds": [
+        "US-015-AC-01"
+      ]
+    },
+    {
+      "storyName": "InvalidQuantity",
+      "stateId": "invalid-quantity",
+      "trigger": "The entered quantity is not a valid multiple of the increment, below the minimum or above the maximum.",
+      "nextAction": "Correct the quantity within the rule range.",
+      "messageKey": "storefront.pdp.invalidQuantity.message",
+      "message": "Enter a quantity that matches the purchase rule",
+      "helperKey": "storefront.pdp.quantity.help",
+      "helperText": "Enter a quantity allowed by the purchase rule",
+      "disabledComponentIds": [
+        "CMP-109"
+      ],
+      "actions": {
+        "addToCartDisabled": true,
+        "requestQuoteDisabled": false
+      },
+      "initialQuantity": 4,
+      "acIds": [
+        "US-001-AC-01"
+      ]
+    },
+    {
+      "storyName": "Error",
+      "stateId": "error",
+      "trigger": "The catalog or pricing request failed.",
+      "nextAction": "Retry later or contact support.",
+      "messageKey": "storefront.pdp.error.message",
+      "message": "Product details could not be loaded",
+      "helperKey": "storefront.pdp.quantity.help",
+      "helperText": "Enter a quantity allowed by the purchase rule",
+      "disabledComponentIds": [
+        "CMP-109",
+        "CMP-110"
+      ],
+      "actions": {
+        "addToCartDisabled": true,
+        "requestQuoteDisabled": true
+      },
+      "initialQuantity": 1,
+      "acIds": [
+        "US-015-AC-01"
+      ]
+    },
+    {
+      "storyName": "Unavailable",
+      "stateId": "unavailable",
+      "trigger": "The buyer is not entitled to the product or the price is missing.",
+      "nextAction": "Show the unavailable or missing price message and disable buy actions.",
+      "messageKey": "storefront.pdp.unavailable.message",
+      "message": "This product is not available for your account",
+      "helperKey": "storefront.pdp.quantity.help",
+      "helperText": "Enter a quantity allowed by the purchase rule",
+      "disabledComponentIds": [
+        "CMP-109",
+        "CMP-110"
+      ],
+      "actions": {
+        "addToCartDisabled": true,
+        "requestQuoteDisabled": true
+      },
+      "initialQuantity": 1,
+      "acIds": [
+        "US-015-AC-03"
+      ]
+    }
+  ]
+}

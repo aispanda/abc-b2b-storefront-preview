@@ -17,6 +17,10 @@ pnpm-debug.log*
 dist/
 build/
 coverage/
+storybook-static/
+playwright-report/
+test-results/
+.cache/
 *.tsbuildinfo
 
 # OS and editor files

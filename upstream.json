@@ -1,5 +1,9 @@
 {
   "repo": "aispanda/B2B-Commerce",
-  "commit": "e7f48279dc130be03138a2c4e14023f422b050e4",
-  "paths": ["DeliveryTemplate/screen-spec", "DeliveryGuide/data/source"]
+  "commit": "dc23b17fda7fa473f10635e45146e3b7f0bac2bf",
+  "paths": [
+    "DeliveryTemplate/screen-spec",
+    "DeliveryGuide/data/source",
+    "DeliveryGuide/design/tokens.json"
+  ]
 }
