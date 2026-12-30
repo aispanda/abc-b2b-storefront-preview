@@ -1,0 +1,290 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "scripts/generate.mjs",
+  "upstream": {
+    "repo": "aispanda/B2B-Commerce",
+    "commit": "dc23b17fda7fa473f10635e45146e3b7f0bac2bf"
+  },
+  "target": {
+    "screenId": "SCR-015",
+    "componentId": "CMP-107"
+  },
+  "component": {
+    "id": "CMP-107",
+    "name": "Quantity selector",
+    "parentIds": "CMP-108",
+    "lwrComponent": "Product Quantity Selector",
+    "lwrSetting": "Quantity field",
+    "disposition": "configure",
+    "sourceIds": "SRC-004;SRC-068;SRC-048",
+    "notes": "Applies purchase quantity rule"
+  },
+  "parentChain": [
+    "CMP-108"
+  ],
+  "componentsById": {
+    "CMP-107": {
+      "id": "CMP-107",
+      "name": "Quantity selector",
+      "parentIds": "CMP-108",
+      "lwrComponent": "Product Quantity Selector",
+      "lwrSetting": "Quantity field",
+      "disposition": "configure",
+      "sourceIds": "SRC-004;SRC-068;SRC-048",
+      "notes": "Applies purchase quantity rule"
+    },
+    "CMP-108": {
+      "id": "CMP-108",
+      "name": "Purchase options",
+      "parentIds": "SCR-015",
+      "lwrComponent": "Product Purchase Options",
+      "lwrSetting": "Purchase block",
+      "disposition": "configure",
+      "sourceIds": "SRC-004;SRC-068",
+      "notes": "Container for quantity and purchase actions"
+    },
+    "CMP-109": {
+      "id": "CMP-109",
+      "name": "Add to cart action",
+      "parentIds": "CMP-108",
+      "lwrComponent": "Add to Cart",
+      "lwrSetting": "Primary action",
+      "disposition": "standard",
+      "sourceIds": "SRC-004;SRC-068",
+      "notes": "Disabled when purchase unavailable"
+    },
+    "CMP-110": {
+      "id": "CMP-110",
+      "name": "Request quote action",
+      "parentIds": "CMP-108",
+      "lwrComponent": "Request Quote for Product",
+      "lwrSetting": "Quote action",
+      "disposition": "configure",
+      "sourceIds": "SRC-004;SRC-080",
+      "notes": "Opens quote request from product page"
+    }
+  },
+  "screenStates": [
+    {
+      "screenId": "SCR-015",
+      "stateId": "loading",
+      "trigger": "The page is fetching the product detail.",
+      "disabledComponentIds": [
+        "CMP-109",
+        "CMP-110"
+      ],
+      "messageKey": "storefront.pdp.loading.message",
+      "nextAction": "Wait for the product detail.",
+      "acIds": [
+        "US-015-AC-01"
+      ],
+      "message": "Loading product details"
+    },
+    {
+      "screenId": "SCR-015",
+      "stateId": "available",
+      "trigger": "The product is entitled and in stock.",
+      "disabledComponentIds": [],
+      "messageKey": "storefront.pdp.available.message",
+      "nextAction": "Select a variation or quantity, then add to cart or request a quote.",
+      "acIds": [
+        "US-001-AC-01",
+        "US-015-AC-01",
+        "US-015-AC-02",
+        "US-016-AC-01",
+        "US-016-AC-04",
+        "US-023-AC-01",
+        "US-016-AC-02",
+        "US-016-AC-03"
+      ],
+      "message": "Product is available"
+    },
+    {
+      "screenId": "SCR-015",
+      "stateId": "out-of-stock",
+      "trigger": "Inventory is zero for the selected variation.",
+      "disabledComponentIds": [
+        "CMP-109",
+        "CMP-110"
+      ],
+      "messageKey": "storefront.pdp.outOfStock.message",
+      "nextAction": "Review the notice and choose another variation or product. Add to cart and Request quote stay off (DEC-030).",
+      "acIds": [
+        "US-015-AC-01"
+      ],
+      "message": "This product is out of stock"
+    },
+    {
+      "screenId": "SCR-015",
+      "stateId": "invalid-quantity",
+      "trigger": "The entered quantity is not a valid multiple of the increment, below the minimum or above the maximum.",
+      "disabledComponentIds": [
+        "CMP-109"
+      ],
+      "messageKey": "storefront.pdp.invalidQuantity.message",
+      "nextAction": "Correct the quantity within the rule range.",
+      "acIds": [
+        "US-001-AC-01"
+      ],
+      "message": "Enter a quantity that matches the purchase rule"
+    },
+    {
+      "screenId": "SCR-015",
+      "stateId": "error",
+      "trigger": "The catalog or pricing request failed.",
+      "disabledComponentIds": [
+        "CMP-109",
+        "CMP-110"
+      ],
+      "messageKey": "storefront.pdp.error.message",
+      "nextAction": "Retry later or contact support.",
+      "acIds": [
+        "US-015-AC-01"
+      ],
+      "message": "Product details could not be loaded"
+    },
+    {
+      "screenId": "SCR-015",
+      "stateId": "unavailable",
+      "trigger": "The buyer is not entitled to the product or the price is missing.",
+      "disabledComponentIds": [
+        "CMP-109",
+        "CMP-110"
+      ],
+      "messageKey": "storefront.pdp.unavailable.message",
+      "nextAction": "Show the unavailable or missing price message and disable buy actions.",
+      "acIds": [
+        "US-015-AC-03"
+      ],
+      "message": "This product is not available for your account"
+    }
+  ],
+  "dataPoints": [
+    {
+      "id": "DP-110",
+      "name": "Quantity rule minimum",
+      "kind": "number",
+      "sourceSystem": "salesforce",
+      "sourceObject": "PurchaseQuantityRule",
+      "sourceField": "Minimum",
+      "apiStatus": "verified",
+      "apiSourceId": "SRC-048",
+      "copyKey": "",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "available",
+        "out-of-stock",
+        "invalid-quantity"
+      ],
+      "componentIds": [
+        "CMP-107"
+      ],
+      "acIds": [
+        "US-001-AC-01"
+      ],
+      "notes": "Minimum purchase quantity"
+    },
+    {
+      "id": "DP-111",
+      "name": "Quantity rule maximum",
+      "kind": "number",
+      "sourceSystem": "salesforce",
+      "sourceObject": "PurchaseQuantityRule",
+      "sourceField": "Maximum",
+      "apiStatus": "verified",
+      "apiSourceId": "SRC-048",
+      "copyKey": "",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "available",
+        "out-of-stock",
+        "invalid-quantity"
+      ],
+      "componentIds": [
+        "CMP-107"
+      ],
+      "acIds": [
+        "US-001-AC-01"
+      ],
+      "notes": "Maximum purchase quantity"
+    },
+    {
+      "id": "DP-112",
+      "name": "Quantity rule increment",
+      "kind": "number",
+      "sourceSystem": "salesforce",
+      "sourceObject": "PurchaseQuantityRule",
+      "sourceField": "Increment",
+      "apiStatus": "verified",
+      "apiSourceId": "SRC-048",
+      "copyKey": "",
+      "helpTextKey": "",
+      "shownInStateIds": [
+        "available",
+        "out-of-stock",
+        "invalid-quantity"
+      ],
+      "componentIds": [
+        "CMP-107"
+      ],
+      "acIds": [
+        "US-001-AC-01"
+      ],
+      "notes": "Increment between allowed quantities"
+    },
+    {
+      "id": "DP-113",
+      "name": "Allowed quantity result",
+      "kind": "number",
+      "sourceSystem": "computed",
+      "sourceObject": "PurchaseQuantityRule",
+      "sourceField": "Minimum",
+      "apiStatus": "",
+      "apiSourceId": "",
+      "copyKey": "",
+      "helpTextKey": "storefront.pdp.quantity.help",
+      "shownInStateIds": [
+        "available",
+        "invalid-quantity"
+      ],
+      "componentIds": [
+        "CMP-107"
+      ],
+      "acIds": [
+        "US-001-AC-01"
+      ],
+      "notes": "computed by Salesforce quantity rule"
+    }
+  ],
+  "uiCopy": {
+    "storefront.pdp.available.message": "Product is available",
+    "storefront.pdp.error.message": "Product details could not be loaded",
+    "storefront.pdp.invalidQuantity.message": "Enter a quantity that matches the purchase rule",
+    "storefront.pdp.loading.message": "Loading product details",
+    "storefront.pdp.outOfStock.message": "This product is out of stock",
+    "storefront.pdp.quantity.help": "Enter a quantity allowed by the purchase rule",
+    "storefront.pdp.unavailable.message": "This product is not available for your account"
+  },
+  "preview": {
+    "storyNames": {
+      "loading": "Loading",
+      "available": "Available",
+      "out-of-stock": "OutOfStock",
+      "invalid-quantity": "InvalidQuantity",
+      "error": "Error",
+      "unavailable": "Unavailable"
+    },
+    "fixtureRule": {
+      "minimum": 1,
+      "maximum": 9,
+      "increment": 2,
+      "candidate": true,
+      "sourceDataPointIds": [
+        "DP-110",
+        "DP-111",
+        "DP-112"
+      ]
+    },
+    "bodyTextToken": "color.ink"
+  }
+}

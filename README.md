@@ -1,14 +1,46 @@
 # ABC B2B storefront preview
 
-Status: skeleton.
+Status: generator pilot for `SCR-015` / `CMP-107` product quantity selector (React + Storybook + Playwright).
 
-This repository will hold the Storybook preview of the storefront screens specified in [aispanda/B2B-Commerce](https://github.com/aispanda/B2B-Commerce). No components, stories or screens are built yet.
+This repository holds the Storybook preview of the storefront screens specified in [aispanda/B2B-Commerce](https://github.com/aispanda/B2B-Commerce). The current pilot covers `CMP-107` (Quantity selector) inside `SCR-015` (Product detail), with synthetic fixtures only.
 
 ## Source of truth
 
-The B2B Commerce repository owns the screen specifications, design tokens and page copy. This repository reads them from B2B Commerce at the commit pinned in [upstream.json](upstream.json) and never copies them.
+The B2B Commerce repository owns the screen specifications, design tokens and page copy. This repository reads them from B2B Commerce at the commit pinned in [upstream.json](upstream.json) and never copies the source CSVs.
+
+The deterministic generator `scripts/generate.mjs` reads these upstream files at the pinned commit:
+
+- `DeliveryGuide/data/source/components.csv`
+- `DeliveryGuide/data/source/data-points.csv`
+- `DeliveryGuide/data/source/screen-states.csv`
+- `DeliveryGuide/data/source/ui-copy.csv`
+- `DeliveryGuide/design/tokens.json`
+
+It writes:
+
+- `src/generated/quantity-selector.json` — CMP-107, its parent chain, related components, DP-110 to DP-113, all six SCR-015 states and referenced UI copy.
+- `fixtures/quantity-selector.fixtures.json` — six deterministic synthetic state fixtures: Loading, Available, OutOfStock, InvalidQuantity, Error, Unavailable.
+- `src/generated/tokens.json` and `src/styles/tokens.generated.css` — candidate tokens marked as candidate; body text uses `color.ink` (`#153532`), never bright blue.
+- `fixtures/negative/quantity-selector.invalid.fixture.json` — seeded negative fixture with an off-increment available quantity; `scripts/validate-fixture.mjs` rejects it.
 
 All preview data is synthetic. This repository has no Salesforce connection and does not touch a live org. It is a fictional demo and learning resource.
+
+## Preview and tests
+
+```sh
+npm install
+npm run generate          # regenerate deterministic outputs from the pinned upstream
+npm run generate:check    # fail if generated outputs drift
+npm run storybook         # Storybook at http://localhost:6006
+npm run test:generator    # generator output, fixture validator and candidate token tests
+npm run test:e2e          # build static Storybook and run Playwright + axe checks
+npm test                  # generator check, unit tests and Playwright proof
+node scripts/validate-fixture.mjs fixtures/negative/quantity-selector.invalid.fixture.json  # seeded failure; exits 1
+```
+
+Storybook stories live in `src/stories/QuantitySelector.stories.jsx` under `SCR-015/CMP-107 Quantity Selector`: `Loading`, `Available`, `OutOfStock`, `InvalidQuantity`, `Error`, `Unavailable`. Each story has a play test; `tests/e2e/quantity-selector.spec.js` adds Playwright interaction and `@axe-core/playwright` accessibility checks for every story.
+
+The fixture quantity rule is synthetic candidate data: min 1, max 9, step 2 (allowed 1, 3, 5, 7, 9; invalid example 4). The generated JSON records its upstream data point IDs, and the UI labels the rule as a synthetic fixture rule.
 
 ## Disclaimer
 
