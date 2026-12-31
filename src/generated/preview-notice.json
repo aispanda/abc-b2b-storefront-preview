@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "upstream": {
     "repo": "aispanda/B2B-Commerce",
-    "commit": "35fa8d5183397e6350873785b54c9ed11b8885db"
+    "commit": "d38b6ad22ab4db14e1ad74edd395097f58142549"
   },
   "key": "storefront.preview.synthetic.notice",
   "text": "All preview data is synthetic. This preview has no Salesforce connection and does not touch a live org. It is a fictional demo and learning resource."

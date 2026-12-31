@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const readJson = (relative) => JSON.parse(fs.readFileSync(path.join(root, relative), 'utf8'));
 
-test('frozen component catalog covers all 14 SCR-015 components leaf-first and all seven states', () => {
+test('frozen component catalog covers all 14 SCR-015 components in component-ID order and all seven states', () => {
   const catalog = readJson('src/generated/storefront-components.json');
   const fixtures = readJson('fixtures/storefront-components.fixtures.json');
   assert.equal(catalog.components.length, 14);
@@ -31,4 +31,17 @@ test('frozen component catalog covers all 14 SCR-015 components leaf-first and a
   assert.equal(fixtures.states.find((state) => state.stateId === 'out-of-stock').disabledComponentIds.includes('CMP-109'), true);
   assert.equal(fixtures.states.find((state) => state.stateId === 'invalid-quantity').disabledComponentIds.includes('CMP-109'), true);
   assert.equal(fixtures.states.find((state) => state.stateId === 'invalid-quantity').disabledComponentIds.includes('CMP-110'), false);
+});
+
+test('SCR-015 data-point visibility aligns unavailable, out-of-stock price and missing-price ownership', () => {
+  const catalog = readJson('src/generated/storefront-components.json');
+  const points = Object.fromEntries(catalog.dataPoints.map((point) => [point.id, point]));
+  for (const id of ['DP-101', 'DP-102', 'DP-104']) {
+    assert.deepEqual(points[id].shownInStateIds, ['available', 'out-of-stock'], `${id} must not show product detail when unavailable`);
+  }
+  assert.deepEqual(points['DP-106'].shownInStateIds, ['available', 'out-of-stock']);
+  assert.equal(points['DP-106'].shownInStateIds.includes('invalid-quantity'), false);
+  assert.deepEqual(points['DP-107'].shownInStateIds, ['price-missing']);
+  assert.deepEqual(points['DP-107'].componentIds, ['CMP-114']);
+  assert.equal(catalog.components.find((component) => component.id === 'CMP-104').dataPointIds.includes('DP-107'), false);
 });
