@@ -4,7 +4,7 @@
   "generatedBy": "scripts/generate.mjs",
   "upstream": {
     "repo": "aispanda/B2B-Commerce",
-    "commit": "9837314268af0c8cd6dc879bdcbb7bbcf811505d"
+    "commit": "2f497589a7ea6b82a0885454006fff5e20909773"
   },
   "screenId": "SCR-015",
   "componentId": "CMP-107",
@@ -179,7 +179,7 @@
       "storyName": "PriceMissing",
       "stateId": "price-missing",
       "trigger": "The price is missing for the selected variation.",
-      "nextAction": "Show the missing price message, keep product detail visible, and disable buy actions. Named gap: no acceptance criterion covers missing price.",
+      "nextAction": "Show the missing price message, keep product detail visible, and disable buy actions.",
       "messageKey": "storefront.pdp.price.missing",
       "message": "Price unavailable for this product",
       "helperKey": "storefront.pdp.quantity.help",
@@ -196,7 +196,7 @@
       },
       "initialQuantity": 2,
       "acIds": [],
-      "gap": "no acceptance criterion covers missing price."
+      "gap": "no acceptance criterion covers this state"
     }
   ]
 }
