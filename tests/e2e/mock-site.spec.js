@@ -18,7 +18,10 @@ async function expectRoute(page, routeKey, screenId, stateId) {
   await expect(pageRoot.locator('[data-testid="page-synthetic-notice"]')).toContainText('All preview data is synthetic');
   await expect(pageRoot.locator('.preview-header')).toHaveCount(0);
   await expect(pageRoot.locator('[data-testid="page-review-disclosure"]')).toHaveCount(0);
+  await expect(page.getByTestId('preview-disclaimer')).toBeVisible();
+  await expect(page).toHaveTitle(`${pageInfo(screenId).title} | Synthetic Storefront mock site`);
   await expect(pageRoot.locator('.storefront-nav a[aria-current="page"]')).toHaveCount(1);
+  await expect(pageRoot.locator('.storefront-nav a[aria-current="page"]')).toHaveCSS('text-decoration-line', 'underline');
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
   expect(overflow).toBe(false);
   const axe = await new AxeBuilder({ page }).analyze();
@@ -35,6 +38,7 @@ test('interactive synthetic storefront journey works on desktop and mobile with 
     await page.setViewportSize({ width, height });
     await page.goto('/mock-site.html');
     await expect(page.locator('[data-mock-site]')).toBeVisible();
+    await expect(page.getByTestId('preview-disclaimer')).toBeInViewport();
 
     let pageRoot = await expectRoute(page, 'home', 'SCR-012', 'ready');
     await expect(pageRoot.locator('.screen-gap-badge')).toHaveCount(3);
@@ -126,13 +130,17 @@ test('interactive synthetic storefront journey works on desktop and mobile with 
     await direct.setViewportSize({ width, height });
     await direct.goto('/mock-site.html#/checkout');
     pageRoot = await expectRoute(direct, 'checkout', 'SCR-002', 'ready');
+    await expect(direct.locator('[data-mock-route="checkout"]')).toHaveAttribute('data-cart-count', '0');
     await expect(pageRoot.locator('.screen-gap-badge')).toHaveCount(3);
     await expect(pageRoot.locator('.screen-gap-note')).toHaveCount(3);
+    await expect(direct.getByRole('button', { name: 'Primary action' })).toHaveCount(0);
+    await expect(pageRoot.locator('.screen-action-placeholder')).toHaveCount(1);
     await direct.goto('/mock-site.html#/orders');
     pageRoot = await expectRoute(direct, 'orders', 'SCR-027', 'populated');
     await expect(pageRoot.locator('[data-testid="page-synthetic-notice"]')).toBeVisible();
     await direct.goto('/mock-site.html#/unknown');
     await expectRoute(direct, 'home', 'SCR-012', 'ready');
+    await expect(direct).toHaveURL(/#\/$/);
     await direct.goto('/mock-site.html#/product');
     pageRoot = await expectRoute(direct, 'product', 'SCR-015', 'available');
     await pageRoot.getByLabel('Quantity').fill('4');

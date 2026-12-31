@@ -79,7 +79,7 @@ export function StorefrontPage({
 
   return (
     <main
-      className={`preview-shell preview-shell--page${mockMode ? ' preview-shell--mock' : ''}`}
+      className="preview-shell preview-shell--page"
       data-page-screen={page.id}
       data-page-state={stateId}
       data-page-layout={page.layout}

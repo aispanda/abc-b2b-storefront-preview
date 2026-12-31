@@ -1,6 +1,8 @@
 import React, { useEffect, useReducer, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { StorefrontPage } from './components/StorefrontPages.jsx';
+import previewNotice from './generated/preview-notice.json';
+import pagesCatalog from './generated/storefront-pages.json';
 import { cartQuantity, cartReducer, normalizeHashPath, routeHref } from './lib/mock-store-router.js';
 import {
   buildCartValueOverrides,
@@ -22,6 +24,7 @@ function MockSiteApp() {
   const count = cartQuantity(cart);
   const route = resolveMockSiteRoute(path, count);
   const navItems = buildMockSiteNavItems(route.path, count);
+  const pageTitle = pagesCatalog.pages.find((page) => page.id === route.screenId)?.title || 'Synthetic Storefront';
 
   useEffect(() => {
     const onHashChange = () => setPath(normalizeHashPath(window.location.hash));
@@ -29,6 +32,17 @@ function MockSiteApp() {
     if (!window.location.hash) window.location.hash = routeHref('/');
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
+
+  useEffect(() => {
+    document.title = `${pageTitle} | Synthetic Storefront mock site`;
+  }, [pageTitle]);
+
+  useEffect(() => {
+    if (path !== route.path) {
+      window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}${routeHref(route.path)}`);
+      setPath(route.path);
+    }
+  }, [path, route.path]);
 
   useEffect(() => {
     if (previousPath.current !== null && previousPath.current !== route.path) {
@@ -60,6 +74,9 @@ function MockSiteApp() {
 
   return (
     <div data-mock-site data-mock-route={route.key} data-cart-count={count}>
+      <header className="preview-disclaimer" data-ui={previewNotice.key} data-testid="preview-disclaimer">
+        <p>{previewNotice.text}</p>
+      </header>
       <StorefrontPage
         mode="mock-site"
         screenId={route.screenId}
