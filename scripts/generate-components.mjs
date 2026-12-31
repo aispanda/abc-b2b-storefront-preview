@@ -4,7 +4,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const checkMode = process.argv.includes('--check');
+const args = process.argv.slice(2);
+const checkMode = args.includes('--check');
+const sourceDirIndex = args.indexOf('--source-dir');
+const sourceDir = sourceDirIndex >= 0 ? path.resolve(process.cwd(), args[sourceDirIndex + 1] || '') : null;
 const upstream = JSON.parse(fs.readFileSync(path.join(root, 'upstream.json'), 'utf8'));
 const SOURCE_FILES = [
   'DeliveryGuide/data/source/components.csv',
@@ -54,8 +57,9 @@ function csvObjects(text) {
 }
 
 async function readSource(relativePath) {
+  if (sourceDir) return fs.readFileSync(path.join(sourceDir, relativePath), 'utf8');
   const url = `https://raw.githubusercontent.com/${upstream.repo}/${upstream.commit}/${relativePath}`;
-  const response = await fetch(url);
+  const response = await fetch(url, { signal: AbortSignal.timeout(20000) });
   if (!response.ok) throw new Error(`upstream_fetch_failed ${url}: HTTP ${response.status}`);
   return response.text();
 }

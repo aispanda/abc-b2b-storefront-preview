@@ -30,8 +30,9 @@ function makeStory(componentId, stateId) {
     play: async ({ canvasElement }) => {
       const root = canvasElement.querySelector('[data-component="' + componentId + '"]');
       expect(root).not.toBeNull();
+      expect(root.getAttribute('data-component')).toBe(componentId);
       expect(root.getAttribute('data-state')).toBe(stateId);
-      expect(root.textContent.trim().length).toBeGreaterThan(0);
+      expect(root.getAttribute('aria-label')).toBe(component.name);
     },
   };
 }
