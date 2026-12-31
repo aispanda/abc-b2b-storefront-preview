@@ -3,18 +3,13 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { DEFERRED_POINT_IDS, isActionComponent } from '../../src/lib/page-applicability.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const fixtures = JSON.parse(fs.readFileSync(path.join(root, 'fixtures/storefront-screens.fixtures.json'), 'utf8'));
 const catalog = JSON.parse(fs.readFileSync(path.join(root, 'src/generated/storefront-screens.json'), 'utf8'));
 const storyIndex = JSON.parse(fs.readFileSync(path.join(root, 'storybook-static/index.json'), 'utf8'));
-const ACTION_LWR_COMPONENTS = new Set(['Button', 'Checkout Button', 'Request Quote', 'Reorder Button']);
 const ALERT_STATES = ['invalid-quantity', 'validation-error', 'error', 'unavailable', 'denied'];
-
-function isAction(component) {
-  if (ACTION_LWR_COMPONENTS.has(component.lwrComponent)) return true;
-  return component.lwrComponent === 'Cart Items' && component.name === 'Remove cart line';
-}
 
 function storyId(screen, componentId, stateId) {
   const title = `${screen.id} ${screen.title}`;
@@ -47,7 +42,9 @@ for (const screen of catalog.screens) {
         await expect(rootLocator.locator(':scope > .screen-component-head .screen-component-name')).toHaveText(fixtureComponent.name);
 
         const visible = Object.values(fixture.dataPoints).filter(
-          (point) => point.componentIds.includes(component.id) && point.shownInStateIds.includes(state.stateId),
+          (point) => point.componentIds.includes(component.id)
+            && point.shownInStateIds.includes(state.stateId)
+            && !DEFERRED_POINT_IDS.has(point.id),
         );
         await expect(rootLocator.locator(`[data-owner="${component.id}"]`)).toHaveCount(visible.length);
         for (const point of visible) {
@@ -55,7 +52,7 @@ for (const screen of catalog.screens) {
           await expect(field).toHaveCount(1);
           if (point.kind === 'message') {
             await expect(field).toHaveText(point.value);
-            await expect(field).toHaveClass(`state-notice state-notice--${state.noticeTone}`);
+            await expect(field).toHaveClass(`state-notice state-notice--${point.value === state.message ? state.noticeTone : 'neutral'}`);
             await expect(field).toHaveAttribute('role', ALERT_STATES.includes(state.stateId) ? 'alert' : 'status');
           } else if (point.kind === 'image') {
             await expect(field.locator('[role="img"]')).toHaveAttribute('aria-label', point.value);
@@ -65,14 +62,24 @@ for (const screen of catalog.screens) {
           }
         }
 
-        const actionButton = rootLocator.locator(':scope > .screen-action');
-        if (isAction(component)) {
-          await expect(actionButton).toHaveCount(1);
-          await expect(actionButton).toHaveText(component.name);
-          if (state.disabledComponentIds.includes(component.id)) await expect(actionButton).toBeDisabled();
-          else await expect(actionButton).toBeEnabled();
+        const staticAction = rootLocator.locator(':scope > .screen-action-placeholder, :scope > .screen-action-example');
+        await expect(rootLocator.locator('button')).toHaveCount(0);
+        if (isActionComponent(fixtureComponent)) {
+          await expect(rootLocator.locator(':scope > .screen-action')).toHaveCount(0);
+          await expect(staticAction).toHaveCount(1);
+          const disabledFlag = state.disabledComponentIds.includes(component.id) ? 'true' : 'false';
+          await expect(staticAction).toHaveAttribute('data-fixture-disabled', disabledFlag);
+          await expect(staticAction).toContainText('no action connected');
+          if (fixtureComponent.disposition === 'gap') {
+            await expect(rootLocator.locator(':scope > .screen-action-placeholder')).toHaveCount(1);
+            await expect(rootLocator.locator(':scope > .screen-action-placeholder')).toContainText('GAP placeholder');
+            await expect(staticAction).toContainText(component.name);
+          } else {
+            await expect(rootLocator.locator(':scope > .screen-action-example')).toHaveCount(1);
+            await expect(staticAction).toContainText(component.name);
+          }
         } else {
-          await expect(actionButton).toHaveCount(0);
+          await expect(staticAction).toHaveCount(0);
         }
         for (const childId of component.childIds) {
           await expect(rootLocator.locator(`:scope > .screen-children > [data-component="${childId}"]`)).toHaveCount(1);

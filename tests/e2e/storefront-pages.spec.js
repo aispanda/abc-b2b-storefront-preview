@@ -3,23 +3,13 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { isActionComponent } from '../../src/lib/page-applicability.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const pagesCatalog = JSON.parse(fs.readFileSync(path.join(root, 'src/generated/storefront-pages.json'), 'utf8'));
 const screenFixtures = JSON.parse(fs.readFileSync(path.join(root, 'fixtures/storefront-screens.fixtures.json'), 'utf8'));
 const componentFixtures = JSON.parse(fs.readFileSync(path.join(root, 'fixtures/storefront-components.fixtures.json'), 'utf8'));
 const storyIndex = JSON.parse(fs.readFileSync(path.join(root, 'storybook-static/index.json'), 'utf8'));
-const ACTION_LWR_COMPONENTS = new Set(['Button', 'Checkout Button', 'Request Quote', 'Reorder Button']);
-
-function isAction(component) {
-  if (ACTION_LWR_COMPONENTS.has(component.lwrComponent)) return true;
-  return component.lwrComponent === 'Cart Items' && component.name === 'Remove cart line';
-}
-
-function descendants(screenFixture, componentId) {
-  const component = screenFixture.components[componentId];
-  return component.childIds.flatMap((childId) => [childId, ...descendants(screenFixture, childId)]);
-}
 
 function storyId(screen, stateId) {
   const title = `Pages/${screen.id} ${screen.title}`;
@@ -46,6 +36,7 @@ for (const screen of pagesCatalog.pages) {
       await expect(root.locator('.storefront-nav')).toBeVisible();
       await expect(root.locator('.storefront-footer')).toBeVisible();
       await expect(root.locator('[data-testid="page-synthetic-notice"]')).toContainText('All preview data is synthetic');
+      await expect(root.locator('.preview-subtitle')).toHaveText('Synthetic screen preview. Navigation and unconnected actions are illustrative.');
       await expect(root.locator('[data-testid="page-state-message"]')).toHaveCount(1);
       await expect(root.locator('[data-testid="page-state-message"]')).toHaveText(state.message);
       await expect(root.getByText(state.message, { exact: true })).toHaveCount(1);
@@ -57,8 +48,7 @@ for (const screen of pagesCatalog.pages) {
       }
 
       if (screen.layout === 'standard') {
-        const visibleTopLevel = screen.topLevelByState[state.stateId];
-        const expectedComponentIds = new Set(visibleTopLevel.flatMap((id) => [id, ...descendants(fixture, id)]));
+        const expectedComponentIds = new Set(screen.visibleComponentIdsByState[state.stateId]);
         for (const componentId of screen.componentIds) {
           const fixtureComponent = fixture.components[componentId];
           const component = root.locator(`[data-screen="${screen.id}"][data-component="${componentId}"]`);
@@ -68,11 +58,19 @@ for (const screen of pagesCatalog.pages) {
           }
           await expect(component).toHaveCount(1);
           const head = component.locator(':scope > .screen-component-head');
-          if (isAction(fixtureComponent)) {
-            const action = component.locator(':scope > .screen-action');
-            await expect(action).toHaveCount(1);
-            if (state.disabledComponentIds.includes(componentId)) await expect(action).toBeDisabled();
-            else await expect(action).toBeEnabled();
+          if (isActionComponent(fixtureComponent)) {
+            const staticAction = component.locator(':scope > .screen-action-placeholder, :scope > .screen-action-example');
+            await expect(component.locator(':scope > .screen-action')).toHaveCount(0);
+            await expect(staticAction).toHaveCount(1);
+            const disabledFlag = state.disabledComponentIds.includes(componentId) ? 'true' : 'false';
+            await expect(staticAction).toHaveAttribute('data-fixture-disabled', disabledFlag);
+            await expect(staticAction).toContainText('no action connected');
+            if (fixtureComponent.disposition === 'gap') {
+              await expect(component.locator(':scope > .screen-action-placeholder')).toHaveCount(1);
+              await expect(component.locator(':scope > .screen-action-placeholder')).toContainText('GAP placeholder');
+            } else {
+              await expect(component.locator(':scope > .screen-action-example')).toHaveCount(1);
+            }
             await expect(head.locator('.screen-disabled-badge')).toHaveCount(0);
           } else if (state.disabledComponentIds.includes(componentId)) {
             await expect(head.locator('.screen-disabled-badge')).toHaveText('Disabled in this state');
@@ -86,6 +84,7 @@ for (const screen of pagesCatalog.pages) {
             await expect(head.locator('.screen-gap-badge')).toHaveCount(0);
           }
         }
+        await expect(root.locator('button')).toHaveCount(0);
       } else {
         if (state.stateId === 'available') {
           for (const componentId of screen.componentIds) {
@@ -155,4 +154,107 @@ test('region order puts notice first, filters before results, and hides the empt
   await expect(page.locator('[data-component="CMP-139"]')).toHaveCount(0);
   await expect(page.locator('[data-component="CMP-143"]')).toHaveCount(1);
   await expect(page.locator('[data-component="CMP-143"]')).toBeVisible();
+});
+
+test('PDP quantity feedback syncs Add to cart, one message region, aria-describedby and resets at both widths', async ({ page }) => {
+  const pdp = pagesCatalog.pages.find((screen) => screen.id === 'SCR-015');
+  for (const width of [1280, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+
+    await openPage(page, pdp, 'available');
+    let root = page.locator('[data-page-screen="SCR-015"][data-page-state="available"]');
+    let input = root.getByLabel('Quantity');
+    let addToCart = root.getByRole('button', { name: 'Add to cart' });
+    let message = root.locator('[data-testid="page-state-message"]');
+    await expect(input).toHaveValue('2');
+    await expect(addToCart).toBeEnabled();
+    await expect(message).toHaveText('Product is available');
+    await expect(message.locator('.state-notice')).toHaveAttribute('role', 'status');
+
+    await input.fill('7');
+    await input.press('Tab');
+    await expect(addToCart).toBeDisabled();
+    await expect(message).toHaveText('Enter a quantity that matches the purchase rule');
+    await expect(message.locator('.state-notice')).toHaveAttribute('role', 'alert');
+    await expect(input).toHaveAttribute('aria-invalid', 'true');
+    expect(await input.getAttribute('aria-describedby')).toContain('product-state-message');
+    await expect(root.locator('#product-state-message')).toHaveText('Enter a quantity that matches the purchase rule');
+
+    await input.fill('10');
+    await input.press('Tab');
+    await expect(addToCart).toBeEnabled();
+    await expect(message).toHaveText('Product is available');
+    await expect(input).toHaveAttribute('aria-invalid', 'false');
+    expect(await input.getAttribute('aria-describedby')).not.toContain('product-state-message');
+    await expect(root).toHaveAttribute('data-page-state', 'available');
+
+    await openPage(page, pdp, 'invalid-quantity');
+    root = page.locator('[data-page-screen="SCR-015"][data-page-state="invalid-quantity"]');
+    input = root.getByLabel('Quantity');
+    addToCart = root.getByRole('button', { name: 'Add to cart' });
+    message = root.locator('[data-testid="page-state-message"]');
+    await expect(input).toHaveValue('5');
+    await expect(addToCart).toBeDisabled();
+    await expect(message).toHaveText('Enter a quantity that matches the purchase rule');
+    await expect(message.locator('.state-notice')).toHaveAttribute('role', 'alert');
+    await expect(input).toHaveAttribute('aria-invalid', 'true');
+    expect(await input.getAttribute('aria-describedby')).toContain('product-state-message');
+
+    await input.fill('10');
+    await input.press('Tab');
+    await expect(addToCart).toBeEnabled();
+    await expect(message).toHaveText('Product is available');
+    await expect(input).toHaveAttribute('aria-invalid', 'false');
+    expect(await input.getAttribute('aria-describedby')).not.toContain('product-state-message');
+    await expect(root).toHaveAttribute('data-page-state', 'invalid-quantity');
+  }
+});
+
+test('empty cart hides populated line, promotion and summary panels', async ({ page }) => {
+  const cart = pagesCatalog.pages.find((screen) => screen.id === 'SCR-001');
+  await openPage(page, cart, 'empty');
+  for (const componentId of ['CMP-115', 'CMP-116', 'CMP-117', 'CMP-118', 'CMP-119', 'CMP-120', 'CMP-121', 'CMP-122', 'CMP-123']) {
+    await expect(page.locator(`[data-screen="SCR-001"][data-component="${componentId}"]`)).toHaveCount(0);
+  }
+  for (const label of ['Cart line product', 'Cart line quantity', 'Remove cart line', 'Cart promotions', 'Cart summary']) {
+    await expect(page.getByText(label, { exact: true })).toHaveCount(0);
+  }
+  await expect(page.locator('[data-component="CMP-126"]')).toBeVisible();
+  await expect(page.getByText('Your cart is empty', { exact: true })).toHaveCount(1);
+  const checkout = page.locator('[data-component="CMP-124"] .screen-action-example');
+  await expect(checkout).toHaveAttribute('data-fixture-disabled', 'true');
+  await expect(checkout).toContainText('no action connected');
+});
+
+test('placeholder actions are static annotations and nav uses static labels', async ({ page }) => {
+  const login = pagesCatalog.pages.find((screen) => screen.id === 'SCR-004');
+  await openPage(page, login, 'signed-out');
+  const root = page.locator('[data-page-screen="SCR-004"][data-page-state="signed-out"]');
+  await expect(root.getByRole('button', { name: 'Primary action' })).toHaveCount(0);
+  await expect(root.locator('.screen-action-placeholder')).toHaveCount(1);
+  await expect(root.locator('.screen-action-placeholder')).toContainText('GAP placeholder — static example; no action connected');
+  await expect(root.locator('.screen-gap-badge')).toHaveCount(3);
+  await expect(root.locator('.storefront-nav-link, .storefront-nav a, .storefront-header a')).toHaveCount(0);
+  await expect(root.locator('.storefront-nav-label')).toHaveCount(7);
+  await expect(root.locator('.storefront-nav-label').first()).toHaveText('Home');
+});
+
+test('review details disclosure holds technical metadata and defers DP-129', async ({ page }) => {
+  const cart = pagesCatalog.pages.find((screen) => screen.id === 'SCR-001');
+  await openPage(page, cart, 'populated');
+  const root = page.locator('[data-page-screen="SCR-001"][data-page-state="populated"]');
+  await expect(root.getByText('Coupons cannot be applied to a quoted cart', { exact: true })).toHaveCount(0);
+  await expect(root.getByText('Review the products in your cart', { exact: true })).toHaveCount(1);
+  const disclosure = root.locator('[data-testid="page-review-disclosure"]');
+  await expect(disclosure).toBeAttached();
+  await expect(disclosure.locator('summary')).toHaveText('Review details');
+  await disclosure.locator('summary').click();
+  await expect(disclosure).toContainText('Route: /cart');
+  await expect(disclosure).toContainText('Scenario state: populated');
+  await expect(disclosure).toContainText('Next step:');
+  await expect(disclosure.locator('[data-testid="deferred-source-note"]')).toContainText('DP-129');
+  await expect(disclosure.locator('[data-testid="deferred-source-note"]')).toBeVisible();
+  await expect(root.locator('.storefront-page-meta')).toHaveCount(0);
+  await expect(root.locator('.screen-component-kind')).toHaveCount(0);
+  await expect(root.locator('.story-meta')).toHaveCount(0);
 });

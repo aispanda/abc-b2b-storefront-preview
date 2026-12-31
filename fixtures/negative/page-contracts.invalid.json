@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "synthetic": true,
+  "seededNegative": true,
+  "pageCount": 29,
+  "pageStateCount": 135,
+  "componentStateStoryCount": 529,
+  "totalStoryCount": 665,
+  "gapCount": 72,
+  "pages": [
+    {
+      "id": "SCR-001",
+      "layout": "standard",
+      "states": [{ "stateId": "empty" }, { "stateId": "populated" }],
+      "componentIds": ["CMP-115", "CMP-116", "CMP-117", "CMP-118", "CMP-119", "CMP-120", "CMP-121", "CMP-122", "CMP-123", "CMP-126"],
+      "gapComponentIds": ["CMP-126"],
+      "gapPresentation": "unlabeled",
+      "visibleComponentIdsByState": {
+        "empty": ["CMP-126", "CMP-115", "CMP-117", "CMP-118", "CMP-119", "CMP-120", "CMP-121", "CMP-122", "CMP-123"],
+        "populated": ["CMP-126", "CMP-115"]
+      },
+      "visibleDataPointIdsByState": { "populated": ["DP-129", "DP-133"] },
+      "actionComponentIds": ["CMP-124", "CMP-125"],
+      "actionPresentation": "interactive-button",
+      "placeholderTreatment": null,
+      "reviewMetadata": [],
+      "technicalDisclosure": "none",
+      "deferredNotes": []
+    },
+    {
+      "id": "SCR-015",
+      "layout": "product",
+      "states": [{ "stateId": "available" }],
+      "componentIds": ["CMP-101"],
+      "gapComponentIds": [],
+      "gapPresentation": "not-applicable",
+      "visibleComponentIdsByState": null,
+      "visibleDataPointIdsByState": null,
+      "actionComponentIds": ["CMP-109", "CMP-110"],
+      "actionPresentation": "interactive-validated",
+      "placeholderTreatment": null,
+      "reviewMetadata": ["route", "trigger", "nextAction", "componentIds"],
+      "technicalDisclosure": "compact-details",
+      "deferredNotes": []
+    },
+    {
+      "id": "SCR-020",
+      "layout": "standard",
+      "states": [{ "stateId": "placeholder" }],
+      "componentIds": ["CMP-193", "CMP-194", "CMP-195"],
+      "gapComponentIds": ["CMP-193", "CMP-194", "CMP-195"],
+      "gapPresentation": "unlabeled",
+      "visibleComponentIdsByState": { "placeholder": ["CMP-193", "CMP-194", "CMP-195"] },
+      "visibleDataPointIdsByState": null,
+      "actionComponentIds": ["CMP-195"],
+      "actionPresentation": "interactive-button",
+      "placeholderTreatment": "none",
+      "reviewMetadata": [],
+      "technicalDisclosure": "none",
+      "deferredNotes": []
+    }
+  ],
+  "pdpFeedback": [
+    {
+      "scenario": "available",
+      "quantity": 7,
+      "resolved": "available",
+      "message": "Product is available",
+      "addToCartDisabled": false,
+      "requestQuoteDisabled": false,
+      "role": "status",
+      "ariaInvalid": false,
+      "describedByIncludesMessage": false
+    },
+    {
+      "scenario": "invalid-quantity",
+      "quantity": 10,
+      "resolved": "invalid-quantity",
+      "message": "Enter a quantity that matches the purchase rule",
+      "addToCartDisabled": true,
+      "requestQuoteDisabled": false,
+      "role": "alert",
+      "ariaInvalid": true,
+      "describedByIncludesMessage": true
+    }
+  ],
+  "pdpRestrictions": [
+    { "stateId": "available", "hasBuyActions": true },
+    { "stateId": "unavailable", "hasBuyActions": true }
+  ]
+}
