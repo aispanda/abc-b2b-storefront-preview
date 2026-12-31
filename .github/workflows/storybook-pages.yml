@@ -30,6 +30,8 @@ jobs:
         run: npm run generate:check
       - name: Run generator and component tests
         run: npm run test:generator
+      - name: Run page contract gate
+        run: npm run check:page-contracts
       - name: Build Storybook and run Playwright with axe
         run: npm run test:e2e
       - name: Run automation v2 parallel gate
@@ -41,6 +43,7 @@ jobs:
 
   deploy:
     needs: build
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

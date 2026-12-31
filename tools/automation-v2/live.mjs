@@ -3,7 +3,8 @@ import {base,check} from './gate.mjs';
 const require=createRequire(process.cwd()+'/package.json');
 const {chromium}=require('playwright');
 const remote=process.argv[2]==='--public-smoke';
-const site=remote?'https://aispanda.github.io/abc-b2b-storefront-preview/':'http://127.0.0.1:47931/';
+const localPort=process.env.AUTOMATION_V2_PORT||'47931';
+const site=remote?'https://aispanda.github.io/abc-b2b-storefront-preview/':`http://127.0.0.1:${localPort}/`;
 const ids=Object.keys(base.pages).filter(id=>!remote||/^pages-scr-(001-.*--page-empty|015-.*--page-available|020-.*--page-placeholder)$/.test(id));
 const target=remote?6:272;
 let blocked=false;
@@ -44,7 +45,9 @@ try{
  const s=await snapshot();
  test(!s.overflow,'overflow.closed');test(!s.active,'static.controls');test(!s.hiddenPoint,'deferred');
  const msg=r.locator('[data-testid="page-state-message"]');
- test(await msg.isVisible()&&(await msg.innerText()).trim()===message,'message');
+ const msgCount=await msg.count();
+ test(msgCount===1,'message.count');
+ if(msgCount===1)test(await msg.isVisible()&&(await msg.innerText()).trim()===message,'message');
  if(meta.layout==='standard'){
  const expected=[...meta.visibleComponentIdsByState[state]].sort();
  test(JSON.stringify(s.ids)===JSON.stringify(expected),'components');
@@ -65,7 +68,7 @@ try{
  if(screen==='SCR-001'&&state==='populated')test(await d.locator('[data-testid="deferred-source-note"]').isVisible(),'deferred.note');
  await summary.press('Space');
  test(await d.getAttribute('open')===null && await summary.evaluate(n=>document.activeElement===n),'close.focus');
- }catch{errors.add('blocked.'+step);blocked=true}finally{await p.close()}
+ }catch{errors.add('exception.'+step)}finally{await p.close()}
  results.push({id,width,errors:[...errors]});
  } }));
  if(!blocked)await inventory();
