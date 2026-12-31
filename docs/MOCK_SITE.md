@@ -6,20 +6,32 @@ Built asset: `storybook-static/mock-site.html` (route hash paths: `#/`, `#/catal
 
 ## Journey
 
-- `#/` — existing SCR-012 Home page story (ready state; gap labels stay visible). Move onward with top navigation.
-- `#/catalog` — existing SCR-013 PLP page story (populated state). Move onward with top navigation.
-- `#/product` — existing SCR-015 PDP page story (available state). Add to cart updates fake browser-memory cart count and cart state.
-- `#/cart` — existing SCR-001 Cart page story: populated when fake cart memory has items, empty after Remove cart line; Checkout button routes to checkout when enabled; return here via top navigation.
-- `#/checkout` — existing SCR-002 Checkout page story (ready state; gap primary action remains a static annotated example, not a working control). Move onward to Orders with top navigation.
-- `#/orders` — existing SCR-027 Orders page story (populated state; Reorder remains a static annotated example).
+- `#/` — existing SCR-012 Home page story (ready state; gap labels stay visible). Buyer-facing notice explains this is a gap placeholder; move onward with top navigation.
+- `#/catalog` — existing SCR-013 PLP page story (populated state) with one synthetic item showing product name/price and a `View Synthetic exam gloves` route button; empty Filters panel hidden in mock mode.
+- `#/product` — existing SCR-015 PDP page story (available state). Add to cart uses the validated quantity, shows an immediate live status beside the purchase controls, and updates the temporary cart count/units.
+- `#/cart` — existing SCR-001 Cart page story: populated when temporary cart has items, empty after Remove cart line; Checkout button appears before summary/promotions in mock mode. Coupons/promotions are hidden; product, quantity, demo line total and demo subtotal are shown.
+- `#/checkout` — existing SCR-002 Checkout page story (ready state) plus a small synthetic checkout summary (product, units, `price × quantity` demo total) and a clearly labeled `Complete demo checkout` button. The existing gap primary action remains a static annotated example. Completing demo checkout creates a synthetic demo order reference (`DEMO-0001` style), clears the temporary cart, and routes to Orders; no payment/tax/shipping/fulfillment is calculated or sent.
+- `#/orders` — existing SCR-027 Orders page story: empty state (`You have no previous orders`) until a demo checkout creates a synthetic demo order, then populated state plus a synthetic demo order summary.
 
-Journey wiring is deliberately thin: Home → Catalog → Product and Checkout → Orders use the top navigation links; Cart → Checkout uses the cart's Checkout button; Orders is reached via top navigation. No in-page product links were added.
+Journey wiring is deliberately thin: Home → Catalog → Product, Cart → Checkout and Checkout → Orders; Catalog also has a direct route button to Product. Top navigation reaches every route.
 
-Direct `#/checkout` with an empty cart is allowed and shows the existing ready-state example; the checkout primary action remains a static GAP placeholder, so no submission exists. Unknown hash routes silently fall back to Home and the address is normalized to `#/` via `history.replaceState`. The existing Storybook synthetic-data banner (`preview-disclaimer`) renders above the mock page on every route, in addition to the page footer notice. The document title updates to the current page title, and focus moves to the page heading on route changes and after removing the last cart line.
+Direct `#/checkout` with an empty cart shows the synthetic checkout summary empty message and no `Complete demo checkout` button; the gap primary action remains static. Unknown hash routes fall back to Home, normalize to `#/` via `history.replaceState`, and show a `Page not found — returned to Home.` notice. The existing Storybook synthetic-data banner (`preview-disclaimer`) renders above the mock page on every route (mock mode omits the duplicate footer notice). The document title updates to the current page title, and focus moves to the page heading on route changes and after removing the last cart line.
 
-The existing Storybook synthetic notice appears on every route. No new payment, customer, order or account rules were added; the cart memory is intentionally in-memory only and resets on reload. Repeated Add to cart clicks accumulate validated units in memory; no cumulative maximum, stock limit or total calculation rule is invented.
+The temporary cart and synthetic demo orders persist in `sessionStorage` across reloads within the same browser tab (and clear in a new tab). No new payment, customer, tax, shipping, promotion or real order rules are added. Repeated Add to cart clicks accumulate validated units; no cumulative maximum/stock rule is invented. Demo totals are basic arithmetic from the fixture price `$24.00 × quantity`, explicitly labeled demo estimates; tax, shipping, coupons and promotions are not calculated and promotions/coupons are hidden in mock mode.
 
-Mock-mode interaction limits are explicit: Add to cart uses the validated quantity currently shown in CMP-107 and stores that many units in temporary browser memory; the nav badge and cart line quantity show the selected units, while totals and promotions are marked `Fixture example — not calculated`. Request quote, Add selected products and the variation select are static/illustrative (no working action), and Add to cart with invalid input does nothing. Checkout and Orders are existing synthetic examples, not evidence of a submitted order. No transaction request or persistent storage is used.
+Mock-mode interaction limits are explicit: Add to cart uses the validated quantity currently shown in CMP-107 and stores that many units in temporary browser memory; the nav badge reads `Cart · N units` and the cart line quantity shows selected units. Request quote, Add selected products, bundle/set items and variation selection are static/illustrative (no working action); variation is shown as fixed `Size in this demo: Medium`. Add to cart with invalid input does nothing.
+
+## Owner questions (not decided here)
+
+These remain coordinator/owner decisions; the mock does not invent rules for them:
+
+- Is the shown quantity rule (`2 to 10, steps of 2`) a per-add limit or a total-per-product cart limit? What should repeated additions do?
+- What unit/pack size does the `$24.00` fixture price represent (pair, box, case), and should demo totals include tax/shipping/promotions?
+- Should the demo cart survive reload/tab close (`sessionStorage` vs `localStorage`/backend), or deliberately reset with a clearer warning?
+- Should buyers edit cart quantities or choose size/variation/coupons/quotes in this demo?
+- Should checkout end in a clearly labeled demo order or stop at a demo limitation notice?
+- Is the live mock site primarily for buyers, internal reviewers, or both; should technical GAP/mapping notes be hidden from buyers?
+- What should `Buyer account` represent (signed-in demo buyer vs sign-in entry) and should the top synthetic notice use simpler everyday copy?
 
 ## Reuse map
 
@@ -39,7 +51,7 @@ Mock-mode interaction limits are explicit: Add to cart uses the validated quanti
 ## Verification
 
 - `npm test` runs unit checks, Storybook build (including `mock-site.html` and compact embed), and Playwright e2e.
-- `tests/e2e/mock-site.spec.js` exercises the full Home → Catalog → Product → Cart → Checkout → Orders journey at 1280×900 and 390×844, including Add to cart, cart count, remove → empty, static gap placeholder action, synthetic notice, no overflow and axe 0.
+- `tests/e2e/mock-site.spec.js` exercises the full Home → Catalog → Product → Cart → Checkout → Orders journey at 1280×900 and 390×844, including selectable catalog item, validated quantity/add status, cart line/totals, reload persistence, demo checkout → demo order, remove → empty, static gap placeholder action, unknown-hash/empty-checkout notices, top synthetic banner, no overflow and axe 0.
 - Storybook story index remains unchanged at 666 stories.
 - Live smoke is a small sample of the deployed `mock-site.html` route after deployment, not a full crawl.
 

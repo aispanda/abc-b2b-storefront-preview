@@ -8,7 +8,13 @@ const ALERT_STATES = ['invalid-quantity', 'validation-error', 'error', 'unavaila
 const NAV_ITEMS = ['Home', 'Categories', 'Search', 'Cart', 'Orders', 'Quotes', 'Account'];
 const PRODUCT_NOTICE_ID = 'product-state-message';
 
-function ProductPageBody({ state, mockMode = false, onAddToCart = null, valueOverrides = null }) {
+function ProductPageBody({
+  state,
+  mockMode = false,
+  onAddToCart = null,
+  mockNotice = null,
+  mockStatus = null,
+}) {
   const [resolvedStateId, setResolvedStateId] = useState(state.stateId);
 
   useEffect(() => {
@@ -17,19 +23,9 @@ function ProductPageBody({ state, mockMode = false, onAddToCart = null, valueOve
 
   return (
     <>
-      <section className="storefront-state-row" aria-label="Product state" data-state-feedback={resolvedStateId}>
-        {!mockMode ? <p className="storefront-state-label">Current state: {resolvedStateId}</p> : null}
-        <div className="storefront-product-state" data-testid="page-state-message">
-          <StorefrontComponent
-            componentId="CMP-114"
-            stateId={resolvedStateId}
-            noticeId={PRODUCT_NOTICE_ID}
-          />
-        </div>
-      </section>
       <p className="storefront-action-note" data-testid="pdp-action-note">
         {mockMode
-          ? 'Synthetic mock only — Add to cart updates temporary browser-only cart memory; no order, quote, or Salesforce transaction is created.'
+          ? 'Synthetic mock only — Add to cart updates temporary browser-only cart memory; no order, quote, or Salesforce transaction is created. Bundle, set, quote and variation controls are examples only.'
           : 'Preview actions only — Add to cart, Request quote and Add selected products do not create a cart, quote, or order.'}
       </p>
       <div className="product-page-grid">
@@ -37,6 +33,17 @@ function ProductPageBody({ state, mockMode = false, onAddToCart = null, valueOve
           <StorefrontComponent componentId="CMP-101" stateId={state.stateId} hideNotice mockMode={mockMode} />
         </div>
         <div className="product-page-details">
+          <section className="storefront-state-row" aria-label="Product state" data-state-feedback={resolvedStateId}>
+            {!mockMode ? <p className="storefront-state-label">Current state: {resolvedStateId}</p> : null}
+            <div className="storefront-product-state" data-testid="page-state-message">
+              <StorefrontComponent
+                componentId="CMP-114"
+                stateId={resolvedStateId}
+                noticeId={PRODUCT_NOTICE_ID}
+              />
+            </div>
+          </section>
+          {mockMode && mockNotice ? <p className="storefront-action-note" data-testid="mock-route-notice">{mockNotice}</p> : null}
           <StorefrontComponent componentId="CMP-102" stateId={state.stateId} hideNotice mockMode={mockMode} />
           <StorefrontComponent
             key={`purchase-${state.stateId}`}
@@ -48,6 +55,9 @@ function ProductPageBody({ state, mockMode = false, onAddToCart = null, valueOve
             noticeId={PRODUCT_NOTICE_ID}
             onAddToCart={onAddToCart}
           />
+          {mockMode && mockStatus ? (
+            <p className="state-notice state-notice--positive" role="status" data-testid="mock-live-status">{mockStatus}</p>
+          ) : null}
         </div>
       </div>
       <div className="product-page-bundle">
@@ -63,8 +73,17 @@ export function StorefrontPage({
   mode = 'preview',
   navItems = null,
   actionHandlers = null,
+  componentHandlers = null,
   onAddToCart = null,
+  hiddenComponentIds = null,
+  mockTopLevelOrder = null,
+  mockRouteNotice = null,
+  mockStatus = null,
+  mockCheckoutSummary = null,
+  mockOrders = null,
+  onMockCompleteCheckout = null,
   valueOverrides = null,
+  labelOverrides = null,
 }) {
   const page = pagesCatalog.pages.find((item) => item.id === screenId);
   if (!page) throw new Error(`Unknown page fixture ${screenId}`);
@@ -74,8 +93,13 @@ export function StorefrontPage({
   const isProduct = page.layout === 'product';
   const isPlaceholder = stateId === 'placeholder';
   const mockMode = mode === 'mock-site';
-  const stateTopLevel = page.topLevelByState?.[stateId] || page.topLevelComponentIds;
-  const visibleComponentIds = page.visibleComponentIdsByState?.[stateId];
+  const stateTopLevel = mockMode && mockTopLevelOrder
+    ? mockTopLevelOrder
+    : (page.topLevelByState?.[stateId] || page.topLevelComponentIds);
+  const baseVisible = page.visibleComponentIdsByState?.[stateId];
+  const visibleComponentIds = hiddenComponentIds && baseVisible
+    ? baseVisible.filter((id) => !hiddenComponentIds.includes(id))
+    : baseVisible;
 
   return (
     <main
@@ -96,7 +120,7 @@ export function StorefrontPage({
         <div className="storefront-page">
           <header className="storefront-header">
             <span className="storefront-brand">Synthetic Storefront</span>
-            <span className="storefront-account">Buyer account</span>
+            <span className="storefront-account">{mockMode ? 'Synthetic buyer (demo)' : 'Buyer account'}</span>
           </header>
           <nav className="storefront-nav" aria-label="Synthetic storefront navigation">
             <ul>
@@ -132,6 +156,8 @@ export function StorefrontPage({
                 state={state}
                 mockMode={mockMode}
                 onAddToCart={onAddToCart}
+                mockNotice={mockRouteNotice}
+                mockStatus={mockStatus}
               />
             ) : (
               <>
@@ -149,7 +175,63 @@ export function StorefrontPage({
                   >
                     {state.message}
                   </p>
+                  {mockMode && mockRouteNotice ? (
+                    <p className="storefront-action-note" data-testid="mock-route-notice">{mockRouteNotice}</p>
+                  ) : null}
+                  {mockMode && mockStatus ? (
+                    <p className="state-notice state-notice--positive" role="status" data-testid="mock-live-status">{mockStatus}</p>
+                  ) : null}
                 </section>
+                {mockMode && page.id === 'SCR-002' && mockCheckoutSummary ? (
+                  <section className="screen-component" data-testid="mock-checkout-summary" aria-label="Synthetic checkout summary">
+                    <div className="screen-component-head">
+                      <h2 className="screen-component-name">Synthetic checkout summary</h2>
+                    </div>
+                    {mockCheckoutSummary.items.length > 0 ? (
+                      <>
+                        <dl className="screen-fields">
+                          {mockCheckoutSummary.items.map((item) => (
+                            <React.Fragment key={item.id}>
+                              <div className="screen-field"><dt>Product</dt><dd>{item.title}</dd></div>
+                              <div className="screen-field"><dt>Quantity</dt><dd>{item.quantity} units</dd></div>
+                              <div className="screen-field"><dt>Demo line total</dt><dd>{item.lineTotal}</dd></div>
+                            </React.Fragment>
+                          ))}
+                          <div className="screen-field"><dt>Demo total</dt><dd>{mockCheckoutSummary.total}</dd></div>
+                        </dl>
+                        <p className="helper-text">
+                          Demo estimate = fixture price × quantity. No tax, shipping or promotions are calculated; no payment is taken.
+                        </p>
+                        <button
+                          type="button"
+                          className="btn btn-primary screen-action"
+                          data-testid="mock-complete-checkout"
+                          onClick={onMockCompleteCheckout}
+                        >
+                          Complete demo checkout
+                        </button>
+                      </>
+                    ) : (
+                      <p className="helper-text">Your cart is empty — nothing to finish in this demo.</p>
+                    )}
+                  </section>
+                ) : null}
+                {mockMode && page.id === 'SCR-027' && mockOrders?.length > 0 ? (
+                  <section className="screen-component" data-testid="mock-order-summary" aria-label="Synthetic demo orders">
+                    <div className="screen-component-head">
+                      <h2 className="screen-component-name">Synthetic demo orders</h2>
+                    </div>
+                    {mockOrders.map((order) => (
+                      <dl className="screen-fields" key={order.id}>
+                        <div className="screen-field"><dt>Demo order reference</dt><dd>{order.id}</dd></div>
+                        <div className="screen-field"><dt>Product</dt><dd>{order.items.map((item) => item.title).join(', ')}</dd></div>
+                        <div className="screen-field"><dt>Quantity</dt><dd>{order.quantity} units</dd></div>
+                        <div className="screen-field"><dt>Demo total</dt><dd>{order.total}</dd></div>
+                      </dl>
+                    ))}
+                    <p className="helper-text">No payment, fulfillment, shipping or real transaction was created.</p>
+                  </section>
+                ) : null}
                 <ScreenPageBody
                   screenId={page.id}
                   stateId={stateId}
@@ -157,7 +239,9 @@ export function StorefrontPage({
                   componentOrder={page.componentOrder}
                   visibleComponentIds={visibleComponentIds}
                   actionHandlers={actionHandlers}
+                  componentHandlers={componentHandlers}
                   valueOverrides={valueOverrides}
+                  labelOverrides={labelOverrides}
                 />
               </>
             )}
@@ -184,7 +268,7 @@ export function StorefrontPage({
           </div>
           <footer className="storefront-footer">
             <p className="storefront-footer-brand">Synthetic Storefront</p>
-            <p className="storefront-footer-notice" data-testid="page-synthetic-notice">{previewNotice.text}</p>
+            {!mockMode ? <p className="storefront-footer-notice" data-testid="page-synthetic-notice">{previewNotice.text}</p> : null}
           </footer>
         </div>
       </div>

@@ -85,15 +85,24 @@ function VariationSelector({ stateId, hideMessages = false, hideNotice = false, 
   if (!dataPointVisible('DP-108', stateId)) {
     return hideMessages ? null : <StateMessage stateId={stateId} suppress={hideNotice} />;
   }
+  if (mockMode) {
+    return (
+      <div className="field-group">
+        <span className="field-label">{product.variationLabel}</span>
+        <p className="helper-text">
+          Size in this demo: {product.variations[0]} — variation selection is not connected.
+        </p>
+      </div>
+    );
+  }
   return (
     <div className="field-group">
       <label className="field-label" htmlFor={selectId}>{product.variationLabel}</label>
-      <select id={selectId} className="component-select" defaultValue={product.variations[0]} disabled={mockMode}>
+      <select id={selectId} className="component-select" defaultValue={product.variations[0]}>
         {product.variations.map((variation) => (
           <option key={variation} value={variation}>{variation}</option>
         ))}
       </select>
-      {mockMode ? <p className="helper-text">Illustrative only — variation selection is not connected in this mock.</p> : null}
     </div>
   );
 }
@@ -139,16 +148,19 @@ function RequestQuote({ stateId, hideMessages = false, hideNotice = false, mockM
   );
 }
 
-function BundleComponents({ stateId, hideMessages = false, hideNotice = false }) {
+function BundleComponents({ stateId, hideMessages = false, hideNotice = false, mockMode = false }) {
   if (!componentVisibleInState('CMP-112', stateId)) {
     return hideMessages ? null : <StateMessage stateId={stateId} suppress={hideNotice} />;
   }
   return (
-    <ul className="bundle-list">
-      {product.bundleItems.map(([name, quantity]) => (
-        <li key={name}><span>{name}</span><strong>Qty {quantity}</strong></li>
-      ))}
-    </ul>
+    <>
+      <ul className="bundle-list">
+        {product.bundleItems.map(([name, quantity]) => (
+          <li key={name}><span>{name}</span><strong>Qty {quantity}</strong></li>
+        ))}
+      </ul>
+      {mockMode ? <p className="helper-text">Example only — these bundle items are not included in your cart.</p> : null}
+    </>
   );
 }
 
@@ -309,7 +321,7 @@ function contentFor(componentId, stateId, options = {}) {
         </div>
       );
     }
-    case 'CMP-112': return <BundleComponents stateId={stateId} hideMessages={hideMessages} hideNotice={hideNotice} />;
+    case 'CMP-112': return <BundleComponents stateId={stateId} hideMessages={hideMessages} hideNotice={hideNotice} mockMode={mockMode} />;
     case 'CMP-113': return <ProductSetActions stateId={stateId} hideMessages={hideMessages} hideNotice={hideNotice} mockMode={mockMode} />;
     case 'CMP-114': return <ProductStateNotice stateId={stateId} hideNotice={hideNotice} messageId={noticeId} />;
     default: return <p className="component-muted">{componentId}</p>;

@@ -36,7 +36,9 @@ function ScreenNode({
   componentOrder = null,
   visibleComponentIds = null,
   actionHandlers = null,
+  componentHandlers = null,
   valueOverrides = null,
+  labelOverrides = null,
 }) {
   const component = screen.components[componentId];
   const state = screen.states.find((item) => item.stateId === stateId);
@@ -51,6 +53,8 @@ function ScreenNode({
   const isGap = component.disposition === 'gap';
   const candidateHandler = action && !isGap ? actionHandlers?.[component.id] : null;
   const actionHandler = typeof candidateHandler?.onClick === 'function' ? candidateHandler : null;
+  const candidateComponentHandler = componentHandlers?.[component.id];
+  const componentHandler = typeof candidateComponentHandler?.onClick === 'function' ? candidateComponentHandler : null;
   const orderIndex = componentOrder ? new Map(componentOrder.map((id, index) => [id, index])) : null;
   const orderedChildIds = pageMode && orderIndex
     ? [...component.childIds].sort((a, b) => (orderIndex.get(a) ?? 999) - (orderIndex.get(b) ?? 999))
@@ -93,7 +97,7 @@ function ScreenNode({
         <dl className="screen-fields">
           {fields.map((point) => (
             <div key={point.id} data-dp={point.id} data-owner={component.id} className={`screen-field screen-field--${point.kind}`}>
-              <dt>{point.name}</dt>
+              <dt>{labelOverrides?.[point.id] ?? point.name}</dt>
               <dd><FieldValue point={{ ...point, value: valueOverrides?.[point.id] ?? point.value }} /></dd>
             </div>
           ))}
@@ -131,6 +135,16 @@ function ScreenNode({
           </span>
         </div>
       ))}
+      {componentHandler ? (
+        <button
+          type="button"
+          className="btn btn-primary screen-action"
+          data-component-handler="true"
+          onClick={componentHandler.onClick}
+        >
+          {componentHandler.label || component.name}
+        </button>
+      ) : null}
       {renderedChildIds.length > 0 && (
         <div className="screen-children">
           {renderedChildIds.map((childId) => (
@@ -143,7 +157,9 @@ function ScreenNode({
               componentOrder={componentOrder}
               visibleComponentIds={visibleComponentIds}
               actionHandlers={actionHandlers}
+              componentHandlers={componentHandlers}
               valueOverrides={valueOverrides}
+              labelOverrides={labelOverrides}
             />
           ))}
         </div>
@@ -171,7 +187,9 @@ export function ScreenPageBody({
   componentOrder = null,
   visibleComponentIds = null,
   actionHandlers = null,
+  componentHandlers = null,
   valueOverrides = null,
+  labelOverrides = null,
 }) {
   const screen = fixtures.screens[screenId];
   if (!screen) throw new Error(`Unknown screen fixture ${screenId}`);
@@ -196,7 +214,9 @@ export function ScreenPageBody({
           componentOrder={componentOrder}
           visibleComponentIds={visibleSet}
           actionHandlers={actionHandlers}
+          componentHandlers={componentHandlers}
           valueOverrides={valueOverrides}
+          labelOverrides={labelOverrides}
         />
       ))}
     </div>
