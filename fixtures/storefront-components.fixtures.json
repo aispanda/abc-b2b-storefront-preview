@@ -8,9 +8,9 @@
   },
   "screenId": "SCR-015",
   "product": {
-    "title": "Synthetic exam gloves",
-    "description": "Fictional product description for preview only.",
-    "price": "$24.00",
+    "title": "Nitrile Exam Gloves, Powder-Free, Medium",
+    "description": "MedSupply Pro · PPE / Gloves · SKU-NIT-100 · box of 100 · In stock: 1,240 · Rating 4.7 (312 reviews) · Size: Medium · Material: Nitrile · Latex-free.",
+    "price": "$18.49 (list $22.99) per box of 100",
     "priceHelp": "Price includes tax",
     "priceMissing": "Price unavailable for this product",
     "imageAlt": "Product image",
@@ -22,18 +22,18 @@
     ],
     "bundleItems": [
       [
-        "Synthetic glove box",
+        "Nitrile Exam Gloves, Powder-Free, Medium (SKU-NIT-100)",
         2
       ],
       [
-        "Synthetic glove refill",
+        "N95 Respirator, Fit-Tested (SKU-MSK-N95)",
         1
       ]
     ],
-    "quoteTargetPrice": "$22.00",
+    "quoteTargetPrice": "$16.99",
     "setItems": [
-      "Synthetic exam gloves",
-      "Synthetic glove refill"
+      "Nitrile Exam Gloves, Powder-Free, Medium",
+      "N95 Respirator, Fit-Tested"
     ]
   },
   "states": [

@@ -1,5 +1,6 @@
 import React from 'react';
 import fixtures from '../../fixtures/storefront-screens.fixtures.json';
+import slice from '../../fixtures/slice-products.json';
 import { DEFERRED_POINT_IDS, isActionComponent } from '../lib/page-applicability.js';
 
 function visibleDataPoints(screen, componentId, stateId) {
@@ -25,6 +26,38 @@ function FieldValue({ point }) {
     return <strong className="screen-value">{point.value}</strong>;
   }
   return <span className="screen-value">{point.value}</span>;
+}
+
+const money = (v) => v == null ? 'Price on request' : `$${v.toFixed(2)}`;
+function SlicePanel({ screenId, componentId, stateId }) {
+  if (stateId !== 'populated') return null;
+  if (screenId === 'SCR-013' && componentId === 'CMP-138') return (
+    <div className="slice-panel" data-testid="slice-filters">
+      {Object.entries(slice.facets).map(([name, values]) => (
+        <div key={name}><h3>{name[0].toUpperCase()+name.slice(1)}</h3><ul>{values.map(v=><li key={v}>{v}</li>)}</ul></div>
+      ))}
+    </div>);
+  if (screenId === 'SCR-013' && componentId === 'CMP-137') return (
+    <div className="slice-products" data-testid="slice-products">
+      {slice.products.map(prod => (
+        <article key={prod.id} className="slice-product">
+          <h3>{prod.name}</h3>
+          <p>{prod.brand} · {prod.category} · {prod.id}</p>
+          <p><strong>{money(prod.price)}</strong>{prod.listPrice ? <> <s>{money(prod.listPrice)}</s></> : null} · {prod.uom}</p>
+          <p>{prod.stock > 0 ? `In stock: ${prod.stock.toLocaleString()}` : 'Out of stock'}{prod.rating ? ` · Rating ${prod.rating} (${prod.reviews} reviews)` : ''}</p>
+          {prod.attributes ? <p>{Object.entries(prod.attributes).map(([k,v])=>`${k}: ${v}`).join(' · ')}</p> : null}
+          <p>Quantity: min {prod.quantityRule.min}, max {prod.quantityRule.max}, step {prod.quantityRule.step}</p>
+        </article>))}
+    </div>);
+  if (screenId === 'SCR-001' && componentId === 'CMP-120') return (
+    <dl className="slice-panel" data-testid="slice-cart-summary">
+      <div><dt>Subtotal</dt><dd>{money(slice.cart.subtotal)}</dd></div>
+      <div><dt>Promotion ({slice.cart.coupon})</dt><dd>{money(slice.cart.promotion)}</dd></div>
+      <div><dt>Shipping</dt><dd>{money(slice.cart.shipping)}</dd></div>
+      <div><dt>Tax</dt><dd>{money(slice.cart.tax)}</dd></div>
+      <div><dt>Total</dt><dd><strong>{money(slice.cart.total)}</strong></dd></div>
+    </dl>);
+  return null;
 }
 
 function ScreenNode({
@@ -89,7 +122,8 @@ function ScreenNode({
           {point.value}
         </p>
       ))}
-      {fields.length > 0 && (
+      <SlicePanel screenId={screen.id} componentId={component.id} stateId={stateId} />
+      {fields.length > 0 && !(screen.id === 'SCR-013' && component.id === 'CMP-137' && stateId === 'populated') && (
         <dl className="screen-fields">
           {fields.map((point) => (
             <div key={point.id} data-dp={point.id} data-owner={component.id} className={`screen-field screen-field--${point.kind}`}>

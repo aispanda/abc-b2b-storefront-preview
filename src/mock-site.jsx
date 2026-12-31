@@ -15,7 +15,7 @@ import './styles/preview.css';
 import './styles/components.css';
 import './styles/pages.css';
 
-const MOCK_PRODUCT = { id: 'SYN-001', title: componentFixtures.product.title, quantity: 1 };
+const MOCK_PRODUCT = { id: 'SKU-NIT-100', title: componentFixtures.product.title, quantity: 1 };
 
 function MockSiteApp() {
   const [path, setPath] = useState(() => normalizeHashPath(window.location.hash));

@@ -133,7 +133,17 @@ function levelOf(componentId, seen = new Set()) {
   return parentId ? 1 + levelOf(parentId, new Set(seen)) : 0;
 }
 
+const SLICE_VALUES = {
+  'DP-123': 'Nitrile Exam Gloves, Powder-Free, Medium (SKU-NIT-100) — MedSupply Pro, box of 100, $18.49 each',
+  'DP-125': '$36.98',
+  'DP-126': '$36.98',
+  'DP-127': 'WELCOME10',
+  'DP-128': '-$3.70 (WELCOME10)',
+  'DP-147': 'SKU-NIT-100 · SKU-SYR-10 · SKU-MSK-N95',
+  'DP-148': 'Nitrile Exam Gloves $18.49 in stock · Luer-Lock Syringe $9.85 out of stock · N95 Respirator price on request',
+};
 function syntheticValue(point) {
+  if (SLICE_VALUES[point.id]) return SLICE_VALUES[point.id];
   if (point.copyKey && uiCopy[point.copyKey]) return uiCopy[point.copyKey];
   if (point.kind === 'number') return '2';
   if (point.kind === 'currency') return '$24.00';

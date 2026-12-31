@@ -92,15 +92,15 @@ for (const component of catalog.components.filter((item) => item.id !== 'CMP-107
         const hasPrice = visibleChildren.includes('CMP-104');
         const hasDescription = visibleChildren.includes('CMP-105');
         const hasVariation = visibleChildren.includes('CMP-106');
-        if (hasTitle) await expect(root).toContainText('Synthetic exam gloves');
-        else await expect(root).not.toContainText('Synthetic exam gloves');
+        if (hasTitle) await expect(root).toContainText('Nitrile Exam Gloves, Powder-Free, Medium');
+        else await expect(root).not.toContainText('Nitrile Exam Gloves, Powder-Free, Medium');
         if (hasDescription) await expect(root).toContainText('Fictional product description for preview only.');
         else await expect(root).not.toContainText('Fictional product description for preview only.');
         if (hasPrice) {
-          await expect(root.locator('[data-child="CMP-104"]')).toContainText('$24.00');
+          await expect(root.locator('[data-child="CMP-104"]')).toContainText('$18.49');
           await expect(root.locator('[data-child="CMP-104"]')).toContainText('Price includes tax');
         } else {
-          await expect(root).not.toContainText('$24.00');
+          await expect(root).not.toContainText('$18.49');
           await expect(root).not.toContainText('Price includes tax');
         }
         if (hasVariation) await expect(root.locator('[data-child="CMP-106"]').getByLabel('Size')).toBeEnabled();
@@ -114,19 +114,19 @@ for (const component of catalog.components.filter((item) => item.id !== 'CMP-107
       }
       if (component.id === 'CMP-103') {
         const visible = componentVisibleInState('CMP-103', stateId);
-        if (visible) await expect(root.locator('h2')).toHaveText('Synthetic exam gloves');
+        if (visible) await expect(root.locator('h2')).toHaveText('Nitrile Exam Gloves, Powder-Free, Medium');
         else {
-          await expect(root).not.toContainText('Synthetic exam gloves');
+          await expect(root).not.toContainText('Nitrile Exam Gloves, Powder-Free, Medium');
           await expect(root.locator('[data-leaf-message]')).toHaveText(state.message);
         }
       }
       if (component.id === 'CMP-104') {
         const visible = dataPointVisible('DP-106', stateId);
         if (visible) {
-          await expect(root.locator('.price-block')).toContainText('$24.00');
+          await expect(root.locator('.price-block')).toContainText('$18.49');
           await expect(root.locator('.price-block')).toContainText('Price includes tax');
         } else {
-          await expect(root).not.toContainText('$24.00');
+          await expect(root).not.toContainText('$18.49');
           await expect(root).not.toContainText('Price includes tax');
           await expect(root).not.toContainText('Price unavailable for this product');
           await expect(root.locator('[data-leaf-message]')).toHaveCount(0);
@@ -212,36 +212,36 @@ for (const component of catalog.components.filter((item) => item.id !== 'CMP-107
         if (visibleChildren.length === 0) {
           await expect(root.getByRole('heading', { name: 'Bundle and set' })).toHaveCount(0);
           await expect(root).not.toContainText('Bundle and set');
-          await expect(root).not.toContainText('Synthetic glove box');
-          await expect(root).not.toContainText('Synthetic exam gloves');
+          await expect(root).not.toContainText('Nitrile Exam Gloves, Powder-Free, Medium (SKU-NIT-100)');
+          await expect(root).not.toContainText('Nitrile Exam Gloves, Powder-Free, Medium');
           await expect(root).not.toContainText('Add selected products');
           await expect(root.locator('[data-container-message]')).toHaveCount(1);
           await expect(root.locator('[data-container-message]')).toHaveText(state.message);
         } else {
           await expect(root.getByRole('heading', { name: 'Bundle and set' })).toHaveCount(1);
           await expect(root.locator('[data-container-message]')).toHaveCount(0);
-          await expect(root.locator('[data-child="CMP-112"]')).toContainText('Synthetic glove box');
+          await expect(root.locator('[data-child="CMP-112"]')).toContainText('Nitrile Exam Gloves, Powder-Free, Medium (SKU-NIT-100)');
           await expect(root.locator('[data-child="CMP-112"]')).toContainText('Qty 2');
-          await expect(root.locator('[data-child="CMP-113"]')).toContainText('Synthetic exam gloves');
+          await expect(root.locator('[data-child="CMP-113"]')).toContainText('Nitrile Exam Gloves, Powder-Free, Medium');
           await expect(root.locator('[data-child="CMP-113"]').getByRole('button', { name: 'Add selected products' })).toBeEnabled();
         }
       }
       if (component.id === 'CMP-112') {
         const visible = componentVisibleInState('CMP-112', stateId);
         if (visible) {
-          await expect(root.locator('.bundle-list')).toContainText('Synthetic glove box');
+          await expect(root.locator('.bundle-list')).toContainText('Nitrile Exam Gloves, Powder-Free, Medium (SKU-NIT-100)');
           await expect(root.locator('.bundle-list')).toContainText('Qty 2');
         } else {
-          await expect(root).not.toContainText('Synthetic glove box');
+          await expect(root).not.toContainText('Nitrile Exam Gloves, Powder-Free, Medium (SKU-NIT-100)');
           await expect(root.locator('[data-leaf-message]')).toHaveText(state.message);
         }
       }
       if (component.id === 'CMP-113') {
         if (stateId === 'available') {
-          await expect(root.locator('.bundle-list')).toContainText('Synthetic exam gloves');
+          await expect(root.locator('.bundle-list')).toContainText('Nitrile Exam Gloves, Powder-Free, Medium');
           await expect(root.getByRole('button', { name: 'Add selected products' })).toBeEnabled();
         } else {
-          await expect(root).not.toContainText('Synthetic exam gloves');
+          await expect(root).not.toContainText('Nitrile Exam Gloves, Powder-Free, Medium');
           await expect(root.getByRole('button', { name: 'Add selected products' })).toHaveCount(0);
           await expect(root.locator('[data-leaf-message]')).toHaveText(state.message);
         }
