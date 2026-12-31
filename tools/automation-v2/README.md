@@ -1,4 +1,4 @@
-# Storybook automation v2 | review candidate
+# Storybook automation v2 | integrated parallel gate
 
 Run alongside v1. This folder has no install, deploy or baseline update step. Use Node 22 or later. The offline gate uses only built in modules. The live probe needs Playwright and Chromium from the existing preview environment. Keep evidence outside tracked files.
 
@@ -12,7 +12,7 @@ For an optional comparison, pass the path to a reviewed v1 checker module. This 
 
     node seeds.mjs /absolute/path/to/scripts/lib/page-contract-checker.mjs
 
-After approval, run the existing npm test in an isolated candidate build. From that preview checkout root, with KIT pointing to this folder and OUT to an empty temporary evidence directory, execute the following. Run each command only after the previous succeeds.
+Run the existing npm test in an isolated candidate build, followed by `npm run test:automation-v2` from the preview root. The wrapper picks a free loopback port, runs the gate, seeds and artifact live check in one command. To run steps manually, from the preview checkout root with KIT pointing to this folder and OUT to an empty temporary evidence directory, execute the following in order.
 
     node --input-type=module -e "import {buildPageContract} from './scripts/check-page-contracts.mjs'; console.log(JSON.stringify(buildPageContract()))" > "$OUT/contract.json"
     node "$KIT/gate.mjs" storybook-static/index.json "$OUT/contract.json"
@@ -34,7 +34,7 @@ Require successful exit, parseable output, PASS and 272 observations for the art
 
 ## What the evidence means
 
-* baseline.json freezes the public index IDs, paths, titles and types from the successful PR 22 deployment, state messages from src/generated/storefront-pages.json and the output of buildPageContract at the SHA in the file. It is a candidate snapshot for human review. The SHA identifies the reference, not a cryptographic attestation of the live build.
+* baseline.json freezes the public index IDs, paths, titles and types from the successful PR 22 deployment, state messages from src/generated/storefront-pages.json and the output of buildPageContract at the SHA in the file. Its file content SHA-256 is pinned in tests/automation-v2.test.mjs; any baseline change must be a separate reviewed commit with the changed IDs, source and before/after evidence. The SHA identifies the reference, not a cryptographic attestation of the live build.
 * gate.mjs compares membership, state lists, component and gap mappings, declared and derived counts, purchase flags, metadata and feedback. Page ordering is immaterial. Array order within each page is preserved for review. Snapshot equality cannot establish that an existing assumption is correct.
 * seeds.mjs starts every mutation from a fresh in-memory copy. It requires the intended error key. The two index mutations are outside the v1 contract checker. These tests exercise the validator, not a broken UI.
 * live.mjs compares the target index before and after the run. It opens each page at each width separately on loopback. Public smoke selects empty cart, available product and split shipment placeholder. It checks initial messages, standard component membership and visible gap badge plus note pairs, selected static controls, DP-129, PDP purchase controls, disclosure keyboard behavior, scenario identity, horizontal overflow and uncaught page errors. It never submits a transaction. Inspect failures by story ID and width. Rerun a transient failure only after saving the first result.

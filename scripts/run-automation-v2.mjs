@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import fs from 'node:fs';
+import net from 'node:net';
 import os from 'node:os';
 import path from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
@@ -28,6 +29,19 @@ function runNode(label, script, args) {
   return result.stdout;
 }
 
+function freePort() {
+  return new Promise((resolve, reject) => {
+    const server = net.createServer();
+    server.unref();
+    server.on('error', reject);
+    server.listen(0, '127.0.0.1', () => {
+      const address = server.address();
+      const port = typeof address === 'object' && address ? address.port : null;
+      server.close(() => (port ? resolve(port) : reject(new Error('could not allocate free port'))));
+    });
+  });
+}
+
 async function main() {
   if (!fs.existsSync(indexPath)) fail('storybook-static/index.json missing; run build-storybook first');
   const contractPath = path.join(outDir, 'contract.json');
@@ -44,7 +58,7 @@ async function main() {
   if (seeds.result !== 'PASS' || seeds.caught !== 37) fail('automation v2 seeds did not catch 37 mutations', seedsOutput);
   console.log(`PASS automation-v2 seeds: caught=${seeds.caught} missedByV1Contract=${seeds.missedByV1Contract}`);
 
-  const port = 47931;
+  const port = await freePort();
   const server = spawn(process.execPath, ['scripts/serve-storybook.mjs', String(port), '127.0.0.1'], {
     cwd: root,
     stdio: ['ignore', 'pipe', 'pipe'],
@@ -69,7 +83,11 @@ async function main() {
     const live = spawnSync(process.execPath, ['tools/automation-v2/live.mjs'], {
       cwd: root,
       encoding: 'utf8',
-      env: { ...process.env, USE_CHROME: process.env.USE_CHROME || '1' },
+      env: {
+        ...process.env,
+        USE_CHROME: process.env.USE_CHROME || '1',
+        AUTOMATION_V2_PORT: String(port),
+      },
       timeout: 300000,
       maxBuffer: 20 * 1024 * 1024,
     });
