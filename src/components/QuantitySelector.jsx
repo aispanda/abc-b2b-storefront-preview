@@ -14,6 +14,7 @@ export function QuantitySelector({
   ruleText = '',
   statesById,
   copy = {},
+  showActions = true,
   onAddToCart,
   onRequestQuote,
 }) {
@@ -81,26 +82,28 @@ export function QuantitySelector({
           </p>
         ) : null}
 
-        <div className="actions">
-          <button
-            type="button"
-            className="btn btn-primary"
-            disabled={addToCartDisabled}
-            onClick={onAddToCart}
-            data-testid="add-to-cart"
-          >
-            {addToCartLabel}
-          </button>
-          <button
-            type="button"
-            className="btn btn-secondary"
-            disabled={requestQuoteDisabled}
-            onClick={onRequestQuote}
-            data-testid="request-quote"
-          >
-            {requestQuoteLabel}
-          </button>
-        </div>
+        {showActions ? (
+          <div className="actions">
+            <button
+              type="button"
+              className="btn btn-primary"
+              disabled={addToCartDisabled}
+              onClick={onAddToCart}
+              data-testid="add-to-cart"
+            >
+              {addToCartLabel}
+            </button>
+            <button
+              type="button"
+              className="btn btn-secondary"
+              disabled={requestQuoteDisabled}
+              onClick={onRequestQuote}
+              data-testid="request-quote"
+            >
+              {requestQuoteLabel}
+            </button>
+          </div>
+        ) : null}
       </div>
     </section>
   );

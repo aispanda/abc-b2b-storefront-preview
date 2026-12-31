@@ -13,7 +13,7 @@ export default defineConfig({
     viewport: { width: 1280, height: 900 },
   },
   webServer: {
-    command: 'python3 -m http.server 6006 --bind 127.0.0.1 --directory storybook-static',
+    command: 'node scripts/serve-storybook.mjs 6006 127.0.0.1',
     url: 'http://127.0.0.1:6006/index.json',
     reuseExistingServer: false,
     timeout: 30000,

@@ -1,0 +1,154 @@
+/* Storefront component preview styles. Uses the generated SLDS semantic token layer only. */
+.component-preview {
+  background: var(--color-surface);
+  border-radius: var(--radius-md, 0.25rem);
+  box-shadow: var(--shadow-card, 0 0 2px 0 #18181814, 0 2px 4px 1px #18181828);
+  padding: var(--space-5);
+  color: var(--color-ink);
+}
+
+.component-preview .quantity-card {
+  box-shadow: none;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.component-stack {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.section-title {
+  margin: 0;
+  color: var(--color-ink);
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-xl, 1.375rem);
+  line-height: 1.2;
+}
+
+.product-title {
+  margin: 0;
+  color: var(--color-ink);
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-xl, 1.375rem);
+  line-height: 1.25;
+}
+
+.product-description {
+  margin: 0;
+  color: var(--color-ink);
+  font-size: var(--font-size-md, 1rem);
+  line-height: 1.5;
+}
+
+.price-block {
+  display: grid;
+  gap: var(--space-1, 0.25rem);
+}
+
+.price-block strong {
+  color: var(--color-ink);
+  font-size: var(--font-size-xl, 1.375rem);
+}
+
+.price-block span,
+.component-muted,
+.helper-text {
+  margin: 0;
+  color: var(--color-ink-muted);
+  font-size: var(--font-size-sm, 0.875rem);
+  line-height: 1.45;
+}
+
+.price-missing {
+  margin: 0;
+  color: var(--color-negative-ink);
+  font-weight: 650;
+}
+
+.media-placeholder {
+  display: grid;
+  place-items: center;
+  min-height: 170px;
+  border-radius: var(--radius-sm, 0.25rem);
+  background: var(--color-surface-3);
+  color: var(--color-ink-muted);
+  font-size: var(--font-size-sm, 0.875rem);
+  font-weight: 600;
+}
+
+.media-placeholder--ready {
+  background: var(--color-surface-2);
+  color: var(--color-ink);
+}
+
+.field-group {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.component-select {
+  width: min(100%, 16rem);
+  min-height: 2.5rem;
+  padding: 0 var(--space-3);
+  border: var(--dxp-s-form-element-width-border, 1px) solid var(--color-line);
+  border-radius: var(--radius-sm, 0.25rem);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font: inherit;
+}
+
+.component-select:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+  border-color: var(--color-focus);
+}
+
+.component-select:disabled {
+  background: var(--color-disabled-bg);
+  border-color: var(--color-disabled-line);
+  color: var(--color-disabled-ink);
+  cursor: not-allowed;
+}
+
+.quote-action,
+.set-actions {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+}
+
+.bundle-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.bundle-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius-sm, 0.25rem);
+  background: var(--color-surface-3);
+  color: var(--color-ink);
+  font-size: var(--font-size-sm, 0.875rem);
+}
+
+.bundle-list strong {
+  color: var(--color-ink-muted);
+  font-weight: 650;
+}
+
+.component-preview .state-notice {
+  margin: 0;
+}
+
+.component-preview .actions {
+  gap: var(--space-3);
+}

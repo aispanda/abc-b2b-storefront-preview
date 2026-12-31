@@ -1,18 +1,18 @@
 # ABC B2B storefront preview
 
-Status: generator pilot for `SCR-015` / `CMP-107` product quantity selector (React + Storybook + Playwright).
+Status: Storybook preview catalog for all 14 `SCR-015` storefront components plus the `CMP-107` compact embed route (React + Storybook + Playwright).
 
 Live Storybook preview: https://aispanda.github.io/abc-b2b-storefront-preview/
 
 Compact embed route: https://aispanda.github.io/abc-b2b-storefront-preview/embed.html?state=available (state query or hash; all seven fixture states supported).
 
-This repository holds the Storybook preview of the storefront screens specified in [aispanda/B2B-Commerce](https://github.com/aispanda/B2B-Commerce). The current pilot covers `CMP-107` (Quantity selector) inside `SCR-015` (Product detail), with synthetic fixtures only. See [docs/PROOF.md](docs/PROOF.md) for the single proof matrix used by B2B and preview checks.
+This repository holds the Storybook preview of the storefront screens specified in [aispanda/B2B-Commerce](https://github.com/aispanda/B2B-Commerce). It covers all 14 `SCR-015` (Product detail) components: 11 leaf components and the `CMP-102`, `CMP-108` and `CMP-111` containers that compose them. Every component has all seven `SCR-015` state stories, using synthetic fixtures only. See [docs/PROOF.md](docs/PROOF.md) for the single proof matrix used by B2B and preview checks.
 
 ## Source of truth
 
 The B2B Commerce repository owns the screen specifications, design tokens and page copy. This repository reads them from B2B Commerce at the commit pinned in [upstream.json](upstream.json) and never copies the source CSVs.
 
-The deterministic generator `scripts/generate.mjs` reads these upstream files at the pinned commit:
+The deterministic generators `scripts/generate.mjs` and `scripts/generate-components.mjs` read these upstream files at the pinned commit:
 
 - `DeliveryGuide/data/source/components.csv`
 - `DeliveryGuide/data/source/data-points.csv`
@@ -20,9 +20,11 @@ The deterministic generator `scripts/generate.mjs` reads these upstream files at
 - `DeliveryGuide/data/source/ui-copy.csv`
 - `DeliveryGuide/design/tokens.json`
 
-It writes:
+They write:
 
 - `src/generated/quantity-selector.json` — CMP-107, its parent chain, related components, DP-110 to DP-113, all seven SCR-015 states and referenced UI copy (including `storefront.pdp.quantity.label`, `addToCart.label`, `requestQuote.label`, `quantity.rule`, `quantity.ruleNoMax` and missing-price copy).
+- `src/generated/storefront-components.json` — frozen component catalog for all 14 SCR-015 components (leaf/container level, parent/child links, LWR component and setting, disposition, data-point IDs), all seven screen states (trigger, disabled component IDs, message key/text, next action, AC IDs), referenced data points and storefront UI copy.
+- `fixtures/storefront-components.fixtures.json` — deterministic synthetic product details, bundle/set items, state messages with notice tones and per-component story state lists for every SCR-015 component.
 - `src/generated/preview-notice.json` — the synthetic-data preview notice sourced from the `storefront.preview.synthetic.notice` ui-copy key and shown above every Storybook story.
 - `fixtures/quantity-selector.fixtures.json` — seven deterministic synthetic state fixtures: Loading, Available, OutOfStock, InvalidQuantity, Error, Unavailable, PriceMissing.
 - `src/generated/tokens.json` and `src/styles/tokens.generated.css` — three token layers: Salesforce standard hook inventory (only T2 literal fallbacks and T3 dxp dependencies emitted; 24 unknown U hooks stay unset/null), ABC Med brand (pending), and verified Salesforce Lightning Design System 2.264.3 preview values with a token-to-SLDS source map. The preview uses the SLDS blue/neutral palette, pale information surfaces and semantic buttons, inputs and status; unknown dxp standard values stay null and unset.
@@ -47,6 +49,8 @@ node scripts/validate-fixture.mjs fixtures/negative/quantity-selector.invalid.fi
 Storybook stories live in `src/stories/QuantitySelector.stories.jsx` under `SCR-015/CMP-107 Quantity Selector`: `Loading`, `Available`, `OutOfStock`, `InvalidQuantity`, `Error`, `Unavailable`, `PriceMissing`. Each story has a play test; `tests/e2e/quantity-selector.spec.js` adds Playwright interaction and `@axe-core/playwright` accessibility checks for every story.
 
 Component text comes from generated ui-copy keys and rule text; preview chrome (eyebrow, page h1, subtitle and synthetic fixture metadata) lives in the story decorator. The Available state shows no banner, while invalid, missing, error, loading and out-of-stock states show their notices. Request quote stays enabled for an invalid quantity.
+
+The component catalog uses the same generated contract. `src/components/StorefrontComponents.jsx` implements all 14 SCR-015 components from the frozen CSV catalog and fixtures; containers `CMP-102`, `CMP-108` and `CMP-111` compose their leaves (`CMP-108` reuses `QuantitySelector` without duplicating its action buttons). `src/stories/StorefrontComponents.stories.jsx` adds 91 state stories (13 non-pilot components x 7 states) under `SCR-015/Storefront Component Catalog`, with the existing 7 CMP-107 stories keeping their own suite. Every story carries a play test, and `tests/e2e/storefront-components.spec.js` renders all 91 states with state-specific assertions (disabled action flags from `screen-states.csv`, copy, notices, media and bundle/set treatment) plus `@axe-core/playwright` checks. Playwright uses the local Node static server `scripts/serve-storybook.mjs` for reliable parallel module loading.
 
 The compact embed (`embed.html`, built by `vite.embed.config.js`) reuses the same `QuantitySelector.jsx` component, generated ui-copy, fixtures and semantic tokens. It removes the Storybook story heading, page background and outer spacing, renders only the component plus the synthetic-data notice, accepts `?state=` or `#state` for all seven fixture states, and posts its content height to the parent frame for responsive sizing. Its Playwright tests cover all states, state switching by query/hash, validation behaviour, keyboard focus and axe.
 
