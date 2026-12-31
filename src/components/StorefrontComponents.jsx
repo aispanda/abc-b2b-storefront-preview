@@ -97,12 +97,17 @@ function VariationSelector({ stateId, hideMessages = false, hideNotice = false }
   );
 }
 
-function AddToCart({ stateId, hideMessages = false, hideNotice = false }) {
+function AddToCart({ stateId, hideMessages = false, hideNotice = false, onAddToCart = undefined }) {
   if (stateId === 'unavailable') {
     return hideMessages ? null : <StateMessage stateId={stateId} suppress={hideNotice} />;
   }
   return (
-    <button type="button" className="btn btn-primary" disabled={disabledFor(stateId, 'CMP-109')}>
+    <button
+      type="button"
+      className="btn btn-primary"
+      disabled={disabledFor(stateId, 'CMP-109')}
+      onClick={onAddToCart}
+    >
       {uiCopy['storefront.pdp.addToCart.label']}
     </button>
   );
@@ -166,6 +171,7 @@ function PurchaseOptions({
   hideNotice = false,
   onResolvedStateChange,
   noticeId = undefined,
+  onAddToCart = undefined,
 }) {
   const props = propsForStateId(stateId);
   const initialState = resolveQuantityState(stateId, props.initialQuantity, props.rule);
@@ -200,7 +206,7 @@ function PurchaseOptions({
       </div>
       <div className="actions">
         <div data-child="CMP-109" data-component="CMP-109">
-          {contentFor('CMP-109', actionState, { hideMessages: true, hideNotice })}
+          {contentFor('CMP-109', actionState, { hideMessages: true, hideNotice, onAddToCart })}
         </div>
       </div>
       <div data-child="CMP-110" data-component="CMP-110">
@@ -216,6 +222,7 @@ function contentFor(componentId, stateId, options = {}) {
     hideNotice = false,
     onResolvedStateChange = undefined,
     noticeId = undefined,
+    onAddToCart = undefined,
   } = options;
   switch (componentId) {
     case 'CMP-101': return <ProductMediaGallery stateId={stateId} hideMessages={hideMessages} hideNotice={hideNotice} />;
@@ -244,9 +251,17 @@ function contentFor(componentId, stateId, options = {}) {
         hideNotice={hideNotice}
         onResolvedStateChange={onResolvedStateChange}
         noticeId={noticeId}
+        onAddToCart={onAddToCart}
       />
     );
-    case 'CMP-109': return <AddToCart stateId={stateId} hideMessages={hideMessages} hideNotice={hideNotice} />;
+    case 'CMP-109': return (
+      <AddToCart
+        stateId={stateId}
+        hideMessages={hideMessages}
+        hideNotice={hideNotice}
+        onAddToCart={onAddToCart}
+      />
+    );
     case 'CMP-110': return <RequestQuote stateId={stateId} hideMessages={hideMessages} hideNotice={hideNotice} />;
     case 'CMP-111': {
       const children = (catalogById['CMP-111']?.childIds || [])
@@ -278,6 +293,7 @@ export function StorefrontComponent({
   hideNotice = false,
   onResolvedStateChange = undefined,
   noticeId = undefined,
+  onAddToCart = undefined,
 }) {
   const component = fixtures.components[componentId];
   return (
@@ -288,7 +304,7 @@ export function StorefrontComponent({
       aria-label={component?.name || componentId}
       aria-busy={stateId === 'loading' ? 'true' : undefined}
     >
-      {contentFor(componentId, stateId, { hideNotice, onResolvedStateChange, noticeId })}
+      {contentFor(componentId, stateId, { hideNotice, onResolvedStateChange, noticeId, onAddToCart })}
     </section>
   );
 }

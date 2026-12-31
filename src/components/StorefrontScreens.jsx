@@ -35,6 +35,7 @@ function ScreenNode({
   pageMode = false,
   componentOrder = null,
   visibleComponentIds = null,
+  actionHandlers = null,
 }) {
   const component = screen.components[componentId];
   const state = screen.states.find((item) => item.stateId === stateId);
@@ -47,6 +48,7 @@ function ScreenNode({
   const disabled = state.disabledComponentIds.includes(component.id);
   const alertState = ['invalid-quantity', 'validation-error', 'error', 'unavailable', 'denied'].includes(stateId);
   const isGap = component.disposition === 'gap';
+  const actionHandler = action && !isGap ? actionHandlers?.[component.id] : null;
   const orderIndex = componentOrder ? new Map(componentOrder.map((id, index) => [id, index])) : null;
   const orderedChildIds = pageMode && orderIndex
     ? [...component.childIds].sort((a, b) => (orderIndex.get(a) ?? 999) - (orderIndex.get(b) ?? 999))
@@ -95,7 +97,16 @@ function ScreenNode({
           ))}
         </dl>
       )}
-      {action && (isGap ? (
+      {action && (actionHandler ? (
+        <button
+          type="button"
+          className="btn btn-primary screen-action"
+          disabled={disabled}
+          onClick={actionHandler.onClick}
+        >
+          {component.name}
+        </button>
+      ) : isGap ? (
         <div
           className="screen-action-placeholder"
           data-action-placeholder="true"
@@ -129,6 +140,7 @@ function ScreenNode({
               pageMode={pageMode}
               componentOrder={componentOrder}
               visibleComponentIds={visibleComponentIds}
+              actionHandlers={actionHandlers}
             />
           ))}
         </div>
@@ -155,6 +167,7 @@ export function ScreenPageBody({
   topLevelComponentIds = null,
   componentOrder = null,
   visibleComponentIds = null,
+  actionHandlers = null,
 }) {
   const screen = fixtures.screens[screenId];
   if (!screen) throw new Error(`Unknown screen fixture ${screenId}`);
@@ -178,6 +191,7 @@ export function ScreenPageBody({
           pageMode
           componentOrder={componentOrder}
           visibleComponentIds={visibleSet}
+          actionHandlers={actionHandlers}
         />
       ))}
     </div>
