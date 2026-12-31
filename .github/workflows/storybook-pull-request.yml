@@ -20,6 +20,8 @@ jobs:
         run: npm ci
       - name: Run full Storybook and Playwright proof
         run: npm test
+      - name: Run automation v2 parallel gate
+        run: npm run test:automation-v2
       - name: Seeded negative fixture must fail
         run: |
           if node scripts/validate-fixture.mjs fixtures/negative/quantity-selector.invalid.fixture.json; then

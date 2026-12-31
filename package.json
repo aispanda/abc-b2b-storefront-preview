@@ -7,6 +7,7 @@
     "generate": "node scripts/generate.mjs && node scripts/generate-components.mjs && node scripts/generate-screen-catalog.mjs",
     "generate:check": "node scripts/generate.mjs --check && node scripts/generate-components.mjs --check && node scripts/generate-screen-catalog.mjs --check",
     "check:page-contracts": "node scripts/check-page-contracts.mjs",
+    "test:automation-v2": "node scripts/run-automation-v2.mjs",
     "storybook": "storybook dev -p 6006",
     "build:embed": "node scripts/build-embed.mjs",
     "build-storybook": "storybook build && npm run build:embed",
