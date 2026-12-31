@@ -21,7 +21,10 @@ export function ProductImage({ product, className = 'slice-product-image' }) {
   if (!src) {
     return (
       <span className={`${className} slice-product-image--placeholder`} role="img" aria-label={product?.imageAlt || 'Product image'}>
-        {product?.imageAlt || 'Product image'}
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#8c8c8c" strokeWidth="1.5" aria-hidden="true">
+          <path d="M21 8l-9-5-9 5v8l9 5 9-5V8z" /><path d="M3 8l9 5 9-5M12 13v8" />
+        </svg>
+        <span>{product?.id || product?.imageAlt || 'Product image'}</span>
       </span>
     );
   }

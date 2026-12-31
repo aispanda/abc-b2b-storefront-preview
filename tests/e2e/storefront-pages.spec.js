@@ -152,7 +152,8 @@ test('region order puts notice first, filters before results, and hides the empt
   const thumbBox = await thumbs.nth(1).boundingBox();
   const detailsBox = await page.locator('.product-page-details').boundingBox();
   expect(mainBox.width).toBeLessThanOrEqual(560);
-  expect(thumbBox.width).toBeLessThanOrEqual(80);
+  expect(Math.round(thumbBox.width)).toBe(64);
+  expect(Math.round(thumbBox.height)).toBe(64);
   expect(thumbBox.y).toBeGreaterThanOrEqual(mainBox.y + mainBox.height - 1);
   expect(detailsBox.x).toBeGreaterThanOrEqual(galleryBox.x + galleryBox.width - 1);
   await thumbs.nth(1).click();
@@ -319,10 +320,19 @@ test('buyer slice: professional filters, Remove label, complete borders, axe 0',
   for (let i = 0; i < 6; i += 1) {
     await expect(cards.nth(i)).toContainText(/reviews\)/);
     await expect(cards.nth(i)).toContainText(/In stock:|Out of stock/);
-    for (const dropped of ['State', 'Category', 'SKU', 'Size', 'Material', 'Quantity']) {
+    for (const dropped of ['State', 'Category', 'Size', 'Material', 'Quantity']) {
       await expect(cards.nth(i)).not.toContainText(dropped);
     }
     await expect(cards.nth(i).getByRole('button')).toHaveCount(1);
+    // Gemini spec adopted: SKU row + state badge on every card, 1/1 contain image.
+    await expect(cards.nth(i).locator('.slice-product-sku')).toHaveText(/^SKU-/);
+    await expect(cards.nth(i).locator('.slice-product-badge')).toHaveCount(1);
+    const imgStyle = await cards.nth(i).locator('img[data-testid="product-image"]').evaluate((n) => {
+      const s = getComputedStyle(n); const r = n.getBoundingClientRect();
+      return { fit: s.objectFit, ratio: r.width / r.height };
+    });
+    expect(imgStyle.fit).toBe('contain');
+    expect(Math.abs(imgStyle.ratio - 1)).toBeLessThan(0.02);
   }
   // One bound image per product, alt text matching that exact product, all loaded.
   const expectedAlts = [

@@ -11,6 +11,7 @@ import {
 } from './mock-site-config.js';
 import componentFixtures from '../fixtures/storefront-components.fixtures.json';
 import './styles/tokens.generated.css';
+import './styles/spec-tokens.css';
 import './styles/preview.css';
 import './styles/components.css';
 import './styles/pages.css';

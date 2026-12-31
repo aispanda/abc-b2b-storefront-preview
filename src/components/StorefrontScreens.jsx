@@ -103,18 +103,26 @@ function SlicePanel({ screenId, componentId, stateId }) {
         const state = prod.price == null ? 'price-on-request' : prod.stock === 0 ? 'out-of-stock' : 'available';
         return (
         <article key={prod.id} className="slice-product" data-testid="slice-product-card" data-state={state}>
-          <ProductImage product={prod} />
-          <h2>{prod.name}</h2>
+          <div className="slice-product-media">
+            <ProductImage product={prod} />
+            <span className={`slice-product-badge slice-product-badge--${state}`}>
+              {state === 'available' ? 'In Stock' : state === 'out-of-stock' ? 'Out of Stock' : 'Price on Request'}
+            </span>
+          </div>
+          <p className="slice-product-sku">{prod.id}</p>
+          <h2 className="slice-product-title">{prod.name}</h2>
           <p className="slice-product-meta">{prod.brand} · {prod.rating ? `${prod.rating} (${prod.reviews} reviews)` : 'No reviews yet'}</p>
-          <p className="slice-product-price"><strong>{money(prod.price)}</strong>{prod.listPrice ? <> <s>{money(prod.listPrice)}</s></> : null} <span>· {prod.uom}</span></p>
+          <p className="slice-product-price"><strong>{money(prod.price)}</strong>{prod.listPrice ? <> <s>{money(prod.listPrice)}</s></> : null} <span>/ {prod.uom}</span></p>
           <p className="slice-product-stock">{prod.stock > 0 ? `In stock: ${prod.stock.toLocaleString()}` : 'Out of stock'}</p>
-          <button
-            type="button"
-            className={`btn slice-product-action${state === 'available' ? ' btn-primary' : ' btn-secondary'}`}
-            disabled={state === 'out-of-stock'}
-          >
-            {state === 'price-on-request' ? 'Request quote' : state === 'out-of-stock' ? 'Out of stock' : 'Add to cart'}
-          </button>
+          <div className="slice-product-footer">
+            <button
+              type="button"
+              className={`btn slice-product-action${state === 'available' ? ' btn-primary' : ' btn-secondary'}`}
+              disabled={state === 'out-of-stock'}
+            >
+              {state === 'price-on-request' ? 'Request quote' : state === 'out-of-stock' ? 'Out of stock' : 'Add to cart'}
+            </button>
+          </div>
         </article>);})}
     </div>);
   if (screenId === 'SCR-001' && componentId === 'CMP-117') {
