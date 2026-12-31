@@ -4,7 +4,7 @@
   "synthetic": true,
   "upstream": {
     "repo": "aispanda/B2B-Commerce",
-    "commit": "d38b6ad22ab4db14e1ad74edd395097f58142549"
+    "commit": "7fc798492ec18c50a86d795a6e8ef021adbd30ee"
   },
   "screenId": "SCR-015",
   "stateOrder": [
@@ -925,6 +925,33 @@
     "storefront.pdp.invalidQuantity.message": "Enter a quantity that matches the purchase rule",
     "storefront.pdp.error.message": "Product details could not be loaded",
     "storefront.pdp.unavailable.message": "This product is not available for your account",
-    "storefront.preview.synthetic.notice": "All preview data is synthetic. This preview has no Salesforce connection and does not touch a live org. It is a fictional demo and learning resource."
+    "storefront.preview.synthetic.notice": "All preview data is synthetic. This preview has no Salesforce connection and does not touch a live org. It is a fictional demo and learning resource.",
+    "storefront.cart.quantity.help": "Enter a quantity allowed by the purchase rule",
+    "storefront.cart.coupon.placeholder": "Enter a coupon code",
+    "storefront.cart.quote.help": "Request a quote for the products in the cart",
+    "storefront.cart.quotedCoupon.message": "Coupons cannot be applied to a quoted cart",
+    "storefront.cart.empty.message": "Your cart is empty",
+    "storefront.cart.populated.message": "Review the products in your cart",
+    "storefront.cart.invalidQuantity.message": "Enter a quantity that matches the purchase rule",
+    "storefront.cart.denied.message": "You cannot view this cart",
+    "storefront.cart.loading.message": "Loading cart",
+    "storefront.plp.loading.message": "Loading products",
+    "storefront.plp.populated.message": "Browse the products in this category",
+    "storefront.plp.empty.message": "No products are available in this category",
+    "storefront.plp.noResults.message": "No products match the selected filters",
+    "storefront.plp.error.message": "Products could not be loaded",
+    "storefront.search.loading.message": "Searching",
+    "storefront.search.results.message": "Review the search results",
+    "storefront.search.noResults.message": "No products match your search",
+    "storefront.search.error.message": "Search results could not be loaded",
+    "storefront.productCard.field.label": "Product field",
+    "storefront.orders.loading.message": "Loading orders",
+    "storefront.orders.empty.message": "You have no previous orders",
+    "storefront.orders.populated.message": "Review your previous orders",
+    "storefront.orders.error.message": "Orders could not be loaded",
+    "storefront.orderDetail.loading.message": "Loading order details",
+    "storefront.orderDetail.ready.message": "Review the order details",
+    "storefront.orderDetail.denied.message": "You cannot view this order",
+    "storefront.orderDetail.error.message": "Order details could not be loaded"
   }
 }

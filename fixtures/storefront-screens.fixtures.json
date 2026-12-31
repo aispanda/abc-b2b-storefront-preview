@@ -1,0 +1,1669 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "scripts/generate-screen-catalog.mjs",
+  "synthetic": true,
+  "upstream": {
+    "repo": "aispanda/B2B-Commerce",
+    "commit": "7fc798492ec18c50a86d795a6e8ef021adbd30ee"
+  },
+  "screens": {
+    "SCR-001": {
+      "id": "SCR-001",
+      "title": "Cart page",
+      "route": "/cart",
+      "purpose": "Review cart lines and product subtotal; change a valid quantity or remove a line; show empty-cart state.",
+      "status": "active",
+      "states": [
+        {
+          "stateId": "populated",
+          "trigger": "The authorized buyer has one or more cart lines.",
+          "disabledComponentIds": [],
+          "messageKey": "storefront.cart.populated.message",
+          "message": "Review the products in your cart",
+          "nextAction": "Review lines, change a valid quantity, apply a coupon, request a quote or start checkout.",
+          "acIds": [
+            "US-001-AC-01",
+            "US-002-AC-01",
+            "US-002-AC-02",
+            "US-022-AC-01",
+            "US-022-AC-02",
+            "US-023-AC-02"
+          ],
+          "noticeTone": "positive"
+        },
+        {
+          "stateId": "empty",
+          "trigger": "The cart has no lines.",
+          "disabledComponentIds": [
+            "CMP-118",
+            "CMP-119",
+            "CMP-124",
+            "CMP-125"
+          ],
+          "messageKey": "storefront.cart.empty.message",
+          "message": "Your cart is empty",
+          "nextAction": "Add a product to the cart.",
+          "acIds": [
+            "US-002-AC-04"
+          ],
+          "noticeTone": "warning"
+        },
+        {
+          "stateId": "invalid-quantity",
+          "trigger": "The entered cart line quantity is not allowed by the purchase quantity rule.",
+          "disabledComponentIds": [
+            "CMP-124"
+          ],
+          "messageKey": "storefront.cart.invalidQuantity.message",
+          "message": "Enter a quantity that matches the purchase rule",
+          "nextAction": "Correct the quantity within the rule range.",
+          "acIds": [
+            "US-001-AC-02"
+          ],
+          "noticeTone": "negative"
+        },
+        {
+          "stateId": "denied",
+          "trigger": "The buyer is not authorized for the cart account.",
+          "disabledComponentIds": [
+            "CMP-118",
+            "CMP-119",
+            "CMP-122",
+            "CMP-124",
+            "CMP-125"
+          ],
+          "messageKey": "storefront.cart.denied.message",
+          "message": "You cannot view this cart",
+          "nextAction": "Access is denied without exposing product, price or quantity.",
+          "acIds": [
+            "US-002-AC-03"
+          ],
+          "noticeTone": "negative"
+        },
+        {
+          "stateId": "loading",
+          "trigger": "The cart page is fetching or recalculating cart lines.",
+          "disabledComponentIds": [
+            "CMP-118",
+            "CMP-119",
+            "CMP-122",
+            "CMP-124",
+            "CMP-125"
+          ],
+          "messageKey": "storefront.cart.loading.message",
+          "message": "Loading cart",
+          "nextAction": "Wait for the cart.",
+          "acIds": [
+            "US-002-AC-01"
+          ],
+          "noticeTone": "neutral"
+        }
+      ],
+      "components": {
+        "CMP-115": {
+          "id": "CMP-115",
+          "name": "Cart",
+          "parentIds": [
+            "SCR-001"
+          ],
+          "childIds": [
+            "CMP-116"
+          ],
+          "leaf": false,
+          "level": 0,
+          "lwrComponent": "Cart",
+          "lwrSetting": "Cart page",
+          "disposition": "configure",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-078"
+          ],
+          "notes": "Contains cart items and empty cart state",
+          "dataPointIds": []
+        },
+        "CMP-116": {
+          "id": "CMP-116",
+          "name": "Cart items",
+          "parentIds": [
+            "CMP-115"
+          ],
+          "childIds": [
+            "CMP-117",
+            "CMP-118",
+            "CMP-119"
+          ],
+          "leaf": false,
+          "level": 1,
+          "lwrComponent": "Cart Items",
+          "lwrSetting": "Line list",
+          "disposition": "configure",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-078"
+          ],
+          "notes": "Shows products in the cart",
+          "dataPointIds": []
+        },
+        "CMP-117": {
+          "id": "CMP-117",
+          "name": "Cart line product",
+          "parentIds": [
+            "CMP-116"
+          ],
+          "childIds": [],
+          "leaf": true,
+          "level": 2,
+          "lwrComponent": "Cart Items",
+          "lwrSetting": "Product details",
+          "disposition": "standard",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-078"
+          ],
+          "notes": "Shows product details for each line",
+          "dataPointIds": [
+            "DP-123",
+            "DP-125"
+          ]
+        },
+        "CMP-118": {
+          "id": "CMP-118",
+          "name": "Cart line quantity",
+          "parentIds": [
+            "CMP-116"
+          ],
+          "childIds": [],
+          "leaf": true,
+          "level": 2,
+          "lwrComponent": "Cart Items",
+          "lwrSetting": "Quantity selector",
+          "disposition": "configure",
+          "sourceIds": [
+            "SRC-001",
+            "SRC-004",
+            "SRC-078"
+          ],
+          "notes": "Applies purchase quantity rule on the cart line",
+          "dataPointIds": [
+            "DP-124"
+          ]
+        },
+        "CMP-119": {
+          "id": "CMP-119",
+          "name": "Remove cart line",
+          "parentIds": [
+            "CMP-116"
+          ],
+          "childIds": [],
+          "leaf": true,
+          "level": 2,
+          "lwrComponent": "Cart Items",
+          "lwrSetting": "Show remove item option",
+          "disposition": "configure",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-078"
+          ],
+          "notes": "Removes a cart line",
+          "dataPointIds": []
+        },
+        "CMP-120": {
+          "id": "CMP-120",
+          "name": "Cart summary",
+          "parentIds": [
+            "SCR-001"
+          ],
+          "childIds": [],
+          "leaf": true,
+          "level": 0,
+          "lwrComponent": "Cart Summary",
+          "lwrSetting": "Totals",
+          "disposition": "configure",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-078"
+          ],
+          "notes": "Shows subtotal, promotions, shipping and tax",
+          "dataPointIds": [
+            "DP-126"
+          ]
+        },
+        "CMP-121": {
+          "id": "CMP-121",
+          "name": "Cart promotions",
+          "parentIds": [
+            "SCR-001"
+          ],
+          "childIds": [
+            "CMP-122",
+            "CMP-123"
+          ],
+          "leaf": false,
+          "level": 0,
+          "lwrComponent": "Promotions",
+          "lwrSetting": "Coupon and applied promotions",
+          "disposition": "configure",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-078"
+          ],
+          "notes": "Contains Coupons and Applied Promotions",
+          "dataPointIds": []
+        },
+        "CMP-122": {
+          "id": "CMP-122",
+          "name": "Cart coupons",
+          "parentIds": [
+            "CMP-121"
+          ],
+          "childIds": [],
+          "leaf": true,
+          "level": 1,
+          "lwrComponent": "Coupons",
+          "lwrSetting": "Coupon field",
+          "disposition": "configure",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-078"
+          ],
+          "notes": "Coupon code entry",
+          "dataPointIds": [
+            "DP-127"
+          ]
+        },
+        "CMP-123": {
+          "id": "CMP-123",
+          "name": "Cart applied promotions",
+          "parentIds": [
+            "CMP-121"
+          ],
+          "childIds": [],
+          "leaf": true,
+          "level": 1,
+          "lwrComponent": "Applied Promotions",
+          "lwrSetting": "Applied list",
+          "disposition": "standard",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-078"
+          ],
+          "notes": "Shows applied promotions",
+          "dataPointIds": [
+            "DP-128"
+          ]
+        },
+        "CMP-124": {
+          "id": "CMP-124",
+          "name": "Checkout button",
+          "parentIds": [
+            "SCR-001"
+          ],
+          "childIds": [],
+          "leaf": true,
+          "level": 0,
+          "lwrComponent": "Checkout Button",
+          "lwrSetting": "Primary action",
+          "disposition": "standard",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-078"
+          ],
+          "notes": "Starts checkout",
+          "dataPointIds": []
+        },
+        "CMP-125": {
+          "id": "CMP-125",
+          "name": "Request quote action",
+          "parentIds": [
+            "SCR-001"
+          ],
+          "childIds": [],
+          "leaf": true,
+          "level": 0,
+          "lwrComponent": "Request Quote",
+          "lwrSetting": "Quote action",
+          "disposition": "configure",
+          "sourceIds": [
+            "SRC-080"
+          ],
+          "notes": "Opens quote request from cart",
+          "dataPointIds": [
+            "DP-130"
+          ]
+        },
+        "CMP-126": {
+          "id": "CMP-126",
+          "name": "Cart state notice",
+          "parentIds": [
+            "SCR-001"
+          ],
+          "childIds": [],
+          "leaf": true,
+          "level": 0,
+          "lwrComponent": "Cart",
+          "lwrSetting": "Message panel",
+          "disposition": "gap",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-078"
+          ],
+          "notes": "GAP: unclear Salesforce standard component for a dedicated cart state notice; Cart empty state is inside Cart",
+          "dataPointIds": [
+            "DP-129",
+            "DP-131",
+            "DP-132",
+            "DP-133",
+            "DP-134",
+            "DP-135"
+          ]
+        }
+      },
+      "dataPoints": {
+        "DP-123": {
+          "id": "DP-123",
+          "name": "Cart line product name",
+          "kind": "text",
+          "sourceSystem": "salesforce",
+          "sourceObject": "CartItem",
+          "sourceField": "Name",
+          "apiStatus": "proposed",
+          "copyKey": "",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "populated",
+            "invalid-quantity"
+          ],
+          "componentIds": [
+            "CMP-117"
+          ],
+          "acIds": [
+            "US-002-AC-01"
+          ],
+          "notes": "GAP: no CartItem object-reference source id in sources.csv",
+          "value": "Synthetic item"
+        },
+        "DP-124": {
+          "id": "DP-124",
+          "name": "Cart line quantity",
+          "kind": "number",
+          "sourceSystem": "salesforce",
+          "sourceObject": "CartItem",
+          "sourceField": "Quantity",
+          "apiStatus": "proposed",
+          "copyKey": "",
+          "helpTextKey": "storefront.cart.quantity.help",
+          "shownInStateIds": [
+            "populated",
+            "invalid-quantity"
+          ],
+          "componentIds": [
+            "CMP-118"
+          ],
+          "acIds": [
+            "US-001-AC-02",
+            "US-002-AC-01",
+            "US-002-AC-02"
+          ],
+          "notes": "GAP: no CartItem object-reference source id in sources.csv",
+          "value": "2"
+        },
+        "DP-125": {
+          "id": "DP-125",
+          "name": "Cart line total",
+          "kind": "currency",
+          "sourceSystem": "computed",
+          "sourceObject": "CartItem",
+          "sourceField": "TotalPrice",
+          "apiStatus": "",
+          "copyKey": "",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "populated"
+          ],
+          "componentIds": [
+            "CMP-117"
+          ],
+          "acIds": [
+            "US-002-AC-01"
+          ],
+          "notes": "computed by Salesforce cart pricing",
+          "value": "$24.00"
+        },
+        "DP-126": {
+          "id": "DP-126",
+          "name": "Cart product subtotal",
+          "kind": "currency",
+          "sourceSystem": "computed",
+          "sourceObject": "WebCart",
+          "sourceField": "TotalProductAmount",
+          "apiStatus": "",
+          "copyKey": "",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "populated"
+          ],
+          "componentIds": [
+            "CMP-120"
+          ],
+          "acIds": [
+            "US-002-AC-01",
+            "US-002-AC-02"
+          ],
+          "notes": "computed by Salesforce cart pricing",
+          "value": "$24.00"
+        },
+        "DP-127": {
+          "id": "DP-127",
+          "name": "Coupon code placeholder",
+          "kind": "placeholder",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "copyKey": "storefront.cart.coupon.placeholder",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "populated"
+          ],
+          "componentIds": [
+            "CMP-122"
+          ],
+          "acIds": [
+            "US-022-AC-01"
+          ],
+          "notes": "Coupon field placeholder",
+          "value": "Enter a coupon code"
+        },
+        "DP-128": {
+          "id": "DP-128",
+          "name": "Applied promotion adjustment",
+          "kind": "currency",
+          "sourceSystem": "computed",
+          "sourceObject": "WebCart",
+          "sourceField": "TotalPromoAdjustmentAmount",
+          "apiStatus": "",
+          "copyKey": "",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "populated"
+          ],
+          "componentIds": [
+            "CMP-123"
+          ],
+          "acIds": [
+            "US-022-AC-01",
+            "US-022-AC-02"
+          ],
+          "notes": "computed by Salesforce promotions",
+          "value": "$24.00"
+        },
+        "DP-129": {
+          "id": "DP-129",
+          "name": "Quoted cart coupon blocked message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "copyKey": "storefront.cart.quotedCoupon.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "populated"
+          ],
+          "componentIds": [
+            "CMP-126"
+          ],
+          "acIds": [
+            "US-022-AC-03"
+          ],
+          "notes": "Quoted cart coupon rejection",
+          "value": "Coupons cannot be applied to a quoted cart"
+        },
+        "DP-130": {
+          "id": "DP-130",
+          "name": "Cart quote help",
+          "kind": "text",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "copyKey": "storefront.cart.quote.help",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "populated"
+          ],
+          "componentIds": [
+            "CMP-125"
+          ],
+          "acIds": [
+            "US-023-AC-02"
+          ],
+          "notes": "Help for cart quote request",
+          "value": "Request a quote for the products in the cart"
+        },
+        "DP-131": {
+          "id": "DP-131",
+          "name": "Cart loading message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "copyKey": "storefront.cart.loading.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "loading"
+          ],
+          "componentIds": [
+            "CMP-126"
+          ],
+          "acIds": [
+            "US-002-AC-01"
+          ],
+          "notes": "GAP: no AC for cart loading",
+          "value": "Loading cart"
+        },
+        "DP-132": {
+          "id": "DP-132",
+          "name": "Cart empty message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "copyKey": "storefront.cart.empty.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "empty"
+          ],
+          "componentIds": [
+            "CMP-126"
+          ],
+          "acIds": [
+            "US-002-AC-04"
+          ],
+          "notes": "Empty cart state copy",
+          "value": "Your cart is empty"
+        },
+        "DP-133": {
+          "id": "DP-133",
+          "name": "Cart populated message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "copyKey": "storefront.cart.populated.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "populated"
+          ],
+          "componentIds": [
+            "CMP-126"
+          ],
+          "acIds": [
+            "US-002-AC-01"
+          ],
+          "notes": "Populated cart state copy",
+          "value": "Review the products in your cart"
+        },
+        "DP-134": {
+          "id": "DP-134",
+          "name": "Cart invalid quantity message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "copyKey": "storefront.cart.invalidQuantity.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "invalid-quantity"
+          ],
+          "componentIds": [
+            "CMP-126"
+          ],
+          "acIds": [
+            "US-001-AC-02"
+          ],
+          "notes": "Invalid quantity state copy",
+          "value": "Enter a quantity that matches the purchase rule"
+        },
+        "DP-135": {
+          "id": "DP-135",
+          "name": "Cart denied message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "copyKey": "storefront.cart.denied.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "denied"
+          ],
+          "componentIds": [
+            "CMP-126"
+          ],
+          "acIds": [
+            "US-002-AC-03"
+          ],
+          "notes": "Denied cart state copy",
+          "value": "You cannot view this cart"
+        }
+      }
+    },
+    "SCR-013": {
+      "id": "SCR-013",
+      "title": "Category / Product List Page (PLP)",
+      "route": "Experience Builder object page",
+      "purpose": "Browse products in a category with filters, sorting and product cards.",
+      "status": "draft",
+      "states": [
+        {
+          "stateId": "loading",
+          "trigger": "The category page is fetching its products.",
+          "disabledComponentIds": [
+            "CMP-137",
+            "CMP-138"
+          ],
+          "messageKey": "storefront.plp.loading.message",
+          "message": "Loading products",
+          "nextAction": "Wait for the product list.",
+          "acIds": [
+            "US-014-AC-01"
+          ],
+          "noticeTone": "neutral"
+        },
+        {
+          "stateId": "populated",
+          "trigger": "The category has products the buyer is entitled to see.",
+          "disabledComponentIds": [],
+          "messageKey": "storefront.plp.populated.message",
+          "message": "Browse the products in this category",
+          "nextAction": "Open a product or refine the list with filters.",
+          "acIds": [
+            "US-014-AC-01",
+            "US-010-AC-01"
+          ],
+          "noticeTone": "positive"
+        },
+        {
+          "stateId": "empty",
+          "trigger": "The category has no products assigned.",
+          "disabledComponentIds": [
+            "CMP-138"
+          ],
+          "messageKey": "storefront.plp.empty.message",
+          "message": "No products are available in this category",
+          "nextAction": "Browse another category.",
+          "acIds": [
+            "US-014-AC-01"
+          ],
+          "noticeTone": "warning"
+        },
+        {
+          "stateId": "no-results",
+          "trigger": "The selected filters match no products in the category.",
+          "disabledComponentIds": [],
+          "messageKey": "storefront.plp.noResults.message",
+          "message": "No products match the selected filters",
+          "nextAction": "Clear or change the filters.",
+          "acIds": [
+            "US-014-AC-01"
+          ],
+          "noticeTone": "warning"
+        },
+        {
+          "stateId": "error",
+          "trigger": "The category product request failed.",
+          "disabledComponentIds": [
+            "CMP-137",
+            "CMP-138"
+          ],
+          "messageKey": "storefront.plp.error.message",
+          "message": "Products could not be loaded",
+          "nextAction": "Retry later or contact support.",
+          "acIds": [
+            "US-014-AC-01"
+          ],
+          "noticeTone": "negative"
+        }
+      ],
+      "components": {
+        "CMP-136": {
+          "id": "CMP-136",
+          "name": "Results layout",
+          "parentIds": [
+            "SCR-013"
+          ],
+          "childIds": [
+            "CMP-137",
+            "CMP-138"
+          ],
+          "leaf": false,
+          "level": 0,
+          "lwrComponent": "Results Layout",
+          "lwrSetting": "Category results layout",
+          "disposition": "configure",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-076"
+          ],
+          "notes": "Layout holding Filters and Results on the category page; Filter placement on the category page is UNVERIFIED",
+          "dataPointIds": [
+            "DP-149",
+            "DP-150",
+            "DP-151",
+            "DP-152",
+            "DP-153"
+          ]
+        },
+        "CMP-137": {
+          "id": "CMP-137",
+          "name": "Results",
+          "parentIds": [
+            "CMP-136"
+          ],
+          "childIds": [],
+          "leaf": true,
+          "level": 1,
+          "lwrComponent": "Results",
+          "lwrSetting": "Product cards",
+          "disposition": "configure",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-076"
+          ],
+          "notes": "Shows category products as product cards with up to 4 product fields",
+          "dataPointIds": [
+            "DP-147",
+            "DP-148"
+          ]
+        },
+        "CMP-138": {
+          "id": "CMP-138",
+          "name": "Filters",
+          "parentIds": [
+            "CMP-136"
+          ],
+          "childIds": [],
+          "leaf": true,
+          "level": 1,
+          "lwrComponent": "Filters",
+          "lwrSetting": "Facet filters",
+          "disposition": "configure",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-017"
+          ],
+          "notes": "Filters the category product list; placement on the category page is UNVERIFIED",
+          "dataPointIds": []
+        }
+      },
+      "dataPoints": {
+        "DP-147": {
+          "id": "DP-147",
+          "name": "Product card product code",
+          "kind": "text",
+          "sourceSystem": "salesforce",
+          "sourceObject": "Product2",
+          "sourceField": "ProductCode",
+          "apiStatus": "verified",
+          "copyKey": "",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "populated"
+          ],
+          "componentIds": [
+            "CMP-137"
+          ],
+          "acIds": [
+            "US-014-AC-03"
+          ],
+          "notes": "Product code on the product card; card field selection is configured per store",
+          "value": "SYN-001"
+        },
+        "DP-148": {
+          "id": "DP-148",
+          "name": "Product card field label",
+          "kind": "text",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "copyKey": "storefront.productCard.field.label",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "populated"
+          ],
+          "componentIds": [
+            "CMP-137"
+          ],
+          "acIds": [
+            "US-014-AC-03"
+          ],
+          "notes": "Label for a configured product card field",
+          "value": "Product field"
+        },
+        "DP-149": {
+          "id": "DP-149",
+          "name": "Product list loading message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "copyKey": "storefront.plp.loading.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "loading"
+          ],
+          "componentIds": [
+            "CMP-136"
+          ],
+          "acIds": [
+            "US-014-AC-01"
+          ],
+          "notes": "GAP: no AC for category page loading",
+          "value": "Loading products"
+        },
+        "DP-150": {
+          "id": "DP-150",
+          "name": "Product list populated message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "copyKey": "storefront.plp.populated.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "populated"
+          ],
+          "componentIds": [
+            "CMP-136"
+          ],
+          "acIds": [
+            "US-014-AC-01"
+          ],
+          "notes": "Populated category page state copy",
+          "value": "Browse the products in this category"
+        },
+        "DP-151": {
+          "id": "DP-151",
+          "name": "Product list empty message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "copyKey": "storefront.plp.empty.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "empty"
+          ],
+          "componentIds": [
+            "CMP-136"
+          ],
+          "acIds": [
+            "US-014-AC-01"
+          ],
+          "notes": "GAP: no AC for an empty category",
+          "value": "No products are available in this category"
+        },
+        "DP-152": {
+          "id": "DP-152",
+          "name": "Product list no results message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "copyKey": "storefront.plp.noResults.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "no-results"
+          ],
+          "componentIds": [
+            "CMP-136"
+          ],
+          "acIds": [
+            "US-014-AC-01"
+          ],
+          "notes": "GAP: US-014-AC-04 names the Search Results page; category no-results copy",
+          "value": "No products match the selected filters"
+        },
+        "DP-153": {
+          "id": "DP-153",
+          "name": "Product list error message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "copyKey": "storefront.plp.error.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "error"
+          ],
+          "componentIds": [
+            "CMP-136"
+          ],
+          "acIds": [
+            "US-014-AC-01"
+          ],
+          "notes": "GAP: no AC for category page error",
+          "value": "Products could not be loaded"
+        }
+      }
+    },
+    "SCR-014": {
+      "id": "SCR-014",
+      "title": "Search Results page",
+      "route": "Experience Builder standard page",
+      "purpose": "Search the catalog and refine results with filters and sorting.",
+      "status": "draft",
+      "states": [
+        {
+          "stateId": "loading",
+          "trigger": "The search is running.",
+          "disabledComponentIds": [
+            "CMP-140",
+            "CMP-141",
+            "CMP-142"
+          ],
+          "messageKey": "storefront.search.loading.message",
+          "message": "Searching",
+          "nextAction": "Wait for the search results.",
+          "acIds": [
+            "US-014-AC-02"
+          ],
+          "noticeTone": "neutral"
+        },
+        {
+          "stateId": "results",
+          "trigger": "The search term matches one or more products.",
+          "disabledComponentIds": [],
+          "messageKey": "storefront.search.results.message",
+          "message": "Review the search results",
+          "nextAction": "Open a product or refine the results with filters and sorting.",
+          "acIds": [
+            "US-014-AC-02",
+            "US-014-AC-03"
+          ],
+          "noticeTone": "positive"
+        },
+        {
+          "stateId": "no-results",
+          "trigger": "No products match the search term.",
+          "disabledComponentIds": [
+            "CMP-141",
+            "CMP-142"
+          ],
+          "messageKey": "storefront.search.noResults.message",
+          "message": "No products match your search",
+          "nextAction": "Try another search term.",
+          "acIds": [
+            "US-014-AC-04"
+          ],
+          "noticeTone": "warning"
+        },
+        {
+          "stateId": "error",
+          "trigger": "The search request failed.",
+          "disabledComponentIds": [
+            "CMP-140",
+            "CMP-141",
+            "CMP-142"
+          ],
+          "messageKey": "storefront.search.error.message",
+          "message": "Search results could not be loaded",
+          "nextAction": "Retry later or contact support.",
+          "acIds": [
+            "US-014-AC-02"
+          ],
+          "noticeTone": "negative"
+        }
+      ],
+      "components": {
+        "CMP-139": {
+          "id": "CMP-139",
+          "name": "Search results layout",
+          "parentIds": [
+            "SCR-014"
+          ],
+          "childIds": [
+            "CMP-140",
+            "CMP-141",
+            "CMP-142"
+          ],
+          "leaf": false,
+          "level": 0,
+          "lwrComponent": "Results Layout",
+          "lwrSetting": "Search results layout",
+          "disposition": "configure",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-076"
+          ],
+          "notes": "Layout holding Filters Sort Menu and Results on the search page",
+          "dataPointIds": [
+            "DP-154",
+            "DP-155",
+            "DP-157"
+          ]
+        },
+        "CMP-140": {
+          "id": "CMP-140",
+          "name": "Search results",
+          "parentIds": [
+            "CMP-139"
+          ],
+          "childIds": [],
+          "leaf": true,
+          "level": 1,
+          "lwrComponent": "Results",
+          "lwrSetting": "Product cards",
+          "disposition": "configure",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-076"
+          ],
+          "notes": "Shows matching products as product cards with up to 4 product fields",
+          "dataPointIds": [
+            "DP-147",
+            "DP-148"
+          ]
+        },
+        "CMP-141": {
+          "id": "CMP-141",
+          "name": "Search filters",
+          "parentIds": [
+            "CMP-139"
+          ],
+          "childIds": [],
+          "leaf": true,
+          "level": 1,
+          "lwrComponent": "Filters",
+          "lwrSetting": "Facet filters",
+          "disposition": "configure",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-017"
+          ],
+          "notes": "Filters search results",
+          "dataPointIds": []
+        },
+        "CMP-142": {
+          "id": "CMP-142",
+          "name": "Search sort menu",
+          "parentIds": [
+            "CMP-139"
+          ],
+          "childIds": [],
+          "leaf": true,
+          "level": 1,
+          "lwrComponent": "Sort Menu",
+          "lwrSetting": "Sort options",
+          "disposition": "configure",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-017"
+          ],
+          "notes": "Sorts search results",
+          "dataPointIds": []
+        },
+        "CMP-143": {
+          "id": "CMP-143",
+          "name": "No results layout",
+          "parentIds": [
+            "SCR-014"
+          ],
+          "childIds": [],
+          "leaf": true,
+          "level": 0,
+          "lwrComponent": "No Results Layout",
+          "lwrSetting": "No results layout",
+          "disposition": "standard",
+          "sourceIds": [
+            "SRC-004"
+          ],
+          "notes": "Shows a layout with no results on the search page",
+          "dataPointIds": [
+            "DP-156"
+          ]
+        }
+      },
+      "dataPoints": {
+        "DP-147": {
+          "id": "DP-147",
+          "name": "Product card product code",
+          "kind": "text",
+          "sourceSystem": "salesforce",
+          "sourceObject": "Product2",
+          "sourceField": "ProductCode",
+          "apiStatus": "verified",
+          "copyKey": "",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "results"
+          ],
+          "componentIds": [
+            "CMP-140"
+          ],
+          "acIds": [
+            "US-014-AC-03"
+          ],
+          "notes": "Product code on the product card; card field selection is configured per store",
+          "value": "SYN-001"
+        },
+        "DP-148": {
+          "id": "DP-148",
+          "name": "Product card field label",
+          "kind": "text",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "copyKey": "storefront.productCard.field.label",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "results"
+          ],
+          "componentIds": [
+            "CMP-140"
+          ],
+          "acIds": [
+            "US-014-AC-03"
+          ],
+          "notes": "Label for a configured product card field",
+          "value": "Product field"
+        },
+        "DP-154": {
+          "id": "DP-154",
+          "name": "Search loading message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "copyKey": "storefront.search.loading.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "loading"
+          ],
+          "componentIds": [
+            "CMP-139"
+          ],
+          "acIds": [
+            "US-014-AC-02"
+          ],
+          "notes": "GAP: no AC for search loading",
+          "value": "Searching"
+        },
+        "DP-155": {
+          "id": "DP-155",
+          "name": "Search results message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "copyKey": "storefront.search.results.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "results"
+          ],
+          "componentIds": [
+            "CMP-139"
+          ],
+          "acIds": [
+            "US-014-AC-02"
+          ],
+          "notes": "Search results state copy",
+          "value": "Review the search results"
+        },
+        "DP-156": {
+          "id": "DP-156",
+          "name": "Search no results message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "copyKey": "storefront.search.noResults.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "no-results"
+          ],
+          "componentIds": [
+            "CMP-143"
+          ],
+          "acIds": [
+            "US-014-AC-04"
+          ],
+          "notes": "No results state copy",
+          "value": "No products match your search"
+        },
+        "DP-157": {
+          "id": "DP-157",
+          "name": "Search error message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "copyKey": "storefront.search.error.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "error"
+          ],
+          "componentIds": [
+            "CMP-139"
+          ],
+          "acIds": [
+            "US-014-AC-02"
+          ],
+          "notes": "GAP: no AC for search error",
+          "value": "Search results could not be loaded"
+        }
+      }
+    },
+    "SCR-027": {
+      "id": "SCR-027",
+      "title": "Orders / Order History page",
+      "route": "Experience Builder page",
+      "purpose": "List previous orders with filtering, sorting and reorder actions.",
+      "status": "draft",
+      "states": [
+        {
+          "stateId": "loading",
+          "trigger": "The Orders page is fetching previous orders.",
+          "disabledComponentIds": [
+            "CMP-145"
+          ],
+          "messageKey": "storefront.orders.loading.message",
+          "message": "Loading orders",
+          "nextAction": "Wait for the order list.",
+          "acIds": [
+            "US-031-AC-01"
+          ],
+          "noticeTone": "neutral"
+        },
+        {
+          "stateId": "empty",
+          "trigger": "The buyer has no previous orders.",
+          "disabledComponentIds": [
+            "CMP-145"
+          ],
+          "messageKey": "storefront.orders.empty.message",
+          "message": "You have no previous orders",
+          "nextAction": "Place an order to see it here.",
+          "acIds": [
+            "US-031-AC-03"
+          ],
+          "noticeTone": "warning"
+        },
+        {
+          "stateId": "populated",
+          "trigger": "The buyer has one or more previous orders.",
+          "disabledComponentIds": [],
+          "messageKey": "storefront.orders.populated.message",
+          "message": "Review your previous orders",
+          "nextAction": "Open an order or start a new order from a previous order.",
+          "acIds": [
+            "US-031-AC-01",
+            "US-031-AC-04",
+            "US-031-AC-05"
+          ],
+          "noticeTone": "positive"
+        },
+        {
+          "stateId": "error",
+          "trigger": "The order history request failed.",
+          "disabledComponentIds": [
+            "CMP-145"
+          ],
+          "messageKey": "storefront.orders.error.message",
+          "message": "Orders could not be loaded",
+          "nextAction": "Retry later or contact support.",
+          "acIds": [
+            "US-031-AC-01"
+          ],
+          "noticeTone": "negative"
+        }
+      ],
+      "components": {
+        "CMP-144": {
+          "id": "CMP-144",
+          "name": "Order list",
+          "parentIds": [
+            "SCR-027"
+          ],
+          "childIds": [
+            "CMP-145"
+          ],
+          "leaf": false,
+          "level": 0,
+          "lwrComponent": "Order List",
+          "lwrSetting": "Order rows",
+          "disposition": "configure",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-076"
+          ],
+          "notes": "Lists previous orders and their summaries",
+          "dataPointIds": [
+            "DP-159",
+            "DP-160",
+            "DP-161",
+            "DP-162"
+          ]
+        },
+        "CMP-145": {
+          "id": "CMP-145",
+          "name": "Reorder button",
+          "parentIds": [
+            "CMP-144"
+          ],
+          "childIds": [],
+          "leaf": true,
+          "level": 1,
+          "lwrComponent": "Reorder Button",
+          "lwrSetting": "Reorder action",
+          "disposition": "configure",
+          "sourceIds": [
+            "SRC-004"
+          ],
+          "notes": "Starts a new order from a previous order",
+          "dataPointIds": []
+        }
+      },
+      "dataPoints": {
+        "DP-159": {
+          "id": "DP-159",
+          "name": "Orders loading message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "copyKey": "storefront.orders.loading.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "loading"
+          ],
+          "componentIds": [
+            "CMP-144"
+          ],
+          "acIds": [
+            "US-031-AC-01"
+          ],
+          "notes": "GAP: no AC for order list loading",
+          "value": "Loading orders"
+        },
+        "DP-160": {
+          "id": "DP-160",
+          "name": "Orders empty message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "copyKey": "storefront.orders.empty.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "empty"
+          ],
+          "componentIds": [
+            "CMP-144"
+          ],
+          "acIds": [
+            "US-031-AC-03"
+          ],
+          "notes": "Empty Orders page state copy",
+          "value": "You have no previous orders"
+        },
+        "DP-161": {
+          "id": "DP-161",
+          "name": "Orders populated message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "copyKey": "storefront.orders.populated.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "populated"
+          ],
+          "componentIds": [
+            "CMP-144"
+          ],
+          "acIds": [
+            "US-031-AC-01"
+          ],
+          "notes": "Populated Orders page state copy",
+          "value": "Review your previous orders"
+        },
+        "DP-162": {
+          "id": "DP-162",
+          "name": "Orders error message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "copyKey": "storefront.orders.error.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "error"
+          ],
+          "componentIds": [
+            "CMP-144"
+          ],
+          "acIds": [
+            "US-031-AC-01"
+          ],
+          "notes": "GAP: no AC for order list error",
+          "value": "Orders could not be loaded"
+        }
+      }
+    },
+    "SCR-028": {
+      "id": "SCR-028",
+      "title": "Order Details page",
+      "route": "Experience Builder page",
+      "purpose": "Show details for one previous order including delivery groups, amounts, status and products.",
+      "status": "draft",
+      "states": [
+        {
+          "stateId": "loading",
+          "trigger": "The order detail page is fetching the order.",
+          "disabledComponentIds": [],
+          "messageKey": "storefront.orderDetail.loading.message",
+          "message": "Loading order details",
+          "nextAction": "Wait for the order details.",
+          "acIds": [
+            "US-031-AC-02"
+          ],
+          "noticeTone": "neutral"
+        },
+        {
+          "stateId": "ready",
+          "trigger": "The buyer opened an order they are allowed to see.",
+          "disabledComponentIds": [],
+          "messageKey": "storefront.orderDetail.ready.message",
+          "message": "Review the order details",
+          "nextAction": "Review the order amounts status and products.",
+          "acIds": [
+            "US-031-AC-02"
+          ],
+          "noticeTone": "positive"
+        },
+        {
+          "stateId": "denied",
+          "trigger": "The buyer is not allowed to see this order.",
+          "disabledComponentIds": [],
+          "messageKey": "storefront.orderDetail.denied.message",
+          "message": "You cannot view this order",
+          "nextAction": "Return to the Orders page.",
+          "acIds": [
+            "US-031-AC-02"
+          ],
+          "noticeTone": "negative"
+        },
+        {
+          "stateId": "error",
+          "trigger": "The order detail request failed.",
+          "disabledComponentIds": [],
+          "messageKey": "storefront.orderDetail.error.message",
+          "message": "Order details could not be loaded",
+          "nextAction": "Retry later or contact support.",
+          "acIds": [
+            "US-031-AC-02"
+          ],
+          "noticeTone": "negative"
+        }
+      ],
+      "components": {
+        "CMP-146": {
+          "id": "CMP-146",
+          "name": "Order details",
+          "parentIds": [
+            "SCR-028"
+          ],
+          "childIds": [
+            "CMP-147"
+          ],
+          "leaf": false,
+          "level": 0,
+          "lwrComponent": "Order Details",
+          "lwrSetting": "Order detail",
+          "disposition": "configure",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-076"
+          ],
+          "notes": "Shows one previous order",
+          "dataPointIds": [
+            "DP-163",
+            "DP-164",
+            "DP-165",
+            "DP-166"
+          ]
+        },
+        "CMP-147": {
+          "id": "CMP-147",
+          "name": "Order summary",
+          "parentIds": [
+            "CMP-146"
+          ],
+          "childIds": [],
+          "leaf": true,
+          "level": 1,
+          "lwrComponent": "Order Summary",
+          "lwrSetting": "Amounts status and products",
+          "disposition": "configure",
+          "sourceIds": [
+            "SRC-004",
+            "SRC-076"
+          ],
+          "notes": "Shows order amounts status and products",
+          "dataPointIds": []
+        }
+      },
+      "dataPoints": {
+        "DP-163": {
+          "id": "DP-163",
+          "name": "Order detail loading message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "copyKey": "storefront.orderDetail.loading.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "loading"
+          ],
+          "componentIds": [
+            "CMP-146"
+          ],
+          "acIds": [
+            "US-031-AC-02"
+          ],
+          "notes": "GAP: no AC for order detail loading",
+          "value": "Loading order details"
+        },
+        "DP-164": {
+          "id": "DP-164",
+          "name": "Order detail ready message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "copyKey": "storefront.orderDetail.ready.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "ready"
+          ],
+          "componentIds": [
+            "CMP-146"
+          ],
+          "acIds": [
+            "US-031-AC-02"
+          ],
+          "notes": "Ready order detail state copy",
+          "value": "Review the order details"
+        },
+        "DP-165": {
+          "id": "DP-165",
+          "name": "Order detail denied message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "copyKey": "storefront.orderDetail.denied.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "denied"
+          ],
+          "componentIds": [
+            "CMP-146"
+          ],
+          "acIds": [
+            "US-031-AC-02"
+          ],
+          "notes": "GAP: no AC for denied order detail access",
+          "value": "You cannot view this order"
+        },
+        "DP-166": {
+          "id": "DP-166",
+          "name": "Order detail error message",
+          "kind": "message",
+          "sourceSystem": "ui-copy",
+          "sourceObject": "",
+          "sourceField": "",
+          "apiStatus": "",
+          "copyKey": "storefront.orderDetail.error.message",
+          "helpTextKey": "",
+          "shownInStateIds": [
+            "error"
+          ],
+          "componentIds": [
+            "CMP-146"
+          ],
+          "acIds": [
+            "US-031-AC-02"
+          ],
+          "notes": "GAP: no AC for order detail error",
+          "value": "Order details could not be loaded"
+        }
+      }
+    }
+  }
+}

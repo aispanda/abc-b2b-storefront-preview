@@ -152,3 +152,109 @@
 .component-preview .actions {
   gap: var(--space-3);
 }
+
+.preview-page--wide {
+  width: min(100%, 860px);
+}
+
+.screen-preview {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.screen-component {
+  display: grid;
+  gap: var(--space-4);
+  background: var(--color-surface);
+  border-radius: var(--radius-md, 0.25rem);
+  box-shadow: var(--shadow-card);
+  padding: var(--space-5);
+  color: var(--color-ink);
+}
+
+.screen-component .screen-component {
+  box-shadow: none;
+  border: 1px solid var(--color-line);
+  padding: var(--space-4);
+}
+
+.screen-component-head {
+  display: grid;
+  gap: var(--space-1, 0.25rem);
+}
+
+.screen-component-kind {
+  color: var(--color-ink-muted);
+  font-size: var(--font-size-xs, 0.75rem);
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.screen-component-name {
+  margin: 0;
+  color: var(--color-ink);
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-xl, 1.375rem);
+  line-height: 1.2;
+}
+
+.screen-fields {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.screen-field {
+  display: grid;
+  grid-template-columns: minmax(120px, 180px) 1fr;
+  gap: var(--space-3);
+  align-items: start;
+  padding: var(--space-2) 0;
+  border-top: 1px solid var(--color-line);
+}
+
+.screen-field dt {
+  color: var(--color-ink-muted);
+  font-size: var(--font-size-sm, 0.875rem);
+  font-weight: 600;
+}
+
+.screen-field dd {
+  margin: 0;
+  color: var(--color-ink);
+  font-size: var(--font-size-sm, 0.875rem);
+}
+
+.screen-value {
+  color: var(--color-ink);
+}
+
+.screen-control {
+  display: block;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm, 0.25rem);
+  background: var(--color-surface);
+  color: var(--color-ink-muted);
+}
+
+.screen-children {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.screen-action {
+  justify-self: start;
+}
+
+.screen-media {
+  min-height: 120px;
+}
+
+@media (max-width: 520px) {
+  .screen-field {
+    grid-template-columns: 1fr;
+    gap: var(--space-1, 0.25rem);
+  }
+}

@@ -1,6 +1,6 @@
 # ABC B2B storefront preview
 
-Status: Storybook preview catalog for all 14 `SCR-015` storefront components plus the `CMP-107` compact embed route (React + Storybook + Playwright).
+Status: Storybook preview catalog for `SCR-015` (14 components, 98 stories) plus wave 2 screens `SCR-001`, `SCR-013`, `SCR-014`, `SCR-027` and `SCR-028` (111 more stories), with the `CMP-107` compact embed route (React + Storybook + Playwright).
 
 Live Storybook preview: https://aispanda.github.io/abc-b2b-storefront-preview/
 
@@ -51,6 +51,8 @@ Storybook stories live in `src/stories/QuantitySelector.stories.jsx` under `SCR-
 Component text comes from generated ui-copy keys and rule text; preview chrome (eyebrow, page h1, subtitle and synthetic fixture metadata) lives in the story decorator. The Available state shows no banner, while invalid, missing, error, loading and out-of-stock states show their notices. Request quote stays enabled for an invalid quantity.
 
 The component catalog uses the same generated contract. `src/components/StorefrontComponents.jsx` implements all 14 SCR-015 components from the frozen CSV catalog and fixtures; containers `CMP-102`, `CMP-108` and `CMP-111` compose their leaves (`CMP-108` reuses `QuantitySelector` without duplicating its action buttons). `src/stories/StorefrontComponents.stories.jsx` adds 91 state stories (13 non-pilot components x 7 states) under `SCR-015/Storefront Component Catalog`, with the existing 7 CMP-107 stories keeping their own suite. Every story carries a play test, and `tests/e2e/storefront-components.spec.js` renders all 91 states with state-specific assertions (disabled action flags from `screen-states.csv`, copy, notices, media and bundle/set treatment) plus `@axe-core/playwright` checks. Playwright uses the local Node static server `scripts/serve-storybook.mjs` for reliable parallel module loading.
+
+Wave 2 extends the same deterministic CSV pipeline to five more registered screens through `scripts/generate-screen-catalog.mjs`: `SCR-001` Cart, `SCR-013` Category/PLP, `SCR-014` Search Results, `SCR-027` Orders and `SCR-028` Order Details. It writes `src/generated/storefront-screens.json`, `fixtures/storefront-screens.fixtures.json` and one generated story file per screen under `src/stories/screens/`, producing 111 component-state stories. `StorefrontScreens.jsx` renders component trees with synthetic field values, state messages, disabled action flags and SLDS tokens. `tests/e2e/storefront-screens.spec.js` opens every wave-2 story, checks own data-point visibility, action enabled/disabled flags, child composition, messages and axe 0; the catalog unit test checks the five-screen package shape and synthetic values.
 
 The compact embed (`embed.html`, built by `vite.embed.config.js`) reuses the same `QuantitySelector.jsx` component, generated ui-copy, fixtures and semantic tokens. It removes the Storybook story heading, page background and outer spacing, renders only the component plus the synthetic-data notice, accepts `?state=` or `#state` for all seven fixture states, and posts its content height to the parent frame for responsive sizing. Its Playwright tests cover all states, state switching by query/hash, validation behaviour, keyboard focus and axe.
 
