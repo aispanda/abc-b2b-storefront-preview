@@ -281,17 +281,28 @@ test('buyer slice: professional filters, Remove label, complete borders, axe 0',
   await expect(filters.getByLabel(/PPE/)).not.toBeChecked();
   await expect(page.getByText('Remove cart line', { exact: true })).toHaveCount(0);
   const cards = page.getByTestId('slice-product-card');
-  await expect(cards).toHaveCount(3);
-  for (let i = 0; i < 3; i += 1) {
-    for (const label of ['State', 'Brand', 'Rating', 'Price', 'Stock', 'Unit']) await expect(cards.nth(i)).toContainText(label);
+  await expect(cards).toHaveCount(6);
+  // Exactly two products per deliberate state, consistent lean fields on every card.
+  for (const state of ['available', 'out-of-stock', 'price-on-request']) {
+    await expect(page.locator(`[data-testid="slice-product-card"][data-state="${state}"]`)).toHaveCount(2);
+  }
+  for (let i = 0; i < 6; i += 1) {
+    await expect(cards.nth(i)).toContainText(/reviews\)/);
+    await expect(cards.nth(i)).toContainText(/In stock:|Out of stock/);
+    for (const dropped of ['State', 'Category', 'SKU', 'Size', 'Material', 'Quantity']) {
+      await expect(cards.nth(i)).not.toContainText(dropped);
+    }
     await expect(cards.nth(i).getByRole('button')).toHaveCount(1);
   }
-  await expect(cards.nth(0)).toContainText('Available');
-  await expect(cards.nth(1)).toContainText('Out of stock');
-  await expect(cards.nth(2)).toContainText('Price on request');
-  await expect(cards.nth(0).getByRole('button', { name: 'Add to cart' })).toBeEnabled();
-  await expect(cards.nth(1).getByRole('button', { name: 'Out of stock' })).toBeDisabled();
-  await expect(cards.nth(2).getByRole('button', { name: 'Request quote' })).toBeEnabled();
+  await expect(page.getByRole('button', { name: 'Add to cart' })).toHaveCount(2);
+  await expect(page.getByRole('button', { name: 'Out of stock' })).toHaveCount(2);
+  await expect(page.getByRole('button', { name: 'Request quote' })).toHaveCount(2);
+  // Desktop: two-column card grid using the whitespace right of the filters.
+  const columns = await page.getByTestId('slice-products').evaluate((node) => getComputedStyle(node).gridTemplateColumns.split(' ').length);
+  expect(columns).toBe(2);
+  const boxes = await cards.evaluateAll((nodes) => nodes.slice(0, 2).map((n) => { const r = n.getBoundingClientRect(); return [Math.round(r.x), Math.round(r.y)]; }));
+  expect(boxes[1][0]).toBeGreaterThan(boxes[0][0]);
+  expect(Math.abs(boxes[1][1] - boxes[0][1])).toBeLessThan(2);
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 
   const cart = pagesCatalog.pages.find((screen) => screen.id === 'SCR-001');

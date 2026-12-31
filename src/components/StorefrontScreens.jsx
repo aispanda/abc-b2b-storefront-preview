@@ -32,10 +32,11 @@ const money = (v) => v == null ? 'Price on request' : `$${v.toFixed(2)}`;
 
 function SliceFilters() {
   const [selected, setSelected] = React.useState({ category: ['PPE'], brand: [], price: '$10-$25' });
+  const countBy = (fn) => slice.products.reduce((acc, prod) => { const k = fn(prod); if (k) acc[k] = (acc[k] || 0) + 1; return acc; }, {});
   const counts = {
-    category: { PPE: 2, Injection: 1, 'Wound Care': 0 },
-    brand: { 'MedSupply Pro': 1, ClinicalWorks: 1, SafeAir: 1 },
-    price: { 'Under $10': 1, '$10-$25': 1, '$25+': 0 },
+    category: countBy((prod) => prod.category.split(' /')[0]),
+    brand: countBy((prod) => prod.brand),
+    price: countBy((prod) => prod.price == null ? null : prod.price < 10 ? 'Under $10' : prod.price <= 25 ? '$10-$25' : '$25+'),
   };
   const toggle = (group, value) => setSelected((current) => ({
     ...current,
@@ -62,7 +63,7 @@ function SliceFilters() {
                 />{' '}
                 {value}
               </span>
-              <span className="slice-filter-count" aria-label={`${counts[group][value]} products`}>{counts[group][value]}</span>
+              <span className="slice-filter-count" aria-label={`${counts[group][value] || 0} products`}>{counts[group][value] || 0}</span>
             </label>
           ))}
         </fieldset>
@@ -81,7 +82,7 @@ function SliceFilters() {
               />{' '}
               {value}
             </span>
-            <span className="slice-filter-count" aria-label={`${counts.price[value]} products`}>{counts.price[value]}</span>
+            <span className="slice-filter-count" aria-label={`${counts.price[value] || 0} products`}>{counts.price[value] || 0}</span>
           </label>
         ))}
       </fieldset>
@@ -97,30 +98,22 @@ function SlicePanel({ screenId, componentId, stateId }) {
   if (screenId === 'SCR-013' && componentId === 'CMP-138') return <SliceFilters />;
   if (screenId === 'SCR-013' && componentId === 'CMP-137') return (
     <div className="slice-products" data-testid="slice-products">
-      {slice.products.map(prod => (
-        <article key={prod.id} className="slice-product" data-testid="slice-product-card">
+      {slice.products.map(prod => {
+        const state = prod.price == null ? 'price-on-request' : prod.stock === 0 ? 'out-of-stock' : 'available';
+        return (
+        <article key={prod.id} className="slice-product" data-testid="slice-product-card" data-state={state}>
           <h2>{prod.name}</h2>
-          <dl className="slice-product-fields">
-            <div><dt>State</dt><dd><strong>{prod.price == null ? 'Price on request' : prod.stock === 0 ? 'Out of stock' : 'Available'}</strong></dd></div>
-            <div><dt>Brand</dt><dd>{prod.brand}</dd></div>
-            <div><dt>Category</dt><dd>{prod.category}</dd></div>
-            <div><dt>SKU</dt><dd>{prod.id}</dd></div>
-            <div><dt>Rating</dt><dd>{prod.rating ? `${prod.rating} (${prod.reviews} reviews)` : 'No reviews yet'}</dd></div>
-            <div><dt>Price</dt><dd><strong>{money(prod.price)}</strong>{prod.listPrice ? <> <s>{money(prod.listPrice)}</s></> : null}</dd></div>
-            <div><dt>Stock</dt><dd>{prod.stock > 0 ? `In stock: ${prod.stock.toLocaleString()}` : 'Out of stock'}</dd></div>
-            <div><dt>Unit</dt><dd>{prod.uom}</dd></div>
-            <div><dt>Size</dt><dd>{prod.attributes?.size || 'Standard'}</dd></div>
-            <div><dt>Material</dt><dd>{prod.attributes?.material || 'Not specified'}{prod.attributes?.latexFree ? ' · Latex-free' : ''}</dd></div>
-            <div><dt>Quantity</dt><dd>Min {prod.quantityRule.min}, max {prod.quantityRule.max}, step {prod.quantityRule.step}</dd></div>
-          </dl>
+          <p className="slice-product-meta">{prod.brand} · {prod.rating ? `${prod.rating} (${prod.reviews} reviews)` : 'No reviews yet'}</p>
+          <p className="slice-product-price"><strong>{money(prod.price)}</strong>{prod.listPrice ? <> <s>{money(prod.listPrice)}</s></> : null} <span>· {prod.uom}</span></p>
+          <p className="slice-product-stock">{prod.stock > 0 ? `In stock: ${prod.stock.toLocaleString()}` : 'Out of stock'}</p>
           <button
             type="button"
-            className={`btn slice-product-action${prod.price != null && prod.stock > 0 ? ' btn-primary' : ' btn-secondary'}`}
-            disabled={prod.stock === 0}
+            className={`btn slice-product-action${state === 'available' ? ' btn-primary' : ' btn-secondary'}`}
+            disabled={state === 'out-of-stock'}
           >
-            {prod.price == null ? 'Request quote' : prod.stock === 0 ? 'Out of stock' : 'Add to cart'}
+            {state === 'price-on-request' ? 'Request quote' : state === 'out-of-stock' ? 'Out of stock' : 'Add to cart'}
           </button>
-        </article>))}
+        </article>);})}
     </div>);
   if (screenId === 'SCR-001' && componentId === 'CMP-120') return (
     <dl className="slice-panel" data-testid="slice-cart-summary">

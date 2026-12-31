@@ -25,6 +25,29 @@
       }
     },
     {
+      "id": "SKU-MSK-50",
+      "name": "Surgical Face Mask, Earloop",
+      "brand": "SafeAir",
+      "category": "PPE / Masks",
+      "price": 12.75,
+      "listPrice": 15.5,
+      "currency": "USD",
+      "uom": "box of 50",
+      "stock": 860,
+      "rating": 4.6,
+      "reviews": 204,
+      "attributes": {
+        "size": "Regular",
+        "material": "Non-woven polypropylene",
+        "latexFree": true
+      },
+      "quantityRule": {
+        "min": 1,
+        "max": 50,
+        "step": 1
+      }
+    },
+    {
       "id": "SKU-SYR-10",
       "name": "Luer-Lock Syringe 10 mL, Sterile",
       "brand": "ClinicalWorks",
@@ -44,6 +67,28 @@
         "size": "10 mL",
         "material": "Polypropylene",
         "latexFree": true
+      }
+    },
+    {
+      "id": "SKU-PAD-100",
+      "name": "Alcohol Prep Pads, Medium",
+      "brand": "ClinicalWorks",
+      "category": "Wound Care",
+      "price": 6.4,
+      "currency": "USD",
+      "uom": "box of 100",
+      "stock": 0,
+      "rating": 4.3,
+      "reviews": 67,
+      "attributes": {
+        "size": "Medium",
+        "material": "Non-woven pad",
+        "latexFree": true
+      },
+      "quantityRule": {
+        "min": 1,
+        "max": 100,
+        "step": 1
       }
     },
     {
@@ -67,6 +112,29 @@
         "size": "Regular",
         "material": "Melt-blown polypropylene",
         "latexFree": true
+      }
+    },
+    {
+      "id": "SKU-GWN-10",
+      "name": "Isolation Gown, Level 2",
+      "brand": "MedSupply Pro",
+      "category": "PPE / Gowns",
+      "price": null,
+      "priceMissing": true,
+      "currency": "USD",
+      "uom": "pack of 10",
+      "stock": 215,
+      "rating": 4.9,
+      "reviews": 41,
+      "attributes": {
+        "size": "Large",
+        "material": "SMS polypropylene",
+        "latexFree": true
+      },
+      "quantityRule": {
+        "min": 1,
+        "max": 20,
+        "step": 1
       }
     }
   ],
