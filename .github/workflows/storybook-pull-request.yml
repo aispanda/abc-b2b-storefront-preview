@@ -28,3 +28,9 @@ jobs:
           else
             echo 'seeded negative fixture rejected as expected'
           fi
+          if node scripts/check-page-contracts.mjs --contract fixtures/negative/page-contracts.invalid.json; then
+            echo 'seeded negative page contract unexpectedly passed'
+            exit 1
+          else
+            echo 'seeded negative page contract rejected as expected'
+          fi

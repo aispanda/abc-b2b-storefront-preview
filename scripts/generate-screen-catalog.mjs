@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { DEFERRED_POINT_IDS, isActionComponent } from '../src/lib/page-applicability.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -328,6 +329,59 @@ function sortComponents(components) {
   return [...components].sort((a, b) => (regionRank(a) - regionRank(b)) || a.id.localeCompare(b.id));
 }
 
+function visibleComponentsByState(screen, topLevelByState, componentOrder) {
+  const byId = new Map(screen.components.map((component) => [component.id, component]));
+  const definedPoints = (componentId) => screen.dataPoints.filter((point) => point.componentIds.includes(componentId));
+  const visibleFor = (componentId, stateId) => definedPoints(componentId)
+    .filter((point) => point.shownInStateIds.includes(stateId) && !DEFERRED_POINT_IDS.has(point.id));
+  const orderIndex = new Map(componentOrder.map((id, index) => [id, index]));
+  const output = {};
+
+  for (const state of screen.states) {
+    const stateId = state.stateId;
+    function visit(componentId, isTopLevel, parentHasNonActionContent) {
+      const component = byId.get(componentId);
+      if (!component) return { visible: false, ids: new Set() };
+      const action = isActionComponent(component);
+      const ownEvidence = visibleFor(componentId, stateId).length > 0;
+      if (action) {
+        const isVisible = isTopLevel || ownEvidence || parentHasNonActionContent;
+        return { visible: isVisible, ids: isVisible ? new Set([componentId]) : new Set() };
+      }
+      const ids = new Set();
+      let hasNonActionContent = ownEvidence;
+      const children = component.childIds.map((childId) => byId.get(childId)).filter(Boolean);
+      const nonActionChildren = children.filter((child) => !isActionComponent(child));
+      const actionChildren = children.filter((child) => isActionComponent(child));
+      for (const child of nonActionChildren) {
+        const result = visit(child.id, false, false);
+        if (result.visible) {
+          for (const id of result.ids) ids.add(id);
+          hasNonActionContent = true;
+        }
+      }
+      for (const child of actionChildren) {
+        const result = visit(child.id, false, hasNonActionContent);
+        if (result.visible) for (const id of result.ids) ids.add(id);
+      }
+      let isVisible;
+      if (component.childIds.length > 0) isVisible = ownEvidence || ids.size > 0;
+      else if (definedPoints(componentId).length === 0) isVisible = true;
+      else isVisible = ownEvidence;
+      if (isVisible) ids.add(componentId);
+      else ids.clear();
+      return { visible: isVisible, ids };
+    }
+    const visibleIds = new Set();
+    for (const topLevelId of topLevelByState[stateId]) {
+      const result = visit(topLevelId, true, false);
+      if (result.visible) for (const id of result.ids) visibleIds.add(id);
+    }
+    output[stateId] = componentOrder.filter((id) => visibleIds.has(id) && byId.has(id));
+  }
+  return output;
+}
+
 function pageFromCatalogScreen(screen) {
   const byId = new Map(screen.components.map((component) => [component.id, component]));
   const componentIds = screen.components.map((component) => component.id).sort();
@@ -362,6 +416,7 @@ function pageFromCatalogScreen(screen) {
     componentOrder,
     topLevelComponentIds,
     topLevelByState,
+    visibleComponentIdsByState: visibleComponentsByState(screen, topLevelByState, componentOrder),
     gapComponentIds,
     states: screen.states,
   };

@@ -6,13 +6,14 @@
   "scripts": {
     "generate": "node scripts/generate.mjs && node scripts/generate-components.mjs && node scripts/generate-screen-catalog.mjs",
     "generate:check": "node scripts/generate.mjs --check && node scripts/generate-components.mjs --check && node scripts/generate-screen-catalog.mjs --check",
+    "check:page-contracts": "node scripts/check-page-contracts.mjs",
     "storybook": "storybook dev -p 6006",
     "build:embed": "node scripts/build-embed.mjs",
     "build-storybook": "storybook build && npm run build:embed",
     "validate-fixture": "node scripts/validate-fixture.mjs",
     "test:generator": "node --test tests/*.test.mjs",
     "test:e2e": "npm run build-storybook && playwright test",
-    "test": "npm run generate:check && npm run test:generator && npm run test:e2e"
+    "test": "npm run generate:check && npm run check:page-contracts && npm run test:generator && npm run test:e2e"
   },
   "dependencies": {
     "react": "18.3.1",

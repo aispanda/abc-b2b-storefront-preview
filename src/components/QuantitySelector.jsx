@@ -16,6 +16,7 @@ export function QuantitySelector({
   copy = {},
   showActions = true,
   showStateNotice = true,
+  externalMessageId = null,
   onStateChange,
   onAddToCart,
   onRequestQuote,
@@ -41,7 +42,8 @@ export function QuantitySelector({
   const addToCartLabel = copy[QUANTITY_COPY_KEYS.addToCartLabel] || '';
   const requestQuoteLabel = copy[QUANTITY_COPY_KEYS.requestQuoteLabel] || '';
   const helperText = copy[QUANTITY_COPY_KEYS.quantityHelp] || '';
-  const describedBy = [helpId, editable && ruleText ? ruleId : null, showNotice ? messageId : null].filter(Boolean).join(' ');
+  const describedMessageId = showNotice ? messageId : (externalMessageId && displayState !== 'available' ? externalMessageId : null);
+  const describedBy = [helpId, editable && ruleText ? ruleId : null, describedMessageId].filter(Boolean).join(' ');
 
   return (
     <section className="quantity-preview" data-state={displayState} aria-busy={displayState === 'loading'}>

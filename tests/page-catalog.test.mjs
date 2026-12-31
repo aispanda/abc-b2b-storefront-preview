@@ -38,6 +38,17 @@ test('page catalog covers all 30 screens and 136 page states deterministically',
     for (const id of page.gapComponentIds) assert.ok(page.componentIds.includes(id));
     assert.deepEqual([...page.componentOrder].sort(), [...page.componentIds].sort());
     assert.deepEqual(Object.keys(page.topLevelByState), page.states.map((state) => state.stateId));
+    if (page.layout === 'standard') {
+      assert.deepEqual(Object.keys(page.visibleComponentIdsByState), page.states.map((state) => state.stateId));
+      for (const state of page.states) {
+        const visible = page.visibleComponentIdsByState[state.stateId];
+        assert.ok(Array.isArray(visible));
+        assert.ok(visible.every((id) => page.componentIds.includes(id)));
+        for (const id of page.topLevelByState[state.stateId]) {
+          assert.ok(page.componentIds.includes(id));
+        }
+      }
+    }
     for (const state of page.states) {
       assert.ok(state.message, `${page.id}/${state.stateId} has a message`);
       assert.ok(state.trigger, `${page.id}/${state.stateId} has a trigger`);
@@ -57,6 +68,13 @@ test('page catalog covers all 30 screens and 136 page states deterministically',
   }
   const cart = catalog.pages.find((page) => page.id === 'SCR-001');
   assert.equal(cart.topLevelComponentIds[0], 'CMP-126');
+  assert.deepEqual(cart.visibleComponentIdsByState.empty, ['CMP-126', 'CMP-124', 'CMP-125']);
+  for (const hiddenId of ['CMP-115', 'CMP-116', 'CMP-117', 'CMP-118', 'CMP-119', 'CMP-120', 'CMP-121', 'CMP-122', 'CMP-123']) {
+    assert.equal(cart.visibleComponentIdsByState.empty.includes(hiddenId), false, `${hiddenId} hidden in empty cart`);
+  }
+  for (const visibleId of ['CMP-115', 'CMP-116', 'CMP-117', 'CMP-118', 'CMP-119', 'CMP-120', 'CMP-121', 'CMP-122', 'CMP-123']) {
+    assert.ok(cart.visibleComponentIdsByState.populated.includes(visibleId), `${visibleId} visible in populated cart`);
+  }
   const search = catalog.pages.find((page) => page.id === 'SCR-014');
   assert.ok(search.topLevelByState['no-results'].includes('CMP-143'));
   assert.equal(search.topLevelByState['no-results'].includes('CMP-139'), false);

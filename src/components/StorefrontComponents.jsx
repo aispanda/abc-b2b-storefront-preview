@@ -154,14 +154,19 @@ function ProductSetActions({ stateId, hideMessages = false, hideNotice = false }
   );
 }
 
-function ProductStateNotice({ stateId, hideNotice = false }) {
+function ProductStateNotice({ stateId, hideNotice = false, messageId = undefined }) {
   if (hideNotice) return null;
   const state = stateFor(stateId);
   const role = ['invalid-quantity', 'error', 'unavailable'].includes(stateId) ? 'alert' : 'status';
-  return <p className={`state-notice state-notice--${state.noticeTone}`} role={role}>{state.message}</p>;
+  return <p id={messageId} className={`state-notice state-notice--${state.noticeTone}`} role={role}>{state.message}</p>;
 }
 
-function PurchaseOptions({ stateId, hideNotice = false }) {
+function PurchaseOptions({
+  stateId,
+  hideNotice = false,
+  onResolvedStateChange,
+  noticeId = undefined,
+}) {
   const props = propsForStateId(stateId);
   const initialState = resolveQuantityState(stateId, props.initialQuantity, props.rule);
   const [actionState, setActionState] = useState(initialState);
@@ -169,6 +174,10 @@ function PurchaseOptions({ stateId, hideNotice = false }) {
   useEffect(() => {
     setActionState(resolveQuantityState(stateId, props.initialQuantity, props.rule));
   }, [stateId, props.initialQuantity, props.rule]);
+
+  useEffect(() => {
+    onResolvedStateChange?.(actionState);
+  }, [actionState, onResolvedStateChange]);
 
   if (stateId === 'unavailable') {
     return (
@@ -181,7 +190,13 @@ function PurchaseOptions({ stateId, hideNotice = false }) {
   return (
     <div className="component-stack">
       <div data-child="CMP-107" data-component="CMP-107">
-        <QuantitySelector {...props} showActions={false} showStateNotice={!hideNotice} onStateChange={setActionState} />
+        <QuantitySelector
+          {...props}
+          showActions={false}
+          showStateNotice={!hideNotice}
+          externalMessageId={noticeId}
+          onStateChange={setActionState}
+        />
       </div>
       <div className="actions">
         <div data-child="CMP-109" data-component="CMP-109">
@@ -196,7 +211,12 @@ function PurchaseOptions({ stateId, hideNotice = false }) {
 }
 
 function contentFor(componentId, stateId, options = {}) {
-  const { hideMessages = false, hideNotice = false } = options;
+  const {
+    hideMessages = false,
+    hideNotice = false,
+    onResolvedStateChange = undefined,
+    noticeId = undefined,
+  } = options;
   switch (componentId) {
     case 'CMP-101': return <ProductMediaGallery stateId={stateId} hideMessages={hideMessages} hideNotice={hideNotice} />;
     case 'CMP-102': {
@@ -218,7 +238,14 @@ function contentFor(componentId, stateId, options = {}) {
     case 'CMP-105': return <ProductDescription stateId={stateId} hideMessages={hideMessages} hideNotice={hideNotice} />;
     case 'CMP-106': return <VariationSelector stateId={stateId} hideMessages={hideMessages} hideNotice={hideNotice} />;
     case 'CMP-107': return <QuantitySelector {...propsForStateId(stateId)} />;
-    case 'CMP-108': return <PurchaseOptions stateId={stateId} hideNotice={hideNotice} />;
+    case 'CMP-108': return (
+      <PurchaseOptions
+        stateId={stateId}
+        hideNotice={hideNotice}
+        onResolvedStateChange={onResolvedStateChange}
+        noticeId={noticeId}
+      />
+    );
     case 'CMP-109': return <AddToCart stateId={stateId} hideMessages={hideMessages} hideNotice={hideNotice} />;
     case 'CMP-110': return <RequestQuote stateId={stateId} hideMessages={hideMessages} hideNotice={hideNotice} />;
     case 'CMP-111': {
@@ -240,12 +267,18 @@ function contentFor(componentId, stateId, options = {}) {
     }
     case 'CMP-112': return <BundleComponents stateId={stateId} hideMessages={hideMessages} hideNotice={hideNotice} />;
     case 'CMP-113': return <ProductSetActions stateId={stateId} hideMessages={hideMessages} hideNotice={hideNotice} />;
-    case 'CMP-114': return <ProductStateNotice stateId={stateId} hideNotice={hideNotice} />;
+    case 'CMP-114': return <ProductStateNotice stateId={stateId} hideNotice={hideNotice} messageId={noticeId} />;
     default: return <p className="component-muted">{componentId}</p>;
   }
 }
 
-export function StorefrontComponent({ componentId, stateId, hideNotice = false }) {
+export function StorefrontComponent({
+  componentId,
+  stateId,
+  hideNotice = false,
+  onResolvedStateChange = undefined,
+  noticeId = undefined,
+}) {
   const component = fixtures.components[componentId];
   return (
     <section
@@ -255,7 +288,7 @@ export function StorefrontComponent({ componentId, stateId, hideNotice = false }
       aria-label={component?.name || componentId}
       aria-busy={stateId === 'loading' ? 'true' : undefined}
     >
-      {contentFor(componentId, stateId, { hideNotice })}
+      {contentFor(componentId, stateId, { hideNotice, onResolvedStateChange, noticeId })}
     </section>
   );
 }
