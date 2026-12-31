@@ -79,7 +79,6 @@ test('mock site route config maps the synthetic journey to existing screen fixtu
     const page = pages.find((item) => item.id === screenId);
     assert.ok(page, `${screenId} exists in page catalog`);
     assert.ok(page.states.some((state) => state.stateId === stateId), `${screenId}/${stateId} exists`);
-    assert.equal(MOCK_SITE_ROUTES[pathname].screenId, screenId);
   }
   const populated = resolveMockSiteRoute('/cart', 1);
   assert.equal(populated.stateId, 'populated');

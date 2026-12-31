@@ -73,11 +73,19 @@
   text-decoration: none;
 }
 
-.storefront-nav a.storefront-nav-label:hover,
+.storefront-nav a.storefront-nav-label:hover {
+  text-decoration: underline;
+}
+
 .storefront-nav a.storefront-nav-label:focus-visible {
   text-decoration: underline;
   outline: 2px solid var(--color-focus);
   outline-offset: 2px;
+}
+
+.storefront-nav a.storefront-nav-label[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .storefront-content {
