@@ -1,4 +1,4 @@
-import React, { useEffect, useId, useState } from 'react';
+import React, { useEffect, useId, useRef, useState } from 'react';
 import { QUANTITY_COPY_KEYS, resolveQuantityState } from '../lib/quantity.js';
 
 function noticeTone(state) {
@@ -18,6 +18,7 @@ export function QuantitySelector({
   showStateNotice = true,
   externalMessageId = null,
   onStateChange,
+  onQuantityChange,
   onAddToCart,
   onRequestQuote,
 }) {
@@ -27,9 +28,16 @@ export function QuantitySelector({
   const ruleId = `${baseId}-rule`;
   const messageId = `${baseId}-message`;
   const displayState = resolveQuantityState(state, quantity, rule);
+  const quantityChangeRef = useRef(onQuantityChange);
+  useEffect(() => {
+    quantityChangeRef.current = onQuantityChange;
+  }, [onQuantityChange]);
   useEffect(() => {
     onStateChange?.(displayState);
   }, [displayState, onStateChange]);
+  useEffect(() => {
+    quantityChangeRef.current?.(quantity, displayState);
+  }, [quantity, displayState]);
   const stateInfo = statesById[displayState] || statesById[state] || {};
   const disabled = new Set(stateInfo.disabledComponentIds || []);
   const addToCartDisabled = disabled.has('CMP-109');

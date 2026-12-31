@@ -1,8 +1,12 @@
-import React, { useEffect, useReducer, useState } from 'react';
+import React, { useEffect, useReducer, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { StorefrontPage } from './components/StorefrontPages.jsx';
 import { cartQuantity, cartReducer, normalizeHashPath, routeHref } from './lib/mock-store-router.js';
-import { buildMockSiteNavItems, resolveMockSiteRoute } from './mock-site-config.js';
+import {
+  buildCartValueOverrides,
+  buildMockSiteNavItems,
+  resolveMockSiteRoute,
+} from './mock-site-config.js';
 import componentFixtures from '../fixtures/storefront-components.fixtures.json';
 import './styles/tokens.generated.css';
 import './styles/preview.css';
@@ -14,6 +18,10 @@ const MOCK_PRODUCT = { id: 'SYN-001', title: componentFixtures.product.title, qu
 function MockSiteApp() {
   const [path, setPath] = useState(() => normalizeHashPath(window.location.hash));
   const [cart, dispatch] = useReducer(cartReducer, []);
+  const previousPath = useRef(null);
+  const count = cartQuantity(cart);
+  const route = resolveMockSiteRoute(path, count);
+  const navItems = buildMockSiteNavItems(route.path, count);
 
   useEffect(() => {
     const onHashChange = () => setPath(normalizeHashPath(window.location.hash));
@@ -22,17 +30,33 @@ function MockSiteApp() {
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
 
-  const count = cartQuantity(cart);
-  const route = resolveMockSiteRoute(path, count);
-  const navItems = buildMockSiteNavItems(route.path, count);
+  useEffect(() => {
+    if (previousPath.current !== null && previousPath.current !== route.path) {
+      document.getElementById('mock-site-page-title')?.focus();
+    }
+    previousPath.current = route.path;
+  }, [route.path]);
+
   const navigate = (nextPath) => {
-    window.location.hash = routeHref(nextPath);
-    setPath(normalizeHashPath(nextPath));
+    const href = routeHref(nextPath);
+    if (window.location.hash === href) setPath(normalizeHashPath(href));
+    else window.location.hash = href;
+  };
+  const focusHeading = () => {
+    requestAnimationFrame(() => document.getElementById('mock-site-page-title')?.focus());
   };
   const actionHandlers = route.key === 'cart' ? {
     'CMP-124': { onClick: () => navigate('/checkout') },
-    'CMP-119': { onClick: () => dispatch({ type: 'remove', id: MOCK_PRODUCT.id }) },
+    'CMP-119': {
+      onClick: () => {
+        dispatch({ type: 'remove', id: MOCK_PRODUCT.id });
+        focusHeading();
+      },
+    },
   } : null;
+  const valueOverrides = route.key === 'cart' && count > 0
+    ? buildCartValueOverrides(count, MOCK_PRODUCT.title)
+    : null;
 
   return (
     <div data-mock-site data-mock-route={route.key} data-cart-count={count}>
@@ -42,7 +66,11 @@ function MockSiteApp() {
         stateId={route.stateId}
         navItems={navItems}
         actionHandlers={actionHandlers}
-        onAddToCart={() => dispatch({ type: 'add', item: MOCK_PRODUCT, quantity: 1 })}
+        valueOverrides={valueOverrides}
+        onAddToCart={(quantity) => {
+          if (!Number.isFinite(quantity) || quantity <= 0) return;
+          dispatch({ type: 'add', item: MOCK_PRODUCT, quantity });
+        }}
       />
     </div>
   );

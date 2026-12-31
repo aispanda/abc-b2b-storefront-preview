@@ -7,6 +7,7 @@ import { cartQuantity, cartReducer, createRouteResolver, normalizeHashPath, rout
 import {
   MOCK_SITE_PATHS,
   MOCK_SITE_ROUTES,
+  buildCartValueOverrides,
   buildMockSiteNavItems,
   resolveMockSiteRoute,
 } from '../src/mock-site-config.js';
@@ -26,21 +27,37 @@ test('fictional-sample reuse: generic router and cart reducer carry no project-s
 
   const fictionalResolver = createRouteResolver({
     '/': { key: 'home', title: 'Fictional home' },
-    '/sample': { key: 'sample', title: 'Fictional sample' },
-  });
-  assert.deepEqual(fictionalResolver.resolve('#/sample'), { path: '/sample', key: 'sample', title: 'Fictional sample' });
+    '/shop': { key: 'shop', title: 'Fictional stationery catalog' },
+    '/item': { key: 'item', title: 'Fictional stationery item' },
+    '/basket': { key: 'basket', title: 'Fictional basket' },
+  }, '/');
+  assert.deepEqual(fictionalResolver.resolve('#/item'), { path: '/item', key: 'item', title: 'Fictional stationery item' });
   assert.deepEqual(fictionalResolver.resolve('#/unknown'), { path: '/', key: 'home', title: 'Fictional home' });
+  assert.throws(() => createRouteResolver({ '/shop': { key: 'shop' } }, '/missing'));
+  assert.equal(routeHref('/catalog/'), '#/catalog');
 
-  const item = { id: 'sample-1', title: 'Fictional sample item' };
-  let cart = cartReducer([], { type: 'add', item, quantity: 2 });
-  assert.equal(cartQuantity(cart), 2);
-  cart = cartReducer(cart, { type: 'add', item, quantity: 1 });
-  assert.equal(cart.length, 1);
-  assert.equal(cart[0].quantity, 3);
+  const pen = { id: 'stationery-pen', title: 'Fictional gel pen' };
+  const notebook = { id: 'stationery-notebook', title: 'Fictional notebook' };
+  let cart = cartReducer([], { type: 'add', item: pen, quantity: 2 });
+  cart = cartReducer(cart, { type: 'add', item: notebook, quantity: 3 });
+  cart = cartReducer(cart, { type: 'add', item: pen, quantity: 1 });
+  assert.equal(cart.length, 2);
+  assert.equal(cart.find((item) => item.id === pen.id).quantity, 3);
+  assert.equal(cart.find((item) => item.id === notebook.id).quantity, 3);
+  assert.equal(cartQuantity(cart), 6);
+  cart = cartReducer(cart, { type: 'remove', id: pen.id });
+  assert.deepEqual(cart.map((item) => item.id), [notebook.id]);
   assert.equal(cartQuantity(cart), 3);
-  cart = cartReducer(cart, { type: 'remove', id: 'sample-1' });
-  assert.deepEqual(cart, []);
-  assert.equal(cartQuantity(cart), 0);
+  const beforeMalformed = cart;
+  assert.equal(cartReducer(cart, { type: 'add', item: { title: 'No id' }, quantity: 1 }), beforeMalformed);
+  assert.equal(cartReducer(cart, { type: 'add', item: { id: '   ' }, quantity: 1 }), beforeMalformed);
+  assert.equal(cartReducer(cart, { type: 'add', item: pen, quantity: Number.NaN }), beforeMalformed);
+  assert.equal(cartReducer(cart, { type: 'add', item: pen, quantity: 0 }), beforeMalformed);
+  assert.equal(cartReducer(cart, { type: 'add', item: pen, quantity: -2 }), beforeMalformed);
+  assert.equal(cartReducer(cart, { type: 'add', item: pen, quantity: Number.POSITIVE_INFINITY }), beforeMalformed);
+  assert.equal(cartReducer(cart, { type: 'remove', id: '' }), beforeMalformed);
+  assert.deepEqual(cartReducer(cart, { type: 'clear' }), []);
+  assert.equal(cartQuantity(cart), 3);
 });
 
 test('mock site route config maps the synthetic journey to existing screen fixtures', () => {
@@ -70,4 +87,10 @@ test('mock site route config maps the synthetic journey to existing screen fixtu
   assert.equal(nav.find((item) => item.path === '/cart').label, 'Cart (2)');
   assert.equal(nav.find((item) => item.path === '/product').active, true);
   assert.equal(nav.find((item) => item.path === '/').href, '#/');
+  const overrides = buildCartValueOverrides(10, 'Fictional gloves');
+  assert.equal(overrides['DP-123'], 'Fictional gloves');
+  assert.equal(overrides['DP-124'], '10');
+  assert.equal(overrides['DP-125'], 'Fixture example — not calculated');
+  assert.equal(overrides['DP-126'], 'Fixture example — not calculated');
+  assert.equal(overrides['DP-128'], 'Fixture example — not calculated');
 });

@@ -15,6 +15,8 @@ Built asset: `storybook-static/mock-site.html` (route hash paths: `#/`, `#/catal
 
 The existing Storybook synthetic notice appears on every route. No new payment, customer, order or account rules were added; the cart memory is intentionally in-memory only and resets on reload.
 
+Mock-mode interaction limits are explicit: Add to cart uses the validated quantity currently shown in CMP-107 and stores that many units in temporary browser memory; the nav badge and cart line quantity show the selected units, while totals and promotions are marked `Fixture example — not calculated`. Request quote, Add selected products and the variation select are static/illustrative (no working action), and Add to cart with invalid input does nothing. Checkout and Orders are existing synthetic examples, not evidence of a submitted order. No transaction request or persistent storage is used.
+
 ## Reuse map
 
 | Part | Kind | Location | Notes |

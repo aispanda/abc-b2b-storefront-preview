@@ -32,3 +32,13 @@ export function buildMockSiteNavItems(activePath, cartCount = 0) {
     };
   });
 }
+
+export function buildCartValueOverrides(cartCount, productTitle) {
+  return {
+    'DP-123': productTitle,
+    'DP-124': String(cartCount),
+    'DP-125': 'Fixture example — not calculated',
+    'DP-126': 'Fixture example — not calculated',
+    'DP-128': 'Fixture example — not calculated',
+  };
+}

@@ -8,7 +8,7 @@ const ALERT_STATES = ['invalid-quantity', 'validation-error', 'error', 'unavaila
 const NAV_ITEMS = ['Home', 'Categories', 'Search', 'Cart', 'Orders', 'Quotes', 'Account'];
 const PRODUCT_NOTICE_ID = 'product-state-message';
 
-function ProductPageBody({ state, mockMode = false, onAddToCart = null }) {
+function ProductPageBody({ state, mockMode = false, onAddToCart = null, valueOverrides = null }) {
   const [resolvedStateId, setResolvedStateId] = useState(state.stateId);
 
   useEffect(() => {
@@ -34,15 +34,16 @@ function ProductPageBody({ state, mockMode = false, onAddToCart = null }) {
       </p>
       <div className="product-page-grid">
         <div className="product-page-gallery">
-          <StorefrontComponent componentId="CMP-101" stateId={state.stateId} hideNotice />
+          <StorefrontComponent componentId="CMP-101" stateId={state.stateId} hideNotice mockMode={mockMode} />
         </div>
         <div className="product-page-details">
-          <StorefrontComponent componentId="CMP-102" stateId={state.stateId} hideNotice />
+          <StorefrontComponent componentId="CMP-102" stateId={state.stateId} hideNotice mockMode={mockMode} />
           <StorefrontComponent
             key={`purchase-${state.stateId}`}
             componentId="CMP-108"
             stateId={state.stateId}
             hideNotice
+            mockMode={mockMode}
             onResolvedStateChange={setResolvedStateId}
             noticeId={PRODUCT_NOTICE_ID}
             onAddToCart={onAddToCart}
@@ -50,7 +51,7 @@ function ProductPageBody({ state, mockMode = false, onAddToCart = null }) {
         </div>
       </div>
       <div className="product-page-bundle">
-        <StorefrontComponent componentId="CMP-111" stateId={state.stateId} hideNotice />
+        <StorefrontComponent componentId="CMP-111" stateId={state.stateId} hideNotice mockMode={mockMode} />
       </div>
     </>
   );
@@ -63,6 +64,7 @@ export function StorefrontPage({
   navItems = null,
   actionHandlers = null,
   onAddToCart = null,
+  valueOverrides = null,
 }) {
   const page = pagesCatalog.pages.find((item) => item.id === screenId);
   if (!page) throw new Error(`Unknown page fixture ${screenId}`);
@@ -118,7 +120,7 @@ export function StorefrontPage({
           <div className="storefront-content" id="storefront-main">
             <div className="storefront-page-heading">
               {mockMode ? (
-                <h1 className="storefront-page-title">{page.title}</h1>
+                <h1 id="mock-site-page-title" tabIndex={-1} className="storefront-page-title">{page.title}</h1>
               ) : (
                 <h2 className="storefront-page-title">{page.title}</h2>
               )}
@@ -155,6 +157,7 @@ export function StorefrontPage({
                   componentOrder={page.componentOrder}
                   visibleComponentIds={visibleComponentIds}
                   actionHandlers={actionHandlers}
+                  valueOverrides={valueOverrides}
                 />
               </>
             )}

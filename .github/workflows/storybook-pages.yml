@@ -67,6 +67,10 @@ jobs:
               && grep -q "pages-scr-015-product-detail-page-pdp--page-available" /tmp/storybook-index.json \
               && curl -fsS "$BASE/mock-site.html" -o /tmp/mock-site.html \
               && grep -q "Synthetic Storefront mock site" /tmp/mock-site.html \
+              && grep -q "assets/mock-site.js" /tmp/mock-site.html \
+              && grep -q "assets/mock-site.css" /tmp/mock-site.html \
+              && curl -fsS "$BASE/assets/mock-site.js" -o /dev/null \
+              && curl -fsS "$BASE/assets/mock-site.css" -o /dev/null \
               && python3 -c "import json; data=json.load(open('/tmp/storybook-index.json')); assert len(data['entries']) == 666, len(data['entries'])"; then
               echo "Live Storybook verified: $BASE/"
               exit 0

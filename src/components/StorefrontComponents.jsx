@@ -80,7 +80,7 @@ function ProductDescription({ stateId, hideMessages = false, hideNotice = false 
   return hideMessages ? null : <StateMessage stateId={stateId} suppress={hideNotice} />;
 }
 
-function VariationSelector({ stateId, hideMessages = false, hideNotice = false }) {
+function VariationSelector({ stateId, hideMessages = false, hideNotice = false, mockMode = false }) {
   const selectId = useId();
   if (!dataPointVisible('DP-108', stateId)) {
     return hideMessages ? null : <StateMessage stateId={stateId} suppress={hideNotice} />;
@@ -88,11 +88,12 @@ function VariationSelector({ stateId, hideMessages = false, hideNotice = false }
   return (
     <div className="field-group">
       <label className="field-label" htmlFor={selectId}>{product.variationLabel}</label>
-      <select id={selectId} className="component-select" defaultValue={product.variations[0]}>
+      <select id={selectId} className="component-select" defaultValue={product.variations[0]} disabled={mockMode}>
         {product.variations.map((variation) => (
           <option key={variation} value={variation}>{variation}</option>
         ))}
       </select>
+      {mockMode ? <p className="helper-text">Illustrative only — variation selection is not connected in this mock.</p> : null}
     </div>
   );
 }
@@ -113,9 +114,17 @@ function AddToCart({ stateId, hideMessages = false, hideNotice = false, onAddToC
   );
 }
 
-function RequestQuote({ stateId, hideMessages = false, hideNotice = false }) {
+function RequestQuote({ stateId, hideMessages = false, hideNotice = false, mockMode = false }) {
   if (stateId === 'unavailable') {
     return hideMessages ? null : <StateMessage stateId={stateId} suppress={hideNotice} />;
+  }
+  if (mockMode) {
+    return (
+      <div className="screen-action-example" data-action-example="true">
+        <span className="screen-action-label">{uiCopy['storefront.pdp.requestQuote.label']}</span>
+        <span className="screen-action-note">Preview example — static only; no action connected in this mock.</span>
+      </div>
+    );
   }
   return (
     <div className="quote-action">
@@ -143,7 +152,7 @@ function BundleComponents({ stateId, hideMessages = false, hideNotice = false })
   );
 }
 
-function ProductSetActions({ stateId, hideMessages = false, hideNotice = false }) {
+function ProductSetActions({ stateId, hideMessages = false, hideNotice = false, mockMode = false }) {
   if (stateId !== 'available') {
     return hideMessages ? null : <StateMessage stateId={stateId} suppress={hideNotice} />;
   }
@@ -152,9 +161,16 @@ function ProductSetActions({ stateId, hideMessages = false, hideNotice = false }
       <ul className="bundle-list">
         {product.setItems.map((item) => <li key={item}><span>{item}</span><strong>Selected</strong></li>)}
       </ul>
-      <button type="button" className="btn btn-primary" disabled={disabledFor(stateId, 'CMP-113')}>
-        Add selected products
-      </button>
+      {mockMode ? (
+        <div className="screen-action-example" data-action-example="true">
+          <span className="screen-action-label">Add selected products</span>
+          <span className="screen-action-note">Preview example — static only; no action connected in this mock.</span>
+        </div>
+      ) : (
+        <button type="button" className="btn btn-primary" disabled={disabledFor(stateId, 'CMP-113')}>
+          Add selected products
+        </button>
+      )}
     </div>
   );
 }
@@ -169,6 +185,7 @@ function ProductStateNotice({ stateId, hideNotice = false, messageId = undefined
 function PurchaseOptions({
   stateId,
   hideNotice = false,
+  mockMode = false,
   onResolvedStateChange,
   noticeId = undefined,
   onAddToCart = undefined,
@@ -176,14 +193,23 @@ function PurchaseOptions({
   const props = propsForStateId(stateId);
   const initialState = resolveQuantityState(stateId, props.initialQuantity, props.rule);
   const [actionState, setActionState] = useState(initialState);
+  const [selectedQuantity, setSelectedQuantity] = useState(String(props.initialQuantity ?? ''));
 
   useEffect(() => {
     setActionState(resolveQuantityState(stateId, props.initialQuantity, props.rule));
+    setSelectedQuantity(String(props.initialQuantity ?? ''));
   }, [stateId, props.initialQuantity, props.rule]);
 
   useEffect(() => {
     onResolvedStateChange?.(actionState);
   }, [actionState, onResolvedStateChange]);
+
+  const handleAddToCart = () => {
+    if (actionState !== 'available') return;
+    const quantity = Number(selectedQuantity);
+    if (!Number.isFinite(quantity) || quantity <= 0) return;
+    onAddToCart?.(quantity);
+  };
 
   if (stateId === 'unavailable') {
     return (
@@ -202,15 +228,16 @@ function PurchaseOptions({
           showStateNotice={!hideNotice}
           externalMessageId={noticeId}
           onStateChange={setActionState}
+          onQuantityChange={setSelectedQuantity}
         />
       </div>
       <div className="actions">
         <div data-child="CMP-109" data-component="CMP-109">
-          {contentFor('CMP-109', actionState, { hideMessages: true, hideNotice, onAddToCart })}
+          {contentFor('CMP-109', actionState, { hideMessages: true, hideNotice, onAddToCart: handleAddToCart })}
         </div>
       </div>
       <div data-child="CMP-110" data-component="CMP-110">
-        {contentFor('CMP-110', actionState, { hideMessages: true, hideNotice })}
+        {contentFor('CMP-110', actionState, { hideMessages: true, hideNotice, mockMode })}
       </div>
     </div>
   );
@@ -220,6 +247,7 @@ function contentFor(componentId, stateId, options = {}) {
   const {
     hideMessages = false,
     hideNotice = false,
+    mockMode = false,
     onResolvedStateChange = undefined,
     noticeId = undefined,
     onAddToCart = undefined,
@@ -234,7 +262,7 @@ function contentFor(componentId, stateId, options = {}) {
         <div className="component-stack">
           {children.map((childId) => (
             <div data-child={childId} data-component={childId} key={childId}>
-              {contentFor(childId, stateId, { hideMessages: true, hideNotice })}
+              {contentFor(childId, stateId, { hideMessages: true, hideNotice, mockMode })}
             </div>
           ))}
         </div>
@@ -243,12 +271,13 @@ function contentFor(componentId, stateId, options = {}) {
     case 'CMP-103': return <ProductTitle stateId={stateId} hideMessages={hideMessages} hideNotice={hideNotice} />;
     case 'CMP-104': return <ProductPrice stateId={stateId} />;
     case 'CMP-105': return <ProductDescription stateId={stateId} hideMessages={hideMessages} hideNotice={hideNotice} />;
-    case 'CMP-106': return <VariationSelector stateId={stateId} hideMessages={hideMessages} hideNotice={hideNotice} />;
+    case 'CMP-106': return <VariationSelector stateId={stateId} hideMessages={hideMessages} hideNotice={hideNotice} mockMode={mockMode} />;
     case 'CMP-107': return <QuantitySelector {...propsForStateId(stateId)} />;
     case 'CMP-108': return (
       <PurchaseOptions
         stateId={stateId}
         hideNotice={hideNotice}
+        mockMode={mockMode}
         onResolvedStateChange={onResolvedStateChange}
         noticeId={noticeId}
         onAddToCart={onAddToCart}
@@ -262,7 +291,7 @@ function contentFor(componentId, stateId, options = {}) {
         onAddToCart={onAddToCart}
       />
     );
-    case 'CMP-110': return <RequestQuote stateId={stateId} hideMessages={hideMessages} hideNotice={hideNotice} />;
+    case 'CMP-110': return <RequestQuote stateId={stateId} hideMessages={hideMessages} hideNotice={hideNotice} mockMode={mockMode} />;
     case 'CMP-111': {
       const children = (catalogById['CMP-111']?.childIds || [])
         .filter((childId) => (childId === 'CMP-113'
@@ -274,14 +303,14 @@ function contentFor(componentId, stateId, options = {}) {
           <h2 className="section-title">Bundle and set</h2>
           {children.map((childId) => (
             <div data-child={childId} data-component={childId} key={childId}>
-              {contentFor(childId, stateId, { hideMessages: true, hideNotice })}
+              {contentFor(childId, stateId, { hideMessages: true, hideNotice, mockMode })}
             </div>
           ))}
         </div>
       );
     }
     case 'CMP-112': return <BundleComponents stateId={stateId} hideMessages={hideMessages} hideNotice={hideNotice} />;
-    case 'CMP-113': return <ProductSetActions stateId={stateId} hideMessages={hideMessages} hideNotice={hideNotice} />;
+    case 'CMP-113': return <ProductSetActions stateId={stateId} hideMessages={hideMessages} hideNotice={hideNotice} mockMode={mockMode} />;
     case 'CMP-114': return <ProductStateNotice stateId={stateId} hideNotice={hideNotice} messageId={noticeId} />;
     default: return <p className="component-muted">{componentId}</p>;
   }
@@ -291,6 +320,7 @@ export function StorefrontComponent({
   componentId,
   stateId,
   hideNotice = false,
+  mockMode = false,
   onResolvedStateChange = undefined,
   noticeId = undefined,
   onAddToCart = undefined,
@@ -304,7 +334,7 @@ export function StorefrontComponent({
       aria-label={component?.name || componentId}
       aria-busy={stateId === 'loading' ? 'true' : undefined}
     >
-      {contentFor(componentId, stateId, { hideNotice, onResolvedStateChange, noticeId, onAddToCart })}
+      {contentFor(componentId, stateId, { hideNotice, mockMode, onResolvedStateChange, noticeId, onAddToCart })}
     </section>
   );
 }

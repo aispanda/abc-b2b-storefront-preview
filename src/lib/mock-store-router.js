@@ -7,12 +7,13 @@ export function normalizeHashPath(hash = '') {
 }
 
 export function routeHref(path) {
-  const prefixed = String(path ?? '/').startsWith('/') ? String(path ?? '/') : `/${path}`;
-  const normalized = prefixed.length > 1 ? prefixed.replace(/\/+$/, '') : '/';
-  return `#${normalized}`;
+  return `#${normalizeHashPath(path)}`;
 }
 
 export function createRouteResolver(routes, fallbackPath = '/') {
+  if (!routes || typeof routes !== 'object' || !Object.prototype.hasOwnProperty.call(routes, fallbackPath)) {
+    throw new Error('fallback route must exist in route map');
+  }
   const paths = Object.keys(routes);
   return {
     resolve(path) {
@@ -24,15 +25,21 @@ export function createRouteResolver(routes, fallbackPath = '/') {
 }
 
 export function cartReducer(items, action) {
-  if (action.type === 'add') {
+  if (action?.type === 'add') {
+    const id = action.item?.id;
+    if (typeof id !== 'string' || !id.trim()) return items;
     const quantity = Number(action.quantity ?? 1);
-    if (items.some((item) => item.id === action.item.id)) {
-      return items.map((item) => (item.id === action.item.id ? { ...item, quantity: item.quantity + quantity } : item));
+    if (!Number.isFinite(quantity) || quantity <= 0) return items;
+    if (items.some((item) => item.id === id)) {
+      return items.map((item) => (item.id === id ? { ...item, quantity: item.quantity + quantity } : item));
     }
     return [...items, { ...action.item, quantity }];
   }
-  if (action.type === 'remove') return items.filter((item) => item.id !== action.id);
-  if (action.type === 'clear') return [];
+  if (action?.type === 'remove') {
+    if (typeof action.id !== 'string' || !action.id.trim()) return items;
+    return items.filter((item) => item.id !== action.id);
+  }
+  if (action?.type === 'clear') return [];
   return items;
 }
 
