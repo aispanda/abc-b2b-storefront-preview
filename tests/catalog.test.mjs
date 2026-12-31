@@ -37,11 +37,20 @@ test('SCR-015 data-point visibility aligns unavailable, out-of-stock price and m
   const catalog = readJson('src/generated/storefront-components.json');
   const points = Object.fromEntries(catalog.dataPoints.map((point) => [point.id, point]));
   for (const id of ['DP-101', 'DP-102', 'DP-104']) {
-    assert.deepEqual(points[id].shownInStateIds, ['available', 'out-of-stock'], `${id} must not show product detail when unavailable`);
+    assert.deepEqual(points[id].shownInStateIds, ['available', 'out-of-stock', 'price-missing'], `${id} shows detail when available, out of stock or price missing`);
+    assert.equal(points[id].shownInStateIds.includes('unavailable'), false);
+    assert.equal(points[id].shownInStateIds.includes('invalid-quantity'), false);
   }
+  assert.deepEqual(points['DP-103'].shownInStateIds, ['available', 'out-of-stock', 'price-missing']);
+  assert.deepEqual(points['DP-108'].shownInStateIds, ['available', 'out-of-stock', 'price-missing']);
+  assert.deepEqual(points['DP-109'].shownInStateIds, ['available', 'out-of-stock']);
+  assert.deepEqual(points['DP-113'].shownInStateIds, ['available', 'out-of-stock', 'invalid-quantity']);
   assert.deepEqual(points['DP-106'].shownInStateIds, ['available', 'out-of-stock']);
   assert.equal(points['DP-106'].shownInStateIds.includes('invalid-quantity'), false);
+  assert.equal(points['DP-106'].shownInStateIds.includes('price-missing'), false);
   assert.deepEqual(points['DP-107'].shownInStateIds, ['price-missing']);
   assert.deepEqual(points['DP-107'].componentIds, ['CMP-114']);
   assert.equal(catalog.components.find((component) => component.id === 'CMP-104').dataPointIds.includes('DP-107'), false);
+  assert.equal(catalog.components.find((component) => component.id === 'CMP-104').notes, 'Shows price when available or out of stock');
+  assert.equal(catalog.components.find((component) => component.id === 'CMP-114').notes, 'Shows state messages and missing price message');
 });
