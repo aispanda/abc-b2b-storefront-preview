@@ -4,7 +4,7 @@
   "synthetic": true,
   "upstream": {
     "repo": "aispanda/B2B-Commerce",
-    "commit": "d494a26f4f5d0f0375d7f845803664fb52f6b39f"
+    "commit": "86fdebe8e2781076592f4e09024ebb4fbe33ff97"
   },
   "screenId": "SCR-015",
   "stateOrder": [

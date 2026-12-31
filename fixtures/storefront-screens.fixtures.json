@@ -4,7 +4,7 @@
   "synthetic": true,
   "upstream": {
     "repo": "aispanda/B2B-Commerce",
-    "commit": "d494a26f4f5d0f0375d7f845803664fb52f6b39f"
+    "commit": "86fdebe8e2781076592f4e09024ebb4fbe33ff97"
   },
   "screens": {
     "SCR-001": {
@@ -743,7 +743,10 @@
           "sourceIds": [
             "SRC-002",
             "SRC-003",
-            "SRC-004"
+            "SRC-004",
+            "SRC-079",
+            "SRC-203",
+            "SRC-217"
           ],
           "notes": "Standard preview content layout for Checkout page; synthetic preview mapping.",
           "dataPointIds": [
@@ -765,7 +768,10 @@
           "sourceIds": [
             "SRC-002",
             "SRC-003",
-            "SRC-004"
+            "SRC-004",
+            "SRC-079",
+            "SRC-203",
+            "SRC-217"
           ],
           "notes": "GAP: preview-only state notice for Checkout page; standard Salesforce component mapping is pending source-specific verification.",
           "dataPointIds": [
@@ -791,7 +797,10 @@
           "sourceIds": [
             "SRC-002",
             "SRC-003",
-            "SRC-004"
+            "SRC-004",
+            "SRC-079",
+            "SRC-203",
+            "SRC-217"
           ],
           "notes": "Preview primary action for Checkout page; disabled states follow the screen-state register.",
           "dataPointIds": []
@@ -998,7 +1007,10 @@
           "sourceIds": [
             "SRC-002",
             "SRC-003",
-            "SRC-004"
+            "SRC-004",
+            "SRC-075",
+            "SRC-205",
+            "SRC-204"
           ],
           "notes": "Standard preview content layout for Order confirmation page; synthetic preview mapping.",
           "dataPointIds": [
@@ -1020,7 +1032,10 @@
           "sourceIds": [
             "SRC-002",
             "SRC-003",
-            "SRC-004"
+            "SRC-004",
+            "SRC-075",
+            "SRC-205",
+            "SRC-204"
           ],
           "notes": "GAP: preview-only state notice for Order confirmation page; standard Salesforce component mapping is pending source-specific verification.",
           "dataPointIds": [
@@ -1044,7 +1059,10 @@
           "sourceIds": [
             "SRC-002",
             "SRC-003",
-            "SRC-004"
+            "SRC-004",
+            "SRC-075",
+            "SRC-205",
+            "SRC-204"
           ],
           "notes": "Preview primary action for Order confirmation page; disabled states follow the screen-state register.",
           "dataPointIds": []
@@ -1218,7 +1236,10 @@
           "disposition": "configure",
           "sourceIds": [
             "SRC-083",
-            "SRC-004"
+            "SRC-004",
+            "SRC-085",
+            "SRC-206",
+            "SRC-218"
           ],
           "notes": "Standard preview content layout for Login page; synthetic preview mapping.",
           "dataPointIds": [
@@ -1239,7 +1260,10 @@
           "disposition": "gap",
           "sourceIds": [
             "SRC-083",
-            "SRC-004"
+            "SRC-004",
+            "SRC-085",
+            "SRC-206",
+            "SRC-218"
           ],
           "notes": "GAP: preview-only state notice for Login page; standard Salesforce component mapping is pending source-specific verification.",
           "dataPointIds": [
@@ -1263,7 +1287,10 @@
           "disposition": "configure",
           "sourceIds": [
             "SRC-083",
-            "SRC-004"
+            "SRC-004",
+            "SRC-085",
+            "SRC-206",
+            "SRC-218"
           ],
           "notes": "Preview primary action for Login page; disabled states follow the screen-state register.",
           "dataPointIds": []
@@ -1489,7 +1516,8 @@
           "sourceIds": [
             "SRC-030",
             "SRC-083",
-            "SRC-004"
+            "SRC-004",
+            "SRC-206"
           ],
           "notes": "Standard preview content layout for Register / Self-Registration page; synthetic preview mapping.",
           "dataPointIds": [
@@ -1511,7 +1539,8 @@
           "sourceIds": [
             "SRC-030",
             "SRC-083",
-            "SRC-004"
+            "SRC-004",
+            "SRC-206"
           ],
           "notes": "GAP: preview-only state notice for Register / Self-Registration page; standard Salesforce component mapping is pending source-specific verification.",
           "dataPointIds": [
@@ -1538,7 +1567,8 @@
           "sourceIds": [
             "SRC-030",
             "SRC-083",
-            "SRC-004"
+            "SRC-004",
+            "SRC-206"
           ],
           "notes": "Preview primary action for Register / Self-Registration page; disabled states follow the screen-state register.",
           "dataPointIds": []
@@ -1781,7 +1811,9 @@
           "disposition": "configure",
           "sourceIds": [
             "SRC-083",
-            "SRC-004"
+            "SRC-004",
+            "SRC-206",
+            "SRC-218"
           ],
           "notes": "Standard preview content layout for Forgot Password page; synthetic preview mapping.",
           "dataPointIds": [
@@ -1802,7 +1834,9 @@
           "disposition": "gap",
           "sourceIds": [
             "SRC-083",
-            "SRC-004"
+            "SRC-004",
+            "SRC-206",
+            "SRC-218"
           ],
           "notes": "GAP: preview-only state notice for Forgot Password page; standard Salesforce component mapping is pending source-specific verification.",
           "dataPointIds": [
@@ -1826,7 +1860,9 @@
           "disposition": "configure",
           "sourceIds": [
             "SRC-083",
-            "SRC-004"
+            "SRC-004",
+            "SRC-206",
+            "SRC-218"
           ],
           "notes": "Preview primary action for Forgot Password page; disabled states follow the screen-state register.",
           "dataPointIds": []
@@ -2023,7 +2059,8 @@
           "disposition": "configure",
           "sourceIds": [
             "SRC-004",
-            "SRC-083"
+            "SRC-083",
+            "SRC-208"
           ],
           "notes": "Standard preview content layout for Change Password page; synthetic preview mapping.",
           "dataPointIds": [
@@ -2044,7 +2081,8 @@
           "disposition": "gap",
           "sourceIds": [
             "SRC-004",
-            "SRC-083"
+            "SRC-083",
+            "SRC-208"
           ],
           "notes": "GAP: preview-only state notice for Change Password page; standard Salesforce component mapping is pending source-specific verification.",
           "dataPointIds": [
@@ -2068,7 +2106,8 @@
           "disposition": "configure",
           "sourceIds": [
             "SRC-004",
-            "SRC-083"
+            "SRC-083",
+            "SRC-208"
           ],
           "notes": "Preview primary action for Change Password page; disabled states follow the screen-state register.",
           "dataPointIds": []
@@ -2282,7 +2321,8 @@
           "sourceIds": [
             "SRC-004",
             "SRC-076",
-            "SRC-083"
+            "SRC-083",
+            "SRC-207"
           ],
           "notes": "Standard preview content layout for My Account page; synthetic preview mapping.",
           "dataPointIds": [
@@ -2304,7 +2344,8 @@
           "sourceIds": [
             "SRC-004",
             "SRC-076",
-            "SRC-083"
+            "SRC-083",
+            "SRC-207"
           ],
           "notes": "GAP: preview-only state notice for My Account page; standard Salesforce component mapping is pending source-specific verification.",
           "dataPointIds": [
@@ -2330,7 +2371,8 @@
           "sourceIds": [
             "SRC-004",
             "SRC-076",
-            "SRC-083"
+            "SRC-083",
+            "SRC-207"
           ],
           "notes": "Preview primary action for My Account page; disabled states follow the screen-state register.",
           "dataPointIds": []
@@ -2563,7 +2605,9 @@
           "sourceIds": [
             "SRC-004",
             "SRC-076",
-            "SRC-083"
+            "SRC-083",
+            "SRC-208",
+            "SRC-207"
           ],
           "notes": "Standard preview content layout for Profile page; synthetic preview mapping.",
           "dataPointIds": [
@@ -2585,7 +2629,9 @@
           "sourceIds": [
             "SRC-004",
             "SRC-076",
-            "SRC-083"
+            "SRC-083",
+            "SRC-208",
+            "SRC-207"
           ],
           "notes": "GAP: preview-only state notice for Profile page; standard Salesforce component mapping is pending source-specific verification.",
           "dataPointIds": [
@@ -2611,7 +2657,9 @@
           "sourceIds": [
             "SRC-004",
             "SRC-076",
-            "SRC-083"
+            "SRC-083",
+            "SRC-208",
+            "SRC-207"
           ],
           "notes": "Preview primary action for Profile page; disabled states follow the screen-state register.",
           "dataPointIds": []
@@ -2845,7 +2893,9 @@
           "disposition": "configure",
           "sourceIds": [
             "SRC-004",
-            "SRC-076"
+            "SRC-076",
+            "SRC-089",
+            "SRC-209"
           ],
           "notes": "Standard preview content layout for Address List page; synthetic preview mapping.",
           "dataPointIds": [
@@ -2866,7 +2916,9 @@
           "disposition": "gap",
           "sourceIds": [
             "SRC-004",
-            "SRC-076"
+            "SRC-076",
+            "SRC-089",
+            "SRC-209"
           ],
           "notes": "GAP: preview-only state notice for Address List page; standard Salesforce component mapping is pending source-specific verification.",
           "dataPointIds": [
@@ -2891,7 +2943,9 @@
           "disposition": "configure",
           "sourceIds": [
             "SRC-004",
-            "SRC-076"
+            "SRC-076",
+            "SRC-089",
+            "SRC-209"
           ],
           "notes": "Preview primary action for Address List page; disabled states follow the screen-state register.",
           "dataPointIds": []
@@ -3111,7 +3165,9 @@
           "disposition": "configure",
           "sourceIds": [
             "SRC-004",
-            "SRC-076"
+            "SRC-076",
+            "SRC-089",
+            "SRC-210"
           ],
           "notes": "Standard preview content layout for Address Form page; synthetic preview mapping.",
           "dataPointIds": [
@@ -3132,7 +3188,9 @@
           "disposition": "gap",
           "sourceIds": [
             "SRC-004",
-            "SRC-076"
+            "SRC-076",
+            "SRC-089",
+            "SRC-210"
           ],
           "notes": "GAP: preview-only state notice for Address Form page; standard Salesforce component mapping is pending source-specific verification.",
           "dataPointIds": [
@@ -3156,7 +3214,9 @@
           "disposition": "configure",
           "sourceIds": [
             "SRC-004",
-            "SRC-076"
+            "SRC-076",
+            "SRC-089",
+            "SRC-210"
           ],
           "notes": "Preview primary action for Address Form page; disabled states follow the screen-state register.",
           "dataPointIds": []
@@ -3356,7 +3416,8 @@
           "sourceIds": [
             "SRC-004",
             "SRC-006",
-            "SRC-075"
+            "SRC-075",
+            "SRC-211"
           ],
           "notes": "Standard preview content layout for Commerce Storefront (Home) page; synthetic preview mapping.",
           "dataPointIds": [
@@ -3378,7 +3439,8 @@
           "sourceIds": [
             "SRC-004",
             "SRC-006",
-            "SRC-075"
+            "SRC-075",
+            "SRC-211"
           ],
           "notes": "GAP: preview-only state notice for Commerce Storefront (Home) page; standard Salesforce component mapping is pending source-specific verification.",
           "dataPointIds": [
@@ -3403,7 +3465,8 @@
           "sourceIds": [
             "SRC-004",
             "SRC-006",
-            "SRC-075"
+            "SRC-075",
+            "SRC-211"
           ],
           "notes": "Preview primary action for Commerce Storefront (Home) page; disabled states follow the screen-state register.",
           "dataPointIds": []
@@ -4219,7 +4282,9 @@
           "disposition": "configure",
           "sourceIds": [
             "SRC-004",
-            "SRC-075"
+            "SRC-075",
+            "SRC-018",
+            "SRC-081"
           ],
           "notes": "Standard preview content layout for My Lists / Wishlist page; synthetic preview mapping.",
           "dataPointIds": [
@@ -4240,7 +4305,9 @@
           "disposition": "gap",
           "sourceIds": [
             "SRC-004",
-            "SRC-075"
+            "SRC-075",
+            "SRC-018",
+            "SRC-081"
           ],
           "notes": "GAP: preview-only state notice for My Lists / Wishlist page; standard Salesforce component mapping is pending source-specific verification.",
           "dataPointIds": [
@@ -4264,7 +4331,9 @@
           "disposition": "configure",
           "sourceIds": [
             "SRC-004",
-            "SRC-075"
+            "SRC-075",
+            "SRC-018",
+            "SRC-081"
           ],
           "notes": "Preview primary action for My Lists / Wishlist page; disabled states follow the screen-state register.",
           "dataPointIds": []
@@ -4463,7 +4532,9 @@
           "disposition": "configure",
           "sourceIds": [
             "SRC-004",
-            "SRC-077"
+            "SRC-077",
+            "SRC-212",
+            "SRC-204"
           ],
           "notes": "Standard preview content layout for Cart List page; synthetic preview mapping.",
           "dataPointIds": [
@@ -4484,7 +4555,9 @@
           "disposition": "gap",
           "sourceIds": [
             "SRC-004",
-            "SRC-077"
+            "SRC-077",
+            "SRC-212",
+            "SRC-204"
           ],
           "notes": "GAP: preview-only state notice for Cart List page; standard Salesforce component mapping is pending source-specific verification.",
           "dataPointIds": [
@@ -4508,7 +4581,9 @@
           "disposition": "configure",
           "sourceIds": [
             "SRC-004",
-            "SRC-077"
+            "SRC-077",
+            "SRC-212",
+            "SRC-204"
           ],
           "notes": "Preview primary action for Cart List page; disabled states follow the screen-state register.",
           "dataPointIds": []
@@ -4722,7 +4797,9 @@
           "sourceIds": [
             "SRC-004",
             "SRC-075",
-            "SRC-077"
+            "SRC-077",
+            "SRC-212",
+            "SRC-204"
           ],
           "notes": "Standard preview content layout for Cart Detail page; synthetic preview mapping.",
           "dataPointIds": [
@@ -4744,7 +4821,9 @@
           "sourceIds": [
             "SRC-004",
             "SRC-075",
-            "SRC-077"
+            "SRC-077",
+            "SRC-212",
+            "SRC-204"
           ],
           "notes": "GAP: preview-only state notice for Cart Detail page; standard Salesforce component mapping is pending source-specific verification.",
           "dataPointIds": [
@@ -4770,7 +4849,9 @@
           "sourceIds": [
             "SRC-004",
             "SRC-075",
-            "SRC-077"
+            "SRC-077",
+            "SRC-212",
+            "SRC-204"
           ],
           "notes": "Preview primary action for Cart Detail page; disabled states follow the screen-state register.",
           "dataPointIds": []
@@ -5246,7 +5327,8 @@
           "disposition": "configure",
           "sourceIds": [
             "SRC-004",
-            "SRC-082"
+            "SRC-082",
+            "SRC-213"
           ],
           "notes": "Standard preview content layout for Split Shipment page; synthetic preview mapping.",
           "dataPointIds": [
@@ -5267,7 +5349,8 @@
           "disposition": "gap",
           "sourceIds": [
             "SRC-004",
-            "SRC-082"
+            "SRC-082",
+            "SRC-213"
           ],
           "notes": "GAP: preview-only state notice for Split Shipment page; standard Salesforce component mapping is pending source-specific verification.",
           "dataPointIds": [
@@ -5293,7 +5376,8 @@
           "disposition": "configure",
           "sourceIds": [
             "SRC-004",
-            "SRC-082"
+            "SRC-082",
+            "SRC-213"
           ],
           "notes": "Preview primary action for Split Shipment page; disabled states follow the screen-state register.",
           "dataPointIds": []
@@ -5524,7 +5608,8 @@
           "disposition": "configure",
           "sourceIds": [
             "SRC-004",
-            "SRC-081"
+            "SRC-081",
+            "SRC-204"
           ],
           "notes": "Standard preview content layout for Order Templates list page; synthetic preview mapping.",
           "dataPointIds": [
@@ -5545,7 +5630,8 @@
           "disposition": "gap",
           "sourceIds": [
             "SRC-004",
-            "SRC-081"
+            "SRC-081",
+            "SRC-204"
           ],
           "notes": "GAP: preview-only state notice for Order Templates list page; standard Salesforce component mapping is pending source-specific verification.",
           "dataPointIds": [
@@ -5569,7 +5655,8 @@
           "disposition": "configure",
           "sourceIds": [
             "SRC-004",
-            "SRC-081"
+            "SRC-081",
+            "SRC-204"
           ],
           "notes": "Preview primary action for Order Templates list page; disabled states follow the screen-state register.",
           "dataPointIds": []
@@ -6012,7 +6099,8 @@
           "disposition": "configure",
           "sourceIds": [
             "SRC-004",
-            "SRC-080"
+            "SRC-080",
+            "SRC-091"
           ],
           "notes": "Standard preview content layout for Quote List page; synthetic preview mapping.",
           "dataPointIds": [
@@ -6033,7 +6121,8 @@
           "disposition": "gap",
           "sourceIds": [
             "SRC-004",
-            "SRC-080"
+            "SRC-080",
+            "SRC-091"
           ],
           "notes": "GAP: preview-only state notice for Quote List page; standard Salesforce component mapping is pending source-specific verification.",
           "dataPointIds": [
@@ -6057,7 +6146,8 @@
           "disposition": "configure",
           "sourceIds": [
             "SRC-004",
-            "SRC-080"
+            "SRC-080",
+            "SRC-091"
           ],
           "notes": "Preview primary action for Quote List page; disabled states follow the screen-state register.",
           "dataPointIds": []
@@ -6266,7 +6356,8 @@
           "disposition": "configure",
           "sourceIds": [
             "SRC-004",
-            "SRC-080"
+            "SRC-080",
+            "SRC-091"
           ],
           "notes": "Standard preview content layout for Quote Details page; synthetic preview mapping.",
           "dataPointIds": [
@@ -6287,7 +6378,8 @@
           "disposition": "gap",
           "sourceIds": [
             "SRC-004",
-            "SRC-080"
+            "SRC-080",
+            "SRC-091"
           ],
           "notes": "GAP: preview-only state notice for Quote Details page; standard Salesforce component mapping is pending source-specific verification.",
           "dataPointIds": [
@@ -6312,7 +6404,8 @@
           "disposition": "configure",
           "sourceIds": [
             "SRC-004",
-            "SRC-080"
+            "SRC-080",
+            "SRC-091"
           ],
           "notes": "Preview primary action for Quote Details page; disabled states follow the screen-state register.",
           "dataPointIds": []
@@ -6548,7 +6641,8 @@
           "disposition": "configure",
           "sourceIds": [
             "SRC-004",
-            "SRC-080"
+            "SRC-080",
+            "SRC-091"
           ],
           "notes": "Standard preview content layout for Quote Summary Details page; synthetic preview mapping.",
           "dataPointIds": [
@@ -6569,7 +6663,8 @@
           "disposition": "gap",
           "sourceIds": [
             "SRC-004",
-            "SRC-080"
+            "SRC-080",
+            "SRC-091"
           ],
           "notes": "GAP: preview-only state notice for Quote Summary Details page; standard Salesforce component mapping is pending source-specific verification.",
           "dataPointIds": [
@@ -6594,7 +6689,8 @@
           "disposition": "configure",
           "sourceIds": [
             "SRC-004",
-            "SRC-080"
+            "SRC-080",
+            "SRC-091"
           ],
           "notes": "Preview primary action for Quote Summary Details page; disabled states follow the screen-state register.",
           "dataPointIds": []
@@ -7427,7 +7523,9 @@
           "disposition": "configure",
           "sourceIds": [
             "SRC-004",
-            "SRC-080"
+            "SRC-080",
+            "SRC-100",
+            "SRC-214"
           ],
           "notes": "Standard preview content layout for Subscriptions page; synthetic preview mapping.",
           "dataPointIds": [
@@ -7448,7 +7546,9 @@
           "disposition": "gap",
           "sourceIds": [
             "SRC-004",
-            "SRC-080"
+            "SRC-080",
+            "SRC-100",
+            "SRC-214"
           ],
           "notes": "GAP: preview-only state notice for Subscriptions page; standard Salesforce component mapping is pending source-specific verification.",
           "dataPointIds": [
@@ -7473,7 +7573,9 @@
           "disposition": "configure",
           "sourceIds": [
             "SRC-004",
-            "SRC-080"
+            "SRC-080",
+            "SRC-100",
+            "SRC-214"
           ],
           "notes": "Preview primary action for Subscriptions page; disabled states follow the screen-state register.",
           "dataPointIds": []
@@ -7707,7 +7809,10 @@
           "disposition": "configure",
           "sourceIds": [
             "SRC-004",
-            "SRC-090"
+            "SRC-090",
+            "SRC-032",
+            "SRC-215",
+            "SRC-216"
           ],
           "notes": "Standard preview content layout for Profile menu (Account Switcher); synthetic preview mapping.",
           "dataPointIds": [
@@ -7728,7 +7833,10 @@
           "disposition": "gap",
           "sourceIds": [
             "SRC-004",
-            "SRC-090"
+            "SRC-090",
+            "SRC-032",
+            "SRC-215",
+            "SRC-216"
           ],
           "notes": "GAP: preview-only state notice for Profile menu (Account Switcher); standard Salesforce component mapping is pending source-specific verification.",
           "dataPointIds": [
@@ -7753,7 +7861,10 @@
           "disposition": "configure",
           "sourceIds": [
             "SRC-004",
-            "SRC-090"
+            "SRC-090",
+            "SRC-032",
+            "SRC-215",
+            "SRC-216"
           ],
           "notes": "Preview primary action for Profile menu (Account Switcher); disabled states follow the screen-state register.",
           "dataPointIds": []
