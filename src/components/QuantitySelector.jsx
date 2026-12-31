@@ -15,6 +15,7 @@ export function QuantitySelector({
   statesById,
   copy = {},
   showActions = true,
+  showStateNotice = true,
   onStateChange,
   onAddToCart,
   onRequestQuote,
@@ -34,7 +35,7 @@ export function QuantitySelector({
   const requestQuoteDisabled = disabled.has('CMP-110');
   const editable = displayState === 'available' || displayState === 'invalid-quantity';
   const message = stateInfo.message || copy[stateInfo.messageKey] || '';
-  const showNotice = displayState !== 'available' && Boolean(message);
+  const showNotice = showStateNotice && displayState !== 'available' && Boolean(message);
   const role = displayState === 'invalid-quantity' ? 'alert' : 'status';
   const quantityLabel = copy[QUANTITY_COPY_KEYS.quantityLabel] || '';
   const addToCartLabel = copy[QUANTITY_COPY_KEYS.addToCartLabel] || '';

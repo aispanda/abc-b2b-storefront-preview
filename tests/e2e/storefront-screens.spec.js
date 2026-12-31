@@ -8,11 +8,12 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const fixtures = JSON.parse(fs.readFileSync(path.join(root, 'fixtures/storefront-screens.fixtures.json'), 'utf8'));
 const catalog = JSON.parse(fs.readFileSync(path.join(root, 'src/generated/storefront-screens.json'), 'utf8'));
 const storyIndex = JSON.parse(fs.readFileSync(path.join(root, 'storybook-static/index.json'), 'utf8'));
-const ACTION_PATTERN = /(button|action|submit|remove|checkout|reorder|request quote|sign in|register|reset|save|apply|continue|update|delete)/i;
+const ACTION_LWR_COMPONENTS = new Set(['Button', 'Checkout Button', 'Request Quote', 'Reorder Button']);
 const ALERT_STATES = ['invalid-quantity', 'validation-error', 'error', 'unavailable', 'denied'];
 
 function isAction(component) {
-  return ACTION_PATTERN.test(component.name) || ACTION_PATTERN.test(component.lwrSetting);
+  if (ACTION_LWR_COMPONENTS.has(component.lwrComponent)) return true;
+  return component.lwrComponent === 'Cart Items' && component.name === 'Remove cart line';
 }
 
 function storyId(screen, componentId, stateId) {
@@ -90,5 +91,5 @@ test('screen story index exposes all non-PDP screen component states', () => {
   const expected = catalog.screens.reduce((sum, screen) => sum + screen.components.length * screen.states.length, 0);
   expect(entries).toHaveLength(expected);
   expect(expected).toBe(432);
-  expect(Object.keys(storyIndex.entries)).toHaveLength(530);
+  expect(Object.keys(storyIndex.entries)).toHaveLength(666);
 });
