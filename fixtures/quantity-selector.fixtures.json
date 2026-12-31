@@ -4,7 +4,7 @@
   "generatedBy": "scripts/generate.mjs",
   "upstream": {
     "repo": "aispanda/B2B-Commerce",
-    "commit": "d38b6ad22ab4db14e1ad74edd395097f58142549"
+    "commit": "7fc798492ec18c50a86d795a6e8ef021adbd30ee"
   },
   "screenId": "SCR-015",
   "componentId": "CMP-107",

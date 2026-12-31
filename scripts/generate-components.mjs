@@ -69,13 +69,27 @@ const renderJson = (value) => `${JSON.stringify(value, null, 2)}\n`;
 
 const texts = {};
 for (const file of SOURCE_FILES) texts[file] = await readSource(file);
-const components = csvObjects(texts[SOURCE_FILES[0]]).sort((a, b) => a.id.localeCompare(b.id));
-const dataPoints = csvObjects(texts[SOURCE_FILES[1]]);
-const screenStates = csvObjects(texts[SOURCE_FILES[2]]);
+const allComponents = csvObjects(texts[SOURCE_FILES[0]]);
+const allComponentsById = new Map(allComponents.map((row) => [row.id, row]));
+function rootScreen(component) {
+  const seen = new Set();
+  let current = component;
+  while (current) {
+    if (seen.has(current.id)) throw new Error(`cycle in component hierarchy: ${current.id}`);
+    seen.add(current.id);
+    const screenParent = splitIds(current.parentIds).find((id) => id.startsWith('SCR-'));
+    if (screenParent) return screenParent;
+    const parentId = splitIds(current.parentIds).find((id) => allComponentsById.has(id));
+    current = parentId ? allComponentsById.get(parentId) : null;
+  }
+  return null;
+}
+const components = allComponents.filter((row) => rootScreen(row) === 'SCR-015').sort((a, b) => a.id.localeCompare(b.id));
+const componentIds = new Set(components.map((row) => row.id));
+const dataPoints = csvObjects(texts[SOURCE_FILES[1]]).filter((row) => splitIds(row.componentIds).some((id) => componentIds.has(id)));
+const screenStates = csvObjects(texts[SOURCE_FILES[2]]).filter((row) => row.screenId === 'SCR-015');
 const uiCopyRows = csvObjects(texts[SOURCE_FILES[3]]);
 const uiCopy = Object.fromEntries(uiCopyRows.filter((row) => row.key.startsWith('storefront.')).map((row) => [row.key, row.text]));
-
-const componentIds = new Set(components.map((row) => row.id));
 const childrenByParent = new Map();
 for (const component of components) {
   for (const parentId of splitIds(component.parentIds)) {
