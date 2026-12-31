@@ -1,10 +1,11 @@
 import React from 'react';
 import fixtures from '../../fixtures/storefront-screens.fixtures.json';
 
-const ACTION_PATTERN = /(button|action|submit|remove|checkout|reorder|request quote|sign in|register|reset|save|apply|continue|update|delete)/i;
+const ACTION_LWR_COMPONENTS = new Set(['Button', 'Checkout Button', 'Request Quote', 'Reorder Button']);
 
 function isAction(component) {
-  return ACTION_PATTERN.test(component.name) || ACTION_PATTERN.test(component.lwrSetting);
+  if (ACTION_LWR_COMPONENTS.has(component.lwrComponent)) return true;
+  return component.lwrComponent === 'Cart Items' && component.name === 'Remove cart line';
 }
 
 function visibleDataPoints(screen, componentId, stateId) {
@@ -30,31 +31,41 @@ function FieldValue({ point }) {
   return <span className="screen-value">{point.value}</span>;
 }
 
-function ScreenNode({ screen, componentId, stateId, root = false }) {
+function ScreenNode({ screen, componentId, stateId, root = false, pageMode = false, componentOrder = null }) {
   const component = screen.components[componentId];
   const state = screen.states.find((item) => item.stateId === stateId);
   if (!component || !state) throw new Error(`Unknown screen fixture ${screen.id}/${componentId}/${stateId}`);
   const visible = visibleDataPoints(screen, componentId, stateId);
-  const messages = visible.filter((point) => point.kind === 'message');
+  const messages = visible.filter((point) => point.kind === 'message' && (!pageMode || point.value !== state.message));
   const fields = visible.filter((point) => point.kind !== 'message');
   const action = isAction(component);
   const disabled = state.disabledComponentIds.includes(component.id);
   const alertState = ['invalid-quantity', 'validation-error', 'error', 'unavailable', 'denied'].includes(stateId);
+  const isGap = component.disposition === 'gap';
+  const orderIndex = componentOrder ? new Map(componentOrder.map((id, index) => [id, index])) : null;
+  const orderedChildIds = pageMode && orderIndex
+    ? [...component.childIds].sort((a, b) => (orderIndex.get(a) ?? 999) - (orderIndex.get(b) ?? 999))
+    : component.childIds;
 
   return (
     <section
-      className={`screen-component${root ? ' screen-component--root' : ''}`}
+      className={`screen-component${root ? ' screen-component--root' : ''}${isGap ? ' screen-component--gap' : ''}${disabled ? ' screen-component--disabled' : ''}`}
       data-screen={screen.id}
       data-component={component.id}
       data-state={stateId}
       data-leaf={component.leaf ? 'true' : 'false'}
+      data-disposition={component.disposition}
+      data-disabled={disabled ? 'true' : 'false'}
       aria-label={component.name}
       aria-busy={stateId === 'loading' ? 'true' : undefined}
     >
       <div className="screen-component-head">
         <span className="screen-component-kind">{component.lwrComponent}</span>
         <h2 className="screen-component-name">{component.name}</h2>
+        {isGap ? <span className="screen-gap-badge">GAP placeholder</span> : null}
+        {disabled && !action ? <span className="screen-disabled-badge">Disabled in this state</span> : null}
       </div>
+      {isGap && component.notes ? <p className="screen-gap-note">{component.notes}</p> : null}
       {messages.map((point) => (
         <p
           key={point.id}
@@ -81,14 +92,16 @@ function ScreenNode({ screen, componentId, stateId, root = false }) {
           {component.name}
         </button>
       )}
-      {component.childIds.length > 0 && (
+      {orderedChildIds.length > 0 && (
         <div className="screen-children">
-          {component.childIds.map((childId) => (
+          {orderedChildIds.map((childId) => (
             <ScreenNode
               key={childId}
               screen={screen}
               componentId={childId}
               stateId={stateId}
+              pageMode={pageMode}
+              componentOrder={componentOrder}
             />
           ))}
         </div>
@@ -105,6 +118,32 @@ export function ScreenComponent({ screenId, componentId, stateId }) {
   return (
     <div className="screen-preview">
       <ScreenNode screen={screen} componentId={componentId} stateId={stateId} root />
+    </div>
+  );
+}
+
+export function ScreenPageBody({ screenId, stateId, topLevelComponentIds = null, componentOrder = null }) {
+  const screen = fixtures.screens[screenId];
+  if (!screen) throw new Error(`Unknown screen fixture ${screenId}`);
+  if (!screen.states.some((state) => state.stateId === stateId)) throw new Error(`Unknown state fixture ${screenId}/${stateId}`);
+  const orderedIds = topLevelComponentIds
+    || Object.values(screen.components)
+      .filter((component) => component.parentIds.includes(screenId))
+      .map((component) => component.id)
+      .sort();
+  return (
+    <div className="screen-page-body" data-page-body>
+      {orderedIds.map((componentId) => (
+        <ScreenNode
+          key={componentId}
+          screen={screen}
+          componentId={componentId}
+          stateId={stateId}
+          root
+          pageMode
+          componentOrder={componentOrder}
+        />
+      ))}
     </div>
   );
 }

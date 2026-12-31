@@ -60,7 +60,10 @@ jobs:
               && grep -q "scr-015-storefront-component-catalog--cmp-114-price-missing" /tmp/storybook-index.json \
               && grep -q "scr-001-cart-page--cmp-115-populated" /tmp/storybook-index.json \
               && grep -q "scr-002-checkout-page--cmp-148-ready" /tmp/storybook-index.json \
-              && grep -q "scr-020-split-shipment-page--cmp-193-placeholder" /tmp/storybook-index.json; then
+              && grep -q "scr-020-split-shipment-page--cmp-193-placeholder" /tmp/storybook-index.json \
+              && grep -q "pages-scr-001-cart-page--page-populated" /tmp/storybook-index.json \
+              && grep -q "pages-scr-015-product-detail-page-pdp--page-available" /tmp/storybook-index.json \
+              && python3 -c "import json; data=json.load(open('/tmp/storybook-index.json')); assert len(data['entries']) == 666, len(data['entries'])"; then
               echo "Live Storybook verified: $BASE/"
               exit 0
             fi

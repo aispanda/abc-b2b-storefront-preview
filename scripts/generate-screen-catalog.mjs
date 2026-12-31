@@ -17,6 +17,8 @@ const SOURCE_FILES = {
   uiCopy: 'DeliveryGuide/data/source/ui-copy.csv',
 };
 const STORY_DIR = 'src/stories/screens';
+const PAGE_STORY_DIR = 'src/stories/pages';
+const PDP_STATE_ORDER = ['loading', 'available', 'out-of-stock', 'invalid-quantity', 'error', 'unavailable', 'price-missing'];
 const NOTICE_TONES = {
   loading: 'neutral',
   available: 'positive',
@@ -309,6 +311,157 @@ for (const screen of externalScreens) {
   storyOutputs.push({ path: `${STORY_DIR}/${screen.id}.stories.jsx`, content: lines.join('\n') });
 }
 
+function regionRank(component) {
+  const name = component.name.toLowerCase();
+  const lwr = component.lwrComponent;
+  const setting = component.lwrSetting || '';
+  if (lwr === 'Page' || setting === 'State message' || setting === 'Message panel' || name.includes('state notice')) return 10;
+  if (lwr === 'Filters' || lwr === 'Sort Menu') return 20;
+  if (lwr === 'Results Layout' || lwr === 'Results' || lwr === 'Order List' || lwr === 'Order Details' || lwr === 'Content') return 30;
+  if (lwr === 'No Results Layout') return 35;
+  if (lwr === 'Button' || lwr === 'Checkout Button' || lwr === 'Request Quote' || lwr === 'Reorder Button' || name === 'remove cart line') return 50;
+  if (lwr.includes('Summary') || lwr.includes('Promotions')) return 40;
+  return 35;
+}
+
+function sortComponents(components) {
+  return [...components].sort((a, b) => (regionRank(a) - regionRank(b)) || a.id.localeCompare(b.id));
+}
+
+function pageFromCatalogScreen(screen) {
+  const byId = new Map(screen.components.map((component) => [component.id, component]));
+  const componentIds = screen.components.map((component) => component.id).sort();
+  const componentOrder = sortComponents(screen.components).map((component) => component.id);
+  const topLevelComponents = sortComponents(screen.components.filter((component) => component.parentIds.includes(screen.id)));
+  const topLevelComponentIds = topLevelComponents.map((component) => component.id);
+  const gapComponentIds = screen.components
+    .filter((component) => component.disposition === 'gap')
+    .map((component) => component.id)
+    .sort();
+  const resultsLayoutIds = topLevelComponents.filter((component) => component.lwrComponent === 'Results Layout').map((component) => component.id);
+  const noResultsLayoutIds = topLevelComponents.filter((component) => component.lwrComponent === 'No Results Layout').map((component) => component.id);
+  const topLevelByState = {};
+  for (const state of screen.states) {
+    let ids = topLevelComponentIds;
+    if (resultsLayoutIds.length && noResultsLayoutIds.length) {
+      ids = state.stateId === 'no-results'
+        ? topLevelComponentIds.filter((id) => !resultsLayoutIds.includes(id))
+        : topLevelComponentIds.filter((id) => !noResultsLayoutIds.includes(id));
+    }
+    for (const id of ids) if (!byId.has(id)) throw new Error(`missing top-level component ${id} for ${screen.id}`);
+    topLevelByState[state.stateId] = ids;
+  }
+  return {
+    id: screen.id,
+    title: screen.title,
+    route: screen.route,
+    purpose: screen.purpose,
+    status: screen.status,
+    layout: 'standard',
+    componentIds,
+    componentOrder,
+    topLevelComponentIds,
+    topLevelByState,
+    gapComponentIds,
+    states: screen.states,
+  };
+}
+
+const pdpScreen = externalScreens.find((screen) => screen.id === 'SCR-015');
+if (!pdpScreen) throw new Error('missing SCR-015 screen row');
+const pdpRawComponents = componentsByScreen.get('SCR-015') || [];
+const pdpRawStates = statesByScreen.get('SCR-015') || [];
+const pdpStateById = new Map(pdpRawStates.map((state) => [state.stateId, state]));
+const pdpStates = PDP_STATE_ORDER.map((stateId) => {
+  const state = pdpStateById.get(stateId);
+  if (!state) throw new Error(`missing SCR-015 state ${stateId}`);
+  return {
+    stateId: state.stateId,
+    trigger: state.trigger,
+    disabledComponentIds: splitIds(state.disabledComponentIds),
+    messageKey: state.messageKey,
+    message: uiCopy[state.messageKey] || '',
+    nextAction: state.nextAction,
+    acIds: splitIds(state.acIds),
+    noticeTone: NOTICE_TONES[state.stateId] || 'neutral',
+  };
+});
+const pdpComponentIds = pdpRawComponents.map((component) => component.id).sort();
+const pdpTopLevelIds = pdpRawComponents
+  .filter((component) => splitIds(component.parentIds).includes('SCR-015'))
+  .map((component) => component.id)
+  .sort();
+const pdpPage = {
+  id: pdpScreen.id,
+  title: pdpScreen.title,
+  route: pdpScreen.route,
+  purpose: pdpScreen.purpose,
+  status: pdpScreen.status,
+  layout: 'product',
+  componentIds: pdpComponentIds,
+  componentOrder: pdpComponentIds,
+  topLevelComponentIds: pdpTopLevelIds,
+  topLevelByState: Object.fromEntries(pdpStates.map((state) => [state.stateId, pdpTopLevelIds])),
+  gapComponentIds: pdpRawComponents
+    .filter((component) => component.disposition === 'gap')
+    .map((component) => component.id)
+    .sort(),
+  states: pdpStates,
+};
+const pageCatalogScreens = [...screens.map(pageFromCatalogScreen), pdpPage]
+  .sort((a, b) => a.id.localeCompare(b.id));
+const pageCatalog = {
+  schemaVersion: 1,
+  generatedBy: 'scripts/generate-screen-catalog.mjs',
+  synthetic: true,
+  upstream: { repo: upstream.repo, commit: upstream.commit },
+  pages: pageCatalogScreens,
+};
+
+const pageStoryOutputs = pageCatalogScreens.map((page) => {
+  const title = `Pages/${page.id} ${page.title}`;
+  const lines = [
+    "import React from 'react';",
+    "import { expect } from '@storybook/test';",
+    "import { StorefrontPage } from '../../components/StorefrontPages.jsx';",
+    "import pages from '../../../src/generated/storefront-pages.json';",
+    '',
+    'const SCREEN_ID = ' + JSON.stringify(page.id) + ';',
+    '',
+    'function makeStory(stateId) {',
+    `  const page = pages.pages.find((item) => item.id === SCREEN_ID);`,
+    '  const state = page.states.find((item) => item.stateId === stateId);',
+    '  return {',
+    '    name: `Page ${stateId}`,',
+    '    render: () => <StorefrontPage screenId={SCREEN_ID} stateId={stateId} />,',
+    '    play: async ({ canvasElement }) => {',
+    '      const root = canvasElement.querySelector(\'[data-page-screen="\' + SCREEN_ID + \'"][data-page-state="\' + stateId + \'"]\');',
+    '      expect(root).not.toBeNull();',
+    '      expect(root.querySelector(\'.storefront-header\')).not.toBeNull();',
+    '      expect(root.querySelector(\'.storefront-nav\')).not.toBeNull();',
+    '      expect(root.querySelector(\'.storefront-footer\')).not.toBeNull();',
+    '      expect(root.querySelectorAll(\'[data-testid="page-state-message"]\')).toHaveLength(1);',
+    '      expect(root.querySelector(\'[data-testid="page-state-message"]\').textContent).toContain(state.message);',
+    '    },',
+    '  };',
+    '}',
+    '',
+    'const meta = {',
+    '  title: ' + JSON.stringify(title) + ',',
+    "  parameters: { layout: 'fullscreen', a11y: { test: 'error' } },",
+    '};',
+    '',
+    'export default meta;',
+    '',
+  ];
+  const pageExportName = (stateId) => `Page_${stateId.replace(/[^a-z0-9]/gi, '_').replace(/_([a-z])/g, (_, char) => char.toUpperCase())}`;
+  for (const state of page.states) {
+    lines.push(`export const ${pageExportName(state.stateId)} = makeStory('${state.stateId}');`);
+  }
+  lines.push('');
+  return { path: `${PAGE_STORY_DIR}/${page.id}.stories.jsx`, content: lines.join('\n') };
+});
+
 const catalog = {
   schemaVersion: 1,
   generatedBy: 'scripts/generate-screen-catalog.mjs',
@@ -329,17 +482,24 @@ const fixtures = {
 const outputs = [
   { path: 'src/generated/storefront-screens.json', content: renderJson(catalog) },
   { path: 'fixtures/storefront-screens.fixtures.json', content: renderJson(fixtures) },
+  { path: 'src/generated/storefront-pages.json', content: renderJson(pageCatalog) },
   ...storyOutputs,
+  ...pageStoryOutputs,
 ];
 
 let failed = false;
 if (!checkMode) {
-  const storyDir = path.join(root, STORY_DIR);
-  fs.mkdirSync(storyDir, { recursive: true });
-  const expectedStories = new Set(storyOutputs.map((output) => path.basename(output.path)));
-  for (const existing of fs.readdirSync(storyDir)) {
-    if (existing.endsWith('.stories.jsx') && !expectedStories.has(existing)) {
-      fs.rmSync(path.join(storyDir, existing));
+  for (const [storyDir, generated] of [
+    [STORY_DIR, storyOutputs],
+    [PAGE_STORY_DIR, pageStoryOutputs],
+  ]) {
+    const resolvedDir = path.join(root, storyDir);
+    fs.mkdirSync(resolvedDir, { recursive: true });
+    const expectedStories = new Set(generated.map((output) => path.basename(output.path)));
+    for (const existing of fs.readdirSync(resolvedDir)) {
+      if (existing.endsWith('.stories.jsx') && !expectedStories.has(existing)) {
+        fs.rmSync(path.join(resolvedDir, existing));
+      }
     }
   }
 }

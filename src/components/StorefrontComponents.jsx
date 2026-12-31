@@ -28,7 +28,8 @@ function componentVisibleInState(componentId, stateId) {
   return component.dataPointIds.some((dataPointId) => dataPointVisible(dataPointId, stateId));
 }
 
-function StateMessage({ stateId, container = false }) {
+function StateMessage({ stateId, container = false, suppress = false }) {
+  if (suppress) return null;
   return (
     <p
       className="component-muted"
@@ -39,7 +40,7 @@ function StateMessage({ stateId, container = false }) {
   );
 }
 
-function ProductMediaGallery({ stateId, hideMessages = false }) {
+function ProductMediaGallery({ stateId, hideMessages = false, hideNotice = false }) {
   if (dataPointVisible('DP-105', stateId)) {
     return (
       <div className="media-placeholder" role="img" aria-label={product.imagePlaceholder}>
@@ -54,12 +55,12 @@ function ProductMediaGallery({ stateId, hideMessages = false }) {
       </div>
     );
   }
-  return hideMessages ? null : <StateMessage stateId={stateId} />;
+  return hideMessages ? null : <StateMessage stateId={stateId} suppress={hideNotice} />;
 }
 
-function ProductTitle({ stateId, hideMessages = false }) {
+function ProductTitle({ stateId, hideMessages = false, hideNotice = false }) {
   if (dataPointVisible('DP-101', stateId)) return <h2 className="product-title">{product.title}</h2>;
-  return hideMessages ? null : <StateMessage stateId={stateId} />;
+  return hideMessages ? null : <StateMessage stateId={stateId} suppress={hideNotice} />;
 }
 
 function ProductPrice({ stateId }) {
@@ -72,17 +73,17 @@ function ProductPrice({ stateId }) {
   );
 }
 
-function ProductDescription({ stateId, hideMessages = false }) {
+function ProductDescription({ stateId, hideMessages = false, hideNotice = false }) {
   if (dataPointVisible('DP-102', stateId)) {
     return <p className="product-description">{product.description}</p>;
   }
-  return hideMessages ? null : <StateMessage stateId={stateId} />;
+  return hideMessages ? null : <StateMessage stateId={stateId} suppress={hideNotice} />;
 }
 
-function VariationSelector({ stateId, hideMessages = false }) {
+function VariationSelector({ stateId, hideMessages = false, hideNotice = false }) {
   const selectId = useId();
   if (!dataPointVisible('DP-108', stateId)) {
-    return hideMessages ? null : <StateMessage stateId={stateId} />;
+    return hideMessages ? null : <StateMessage stateId={stateId} suppress={hideNotice} />;
   }
   return (
     <div className="field-group">
@@ -96,9 +97,9 @@ function VariationSelector({ stateId, hideMessages = false }) {
   );
 }
 
-function AddToCart({ stateId, hideMessages = false }) {
+function AddToCart({ stateId, hideMessages = false, hideNotice = false }) {
   if (stateId === 'unavailable') {
-    return hideMessages ? null : <StateMessage stateId={stateId} />;
+    return hideMessages ? null : <StateMessage stateId={stateId} suppress={hideNotice} />;
   }
   return (
     <button type="button" className="btn btn-primary" disabled={disabledFor(stateId, 'CMP-109')}>
@@ -107,9 +108,9 @@ function AddToCart({ stateId, hideMessages = false }) {
   );
 }
 
-function RequestQuote({ stateId, hideMessages = false }) {
+function RequestQuote({ stateId, hideMessages = false, hideNotice = false }) {
   if (stateId === 'unavailable') {
-    return hideMessages ? null : <StateMessage stateId={stateId} />;
+    return hideMessages ? null : <StateMessage stateId={stateId} suppress={hideNotice} />;
   }
   return (
     <div className="quote-action">
@@ -124,9 +125,9 @@ function RequestQuote({ stateId, hideMessages = false }) {
   );
 }
 
-function BundleComponents({ stateId, hideMessages = false }) {
+function BundleComponents({ stateId, hideMessages = false, hideNotice = false }) {
   if (!componentVisibleInState('CMP-112', stateId)) {
-    return hideMessages ? null : <StateMessage stateId={stateId} />;
+    return hideMessages ? null : <StateMessage stateId={stateId} suppress={hideNotice} />;
   }
   return (
     <ul className="bundle-list">
@@ -137,29 +138,30 @@ function BundleComponents({ stateId, hideMessages = false }) {
   );
 }
 
-function ProductSetActions({ stateId, hideMessages = false }) {
+function ProductSetActions({ stateId, hideMessages = false, hideNotice = false }) {
   if (stateId !== 'available') {
-    return hideMessages ? null : <StateMessage stateId={stateId} />;
+    return hideMessages ? null : <StateMessage stateId={stateId} suppress={hideNotice} />;
   }
   return (
     <div className="set-actions">
       <ul className="bundle-list">
         {product.setItems.map((item) => <li key={item}><span>{item}</span><strong>Selected</strong></li>)}
       </ul>
-      <button type="button" className="btn btn-primary" disabled={false}>
+      <button type="button" className="btn btn-primary" disabled={disabledFor(stateId, 'CMP-113')}>
         Add selected products
       </button>
     </div>
   );
 }
 
-function ProductStateNotice({ stateId }) {
+function ProductStateNotice({ stateId, hideNotice = false }) {
+  if (hideNotice) return null;
   const state = stateFor(stateId);
   const role = ['invalid-quantity', 'error', 'unavailable'].includes(stateId) ? 'alert' : 'status';
   return <p className={`state-notice state-notice--${state.noticeTone}`} role={role}>{state.message}</p>;
 }
 
-function PurchaseOptions({ stateId }) {
+function PurchaseOptions({ stateId, hideNotice = false }) {
   const props = propsForStateId(stateId);
   const initialState = resolveQuantityState(stateId, props.initialQuantity, props.rule);
   const [actionState, setActionState] = useState(initialState);
@@ -171,73 +173,79 @@ function PurchaseOptions({ stateId }) {
   if (stateId === 'unavailable') {
     return (
       <div className="component-stack">
-        <StateMessage stateId={stateId} container />
+        <StateMessage stateId={stateId} container suppress={hideNotice} />
       </div>
     );
   }
 
   return (
     <div className="component-stack">
-      <QuantitySelector {...props} showActions={false} onStateChange={setActionState} />
-      <div className="actions">
-        {contentFor('CMP-109', actionState, { hideMessages: true })}
+      <div data-child="CMP-107" data-component="CMP-107">
+        <QuantitySelector {...props} showActions={false} showStateNotice={!hideNotice} onStateChange={setActionState} />
       </div>
-      {contentFor('CMP-110', actionState, { hideMessages: true })}
+      <div className="actions">
+        <div data-child="CMP-109" data-component="CMP-109">
+          {contentFor('CMP-109', actionState, { hideMessages: true, hideNotice })}
+        </div>
+      </div>
+      <div data-child="CMP-110" data-component="CMP-110">
+        {contentFor('CMP-110', actionState, { hideMessages: true, hideNotice })}
+      </div>
     </div>
   );
 }
 
 function contentFor(componentId, stateId, options = {}) {
-  const { hideMessages = false } = options;
+  const { hideMessages = false, hideNotice = false } = options;
   switch (componentId) {
-    case 'CMP-101': return <ProductMediaGallery stateId={stateId} hideMessages={hideMessages} />;
+    case 'CMP-101': return <ProductMediaGallery stateId={stateId} hideMessages={hideMessages} hideNotice={hideNotice} />;
     case 'CMP-102': {
       const children = (catalogById['CMP-102']?.childIds || [])
         .filter((childId) => componentVisibleInState(childId, stateId));
-      if (!children.length) return <StateMessage stateId={stateId} container />;
+      if (!children.length) return <StateMessage stateId={stateId} container suppress={hideNotice} />;
       return (
         <div className="component-stack">
           {children.map((childId) => (
-            <div data-child={childId} key={childId}>
-              {contentFor(childId, stateId, { hideMessages: true })}
+            <div data-child={childId} data-component={childId} key={childId}>
+              {contentFor(childId, stateId, { hideMessages: true, hideNotice })}
             </div>
           ))}
         </div>
       );
     }
-    case 'CMP-103': return <ProductTitle stateId={stateId} hideMessages={hideMessages} />;
+    case 'CMP-103': return <ProductTitle stateId={stateId} hideMessages={hideMessages} hideNotice={hideNotice} />;
     case 'CMP-104': return <ProductPrice stateId={stateId} />;
-    case 'CMP-105': return <ProductDescription stateId={stateId} hideMessages={hideMessages} />;
-    case 'CMP-106': return <VariationSelector stateId={stateId} hideMessages={hideMessages} />;
+    case 'CMP-105': return <ProductDescription stateId={stateId} hideMessages={hideMessages} hideNotice={hideNotice} />;
+    case 'CMP-106': return <VariationSelector stateId={stateId} hideMessages={hideMessages} hideNotice={hideNotice} />;
     case 'CMP-107': return <QuantitySelector {...propsForStateId(stateId)} />;
-    case 'CMP-108': return <PurchaseOptions stateId={stateId} />;
-    case 'CMP-109': return <AddToCart stateId={stateId} hideMessages={hideMessages} />;
-    case 'CMP-110': return <RequestQuote stateId={stateId} hideMessages={hideMessages} />;
+    case 'CMP-108': return <PurchaseOptions stateId={stateId} hideNotice={hideNotice} />;
+    case 'CMP-109': return <AddToCart stateId={stateId} hideMessages={hideMessages} hideNotice={hideNotice} />;
+    case 'CMP-110': return <RequestQuote stateId={stateId} hideMessages={hideMessages} hideNotice={hideNotice} />;
     case 'CMP-111': {
       const children = (catalogById['CMP-111']?.childIds || [])
         .filter((childId) => (childId === 'CMP-113'
           ? stateId === 'available'
           : componentVisibleInState(childId, stateId)));
-      if (!children.length) return <StateMessage stateId={stateId} container />;
+      if (!children.length) return <StateMessage stateId={stateId} container suppress={hideNotice} />;
       return (
         <div className="component-stack">
           <h2 className="section-title">Bundle and set</h2>
           {children.map((childId) => (
-            <div data-child={childId} key={childId}>
-              {contentFor(childId, stateId, { hideMessages: true })}
+            <div data-child={childId} data-component={childId} key={childId}>
+              {contentFor(childId, stateId, { hideMessages: true, hideNotice })}
             </div>
           ))}
         </div>
       );
     }
-    case 'CMP-112': return <BundleComponents stateId={stateId} hideMessages={hideMessages} />;
-    case 'CMP-113': return <ProductSetActions stateId={stateId} hideMessages={hideMessages} />;
-    case 'CMP-114': return <ProductStateNotice stateId={stateId} />;
+    case 'CMP-112': return <BundleComponents stateId={stateId} hideMessages={hideMessages} hideNotice={hideNotice} />;
+    case 'CMP-113': return <ProductSetActions stateId={stateId} hideMessages={hideMessages} hideNotice={hideNotice} />;
+    case 'CMP-114': return <ProductStateNotice stateId={stateId} hideNotice={hideNotice} />;
     default: return <p className="component-muted">{componentId}</p>;
   }
 }
 
-export function StorefrontComponent({ componentId, stateId }) {
+export function StorefrontComponent({ componentId, stateId, hideNotice = false }) {
   const component = fixtures.components[componentId];
   return (
     <section
@@ -247,7 +255,7 @@ export function StorefrontComponent({ componentId, stateId }) {
       aria-label={component?.name || componentId}
       aria-busy={stateId === 'loading' ? 'true' : undefined}
     >
-      {contentFor(componentId, stateId)}
+      {contentFor(componentId, stateId, { hideNotice })}
     </section>
   );
 }
