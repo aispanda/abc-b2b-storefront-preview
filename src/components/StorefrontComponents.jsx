@@ -43,6 +43,7 @@ function StateMessage({ stateId, container = false, suppress = false }) {
 }
 
 function ProductMediaGallery({ stateId, hideMessages = false, hideNotice = false }) {
+  const [selectedView, setSelectedView] = useState(0);
   if (dataPointVisible('DP-105', stateId)) {
     return (
       <div className="media-placeholder" role="img" aria-label={product.imagePlaceholder}>
@@ -52,11 +53,40 @@ function ProductMediaGallery({ stateId, hideMessages = false, hideNotice = false
   }
   if (dataPointVisible('DP-104', stateId)) {
     const sliceProduct = slice.products.find((item) => item.id === 'SKU-NIT-100');
-    const detailSrc = resolveProductImage('assets/products/sku-nit-100-detail.png');
+    const views = [
+      { src: resolveProductImage(sliceProduct?.imageUrl), alt: sliceProduct?.imageAlt || 'Product image', label: 'Main view' },
+      { src: resolveProductImage('assets/products/sku-nit-100-detail.png'), alt: 'Nitrile exam gloves detail view', label: 'Detail view' },
+    ].filter((view) => view.src);
+    if (!views.length) {
+      return <ProductImage product={sliceProduct} className="slice-pdp-image" />;
+    }
+    const active = views[Math.min(selectedView, views.length - 1)];
     return (
       <div className="slice-pdp-gallery">
-        <ProductImage product={sliceProduct} className="slice-pdp-image" />
-        {detailSrc ? <img className="slice-pdp-thumb" src={detailSrc} alt="Nitrile exam gloves detail view" loading="lazy" data-testid="product-image-detail" /> : null}
+        <img
+          className="slice-pdp-image"
+          src={active.src}
+          alt={active.alt}
+          loading="lazy"
+          data-testid="product-image"
+        />
+        {views.length > 1 ? (
+          <div className="slice-pdp-thumbs" role="group" aria-label="Product image views">
+            {views.map((view, index) => (
+              <button
+                key={view.label}
+                type="button"
+                className="slice-pdp-thumb-btn"
+                aria-label={`View ${view.label.toLowerCase()}: ${view.alt}`}
+                aria-pressed={index === selectedView}
+                data-testid={`product-image-thumb-${index}`}
+                onClick={() => setSelectedView(index)}
+              >
+                <img className="slice-pdp-thumb" src={view.src} alt="" loading="lazy" />
+              </button>
+            ))}
+          </div>
+        ) : null}
       </div>
     );
   }

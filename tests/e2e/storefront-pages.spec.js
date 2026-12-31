@@ -144,6 +144,25 @@ test('region order puts notice first, filters before results, and hides the empt
   await expect(pdpImg).toHaveAttribute('alt', 'Box of powder-free nitrile exam gloves, medium');
   expect(await pdpImg.evaluate((n) => n.complete && n.naturalWidth > 0)).toBe(true);
 
+  // PDP gallery: one main image left, small thumbnails below it, buy box right with no overlap.
+  const thumbs = page.locator('[data-testid^="product-image-thumb-"]');
+  await expect(thumbs).toHaveCount(2);
+  const galleryBox = await page.locator('.slice-pdp-gallery').boundingBox();
+  const mainBox = await pdpImg.boundingBox();
+  const thumbBox = await thumbs.nth(1).boundingBox();
+  const detailsBox = await page.locator('.product-page-details').boundingBox();
+  expect(mainBox.width).toBeLessThanOrEqual(560);
+  expect(thumbBox.width).toBeLessThanOrEqual(80);
+  expect(thumbBox.y).toBeGreaterThanOrEqual(mainBox.y + mainBox.height - 1);
+  expect(detailsBox.x).toBeGreaterThanOrEqual(galleryBox.x + galleryBox.width - 1);
+  await thumbs.nth(1).click();
+  await expect(thumbs.nth(1)).toHaveAttribute('aria-pressed', 'true');
+  await expect(pdpImg).toHaveCount(1);
+  await expect(pdpImg).toHaveAttribute('alt', 'Nitrile exam gloves detail view');
+  expect(await pdpImg.evaluate((n) => n.complete && n.naturalWidth > 0)).toBe(true);
+  await thumbs.nth(0).click();
+  await expect(pdpImg).toHaveAttribute('alt', 'Box of powder-free nitrile exam gloves, medium');
+
   const cart = pagesCatalog.pages.find((screen) => screen.id === 'SCR-001');
   await openPage(page, cart, 'populated');
   const cartImg = page.locator('img[data-testid="product-image"]');
