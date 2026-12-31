@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480" role="img" aria-label="Surgical Face Mask">
+<rect width="640" height="480" fill="#e8f6f3"/>
+<circle cx="320" cy="215" r="150" fill="#ffffff" opacity="0.65"/>
+<path d="M190 190 q130-45 260 0 v95 q-130 50-260 0 z" fill="#bfe8dd" stroke="#0176d3" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M205 225 q115 35 230 0 M205 262 q115 35 230 0" fill="none" stroke="#0176d3" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M190 205 q-70 35 0 75 M450 205 q70 35 0 75" fill="none" stroke="#0176d3" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="170" y="400" width="300" height="34" rx="17" fill="#ffffff" opacity="0.85"/>
+<text x="320" y="423" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#032d60">Surgical Face Mask</text>
+</svg>

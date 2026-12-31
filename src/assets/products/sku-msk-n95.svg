@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480" role="img" aria-label="N95 Respirator">
+<rect width="640" height="480" fill="#eef4ff"/>
+<circle cx="320" cy="215" r="150" fill="#ffffff" opacity="0.65"/>
+<path d="M320 125 q125 55 105 150 q-18 85-105 95 q-87-10-105-95 q-20-95 105-150z" fill="#ffffff" stroke="#0176d3" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="320" cy="255" r="34" fill="#bfe0f7" stroke="#0176d3" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M225 200 q95 40 190 0 M240 320 q80 30 160 0" fill="none" stroke="#0176d3" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><text x="320" y="160" text-anchor="middle" font-family="Arial" font-size="30" font-weight="800" fill="#0176d3">N95</text>
+<rect x="170" y="400" width="300" height="34" rx="17" fill="#ffffff" opacity="0.85"/>
+<text x="320" y="423" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#032d60">N95 Respirator</text>
+</svg>

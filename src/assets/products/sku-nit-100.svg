@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480" role="img" aria-label="Nitrile Exam Gloves">
+<rect width="640" height="480" fill="#eef4ff"/>
+<circle cx="320" cy="215" r="150" fill="#ffffff" opacity="0.65"/>
+<path d="M270 330 V180 a22 22 0 0 1 44 0 V150 a22 22 0 0 1 44 0 v30 a22 22 0 0 1 44 0 v95 c0 70-45 105-95 105 h-8 c-45 0-75-28-92-68 l-18-42 a24 24 0 0 1 42-22 l39 45" fill="#bfe0f7" stroke="#0176d3" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><rect x="255" y="335" width="150" height="42" rx="10" fill="#0176d3"/>
+<rect x="170" y="400" width="300" height="34" rx="17" fill="#ffffff" opacity="0.85"/>
+<text x="320" y="423" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#032d60">Nitrile Exam Gloves</text>
+</svg>

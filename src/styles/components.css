@@ -290,3 +290,7 @@
 [data-screen="SCR-013"] .screen-component--buyer[data-component="CMP-138"],
 [data-screen="SCR-013"] .screen-component--buyer[data-component="CMP-137"]{border:0;box-shadow:none;padding:0}
 @media (max-width:700px){[data-screen="SCR-013"].screen-component--buyer>.screen-children{grid-template-columns:1fr}}
+.slice-product-image{width:100%;aspect-ratio:4/3;object-fit:cover;border:1px solid var(--color-line);border-radius:var(--radius-sm,.25rem);background:#eef4ff}
+.slice-pdp-image{width:100%;max-width:560px;aspect-ratio:4/3;object-fit:cover;border:1px solid var(--color-line);border-radius:var(--radius-md,.25rem);background:#eef4ff}
+.slice-cart-image{width:120px;aspect-ratio:4/3;object-fit:cover;border:1px solid var(--color-line);border-radius:var(--radius-sm,.25rem);background:#eef4ff}
+.slice-product-image--placeholder{display:grid;place-items:center;color:var(--color-ink-muted)}

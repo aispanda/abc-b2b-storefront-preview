@@ -2,6 +2,7 @@ import React from 'react';
 import fixtures from '../../fixtures/storefront-screens.fixtures.json';
 import slice from '../../fixtures/slice-products.json';
 import { DEFERRED_POINT_IDS, isActionComponent } from '../lib/page-applicability.js';
+import { ProductImage } from './ProductImage.jsx';
 
 function visibleDataPoints(screen, componentId, stateId) {
   return Object.values(screen.dataPoints).filter(
@@ -102,6 +103,7 @@ function SlicePanel({ screenId, componentId, stateId }) {
         const state = prod.price == null ? 'price-on-request' : prod.stock === 0 ? 'out-of-stock' : 'available';
         return (
         <article key={prod.id} className="slice-product" data-testid="slice-product-card" data-state={state}>
+          <ProductImage product={prod} />
           <h2>{prod.name}</h2>
           <p className="slice-product-meta">{prod.brand} · {prod.rating ? `${prod.rating} (${prod.reviews} reviews)` : 'No reviews yet'}</p>
           <p className="slice-product-price"><strong>{money(prod.price)}</strong>{prod.listPrice ? <> <s>{money(prod.listPrice)}</s></> : null} <span>· {prod.uom}</span></p>
@@ -115,6 +117,11 @@ function SlicePanel({ screenId, componentId, stateId }) {
           </button>
         </article>);})}
     </div>);
+  if (screenId === 'SCR-001' && componentId === 'CMP-117') {
+    const line = slice.cart.lines[0];
+    const prod = slice.products.find((item) => item.id === line.sku);
+    return prod ? <ProductImage product={prod} className="slice-cart-image" /> : null;
+  }
   if (screenId === 'SCR-001' && componentId === 'CMP-120') return (
     <dl className="slice-panel" data-testid="slice-cart-summary">
       <div><dt>Subtotal</dt><dd>{money(slice.cart.subtotal)}</dd></div>

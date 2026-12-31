@@ -137,8 +137,19 @@ test('page story index exposes 136 full-page stories and keeps 530 existing stor
 });
 
 test('region order puts notice first, filters before results, and hides the empty no-results layout', async ({ page }) => {
+  const pdp = pagesCatalog.pages.find((screen) => screen.id === 'SCR-015');
+  await openPage(page, pdp, 'available');
+  const pdpImg = page.locator('img[data-testid="product-image"]');
+  await expect(pdpImg).toHaveCount(1);
+  await expect(pdpImg).toHaveAttribute('alt', 'Box of powder-free nitrile exam gloves, medium');
+  expect(await pdpImg.evaluate((n) => n.complete && n.naturalWidth > 0)).toBe(true);
+
   const cart = pagesCatalog.pages.find((screen) => screen.id === 'SCR-001');
   await openPage(page, cart, 'populated');
+  const cartImg = page.locator('img[data-testid="product-image"]');
+  await expect(cartImg).toHaveCount(1);
+  await expect(cartImg).toHaveAttribute('alt', 'Box of powder-free nitrile exam gloves, medium');
+  expect(await cartImg.evaluate((n) => n.complete && n.naturalWidth > 0)).toBe(true);
   const cartOrder = await page.locator('.storefront-page .screen-page-body > .screen-component').evaluateAll(
     (nodes) => nodes.map((node) => node.getAttribute('data-component')),
   );
@@ -293,6 +304,21 @@ test('buyer slice: professional filters, Remove label, complete borders, axe 0',
       await expect(cards.nth(i)).not.toContainText(dropped);
     }
     await expect(cards.nth(i).getByRole('button')).toHaveCount(1);
+  }
+  // One bound image per product, alt text matching that exact product, all loaded.
+  const expectedAlts = [
+    'Box of powder-free nitrile exam gloves, medium',
+    'Surgical face mask with earloops',
+    'Sterile 10 mL luer-lock syringe',
+    'Box of medium alcohol prep pads',
+    'Fit-tested N95 respirator mask',
+    'Level 2 isolation gown',
+  ];
+  for (let i = 0; i < 6; i += 1) {
+    const img = cards.nth(i).locator('img[data-testid="product-image"]');
+    await expect(img).toHaveCount(1);
+    await expect(img).toHaveAttribute('alt', expectedAlts[i]);
+    expect(await img.evaluate((n) => n.complete && n.naturalWidth > 0)).toBe(true);
   }
   await expect(page.getByRole('button', { name: 'Add to cart' })).toHaveCount(2);
   await expect(page.getByRole('button', { name: 'Out of stock' })).toHaveCount(2);

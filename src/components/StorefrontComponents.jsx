@@ -4,6 +4,8 @@ import { propsForStateId } from '../lib/quantity-presentation.js';
 import { resolveQuantityState } from '../lib/quantity.js';
 import catalog from '../generated/storefront-components.json';
 import fixtures from '../../fixtures/storefront-components.fixtures.json';
+import slice from '../../fixtures/slice-products.json';
+import { ProductImage } from './ProductImage.jsx';
 
 const product = fixtures.product;
 const uiCopy = catalog.uiCopy;
@@ -49,11 +51,8 @@ function ProductMediaGallery({ stateId, hideMessages = false, hideNotice = false
     );
   }
   if (dataPointVisible('DP-104', stateId)) {
-    return (
-      <div className="media-placeholder media-placeholder--ready" role="img" aria-label={product.imageAlt}>
-        <span>{product.imageAlt}</span>
-      </div>
-    );
+    const sliceProduct = slice.products.find((item) => item.id === 'SKU-NIT-100');
+    return <ProductImage product={sliceProduct} className="slice-pdp-image" />;
   }
   return hideMessages ? null : <StateMessage stateId={stateId} suppress={hideNotice} />;
 }

@@ -12,7 +12,7 @@ const STORY_TITLE = 'SCR-015/Storefront Component Catalog';
 const dataPoints = Object.fromEntries(catalog.dataPoints.map((point) => [point.id, point]));
 const catalogById = Object.fromEntries(catalog.components.map((component) => [component.id, component]));
 const LEAF_SELECTORS = {
-  'CMP-101': '[role="img"]',
+  'CMP-101': 'img[data-testid="product-image"], [role="img"]',
   'CMP-103': '.product-title',
   'CMP-104': '.price-block',
   'CMP-105': '.product-description',
@@ -74,7 +74,9 @@ for (const component of catalog.components.filter((item) => item.id !== 'CMP-107
           await expect(media).toHaveAttribute('aria-label', 'Image placeholder');
           await expect(media).toContainText('Image placeholder');
         } else if (dataPointVisible('DP-104', stateId)) {
-          await expect(root.locator('[role="img"]')).toHaveAttribute('aria-label', 'Product image');
+          const img = root.locator('img[data-testid="product-image"]');
+          await expect(img).toHaveAttribute('alt', 'Box of powder-free nitrile exam gloves, medium');
+          expect(await img.evaluate((n) => n.complete && n.naturalWidth > 0)).toBe(true);
         } else {
           await expect(root.locator('[role="img"]')).toHaveCount(0);
           await expect(root.locator('[data-leaf-message]')).toHaveText(state.message);
@@ -94,8 +96,8 @@ for (const component of catalog.components.filter((item) => item.id !== 'CMP-107
         const hasVariation = visibleChildren.includes('CMP-106');
         if (hasTitle) await expect(root).toContainText('Nitrile Exam Gloves, Powder-Free, Medium');
         else await expect(root).not.toContainText('Nitrile Exam Gloves, Powder-Free, Medium');
-        if (hasDescription) await expect(root).toContainText('Fictional product description for preview only.');
-        else await expect(root).not.toContainText('Fictional product description for preview only.');
+        if (hasDescription) await expect(root).toContainText('MedSupply Pro · PPE / Gloves · SKU-NIT-100');
+        else await expect(root).not.toContainText('MedSupply Pro · PPE / Gloves · SKU-NIT-100');
         if (hasPrice) {
           await expect(root.locator('[data-child="CMP-104"]')).toContainText('$18.49');
           await expect(root.locator('[data-child="CMP-104"]')).toContainText('Price includes tax');
@@ -134,9 +136,9 @@ for (const component of catalog.components.filter((item) => item.id !== 'CMP-107
       }
       if (component.id === 'CMP-105') {
         const visible = componentVisibleInState('CMP-105', stateId);
-        if (visible) await expect(root.locator('.product-description')).toContainText('Fictional product description for preview only.');
+        if (visible) await expect(root.locator('.product-description')).toContainText('MedSupply Pro · PPE / Gloves · SKU-NIT-100');
         else {
-          await expect(root).not.toContainText('Fictional product description for preview only.');
+          await expect(root).not.toContainText('MedSupply Pro · PPE / Gloves · SKU-NIT-100');
           await expect(root.locator('[data-leaf-message]')).toHaveText(state.message);
         }
       }
@@ -171,7 +173,7 @@ for (const component of catalog.components.filter((item) => item.id !== 'CMP-107
           else await expect(requestQuote).toBeEnabled();
           if (stateId === 'available') {
             await expect(root.locator('.state-notice')).toHaveCount(0);
-            await expect(root).toContainText('Target price: $22.00.');
+            await expect(root).toContainText('Target price: $16.99.');
           } else {
             await expect(root.locator('.state-notice')).toHaveCount(1);
             await expect(root.locator('.state-notice')).toHaveText(state.message);
@@ -197,7 +199,7 @@ for (const component of catalog.components.filter((item) => item.id !== 'CMP-107
           const button = root.getByRole('button', { name: 'Request quote' });
           if (state.disabledComponentIds.includes('CMP-110')) await expect(button).toBeDisabled();
           else await expect(button).toBeEnabled();
-          if (stateId === 'available') await expect(root).toContainText('Target price: $22.00.');
+          if (stateId === 'available') await expect(root).toContainText('Target price: $16.99.');
           else await expect(root).not.toContainText('Target price');
         }
       }
@@ -279,7 +281,7 @@ test('CMP-108 quantity changes control the separate Add to cart action in both d
   await expect(root.locator('.state-notice')).toHaveCount(0);
   await expect(addToCart).toBeEnabled();
   await expect(requestQuote).toBeEnabled();
-  await expect(root).toContainText('Target price: $22.00.');
+  await expect(root).toContainText('Target price: $16.99.');
   await input.fill('');
   await expect(addToCart).toBeDisabled();
   await expect(requestQuote).toBeEnabled();
