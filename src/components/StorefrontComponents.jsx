@@ -5,7 +5,7 @@ import { resolveQuantityState } from '../lib/quantity.js';
 import catalog from '../generated/storefront-components.json';
 import fixtures from '../../fixtures/storefront-components.fixtures.json';
 import slice from '../../fixtures/slice-products.json';
-import { ProductImage } from './ProductImage.jsx';
+import { ProductImage, resolveProductImage } from './ProductImage.jsx';
 
 const product = fixtures.product;
 const uiCopy = catalog.uiCopy;
@@ -52,7 +52,13 @@ function ProductMediaGallery({ stateId, hideMessages = false, hideNotice = false
   }
   if (dataPointVisible('DP-104', stateId)) {
     const sliceProduct = slice.products.find((item) => item.id === 'SKU-NIT-100');
-    return <ProductImage product={sliceProduct} className="slice-pdp-image" />;
+    const detailSrc = resolveProductImage('assets/products/sku-nit-100-detail.png');
+    return (
+      <div className="slice-pdp-gallery">
+        <ProductImage product={sliceProduct} className="slice-pdp-image" />
+        {detailSrc ? <img className="slice-pdp-thumb" src={detailSrc} alt="Nitrile exam gloves detail view" loading="lazy" data-testid="product-image-detail" /> : null}
+      </div>
+    );
   }
   return hideMessages ? null : <StateMessage stateId={stateId} suppress={hideNotice} />;
 }

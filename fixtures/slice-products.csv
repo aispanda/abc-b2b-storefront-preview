@@ -1,7 +1,7 @@
 sku,name,brand,category,price,listPrice,currency,uom,stock,rating,reviews,size,material,latexFree,minQty,maxQty,stepQty,imageUrl,imageAlt
-SKU-NIT-100,"Nitrile Exam Gloves, Powder-Free, Medium",MedSupply Pro,PPE / Gloves,18.49,22.99,USD,box of 100,1240,4.7,312,Medium,Nitrile,true,1,100,1,assets/products/sku-nit-100.svg,"Box of powder-free nitrile exam gloves, medium"
-SKU-MSK-50,"Surgical Face Mask, Earloop",SafeAir,PPE / Masks,12.75,15.5,USD,box of 50,860,4.6,204,Regular,Non-woven polypropylene,true,1,50,1,assets/products/sku-msk-50.svg,Surgical face mask with earloops
-SKU-SYR-10,"Luer-Lock Syringe 10 mL, Sterile",ClinicalWorks,Injection,9.85,,USD,pack of 50,0,4.5,98,10 mL,Polypropylene,true,2,50,2,assets/products/sku-syr-10.svg,Sterile 10 mL luer-lock syringe
-SKU-PAD-100,"Alcohol Prep Pads, Medium",ClinicalWorks,Wound Care,6.4,,USD,box of 100,0,4.3,67,Medium,Non-woven pad,true,1,100,1,assets/products/sku-pad-100.svg,Box of medium alcohol prep pads
-SKU-MSK-N95,"N95 Respirator, Fit-Tested",SafeAir,PPE / Respiratory,,,USD,box of 20,430,4.8,176,Regular,Melt-blown polypropylene,true,1,20,1,assets/products/sku-msk-n95.svg,Fit-tested N95 respirator mask
-SKU-GWN-10,"Isolation Gown, Level 2",MedSupply Pro,PPE / Gowns,,,USD,pack of 10,215,4.9,41,Large,SMS polypropylene,true,1,20,1,assets/products/sku-gwn-10.svg,Level 2 isolation gown
+SKU-NIT-100,"Nitrile Exam Gloves, Powder-Free, Medium",MedSupply Pro,PPE / Gloves,18.49,22.99,USD,box of 100,1240,4.7,312,Medium,Nitrile,true,1,100,1,assets/products/sku-nit-100.png,"Box of powder-free nitrile exam gloves, medium"
+SKU-MSK-50,"Surgical Face Mask, Earloop",SafeAir,PPE / Masks,12.75,15.5,USD,box of 50,860,4.6,204,Regular,Non-woven polypropylene,true,1,50,1,assets/products/sku-msk-50.png,Surgical face mask with earloops
+SKU-SYR-10,"Luer-Lock Syringe 10 mL, Sterile",ClinicalWorks,Injection,9.85,,USD,pack of 50,0,4.5,98,10 mL,Polypropylene,true,2,50,2,assets/products/sku-syr-10.png,Sterile 10 mL luer-lock syringe
+SKU-PAD-100,"Alcohol Prep Pads, Medium",ClinicalWorks,Wound Care,6.4,,USD,box of 100,0,4.3,67,Medium,Non-woven pad,true,1,100,1,assets/products/sku-pad-100.png,Box of medium alcohol prep pads
+SKU-MSK-N95,"N95 Respirator, Fit-Tested",SafeAir,PPE / Respiratory,,,USD,box of 20,430,4.8,176,Regular,Melt-blown polypropylene,true,1,20,1,assets/products/sku-msk-n95.png,Fit-tested N95 respirator mask
+SKU-GWN-10,"Isolation Gown, Level 2",MedSupply Pro,PPE / Gowns,,,USD,pack of 10,215,4.9,41,Large,SMS polypropylene,true,1,20,1,assets/products/sku-gwn-10.png,Level 2 isolation gown

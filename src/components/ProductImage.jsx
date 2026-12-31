@@ -3,7 +3,7 @@ import React from 'react';
 // Product images live in this GitHub repo now (src/assets/products).
 // Production images will come from an external CMS, not Salesforce:
 // when that lands, imageUrl becomes the CMS URL and this resolver is removed.
-const repoImages = import.meta.glob('../assets/products/*.svg', {
+const repoImages = import.meta.glob('../assets/products/*.png', {
   eager: true,
   query: '?url',
   import: 'default',

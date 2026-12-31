@@ -23,7 +23,7 @@
         "max": 100,
         "step": 1
       },
-      "imageUrl": "assets/products/sku-nit-100.svg",
+      "imageUrl": "assets/products/sku-nit-100.png",
       "imageAlt": "Box of powder-free nitrile exam gloves, medium"
     },
     {
@@ -48,7 +48,7 @@
         "max": 50,
         "step": 1
       },
-      "imageUrl": "assets/products/sku-msk-50.svg",
+      "imageUrl": "assets/products/sku-msk-50.png",
       "imageAlt": "Surgical face mask with earloops"
     },
     {
@@ -72,7 +72,7 @@
         "material": "Polypropylene",
         "latexFree": true
       },
-      "imageUrl": "assets/products/sku-syr-10.svg",
+      "imageUrl": "assets/products/sku-syr-10.png",
       "imageAlt": "Sterile 10 mL luer-lock syringe"
     },
     {
@@ -96,7 +96,7 @@
         "max": 100,
         "step": 1
       },
-      "imageUrl": "assets/products/sku-pad-100.svg",
+      "imageUrl": "assets/products/sku-pad-100.png",
       "imageAlt": "Box of medium alcohol prep pads"
     },
     {
@@ -121,7 +121,7 @@
         "material": "Melt-blown polypropylene",
         "latexFree": true
       },
-      "imageUrl": "assets/products/sku-msk-n95.svg",
+      "imageUrl": "assets/products/sku-msk-n95.png",
       "imageAlt": "Fit-tested N95 respirator mask"
     },
     {
@@ -146,7 +146,7 @@
         "max": 20,
         "step": 1
       },
-      "imageUrl": "assets/products/sku-gwn-10.svg",
+      "imageUrl": "assets/products/sku-gwn-10.png",
       "imageAlt": "Level 2 isolation gown"
     }
   ],

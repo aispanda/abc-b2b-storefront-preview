@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480" role="img" aria-label="Luer-Lock Syringe">
-<rect width="640" height="480" fill="#fff4e5"/>
-<circle cx="320" cy="215" r="150" fill="#ffffff" opacity="0.65"/>
-<g transform="rotate(35 320 240)"><rect x="285" y="105" width="70" height="190" rx="12" fill="#ffffff" stroke="#0176d3" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M285 165h70M285 215h70M285 265h70" stroke="#0176d3" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><rect x="262" y="85" width="116" height="22" rx="10" fill="#0176d3"/><path d="M320 85V55M320 295v70" stroke="#0176d3" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M295 295h50l-25 35z" fill="#bfe0f7" stroke="#0176d3" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></g>
-<rect x="170" y="400" width="300" height="34" rx="17" fill="#ffffff" opacity="0.85"/>
-<text x="320" y="423" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#032d60">Luer-Lock Syringe</text>
-</svg>

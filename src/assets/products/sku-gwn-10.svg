@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480" role="img" aria-label="Isolation Gown">
-<rect width="640" height="480" fill="#eef7ea"/>
-<circle cx="320" cy="215" r="150" fill="#ffffff" opacity="0.65"/>
-<path d="M275 120 h90 l85 70-45 45-25-25v165H260V210l-25 25-45-45z" fill="#cdeac0" stroke="#0176d3" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M285 120 q35 35 70 0 M260 285h120" fill="none" stroke="#0176d3" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="170" y="400" width="300" height="34" rx="17" fill="#ffffff" opacity="0.85"/>
-<text x="320" y="423" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#032d60">Isolation Gown</text>
-</svg>
