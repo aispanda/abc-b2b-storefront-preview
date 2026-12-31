@@ -59,7 +59,7 @@ test('generator emits seven deterministic fixture states with correct copy, acti
   assert.deepEqual(byState['price-missing'].actions, { addToCartDisabled: true, requestQuoteDisabled: true });
   assert.equal(byState['price-missing'].message, 'Price unavailable for this product');
   assert.deepEqual(byState['price-missing'].acIds, []);
-  assert.match(byState['price-missing'].gap, /no acceptance criterion covers missing price/);
+  assert.match(byState['price-missing'].gap, /no acceptance criterion covers this state/);
   assert.deepEqual(validateFixtureData(data), []);
 });
 

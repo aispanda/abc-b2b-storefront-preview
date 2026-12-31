@@ -4,7 +4,7 @@
   "synthetic": true,
   "upstream": {
     "repo": "aispanda/B2B-Commerce",
-    "commit": "9837314268af0c8cd6dc879bdcbb7bbcf811505d"
+    "commit": "2f497589a7ea6b82a0885454006fff5e20909773"
   },
   "screens": [
     {
@@ -958,7 +958,7 @@
           "disabledComponentIds": [],
           "messageKey": "storefront.order-confirmation-page.confirmed.message",
           "message": "Order confirmed",
-          "nextAction": "Review the order confirmation page. Named gap: no acceptance criterion covers this state.",
+          "nextAction": "Review the order confirmation page.",
           "acIds": [],
           "noticeTone": "neutral"
         },
@@ -2275,7 +2275,7 @@
           ],
           "messageKey": "storefront.my-account-page.empty.message",
           "message": "No my account to show",
-          "nextAction": "Add a record or return to the previous page. Named gap: no acceptance criterion covers this state.",
+          "nextAction": "Add a record or return to the previous page.",
           "acIds": [],
           "noticeTone": "warning"
         },
@@ -2287,7 +2287,7 @@
           ],
           "messageKey": "storefront.my-account-page.denied.message",
           "message": "You cannot view this my account",
-          "nextAction": "Return to the previous page or contact support. Named gap: no acceptance criterion covers this state.",
+          "nextAction": "Return to the previous page or contact support.",
           "acIds": [],
           "noticeTone": "negative"
         },
@@ -2558,7 +2558,7 @@
           "disabledComponentIds": [],
           "messageKey": "storefront.profile-page.edit.message",
           "message": "Edit your profile",
-          "nextAction": "Review the profile page. Named gap: no acceptance criterion covers this state.",
+          "nextAction": "Review the profile page.",
           "acIds": [],
           "noticeTone": "neutral"
         },
@@ -2872,7 +2872,7 @@
           ],
           "messageKey": "storefront.address-list-page.error.message",
           "message": "Address List could not be loaded",
-          "nextAction": "Retry the request or contact support. Named gap: no acceptance criterion covers this state.",
+          "nextAction": "Retry the request or contact support.",
           "acIds": [],
           "noticeTone": "negative"
         }
@@ -3130,7 +3130,7 @@
           ],
           "messageKey": "storefront.address-form-page.saveError.message",
           "message": "The changes could not be saved",
-          "nextAction": "Review the address form page. Named gap: no acceptance criterion covers this state.",
+          "nextAction": "Review the address form page.",
           "acIds": [],
           "noticeTone": "neutral"
         },
@@ -3391,7 +3391,7 @@
           ],
           "messageKey": "storefront.commerce-storefront-home-page.error.message",
           "message": "Commerce Storefront (Home) could not be loaded",
-          "nextAction": "Retry the request or contact support. Named gap: no acceptance criterion covers this state.",
+          "nextAction": "Retry the request or contact support.",
           "acIds": [],
           "noticeTone": "negative"
         }
@@ -4257,7 +4257,7 @@
           ],
           "messageKey": "storefront.my-lists-wishlist-page.error.message",
           "message": "My Lists / Wishlist could not be loaded",
-          "nextAction": "Retry the request or contact support. Named gap: no acceptance criterion covers this state.",
+          "nextAction": "Retry the request or contact support.",
           "acIds": [],
           "noticeTone": "negative"
         }
@@ -4480,7 +4480,7 @@
           ],
           "messageKey": "storefront.cart-list-page.empty.message",
           "message": "No cart list to show",
-          "nextAction": "Add a record or return to the previous page. Named gap: no acceptance criterion covers this state.",
+          "nextAction": "Add a record or return to the previous page.",
           "acIds": [],
           "noticeTone": "warning"
         },
@@ -4742,7 +4742,7 @@
           ],
           "messageKey": "storefront.cart-detail-page.empty.message",
           "message": "No cart detail to show",
-          "nextAction": "Add a record or return to the previous page. Named gap: no acceptance criterion covers this state.",
+          "nextAction": "Add a record or return to the previous page.",
           "acIds": [],
           "noticeTone": "warning"
         },
@@ -5250,7 +5250,7 @@
           ],
           "messageKey": "storefront.split-shipment-page.loading.message",
           "message": "Loading Split Shipment",
-          "nextAction": "Wait for split shipment to finish loading. Named gap: no acceptance criterion covers this state.",
+          "nextAction": "Wait for split shipment to finish loading.",
           "acIds": [],
           "noticeTone": "neutral"
         },
@@ -5260,7 +5260,7 @@
           "disabledComponentIds": [],
           "messageKey": "storefront.split-shipment-page.editing.message",
           "message": "Editing shipment groups",
-          "nextAction": "Save or cancel the shipment changes. Named gap: no acceptance criterion covers this state.",
+          "nextAction": "Save or cancel the shipment changes.",
           "acIds": [],
           "noticeTone": "neutral"
         },
@@ -5272,7 +5272,7 @@
           ],
           "messageKey": "storefront.split-shipment-page.validating.message",
           "message": "Checking shipment groups",
-          "nextAction": "Wait for validation or correct highlighted fields. Named gap: no acceptance criterion covers this state.",
+          "nextAction": "Wait for validation or correct highlighted fields.",
           "acIds": [],
           "noticeTone": "neutral"
         },
@@ -5284,7 +5284,7 @@
           ],
           "messageKey": "storefront.split-shipment-page.error.message",
           "message": "Split Shipment could not be loaded",
-          "nextAction": "Retry the request or contact support. Named gap: no acceptance criterion covers this state.",
+          "nextAction": "Retry the request or contact support.",
           "acIds": [],
           "noticeTone": "negative"
         },
@@ -5294,7 +5294,7 @@
           "disabledComponentIds": [],
           "messageKey": "storefront.split-shipment-page.ready.message",
           "message": "Review shipment groups",
-          "nextAction": "Review split shipment details or take the next action. Named gap: no acceptance criterion covers this state.",
+          "nextAction": "Review split shipment details or take the next action.",
           "acIds": [],
           "noticeTone": "positive"
         },
@@ -5304,7 +5304,7 @@
           "disabledComponentIds": [],
           "messageKey": "storefront.split-shipment-page.placeholder.message",
           "message": "Split shipment preview is pending source-verified behavior",
-          "nextAction": "Wait for source verification before configuring this state. Named gap: no acceptance criterion covers this state.",
+          "nextAction": "Wait for source verification before configuring this state.",
           "acIds": [],
           "noticeTone": "neutral"
         }
@@ -5582,7 +5582,7 @@
           ],
           "messageKey": "storefront.order-templates-list-page.error.message",
           "message": "Order Templates list could not be loaded",
-          "nextAction": "Retry the request or contact support. Named gap: no acceptance criterion covers this state.",
+          "nextAction": "Retry the request or contact support.",
           "acIds": [],
           "noticeTone": "negative"
         }
@@ -5828,7 +5828,7 @@
           ],
           "messageKey": "storefront.order-template-detail-page.error.message",
           "message": "Order Template Detail could not be loaded",
-          "nextAction": "Retry the request or contact support. Named gap: no acceptance criterion covers this state.",
+          "nextAction": "Retry the request or contact support.",
           "acIds": [],
           "noticeTone": "negative"
         }
@@ -6071,7 +6071,7 @@
           ],
           "messageKey": "storefront.quote-list-page.error.message",
           "message": "Quote List could not be loaded",
-          "nextAction": "Retry the request or contact support. Named gap: no acceptance criterion covers this state.",
+          "nextAction": "Retry the request or contact support.",
           "acIds": [],
           "noticeTone": "negative"
         }
@@ -6328,7 +6328,7 @@
           ],
           "messageKey": "storefront.quote-details-page.error.message",
           "message": "Quote Details could not be loaded",
-          "nextAction": "Retry the request or contact support. Named gap: no acceptance criterion covers this state.",
+          "nextAction": "Retry the request or contact support.",
           "acIds": [],
           "noticeTone": "negative"
         }
@@ -6612,7 +6612,7 @@
           ],
           "messageKey": "storefront.quote-summary-details-page.error.message",
           "message": "Quote Summary Details could not be loaded",
-          "nextAction": "Retry the request or contact support. Named gap: no acceptance criterion covers this state.",
+          "nextAction": "Retry the request or contact support.",
           "acIds": [],
           "noticeTone": "negative"
         }
@@ -6850,7 +6850,7 @@
           "disabledComponentIds": [],
           "messageKey": "storefront.quote-confirmation-page.pending.message",
           "message": "Review quote confirmation",
-          "nextAction": "Wait for the status to update. Named gap: no acceptance criterion covers this state.",
+          "nextAction": "Wait for the status to update.",
           "acIds": [],
           "noticeTone": "neutral"
         },
@@ -6862,7 +6862,7 @@
           ],
           "messageKey": "storefront.quote-confirmation-page.error.message",
           "message": "Quote Confirmation could not be loaded",
-          "nextAction": "Retry the request or contact support. Named gap: no acceptance criterion covers this state.",
+          "nextAction": "Retry the request or contact support.",
           "acIds": [],
           "noticeTone": "negative"
         }
@@ -7494,7 +7494,7 @@
           ],
           "messageKey": "storefront.subscriptions-page.error.message",
           "message": "Subscriptions could not be loaded",
-          "nextAction": "Retry the request or contact support. Named gap: no acceptance criterion covers this state.",
+          "nextAction": "Retry the request or contact support.",
           "acIds": [],
           "noticeTone": "negative"
         }
@@ -7739,7 +7739,7 @@
           "disabledComponentIds": [],
           "messageKey": "storefront.profile-menu-account-switcher.open.message",
           "message": "Profile menu options",
-          "nextAction": "Review quote lines and choose the next action. Named gap: no acceptance criterion covers this state.",
+          "nextAction": "Review quote lines and choose the next action.",
           "acIds": [],
           "noticeTone": "neutral"
         },
@@ -7777,7 +7777,7 @@
           ],
           "messageKey": "storefront.profile-menu-account-switcher.error.message",
           "message": "Profile menu (Account Switcher) could not be loaded",
-          "nextAction": "Retry the request or contact support. Named gap: no acceptance criterion covers this state.",
+          "nextAction": "Retry the request or contact support.",
           "acIds": [],
           "noticeTone": "negative"
         }

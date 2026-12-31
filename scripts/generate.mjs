@@ -356,7 +356,7 @@ function buildOutputs(input) {
       const storyName = QUANTITY_STORY_NAMES[state.stateId];
       const acIds = splitIds(state.acIds);
       const gapMatch = String(state.nextAction || '').match(/Named gap:\s*(.+)$/i);
-      const gap = acIds.length ? '' : (gapMatch ? gapMatch[1].trim() : '');
+      const gap = acIds.length ? '' : (gapMatch ? gapMatch[1].trim() : 'no acceptance criterion covers this state');
       return {
         storyName,
         stateId: state.stateId,
