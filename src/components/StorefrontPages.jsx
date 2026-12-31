@@ -74,6 +74,8 @@ export function StorefrontPage({
   const isProduct = page.layout === 'product';
   const isPlaceholder = stateId === 'placeholder';
   const mockMode = mode === 'mock-site';
+  const buyerSlicePage = stateId === 'populated' && ['SCR-001', 'SCR-013'].includes(page.id);
+  const displayTitle = buyerSlicePage ? (page.id === 'SCR-013' ? 'Category' : 'Cart') : page.title;
   const stateTopLevel = page.topLevelByState?.[stateId] || page.topLevelComponentIds;
   const visibleComponentIds = page.visibleComponentIdsByState?.[stateId];
 
@@ -86,7 +88,7 @@ export function StorefrontPage({
       data-page-placeholder={isPlaceholder ? 'true' : undefined}
     >
       <div className="preview-page preview-page--full">
-        {!mockMode ? (
+        {!mockMode && !buyerSlicePage ? (
           <header className="preview-header page-preview-header">
             <p className="preview-eyebrow">Synthetic full-page preview</p>
             <h1 className="preview-title">{page.title}</h1>
@@ -119,12 +121,12 @@ export function StorefrontPage({
           </nav>
           <div className="storefront-content" id="storefront-main">
             <div className="storefront-page-heading">
-              {mockMode ? (
-                <h1 id="mock-site-page-title" tabIndex={-1} className="storefront-page-title">{page.title}</h1>
+              {mockMode || buyerSlicePage ? (
+                <h1 id={mockMode ? 'mock-site-page-title' : undefined} tabIndex={mockMode ? -1 : undefined} className="storefront-page-title">{displayTitle}</h1>
               ) : (
                 <h2 className="storefront-page-title">{page.title}</h2>
               )}
-              <p className="storefront-page-purpose">{page.purpose}</p>
+              {!buyerSlicePage ? <p className="storefront-page-purpose">{page.purpose}</p> : null}
             </div>
             {isProduct ? (
               <ProductPageBody
@@ -136,7 +138,7 @@ export function StorefrontPage({
             ) : (
               <>
                 <section className="storefront-state-row" aria-label="Page state">
-                  {!mockMode ? <p className="storefront-state-label">Page state: {stateId}</p> : null}
+                  {!mockMode && !buyerSlicePage ? <p className="storefront-state-label">Page state: {stateId}</p> : null}
                   {isPlaceholder ? (
                     <p className="storefront-placeholder-badge" data-testid="page-placeholder-badge">
                       Placeholder state — preview only, pending source-verified behavior

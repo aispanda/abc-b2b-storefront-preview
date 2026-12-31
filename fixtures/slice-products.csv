@@ -1,4 +1,4 @@
 sku,name,brand,category,price,listPrice,currency,uom,stock,rating,reviews,size,material,latexFree,minQty,maxQty,stepQty
 SKU-NIT-100,"Nitrile Exam Gloves, Powder-Free, Medium",MedSupply Pro,PPE / Gloves,18.49,22.99,USD,box of 100,1240,4.7,312,Medium,Nitrile,true,1,100,1
-SKU-SYR-10,"Luer-Lock Syringe 10 mL, Sterile",ClinicalWorks,Injection,9.85,,USD,pack of 50,0,4.5,98,,,,2,50,2
-SKU-MSK-N95,N95 Respirator Fit-Tested,SafeAir,PPE / Respiratory,,,USD,box of 20,430,,,,,,1,20,1
+SKU-SYR-10,"Luer-Lock Syringe 10 mL, Sterile",ClinicalWorks,Injection,9.85,,USD,pack of 50,0,4.5,98,10 mL,Polypropylene,true,2,50,2
+SKU-MSK-N95,N95 Respirator Fit-Tested,SafeAir,PPE / Respiratory,,,USD,box of 20,430,4.8,176,Regular,Melt-blown polypropylene,true,1,20,1

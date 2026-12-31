@@ -29,24 +29,97 @@ function FieldValue({ point }) {
 }
 
 const money = (v) => v == null ? 'Price on request' : `$${v.toFixed(2)}`;
+
+function SliceFilters() {
+  const [selected, setSelected] = React.useState({ category: ['PPE'], brand: [], price: '$10-$25' });
+  const counts = {
+    category: { PPE: 2, Injection: 1, 'Wound Care': 0 },
+    brand: { 'MedSupply Pro': 1, ClinicalWorks: 1, SafeAir: 1 },
+    price: { 'Under $10': 1, '$10-$25': 1, '$25+': 0 },
+  };
+  const toggle = (group, value) => setSelected((current) => ({
+    ...current,
+    [group]: current[group].includes(value)
+      ? current[group].filter((item) => item !== value)
+      : [...current[group], value],
+  }));
+  const clearAll = () => setSelected({ category: [], brand: [], price: '' });
+  const hasSelection = selected.category.length > 0 || selected.brand.length > 0 || selected.price !== '';
+  return (
+    <form className="slice-filters" data-testid="slice-filters" aria-label="Product filters" onSubmit={(event) => event.preventDefault()}>
+      {['category', 'brand'].map((group) => (
+        <fieldset key={group} className="slice-filter-group">
+          <legend>{group[0].toUpperCase() + group.slice(1)}</legend>
+          {slice.facets[group].map((value) => (
+            <label key={value} className="slice-filter-option">
+              <span>
+                <input
+                  type="checkbox"
+                  name={group}
+                  value={value}
+                  checked={selected[group].includes(value)}
+                  onChange={() => toggle(group, value)}
+                />{' '}
+                {value}
+              </span>
+              <span className="slice-filter-count" aria-label={`${counts[group][value]} products`}>{counts[group][value]}</span>
+            </label>
+          ))}
+        </fieldset>
+      ))}
+      <fieldset className="slice-filter-group">
+        <legend>Price</legend>
+        {slice.facets.price.map((value) => (
+          <label key={value} className="slice-filter-option">
+            <span>
+              <input
+                type="radio"
+                name="price"
+                value={value}
+                checked={selected.price === value}
+                onChange={() => setSelected((current) => ({ ...current, price: value }))}
+              />{' '}
+              {value}
+            </span>
+            <span className="slice-filter-count" aria-label={`${counts.price[value]} products`}>{counts.price[value]}</span>
+          </label>
+        ))}
+      </fieldset>
+      <button type="button" className="slice-filter-clear" onClick={clearAll} disabled={!hasSelection}>
+        Clear all filters
+      </button>
+    </form>
+  );
+}
+
 function SlicePanel({ screenId, componentId, stateId }) {
   if (stateId !== 'populated') return null;
-  if (screenId === 'SCR-013' && componentId === 'CMP-138') return (
-    <div className="slice-panel" data-testid="slice-filters">
-      {Object.entries(slice.facets).map(([name, values]) => (
-        <div key={name}><h3>{name[0].toUpperCase()+name.slice(1)}</h3><ul>{values.map(v=><li key={v}>{v}</li>)}</ul></div>
-      ))}
-    </div>);
+  if (screenId === 'SCR-013' && componentId === 'CMP-138') return <SliceFilters />;
   if (screenId === 'SCR-013' && componentId === 'CMP-137') return (
     <div className="slice-products" data-testid="slice-products">
       {slice.products.map(prod => (
-        <article key={prod.id} className="slice-product">
-          <h3>{prod.name}</h3>
-          <p>{prod.brand} · {prod.category} · {prod.id}</p>
-          <p><strong>{money(prod.price)}</strong>{prod.listPrice ? <> <s>{money(prod.listPrice)}</s></> : null} · {prod.uom}</p>
-          <p>{prod.stock > 0 ? `In stock: ${prod.stock.toLocaleString()}` : 'Out of stock'}{prod.rating ? ` · Rating ${prod.rating} (${prod.reviews} reviews)` : ''}</p>
-          {prod.attributes ? <p>{Object.entries(prod.attributes).map(([k,v])=>`${k}: ${v}`).join(' · ')}</p> : null}
-          <p>Quantity: min {prod.quantityRule.min}, max {prod.quantityRule.max}, step {prod.quantityRule.step}</p>
+        <article key={prod.id} className="slice-product" data-testid="slice-product-card">
+          <h2>{prod.name}</h2>
+          <dl className="slice-product-fields">
+            <div><dt>State</dt><dd><strong>{prod.price == null ? 'Price on request' : prod.stock === 0 ? 'Out of stock' : 'Available'}</strong></dd></div>
+            <div><dt>Brand</dt><dd>{prod.brand}</dd></div>
+            <div><dt>Category</dt><dd>{prod.category}</dd></div>
+            <div><dt>SKU</dt><dd>{prod.id}</dd></div>
+            <div><dt>Rating</dt><dd>{prod.rating ? `${prod.rating} (${prod.reviews} reviews)` : 'No reviews yet'}</dd></div>
+            <div><dt>Price</dt><dd><strong>{money(prod.price)}</strong>{prod.listPrice ? <> <s>{money(prod.listPrice)}</s></> : null}</dd></div>
+            <div><dt>Stock</dt><dd>{prod.stock > 0 ? `In stock: ${prod.stock.toLocaleString()}` : 'Out of stock'}</dd></div>
+            <div><dt>Unit</dt><dd>{prod.uom}</dd></div>
+            <div><dt>Size</dt><dd>{prod.attributes?.size || 'Standard'}</dd></div>
+            <div><dt>Material</dt><dd>{prod.attributes?.material || 'Not specified'}{prod.attributes?.latexFree ? ' · Latex-free' : ''}</dd></div>
+            <div><dt>Quantity</dt><dd>Min {prod.quantityRule.min}, max {prod.quantityRule.max}, step {prod.quantityRule.step}</dd></div>
+          </dl>
+          <button
+            type="button"
+            className={`btn slice-product-action${prod.price != null && prod.stock > 0 ? ' btn-primary' : ' btn-secondary'}`}
+            disabled={prod.stock === 0}
+          >
+            {prod.price == null ? 'Request quote' : prod.stock === 0 ? 'Out of stock' : 'Add to cart'}
+          </button>
         </article>))}
     </div>);
   if (screenId === 'SCR-001' && componentId === 'CMP-120') return (
@@ -91,10 +164,17 @@ function ScreenNode({
   const renderedChildIds = pageMode && visibleComponentIds
     ? orderedChildIds.filter((childId) => visibleComponentIds.has(childId))
     : orderedChildIds;
+  const buyerMode = pageMode && stateId === 'populated' && ['SCR-001', 'SCR-013'].includes(screen.id);
+  if (buyerMode && component.id === 'CMP-126') return null;
+  const buyerActionLabel = {
+    'CMP-119': 'Remove',
+    'CMP-124': 'Checkout',
+    'CMP-125': 'Request quote',
+  }[component.id] || component.name.replace(/ button$| action$/i, '');
 
   return (
     <section
-      className={`screen-component${root ? ' screen-component--root' : ''}${isGap ? ' screen-component--gap' : ''}${disabled ? ' screen-component--disabled' : ''}`}
+      className={`screen-component${root ? ' screen-component--root' : ''}${isGap ? ' screen-component--gap' : ''}${disabled ? ' screen-component--disabled' : ''}${buyerMode ? ' screen-component--buyer' : ''}`}
       data-screen={screen.id}
       data-component={component.id}
       data-state={stateId}
@@ -104,13 +184,15 @@ function ScreenNode({
       aria-label={component.name}
       aria-busy={stateId === 'loading' ? 'true' : undefined}
     >
-      <div className="screen-component-head">
-        {!pageMode ? <span className="screen-component-kind">{component.lwrComponent}</span> : null}
-        <h2 className="screen-component-name">{component.name}</h2>
-        {isGap ? <span className="screen-gap-badge">GAP placeholder</span> : null}
-        {disabled && !action ? <span className="screen-disabled-badge">Disabled in this state</span> : null}
-      </div>
-      {isGap && component.notes ? <p className="screen-gap-note">{component.notes}</p> : null}
+      {!buyerMode ? (
+        <div className="screen-component-head">
+          {!pageMode ? <span className="screen-component-kind">{component.lwrComponent}</span> : null}
+          <h2 className="screen-component-name">{component.name}</h2>
+          {isGap ? <span className="screen-gap-badge">GAP placeholder</span> : null}
+          {disabled && !action ? <span className="screen-disabled-badge">Disabled in this state</span> : null}
+        </div>
+      ) : null}
+      {!buyerMode && isGap && component.notes ? <p className="screen-gap-note">{component.notes}</p> : null}
       {messages.map((point) => (
         <p
           key={point.id}
@@ -123,17 +205,34 @@ function ScreenNode({
         </p>
       ))}
       <SlicePanel screenId={screen.id} componentId={component.id} stateId={stateId} />
-      {fields.length > 0 && !(screen.id === 'SCR-013' && component.id === 'CMP-137' && stateId === 'populated') && (
+      {fields.length > 0 && !(stateId === 'populated' && ((screen.id === 'SCR-013' && component.id === 'CMP-137') || (screen.id === 'SCR-001' && component.id === 'CMP-120'))) && (
         <dl className="screen-fields">
           {fields.map((point) => (
             <div key={point.id} data-dp={point.id} data-owner={component.id} className={`screen-field screen-field--${point.kind}`}>
-              <dt>{point.name}</dt>
+              <dt>{buyerMode ? ({
+                'Cart line product name': 'Product',
+                'Cart line total': 'Line total',
+                'Cart line quantity': 'Quantity',
+                'Coupon code placeholder': 'Coupon code',
+                'Applied promotion adjustment': 'Promotion applied',
+                'Cart product subtotal': 'Subtotal',
+                'Cart quote help': 'Need a quote?',
+              }[point.name] || point.name) : point.name}</dt>
               <dd><FieldValue point={{ ...point, value: valueOverrides?.[point.id] ?? point.value }} /></dd>
             </div>
           ))}
         </dl>
       )}
-      {action && (actionHandler ? (
+      {action && (buyerMode ? (
+        <button
+          type="button"
+          className={`btn screen-action${component.id === 'CMP-124' ? ' btn-primary' : ' btn-secondary'}`}
+          disabled={disabled}
+          onClick={actionHandler?.onClick}
+        >
+          {buyerActionLabel}
+        </button>
+      ) : actionHandler ? (
         <button
           type="button"
           className="btn btn-primary screen-action"

@@ -1,6 +1,106 @@
-{"products":[
-{"id":"SKU-NIT-100","name":"Nitrile Exam Gloves, Powder-Free, Medium","brand":"MedSupply Pro","category":"PPE / Gloves","price":18.49,"listPrice":22.99,"currency":"USD","uom":"box of 100","pack":"10 boxes/case","stock":1240,"rating":4.7,"reviews":312,"attributes":{"size":"Medium","material":"Nitrile","latexFree":true},"quantityRule":{"min":1,"max":100,"step":1}},
-{"id":"SKU-SYR-10","name":"Luer-Lock Syringe 10 mL, Sterile","brand":"ClinicalWorks","category":"Injection","price":9.85,"currency":"USD","uom":"pack of 50","stock":0,"rating":4.5,"reviews":98,"quantityRule":{"min":2,"max":50,"step":2}},
-{"id":"SKU-MSK-N95","name":"N95 Respirator, Fit-Tested","brand":"SafeAir","category":"PPE / Respiratory","price":null,"priceMissing":true,"currency":"USD","uom":"box of 20","stock":430,"quantityRule":{"min":1,"max":20,"step":1}}],
-"cart":{"lines":[{"sku":"SKU-NIT-100","quantity":2,"unitPrice":18.49,"lineTotal":36.98}],"subtotal":36.98,"promotion":-3.70,"shipping":0,"tax":2.66,"total":35.94,"coupon":"WELCOME10"},
-"facets":{"category":["PPE","Injection","Wound Care"],"brand":["MedSupply Pro","ClinicalWorks","SafeAir"],"price":["Under $10","$10-$25","$25+"]}}
+{
+  "products": [
+    {
+      "id": "SKU-NIT-100",
+      "name": "Nitrile Exam Gloves, Powder-Free, Medium",
+      "brand": "MedSupply Pro",
+      "category": "PPE / Gloves",
+      "price": 18.49,
+      "listPrice": 22.99,
+      "currency": "USD",
+      "uom": "box of 100",
+      "pack": "10 boxes/case",
+      "stock": 1240,
+      "rating": 4.7,
+      "reviews": 312,
+      "attributes": {
+        "size": "Medium",
+        "material": "Nitrile",
+        "latexFree": true
+      },
+      "quantityRule": {
+        "min": 1,
+        "max": 100,
+        "step": 1
+      }
+    },
+    {
+      "id": "SKU-SYR-10",
+      "name": "Luer-Lock Syringe 10 mL, Sterile",
+      "brand": "ClinicalWorks",
+      "category": "Injection",
+      "price": 9.85,
+      "currency": "USD",
+      "uom": "pack of 50",
+      "stock": 0,
+      "rating": 4.5,
+      "reviews": 98,
+      "quantityRule": {
+        "min": 2,
+        "max": 50,
+        "step": 2
+      },
+      "attributes": {
+        "size": "10 mL",
+        "material": "Polypropylene",
+        "latexFree": true
+      }
+    },
+    {
+      "id": "SKU-MSK-N95",
+      "name": "N95 Respirator, Fit-Tested",
+      "brand": "SafeAir",
+      "category": "PPE / Respiratory",
+      "price": null,
+      "priceMissing": true,
+      "currency": "USD",
+      "uom": "box of 20",
+      "stock": 430,
+      "quantityRule": {
+        "min": 1,
+        "max": 20,
+        "step": 1
+      },
+      "rating": 4.8,
+      "reviews": 176,
+      "attributes": {
+        "size": "Regular",
+        "material": "Melt-blown polypropylene",
+        "latexFree": true
+      }
+    }
+  ],
+  "cart": {
+    "lines": [
+      {
+        "sku": "SKU-NIT-100",
+        "quantity": 2,
+        "unitPrice": 18.49,
+        "lineTotal": 36.98
+      }
+    ],
+    "subtotal": 36.98,
+    "promotion": -3.7,
+    "shipping": 0,
+    "tax": 2.66,
+    "total": 35.94,
+    "coupon": "WELCOME10"
+  },
+  "facets": {
+    "category": [
+      "PPE",
+      "Injection",
+      "Wound Care"
+    ],
+    "brand": [
+      "MedSupply Pro",
+      "ClinicalWorks",
+      "SafeAir"
+    ],
+    "price": [
+      "Under $10",
+      "$10-$25",
+      "$25+"
+    ]
+  }
+}

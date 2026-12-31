@@ -192,21 +192,23 @@
 
 .screen-action-placeholder,
 .screen-action-example {
+  box-sizing: border-box;
   display: grid;
   gap: var(--space-2);
   width: 100%;
+  min-width: 0;
   padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-line);
   border-radius: var(--radius-sm, 0.25rem);
   overflow-wrap: anywhere;
 }
 
 .screen-action-placeholder {
-  border: 1px dashed var(--color-line-strong);
+  border-style: dashed;
   background: var(--color-surface-2);
 }
 
 .screen-action-example {
-  border: 1px solid var(--color-line);
   background: var(--color-surface-3);
 }
 

@@ -31,16 +31,17 @@ for (const screen of pagesCatalog.pages) {
     for (const state of screen.states) {
       await openPage(page, screen, state.stateId);
       const root = page.locator(`[data-page-screen="${screen.id}"][data-page-state="${state.stateId}"]`);
-      await expect(root.locator('.preview-header h1')).toHaveText(screen.title);
+      const buyerSlice = state.stateId === 'populated' && ['SCR-001', 'SCR-013'].includes(screen.id);
+      if (!buyerSlice) await expect(root.locator('.preview-header h1')).toHaveText(screen.title);
       await expect(root.locator('.storefront-header')).toBeVisible();
       await expect(root.locator('.storefront-nav')).toBeVisible();
       await expect(root.locator('.storefront-footer')).toBeVisible();
       await expect(root.locator('[data-testid="page-synthetic-notice"]')).toContainText('All preview data is synthetic');
-      await expect(root.locator('.preview-subtitle')).toHaveText('Synthetic screen preview. Navigation and unconnected actions are illustrative.');
+      if (!buyerSlice) await expect(root.locator('.preview-subtitle')).toHaveText('Synthetic screen preview. Navigation and unconnected actions are illustrative.');
       await expect(root.locator('[data-testid="page-state-message"]')).toHaveCount(1);
       await expect(root.locator('[data-testid="page-state-message"]')).toHaveText(state.message);
       await expect(root.getByText(state.message, { exact: true })).toHaveCount(1);
-      await expect(root.locator('.storefront-page-title')).toHaveText(screen.title);
+      await expect(root.locator('.storefront-page-title')).toHaveText(buyerSlice ? (screen.id === 'SCR-013' ? 'Category' : 'Cart') : screen.title);
       if (state.stateId === 'placeholder') {
         await expect(root.locator('[data-testid="page-placeholder-badge"]')).toBeVisible();
         await expect(root.locator('[data-testid="page-placeholder-badge"]')).toContainText('Placeholder state');
@@ -56,9 +57,14 @@ for (const screen of pagesCatalog.pages) {
             await expect(component).toHaveCount(0);
             continue;
           }
-          await expect(component).toHaveCount(1);
+          await expect(component).toHaveCount(buyerSlice && componentId === 'CMP-126' ? 0 : 1);
+          if (buyerSlice && componentId === 'CMP-126') continue;
           const head = component.locator(':scope > .screen-component-head');
-          if (isActionComponent(fixtureComponent)) {
+          if (isActionComponent(fixtureComponent) && buyerSlice) {
+            const buyerLabel = { 'CMP-119': 'Remove', 'CMP-124': 'Checkout', 'CMP-125': 'Request quote' }[componentId];
+            await expect(component.getByRole('button', { name: buyerLabel, exact: true })).toHaveCount(1);
+            await expect(component.locator(':scope > .screen-component-head')).toHaveCount(0);
+          } else if (isActionComponent(fixtureComponent)) {
             const staticAction = component.locator(':scope > .screen-action-placeholder, :scope > .screen-action-example');
             await expect(component.locator(':scope > .screen-action')).toHaveCount(0);
             await expect(staticAction).toHaveCount(1);
@@ -72,19 +78,23 @@ for (const screen of pagesCatalog.pages) {
               await expect(component.locator(':scope > .screen-action-example')).toHaveCount(1);
             }
             await expect(head.locator('.screen-disabled-badge')).toHaveCount(0);
+          } else if (buyerSlice) {
+            await expect(component.locator(':scope > .screen-component-head')).toHaveCount(0);
           } else if (state.disabledComponentIds.includes(componentId)) {
             await expect(head.locator('.screen-disabled-badge')).toHaveText('Disabled in this state');
           } else {
             await expect(head.locator('.screen-disabled-badge')).toHaveCount(0);
           }
-          if (fixtureComponent.disposition === 'gap') {
+          if (buyerSlice) {
+            await expect(head).toHaveCount(0);
+          } else if (fixtureComponent.disposition === 'gap') {
             await expect(head.locator('.screen-gap-badge')).toHaveText('GAP placeholder');
             await expect(component.locator(':scope > .screen-gap-note')).toContainText('GAP:');
           } else {
             await expect(head.locator('.screen-gap-badge')).toHaveCount(0);
           }
         }
-        await expect(root.locator('button')).toHaveCount(0);
+        if (!buyerSlice) await expect(root.locator('button')).toHaveCount(0);
       } else {
         if (state.stateId === 'available') {
           for (const componentId of screen.componentIds) {
@@ -132,7 +142,7 @@ test('region order puts notice first, filters before results, and hides the empt
   const cartOrder = await page.locator('.storefront-page .screen-page-body > .screen-component').evaluateAll(
     (nodes) => nodes.map((node) => node.getAttribute('data-component')),
   );
-  expect(cartOrder[0]).toBe('CMP-126');
+  expect(cartOrder[0]).toBe('CMP-115');
   expect(cartOrder.indexOf('CMP-115')).toBeLessThan(cartOrder.indexOf('CMP-124'));
 
   const plp = pagesCatalog.pages.find((screen) => screen.id === 'SCR-013');
@@ -257,4 +267,43 @@ test('review details disclosure holds technical metadata and defers DP-129', asy
   await expect(root.locator('.storefront-page-meta')).toHaveCount(0);
   await expect(root.locator('.screen-component-kind')).toHaveCount(0);
   await expect(root.locator('.story-meta')).toHaveCount(0);
+});
+
+test('buyer slice: professional filters, Remove label, complete borders, axe 0', async ({ page }) => {
+  const plp = pagesCatalog.pages.find((screen) => screen.id === 'SCR-013');
+  await openPage(page, plp, 'populated');
+  const filters = page.getByTestId('slice-filters');
+  await expect(filters.getByLabel(/PPE/)).toBeChecked();
+  await expect(filters.getByLabel(/MedSupply Pro/)).not.toBeChecked();
+  await expect(filters.getByLabel(/\$10-\$25/)).toBeChecked();
+  await expect(filters).toContainText('Wound Care');
+  await filters.getByRole('button', { name: 'Clear all filters' }).click();
+  await expect(filters.getByLabel(/PPE/)).not.toBeChecked();
+  await expect(page.getByText('Remove cart line', { exact: true })).toHaveCount(0);
+  const cards = page.getByTestId('slice-product-card');
+  await expect(cards).toHaveCount(3);
+  for (let i = 0; i < 3; i += 1) {
+    for (const label of ['State', 'Brand', 'Rating', 'Price', 'Stock', 'Unit']) await expect(cards.nth(i)).toContainText(label);
+    await expect(cards.nth(i).getByRole('button')).toHaveCount(1);
+  }
+  await expect(cards.nth(0)).toContainText('Available');
+  await expect(cards.nth(1)).toContainText('Out of stock');
+  await expect(cards.nth(2)).toContainText('Price on request');
+  await expect(cards.nth(0).getByRole('button', { name: 'Add to cart' })).toBeEnabled();
+  await expect(cards.nth(1).getByRole('button', { name: 'Out of stock' })).toBeDisabled();
+  await expect(cards.nth(2).getByRole('button', { name: 'Request quote' })).toBeEnabled();
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+
+  const cart = pagesCatalog.pages.find((screen) => screen.id === 'SCR-001');
+  await openPage(page, cart, 'populated');
+  await expect(page.getByRole('button', { name: 'Remove', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Checkout', exact: true })).toBeVisible();
+  await expect(page.getByText('Remove cart line', { exact: true })).toHaveCount(0);
+  const borders = await page.locator('.screen-component--buyer, .screen-action-example, .screen-action-placeholder').evaluateAll((nodes) => nodes.map((node) => {
+    const style = getComputedStyle(node);
+    return [style.borderTopWidth, style.borderRightWidth, style.borderBottomWidth, style.borderLeftWidth];
+  }));
+  expect(borders.length).toBeGreaterThan(0);
+  for (const border of borders) expect(border).toEqual(['1px', '1px', '1px', '1px']);
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 });
