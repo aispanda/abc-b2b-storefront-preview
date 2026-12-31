@@ -3,7 +3,7 @@
   "generatedBy": "scripts/generate.mjs",
   "upstream": {
     "repo": "aispanda/B2B-Commerce",
-    "commit": "582e3ee954931ca2247d5ec975eb9ca991d558c9"
+    "commit": "d494a26f4f5d0f0375d7f845803664fb52f6b39f"
   },
   "target": {
     "screenId": "SCR-015",
@@ -122,7 +122,7 @@
         "CMP-109"
       ],
       "messageKey": "storefront.pdp.invalidQuantity.message",
-      "nextAction": "Correct the quantity within the rule range.",
+      "nextAction": "Correct the quantity within the rule range; product detail and price stay hidden.",
       "acIds": [
         "US-001-AC-01"
       ],
@@ -167,7 +167,7 @@
         "CMP-110"
       ],
       "messageKey": "storefront.pdp.price.missing",
-      "nextAction": "Show the missing price message and disable buy actions. Named gap: no acceptance criterion covers missing price.",
+      "nextAction": "Show the missing price message, keep product detail visible, and disable buy actions. Named gap: no acceptance criterion covers missing price.",
       "acIds": [],
       "message": "Price unavailable for this product"
     }
@@ -258,6 +258,7 @@
       "helpTextKey": "storefront.pdp.quantity.help",
       "shownInStateIds": [
         "available",
+        "out-of-stock",
         "invalid-quantity"
       ],
       "componentIds": [

@@ -22,7 +22,7 @@ One proof matrix for the B2B upstream and the preview repo. A component is ready
 
 ## Current catalog evidence
 
-- Upstream pin: B2B Commerce `582e3ee954931ca2247d5ec975eb9ca991d558c9`.
+- Upstream pin: B2B Commerce `d494a26f4f5d0f0375d7f845803664fb52f6b39f`.
 - Catalog: all 14 `SCR-015` components (11 leaf, 3 containers, 98 stories) plus all 29 non-PDP screens with 96 components, 129 states and 432 component-state stories; 530 total stories across all 30 listed screens. Split Shipment includes a `placeholder` state flagged GAP pending source-specific behavior.
 - Pilot: `SCR-015` / `CMP-107` quantity selector with seven stories: Loading, Available, OutOfStock, InvalidQuantity, Error, Unavailable, PriceMissing, plus compact embed.
 - Unit and generator tests: 15 passing including SCR-015 catalog, register visibility alignment, 29-screen catalog, embed route and seeded green-palette fixture.

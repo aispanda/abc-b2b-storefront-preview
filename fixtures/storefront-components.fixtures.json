@@ -4,7 +4,7 @@
   "generatedBy": "scripts/generate-components.mjs",
   "upstream": {
     "repo": "aispanda/B2B-Commerce",
-    "commit": "582e3ee954931ca2247d5ec975eb9ca991d558c9"
+    "commit": "d494a26f4f5d0f0375d7f845803664fb52f6b39f"
   },
   "screenId": "SCR-015",
   "product": {
@@ -94,7 +94,7 @@
       ],
       "messageKey": "storefront.pdp.invalidQuantity.message",
       "message": "Enter a quantity that matches the purchase rule",
-      "nextAction": "Correct the quantity within the rule range.",
+      "nextAction": "Correct the quantity within the rule range; product detail and price stay hidden.",
       "acIds": [
         "US-001-AC-01"
       ],
@@ -139,7 +139,7 @@
       ],
       "messageKey": "storefront.pdp.price.missing",
       "message": "Price unavailable for this product",
-      "nextAction": "Show the missing price message and disable buy actions. Named gap: no acceptance criterion covers missing price.",
+      "nextAction": "Show the missing price message, keep product detail visible, and disable buy actions. Named gap: no acceptance criterion covers missing price.",
       "acIds": [],
       "noticeTone": "warning"
     }
@@ -256,7 +256,7 @@
         "SRC-004",
         "SRC-068"
       ],
-      "notes": "Shows price or missing price message",
+      "notes": "Shows price when available or out of stock",
       "dataPointIds": [
         "DP-106"
       ],
@@ -561,7 +561,7 @@
         "SRC-004",
         "SRC-068"
       ],
-      "notes": "Shows state messages and unavailable notice",
+      "notes": "Shows state messages and missing price message",
       "dataPointIds": [
         "DP-107",
         "DP-117",
