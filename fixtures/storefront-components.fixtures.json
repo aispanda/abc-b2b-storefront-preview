@@ -1,0 +1,585 @@
+{
+  "schemaVersion": 1,
+  "synthetic": true,
+  "generatedBy": "scripts/generate-components.mjs",
+  "upstream": {
+    "repo": "aispanda/B2B-Commerce",
+    "commit": "35fa8d5183397e6350873785b54c9ed11b8885db"
+  },
+  "screenId": "SCR-015",
+  "product": {
+    "title": "Synthetic exam gloves",
+    "description": "Fictional product description for preview only.",
+    "price": "$24.00",
+    "priceHelp": "Price includes tax",
+    "priceMissing": "Price unavailable for this product",
+    "imageAlt": "Product image",
+    "imagePlaceholder": "Image placeholder",
+    "variationLabel": "Size",
+    "variations": [
+      "Medium",
+      "Large"
+    ],
+    "bundleItems": [
+      [
+        "Synthetic glove box",
+        2
+      ],
+      [
+        "Synthetic glove refill",
+        1
+      ]
+    ],
+    "quoteTargetPrice": "$22.00",
+    "setItems": [
+      "Synthetic exam gloves",
+      "Synthetic glove refill"
+    ]
+  },
+  "states": [
+    {
+      "stateId": "loading",
+      "trigger": "The page is fetching the product detail.",
+      "disabledComponentIds": [
+        "CMP-109",
+        "CMP-110"
+      ],
+      "messageKey": "storefront.pdp.loading.message",
+      "message": "Loading product details",
+      "nextAction": "Wait for the product detail.",
+      "acIds": [
+        "US-015-AC-01"
+      ],
+      "noticeTone": "neutral"
+    },
+    {
+      "stateId": "available",
+      "trigger": "The product is entitled and in stock.",
+      "disabledComponentIds": [],
+      "messageKey": "storefront.pdp.available.message",
+      "message": "Product is available",
+      "nextAction": "Select a variation or quantity, then add to cart or request a quote.",
+      "acIds": [
+        "US-001-AC-01",
+        "US-015-AC-01",
+        "US-015-AC-02",
+        "US-016-AC-01",
+        "US-016-AC-04",
+        "US-023-AC-01",
+        "US-016-AC-02",
+        "US-016-AC-03"
+      ],
+      "noticeTone": "positive"
+    },
+    {
+      "stateId": "out-of-stock",
+      "trigger": "Inventory is zero for the selected variation.",
+      "disabledComponentIds": [
+        "CMP-109",
+        "CMP-110"
+      ],
+      "messageKey": "storefront.pdp.outOfStock.message",
+      "message": "This product is out of stock",
+      "nextAction": "Review the notice and choose another variation or product. Add to cart and Request quote stay off (DEC-030).",
+      "acIds": [
+        "US-015-AC-01"
+      ],
+      "noticeTone": "warning"
+    },
+    {
+      "stateId": "invalid-quantity",
+      "trigger": "The entered quantity is not a valid multiple of the increment, below the minimum or above the maximum.",
+      "disabledComponentIds": [
+        "CMP-109"
+      ],
+      "messageKey": "storefront.pdp.invalidQuantity.message",
+      "message": "Enter a quantity that matches the purchase rule",
+      "nextAction": "Correct the quantity within the rule range.",
+      "acIds": [
+        "US-001-AC-01"
+      ],
+      "noticeTone": "negative"
+    },
+    {
+      "stateId": "error",
+      "trigger": "The catalog or pricing request failed.",
+      "disabledComponentIds": [
+        "CMP-109",
+        "CMP-110"
+      ],
+      "messageKey": "storefront.pdp.error.message",
+      "message": "Product details could not be loaded",
+      "nextAction": "Retry later or contact support.",
+      "acIds": [
+        "US-015-AC-01"
+      ],
+      "noticeTone": "negative"
+    },
+    {
+      "stateId": "unavailable",
+      "trigger": "The product is not returned for the buyer.",
+      "disabledComponentIds": [
+        "CMP-109",
+        "CMP-110"
+      ],
+      "messageKey": "storefront.pdp.unavailable.message",
+      "message": "This product is not available for your account",
+      "nextAction": "Show a not found message; no product detail or buy actions.",
+      "acIds": [
+        "US-015-AC-03"
+      ],
+      "noticeTone": "negative"
+    },
+    {
+      "stateId": "price-missing",
+      "trigger": "The price is missing for the selected variation.",
+      "disabledComponentIds": [
+        "CMP-109",
+        "CMP-110"
+      ],
+      "messageKey": "storefront.pdp.price.missing",
+      "message": "Price unavailable for this product",
+      "nextAction": "Show the missing price message and disable buy actions. Named gap: no acceptance criterion covers missing price.",
+      "acIds": [],
+      "noticeTone": "warning"
+    }
+  ],
+  "components": {
+    "CMP-101": {
+      "id": "CMP-101",
+      "name": "Product media gallery",
+      "parentIds": [
+        "SCR-015"
+      ],
+      "childIds": [],
+      "leaf": true,
+      "level": 0,
+      "lwrComponent": "Product Media Gallery",
+      "lwrSetting": "Media gallery",
+      "disposition": "configure",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-068"
+      ],
+      "notes": "Media part for SCR-015",
+      "dataPointIds": [
+        "DP-103",
+        "DP-104",
+        "DP-105"
+      ],
+      "storyStates": [
+        "loading",
+        "available",
+        "out-of-stock",
+        "invalid-quantity",
+        "error",
+        "unavailable",
+        "price-missing"
+      ]
+    },
+    "CMP-102": {
+      "id": "CMP-102",
+      "name": "Product summary",
+      "parentIds": [
+        "SCR-015"
+      ],
+      "childIds": [
+        "CMP-103",
+        "CMP-104",
+        "CMP-105",
+        "CMP-106"
+      ],
+      "leaf": false,
+      "level": 0,
+      "lwrComponent": "Product Detail Summary",
+      "lwrSetting": "Summary block",
+      "disposition": "configure",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-068"
+      ],
+      "notes": "Container for title, price and description",
+      "dataPointIds": [],
+      "storyStates": [
+        "loading",
+        "available",
+        "out-of-stock",
+        "invalid-quantity",
+        "error",
+        "unavailable",
+        "price-missing"
+      ]
+    },
+    "CMP-103": {
+      "id": "CMP-103",
+      "name": "Product title",
+      "parentIds": [
+        "CMP-102"
+      ],
+      "childIds": [],
+      "leaf": true,
+      "level": 1,
+      "lwrComponent": "Product Title",
+      "lwrSetting": "Title field",
+      "disposition": "standard",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-068"
+      ],
+      "notes": "Shows product name",
+      "dataPointIds": [
+        "DP-101"
+      ],
+      "storyStates": [
+        "loading",
+        "available",
+        "out-of-stock",
+        "invalid-quantity",
+        "error",
+        "unavailable",
+        "price-missing"
+      ]
+    },
+    "CMP-104": {
+      "id": "CMP-104",
+      "name": "Product price",
+      "parentIds": [
+        "CMP-102"
+      ],
+      "childIds": [],
+      "leaf": true,
+      "level": 1,
+      "lwrComponent": "Product Price",
+      "lwrSetting": "Price display",
+      "disposition": "standard",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-068"
+      ],
+      "notes": "Shows price or missing price message",
+      "dataPointIds": [
+        "DP-106"
+      ],
+      "storyStates": [
+        "loading",
+        "available",
+        "out-of-stock",
+        "invalid-quantity",
+        "error",
+        "unavailable",
+        "price-missing"
+      ]
+    },
+    "CMP-105": {
+      "id": "CMP-105",
+      "name": "Product description",
+      "parentIds": [
+        "CMP-102"
+      ],
+      "childIds": [],
+      "leaf": true,
+      "level": 1,
+      "lwrComponent": "Product Description",
+      "lwrSetting": "Description field",
+      "disposition": "standard",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-068"
+      ],
+      "notes": "Shows product details",
+      "dataPointIds": [
+        "DP-102"
+      ],
+      "storyStates": [
+        "loading",
+        "available",
+        "out-of-stock",
+        "invalid-quantity",
+        "error",
+        "unavailable",
+        "price-missing"
+      ]
+    },
+    "CMP-106": {
+      "id": "CMP-106",
+      "name": "Variation selector",
+      "parentIds": [
+        "CMP-102"
+      ],
+      "childIds": [],
+      "leaf": true,
+      "level": 1,
+      "lwrComponent": "Product Variation Selector",
+      "lwrSetting": "Attribute selector",
+      "disposition": "configure",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-068"
+      ],
+      "notes": "Selects variation attributes",
+      "dataPointIds": [
+        "DP-108",
+        "DP-109"
+      ],
+      "storyStates": [
+        "loading",
+        "available",
+        "out-of-stock",
+        "invalid-quantity",
+        "error",
+        "unavailable",
+        "price-missing"
+      ]
+    },
+    "CMP-107": {
+      "id": "CMP-107",
+      "name": "Quantity selector",
+      "parentIds": [
+        "CMP-108"
+      ],
+      "childIds": [],
+      "leaf": true,
+      "level": 1,
+      "lwrComponent": "Product Quantity Selector",
+      "lwrSetting": "Quantity field",
+      "disposition": "configure",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-068",
+        "SRC-048"
+      ],
+      "notes": "Applies purchase quantity rule",
+      "dataPointIds": [
+        "DP-110",
+        "DP-111",
+        "DP-112",
+        "DP-113"
+      ],
+      "storyStates": [
+        "loading",
+        "available",
+        "out-of-stock",
+        "invalid-quantity",
+        "error",
+        "unavailable",
+        "price-missing"
+      ]
+    },
+    "CMP-108": {
+      "id": "CMP-108",
+      "name": "Purchase options",
+      "parentIds": [
+        "SCR-015"
+      ],
+      "childIds": [
+        "CMP-107",
+        "CMP-109",
+        "CMP-110"
+      ],
+      "leaf": false,
+      "level": 0,
+      "lwrComponent": "Product Purchase Options",
+      "lwrSetting": "Purchase block",
+      "disposition": "configure",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-068"
+      ],
+      "notes": "Container for quantity and purchase actions",
+      "dataPointIds": [],
+      "storyStates": [
+        "loading",
+        "available",
+        "out-of-stock",
+        "invalid-quantity",
+        "error",
+        "unavailable",
+        "price-missing"
+      ]
+    },
+    "CMP-109": {
+      "id": "CMP-109",
+      "name": "Add to cart action",
+      "parentIds": [
+        "CMP-108"
+      ],
+      "childIds": [],
+      "leaf": true,
+      "level": 1,
+      "lwrComponent": "Add to Cart",
+      "lwrSetting": "Primary action",
+      "disposition": "standard",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-068"
+      ],
+      "notes": "Disabled when purchase unavailable",
+      "dataPointIds": [],
+      "storyStates": [
+        "loading",
+        "available",
+        "out-of-stock",
+        "invalid-quantity",
+        "error",
+        "unavailable",
+        "price-missing"
+      ]
+    },
+    "CMP-110": {
+      "id": "CMP-110",
+      "name": "Request quote action",
+      "parentIds": [
+        "CMP-108"
+      ],
+      "childIds": [],
+      "leaf": true,
+      "level": 1,
+      "lwrComponent": "Request Quote for Product",
+      "lwrSetting": "Quote action",
+      "disposition": "configure",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-080"
+      ],
+      "notes": "Opens quote request from product page",
+      "dataPointIds": [
+        "DP-116"
+      ],
+      "storyStates": [
+        "loading",
+        "available",
+        "out-of-stock",
+        "invalid-quantity",
+        "error",
+        "unavailable",
+        "price-missing"
+      ]
+    },
+    "CMP-111": {
+      "id": "CMP-111",
+      "name": "Bundle and set section",
+      "parentIds": [
+        "SCR-015"
+      ],
+      "childIds": [
+        "CMP-112",
+        "CMP-113"
+      ],
+      "leaf": false,
+      "level": 0,
+      "lwrComponent": "Product Bundle and Set",
+      "lwrSetting": "Configured section",
+      "disposition": "configure",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-103"
+      ],
+      "notes": "Shows bundle, set and configurable content",
+      "dataPointIds": [],
+      "storyStates": [
+        "loading",
+        "available",
+        "out-of-stock",
+        "invalid-quantity",
+        "error",
+        "unavailable",
+        "price-missing"
+      ]
+    },
+    "CMP-112": {
+      "id": "CMP-112",
+      "name": "Bundle components",
+      "parentIds": [
+        "CMP-111"
+      ],
+      "childIds": [],
+      "leaf": true,
+      "level": 1,
+      "lwrComponent": "Product Bundle Components",
+      "lwrSetting": "Child product list",
+      "disposition": "configure",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-103"
+      ],
+      "notes": "Shows child products in a bundle",
+      "dataPointIds": [
+        "DP-114",
+        "DP-115"
+      ],
+      "storyStates": [
+        "loading",
+        "available",
+        "out-of-stock",
+        "invalid-quantity",
+        "error",
+        "unavailable",
+        "price-missing"
+      ]
+    },
+    "CMP-113": {
+      "id": "CMP-113",
+      "name": "Product set actions",
+      "parentIds": [
+        "CMP-111"
+      ],
+      "childIds": [],
+      "leaf": true,
+      "level": 1,
+      "lwrComponent": "Product Set Actions",
+      "lwrSetting": "Add selected products",
+      "disposition": "configure",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-103"
+      ],
+      "notes": "Adds selected products from a set",
+      "dataPointIds": [],
+      "storyStates": [
+        "loading",
+        "available",
+        "out-of-stock",
+        "invalid-quantity",
+        "error",
+        "unavailable",
+        "price-missing"
+      ]
+    },
+    "CMP-114": {
+      "id": "CMP-114",
+      "name": "Product state notice",
+      "parentIds": [
+        "SCR-015"
+      ],
+      "childIds": [],
+      "leaf": true,
+      "level": 0,
+      "lwrComponent": "Product State Notice",
+      "lwrSetting": "Message panel",
+      "disposition": "configure",
+      "sourceIds": [
+        "SRC-004",
+        "SRC-068"
+      ],
+      "notes": "Shows state messages and unavailable notice",
+      "dataPointIds": [
+        "DP-107",
+        "DP-117",
+        "DP-118",
+        "DP-119",
+        "DP-120",
+        "DP-121",
+        "DP-122"
+      ],
+      "storyStates": [
+        "loading",
+        "available",
+        "out-of-stock",
+        "invalid-quantity",
+        "error",
+        "unavailable",
+        "price-missing"
+      ]
+    }
+  }
+}

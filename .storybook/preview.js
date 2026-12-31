@@ -1,5 +1,6 @@
 import '../src/styles/tokens.generated.css';
 import '../src/styles/preview.css';
+import '../src/styles/components.css';
 import React from 'react';
 import previewNotice from '../src/generated/preview-notice.json';
 
