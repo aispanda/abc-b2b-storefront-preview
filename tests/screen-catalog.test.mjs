@@ -7,21 +7,25 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const readJson = (relative) => JSON.parse(fs.readFileSync(path.join(root, relative), 'utf8'));
 
-test('screen catalog covers the five registered non-PDP screens deterministically', () => {
+test('screen catalog covers all 29 non-PDP screens deterministically', () => {
   const catalog = readJson('src/generated/storefront-screens.json');
   const fixtures = readJson('fixtures/storefront-screens.fixtures.json');
   assert.equal(catalog.synthetic, true);
   assert.equal(fixtures.synthetic, true);
-  assert.deepEqual(catalog.screens.map((screen) => screen.id), ['SCR-001', 'SCR-013', 'SCR-014', 'SCR-027', 'SCR-028']);
-  assert.deepEqual(
-    catalog.screens.map((screen) => [screen.id, screen.components.length, screen.states.length]),
-    [['SCR-001', 12, 5], ['SCR-013', 3, 5], ['SCR-014', 5, 4], ['SCR-027', 2, 4], ['SCR-028', 2, 4]],
-  );
+  const expectedScreens = [
+    'SCR-001', 'SCR-002', 'SCR-003', 'SCR-004', 'SCR-005', 'SCR-006', 'SCR-007', 'SCR-008', 'SCR-009', 'SCR-010',
+    'SCR-011', 'SCR-012', 'SCR-013', 'SCR-014', 'SCR-016', 'SCR-017', 'SCR-018', 'SCR-019', 'SCR-020', 'SCR-021',
+    'SCR-022', 'SCR-023', 'SCR-024', 'SCR-025', 'SCR-026', 'SCR-027', 'SCR-028', 'SCR-030', 'SCR-031',
+  ];
+  assert.deepEqual(catalog.screens.map((screen) => screen.id), expectedScreens);
+  assert.equal(catalog.screens.length, 29);
+  assert.equal(catalog.screens.reduce((sum, screen) => sum + screen.components.length, 0), 96);
+  assert.equal(catalog.screens.reduce((sum, screen) => sum + screen.states.length, 0), 129);
+  assert.equal(catalog.screens.reduce((sum, screen) => sum + screen.components.length * screen.states.length, 0), 432);
   assert.equal(catalog.components === undefined, true);
-  assert.equal(Object.keys(fixtures.screens).length, 5);
-  const expectedStories = catalog.screens.reduce((sum, screen) => sum + screen.components.length * screen.states.length, 0);
-  assert.equal(expectedStories, 111);
+  assert.equal(Object.keys(fixtures.screens).length, 29);
   assert.match(catalog.upstream.commit, /^[0-9a-f]{40}$/);
+  assert.ok(catalog.screens.find((screen) => screen.id === 'SCR-020').states.some((state) => state.stateId === 'placeholder'));
   for (const screen of catalog.screens) {
     const fixture = fixtures.screens[screen.id];
     assert.equal(fixture.states.length, screen.states.length);

@@ -58,7 +58,9 @@ jobs:
               && curl -fsS "$BASE/index.json" -o /tmp/storybook-index.json \
               && grep -q "scr-015-cmp-107-quantity-selector--available" /tmp/storybook-index.json \
               && grep -q "scr-015-storefront-component-catalog--cmp-114-price-missing" /tmp/storybook-index.json \
-              && grep -q "scr-001-cart-page--cmp-115-populated" /tmp/storybook-index.json; then
+              && grep -q "scr-001-cart-page--cmp-115-populated" /tmp/storybook-index.json \
+              && grep -q "scr-002-checkout-page--cmp-148-ready" /tmp/storybook-index.json \
+              && grep -q "scr-020-split-shipment-page--cmp-193-placeholder" /tmp/storybook-index.json; then
               echo "Live Storybook verified: $BASE/"
               exit 0
             fi

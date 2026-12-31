@@ -84,11 +84,11 @@ for (const screen of catalog.screens) {
   }
 }
 
-test('screen story index exposes all wave-2 screen component states', () => {
+test('screen story index exposes all non-PDP screen component states', () => {
   const titles = new Set(catalog.screens.map((screen) => `${screen.id} ${screen.title}`));
   const entries = Object.values(storyIndex.entries).filter((entry) => titles.has(entry.title));
   const expected = catalog.screens.reduce((sum, screen) => sum + screen.components.length * screen.states.length, 0);
   expect(entries).toHaveLength(expected);
-  expect(expected).toBe(111);
-  expect(Object.keys(storyIndex.entries)).toHaveLength(209);
+  expect(expected).toBe(432);
+  expect(Object.keys(storyIndex.entries)).toHaveLength(530);
 });
