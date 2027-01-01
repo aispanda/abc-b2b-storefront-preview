@@ -435,3 +435,35 @@ test('buyer slice: professional filters, Remove label, one border level, axe 0',
   await openPage(page, pdp, 'available');
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 });
+
+test('VQA-SEO-001..004 slice head contract', async ({ page }) => {
+  const head = () => page.evaluate(() => ({
+    title: document.title,
+    canonical: document.querySelector('link[rel="canonical"][data-seo]')?.href || null,
+    robots: document.querySelector('meta[name="robots"][data-seo]')?.content || null,
+    description: document.querySelector('meta[name="description"][data-seo]')?.content || '',
+    ogType: document.querySelector('meta[property="og:type"][data-seo]')?.content || null,
+    jsonLd: [...document.querySelectorAll('script[type="application/ld+json"][data-seo]')]
+      .map((n) => JSON.parse(n.textContent)),
+  }));
+  const plp = pagesCatalog.pages.find((s) => s.id === 'SCR-013');
+  await openPage(page, plp, 'populated');
+  let h = await head();
+  expect(h.canonical).toMatch(/^https:\/\//); expect(h.canonical).not.toMatch(/utm|sort/);
+  expect(h.title.length).toBeGreaterThanOrEqual(10); expect(h.title.length).toBeLessThanOrEqual(65);
+  expect(h.description.length).toBeGreaterThanOrEqual(50);
+  expect(h.jsonLd.some((b) => b['@type'] === 'CollectionPage')).toBe(true);
+  expect(h.jsonLd.some((b) => b['@type'] === 'BreadcrumbList')).toBe(true);
+
+  const pdp = pagesCatalog.pages.find((s) => s.id === 'SCR-015');
+  await openPage(page, pdp, pdp.states[0].stateId);
+  h = await head();
+  const product = h.jsonLd.find((b) => b['@type'] === 'Product');
+  expect(product?.sku).toBeTruthy(); expect(product?.offers).toBeTruthy();
+  expect(h.ogType).toBe('product');
+
+  const cart = pagesCatalog.pages.find((s) => s.id === 'SCR-001');
+  await openPage(page, cart, 'populated');
+  h = await head();
+  expect(h.robots).toContain('noindex'); expect(h.canonical).toBeNull();
+});
