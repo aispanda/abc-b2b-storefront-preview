@@ -19,7 +19,9 @@
     "check:seo": "node scripts/check-seo.mjs && node scripts/check-seo.mjs --seeded",
     "check:sources": "node scripts/check-sources.mjs && node scripts/check-sources.mjs --seeded",
     "check:buy-row": "node scripts/check-buy-row.mjs && node scripts/check-buy-row.mjs --seeded",
-    "check:baymard": "node scripts/check-baymard.mjs && node scripts/check-baymard.mjs --seeded"
+    "check:baymard": "node scripts/check-baymard.mjs && node scripts/check-baymard.mjs --seeded",
+    "check:csv": "node scripts/check-csv-consistency.mjs && node scripts/check-csv-consistency.mjs --seeded",
+    "check:registers": "node scripts/check-registers.mjs && node scripts/check-registers.mjs --seeded"
   },
   "dependencies": {
     "react": "18.3.1",
