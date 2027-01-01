@@ -7735,11 +7735,11 @@
         },
         {
           "stateId": "open",
-          "trigger": "The buyer opened the quote to review (Source: SRC-004).",
+          "trigger": "The buyer opened the profile menu to choose an account (Source: SRC-004).",
           "disabledComponentIds": [],
           "messageKey": "storefront.profile-menu-account-switcher.open.message",
           "message": "Profile menu options",
-          "nextAction": "Review quote lines and choose the next action.",
+          "nextAction": "Choose the account to switch to.",
           "acIds": [],
           "noticeTone": "neutral"
         },

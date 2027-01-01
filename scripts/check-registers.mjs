@@ -101,10 +101,10 @@ export function checkAssets({ assets, fileExists, fileSha, fileSize = null, file
   }
   return f;
 }
-export function checkIconUsage({ assets, sources }) {
+export function checkIconUsage({ assets, sources, schemaIconNames = [] }) {
   const findings = [];
   const registered = new Set(assets.filter((a) => a.type === 'icon').map((a) => a.name));
-  const used = new Set();
+  const used = new Set(schemaIconNames);
   for (const [file, text] of Object.entries(sources)) {
     for (const m of text.matchAll(/<Icon name="([a-z]+)"/g)) used.add(m[1]);
     for (const m of text.matchAll(/data-icon="([a-z]+)"/g)) used.add(m[1]);
@@ -148,6 +148,8 @@ function walk(dir) {
   });
 }
 const assets = parseCsv(readFileSync(join(root, 'fixtures/registers/assets.csv'), 'utf8'));
+const objectsSchema = JSON.parse(readFileSync(join(root, 'fixtures/registers/objects-schema.json'), 'utf8'));
+const schemaIconNames = Object.values(objectsSchema.objects || {}).map((o) => o.iconName).filter(Boolean);
 const deferred = readFileSync(join(root, 'fixtures/registers/DEFERRED.md'), 'utf8');
 const sources = Object.fromEntries(walk(join(root, 'src'))
   .filter((p) => /\.(jsx|js)$/.test(p))
@@ -163,7 +165,7 @@ const patternsText = readFileSync(join(root, 'fixtures/registers/patterns.csv'),
 const tokensText = readFileSync(join(root, 'fixtures/registers/tokens.csv'), 'utf8');
 const findings = [
   ...checkAssets({ assets, fileExists, fileSha, fileSize, fileBytes }),
-  ...checkIconUsage({ assets, sources }),
+  ...checkIconUsage({ assets, sources, schemaIconNames }),
   ...checkImagesAndBlue({ css }),
 ];
 for (const needle of ['PAT-IMG-001', 'WebP', 'quality 82', '1344x1008', '153600', '800x600',

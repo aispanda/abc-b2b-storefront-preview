@@ -1,5 +1,5 @@
 import React from 'react';
-import { useListContext, useRecordContext } from 'ra-core';
+import { LinkBase, useCreatePath, useListContext, useRecordContext } from 'ra-core';
 import {
   BadgeField, DataTable, DateField, List, RecordField, ReferenceField,
   ReferenceManyField, SearchInput, Show, TextField, ToggleFilterButton,
@@ -11,17 +11,42 @@ import { formatMoney } from '../../lib/format.js';
 import { Icon } from '../Icon.jsx';
 
 // ONE generic engine driven by fixtures/registers/objects-schema.json.
-// Adding an object = schema JSON only, zero new JSX (REG-OBJ-003).
+// Adding an object = schema + generic records register, zero new JSX
+// (REG-OBJ-003). Record title cells are real links so every table is
+// keyboard-openable (REG-OBJ-005).
 const objectOf = (name) => schema.objects[name];
+const idFieldOf = (obj) => obj.idField || 'id';
 
-function FieldCell({ objectName, fieldName }) {
+function RecordLink({ objectName, record, children }) {
+  const obj = objectOf(objectName);
+  const createPath = useCreatePath();
+  const id = record?.[idFieldOf(obj)] ?? record?.id;
+  const to = createPath({ resource: objectName, type: 'show', id });
+  return (
+    <LinkBase to={to} onClick={(event) => event.stopPropagation()}>
+      {children}
+    </LinkBase>
+  );
+}
+
+function FieldCell({ objectName, fieldName, link = false }) {
   const field = objectOf(objectName).fields[fieldName];
+  const record = useRecordContext();
   if (field.type === 'lookup')
-    return <ReferenceField source={fieldName} reference={field.lookupTarget} link="show" />;
-  if (field.type === 'badge') return <BadgeField source={fieldName} />;
-  if (field.type === 'date') return <DateField source={fieldName} />;
-  if (field.type === 'currency') return <CurrencyCell fieldName={fieldName} />;
-  return <TextField source={fieldName} emptyText="—" />;
+    return (
+      <span data-api-name={field.apiName}>
+        <ReferenceField source={fieldName} reference={field.lookupTarget} link="show" empty="—" />
+      </span>
+    );
+  const value = field.type === 'badge' ? <BadgeField source={fieldName} />
+    : field.type === 'date' ? <DateField source={fieldName} />
+      : field.type === 'currency' ? <CurrencyCell fieldName={fieldName} />
+        : <TextField source={fieldName} emptyText="—" />;
+  return (
+    <span data-api-name={field.apiName}>
+      {link ? <RecordLink objectName={objectName} record={record}>{value}</RecordLink> : value}
+    </span>
+  );
 }
 
 function CurrencyCell({ fieldName }) {
@@ -30,12 +55,20 @@ function CurrencyCell({ fieldName }) {
 }
 
 function Column({ objectName, fieldName }) {
-  const field = objectOf(objectName).fields[fieldName];
+  const obj = objectOf(objectName);
+  const field = obj.fields[fieldName];
   return (
     <DataTable.Col source={fieldName} label={copy(field.labelKey)}>
-      <FieldCell objectName={objectName} fieldName={fieldName} />
+      <FieldCell objectName={objectName} fieldName={fieldName}
+        link={fieldName === obj.titleField} />
     </DataTable.Col>
   );
+}
+
+function columnsFor(objectName, configuredColumns) {
+  const obj = objectOf(objectName);
+  const columns = configuredColumns || obj.listColumns;
+  return columns.includes(obj.titleField) ? columns : [obj.titleField, ...columns];
 }
 
 function FilterPills({ objectName }) {
@@ -61,14 +94,17 @@ function RecordCount() {
 
 export function SchemaListView({ objectName }) {
   const obj = objectOf(objectName);
+  const fields = (obj.searchFields || []).slice(0, 2)
+    .map((fieldName) => copy(obj.fields[fieldName].labelKey));
+  const searchPlaceholder = copy('storybook.admin.searchPlaceholder', { fields: fields.join(', ') });
   return (
     <List resource={objectName} title={copy(obj.pluralLabelKey)}
-      filters={[<SearchInput key="q" source="q" alwaysOn />]}
+      filters={[<SearchInput key="q" source="q" alwaysOn className="schema-search" placeholder={searchPlaceholder} />]}
       actions={<span className="text-sm text-muted-foreground">{copy('storybook.admin.viewOnly')}</span>}>
       <FilterPills objectName={objectName} />
       <RecordCount />
       <DataTable rowClick="show" bulkActionButtons={false}>
-        {obj.listColumns.map((fieldName) => (
+        {columnsFor(objectName).map((fieldName) => (
           <Column key={fieldName} objectName={objectName} fieldName={fieldName} />
         ))}
       </DataTable>
@@ -120,7 +156,7 @@ function RelatedList({ objectName, related }) {
       <ReferenceManyField reference={related.childResource} target={related.foreignKey}
         label={copy(related.titleKey)} pagination={false}>
         <DataTable rowClick="show" bulkActionButtons={false}>
-          {related.columns.map((fieldName) => (
+          {columnsFor(related.childResource, related.columns).map((fieldName) => (
             <Column key={fieldName} objectName={related.childResource} fieldName={fieldName} />
           ))}
         </DataTable>

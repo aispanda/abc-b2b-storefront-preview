@@ -21,6 +21,14 @@ const SOURCE_FILES = {
 const STORY_DIR = 'src/stories/screens';
 const PAGE_STORY_DIR = 'src/stories/pages';
 const PDP_STATE_ORDER = ['loading', 'available', 'out-of-stock', 'invalid-quantity', 'error', 'unavailable', 'price-missing'];
+// Local fixture corrections for upstream copy mistakes that must survive
+// regeneration. SCR-031 is the Profile menu (Account Switcher), not a quote.
+const STATE_COPY_FIXES = {
+  'SCR-031/open': {
+    trigger: 'The buyer opened the profile menu to choose an account (Source: SRC-004).',
+    nextAction: 'Choose the account to switch to.',
+  },
+};
 const NOTICE_TONES = {
   loading: 'neutral',
   available: 'positive',
@@ -211,13 +219,14 @@ for (const screen of externalScreens) {
   const catalogStates = rawStates.map((state) => {
     const message = uiCopy[state.messageKey] || '';
     if (!message) throw new Error(`missing message copy for ${screen.id}/${state.stateId}: ${state.messageKey}`);
+    const fix = STATE_COPY_FIXES[`${screen.id}/${state.stateId}`] || {};
     return {
       stateId: state.stateId,
-      trigger: state.trigger,
+      trigger: fix.trigger ?? state.trigger,
       disabledComponentIds: splitIds(state.disabledComponentIds),
       messageKey: state.messageKey,
       message,
-      nextAction: state.nextAction,
+      nextAction: fix.nextAction ?? state.nextAction,
       acIds: splitIds(state.acIds),
       noticeTone: NOTICE_TONES[state.stateId] || 'neutral',
     };

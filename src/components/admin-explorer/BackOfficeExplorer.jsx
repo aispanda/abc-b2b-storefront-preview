@@ -18,7 +18,8 @@ export function BackOfficeExplorer() {
           <Resource key={objectName} name={objectName}
             options={{ label: copy(schema.objects[objectName].pluralLabelKey) }}
             recordRepresentation={(record) =>
-              String(record[schema.objects[objectName].titleField] ?? record.id)}
+              String(record[schema.objects[objectName].titleField]
+                ?? record[schema.objects[objectName].idField || 'id'])}
             list={() => <SchemaListView objectName={objectName} />}
             show={() => <SchemaRecordDetail objectName={objectName} />} />
         ))}

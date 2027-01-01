@@ -19,6 +19,15 @@ const PATHS = {
   chevron: 'M9 5l7 7-7 7',
   box: 'M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8',
   close: 'M6 6l12 12M18 6L6 18',
+  building: 'M4 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16M15 9h4a1 1 0 0 1 1 1v11M3 21h18M8 8h3M8 12h3M8 16h3',
+  contact: 'M4 6h16v12H4zM8 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4M14 10h3M14 14h3',
+  pin: 'M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11zM12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
+  receipt: 'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h4',
+  layers: 'M12 3l9 5-9 5-9-5zM3 13l9 5 9-5M3 17l9 5 9-5',
+  catalog: 'M4 4h16v16H4zM4 9h16M9 9v11',
+  folder: 'M3 6h7l2 2h9v11H3z',
+  truck: 'M3 6h11v10H3zM14 9h4l3 3v4h-7zM7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
+  tag: 'M3 12l9-9h6v6l-9 9zM15 7h.01',
 };
 
 export function IconSprite() {
