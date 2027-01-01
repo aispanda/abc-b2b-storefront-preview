@@ -5,9 +5,10 @@
 // production Pattern B host serves the same contract via SSR/ISR with the
 // real domain substituted for the placeholder origin.
 import register from '../generated/seo-metadata.json' with { type: 'json' };
+import { copy } from './ui-copy.js';
 
 export const SEO_ORIGIN = register.origin;
-export const STORE_NAME = 'Synthetic Storefront';
+export const STORE_NAME = copy('storybook.page.brand');
 const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 export const productUrl = (p) => `${SEO_ORIGIN}/product/${slug(p.id)}`;
 const clamp = (s, n) => (s.length <= n ? s : `${s.slice(0, n - 1).trimEnd()}…`);
@@ -27,13 +28,13 @@ function breadcrumb(items) {
       '@type': 'ListItem', position: i + 1, name, item })) };
 }
 
-export function buildSeo({ screenId, stateId, products = [], categoryName = 'Category', categorySlug = '' }) {
+export function buildSeo({ screenId, stateId, products = [], categoryName = copy('mock.common.category'), categorySlug = '' }) {
   const row = seoRow(screenId, stateId);
   const [product] = products;
   const vars = { storeName: STORE_NAME, origin: SEO_ORIGIN, categoryName, categorySlug,
     productName: product?.name || '', sku: product?.id || '', productSlug: product ? slug(product.id) : '',
     brand: product?.brand || '', uom: product?.uom || '',
-    stockLabel: product?.stock > 0 ? 'In stock' : 'Out of stock' };
+    stockLabel: copy(product?.stock > 0 ? 'mock.common.inStock' : 'mock.common.outOfStock') };
   if (!row) return { title: STORE_NAME, description: '', canonical: null,
     robots: 'noindex, nofollow', og: {}, jsonLd: [] };
   const title = clamp(render(row.titleTemplate, vars), 60);
@@ -67,10 +68,10 @@ export function buildSeo({ screenId, stateId, products = [], categoryName = 'Cat
         brand: { '@type': 'Brand', name: product.brand }, offers: offer });
     } else if (type === 'BreadcrumbList') {
       jsonLd.push(screenId === 'SCR-015' && product
-        ? breadcrumb([['Home', `${SEO_ORIGIN}/`],
+        ? breadcrumb([[copy('mock.common.home'), `${SEO_ORIGIN}/`],
             [product.category, `${SEO_ORIGIN}/category/${slug(product.category)}`],
             [product.name, canonical]])
-        : breadcrumb([['Home', `${SEO_ORIGIN}/`], [categoryName, canonical]]));
+        : breadcrumb([[copy('mock.common.home'), `${SEO_ORIGIN}/`], [categoryName, canonical]]));
     }
   }
   return { title, description, canonical, robots, og, jsonLd };

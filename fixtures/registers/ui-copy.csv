@@ -1,221 +1,224 @@
-key,text,notes
-mock.common.priceOnRequest,Price on request,price missing state
-mock.common.outOfStock,Out of stock,stock state
-mock.common.inStock,In stock,stock badge
-mock.common.reviews,({count} reviews),rating review count
-mock.common.noRatings,No ratings yet,rating empty
-mock.common.requestQuote,Request quote,quote action
-mock.common.addToCart,Add to cart,buy action
-mock.common.decreaseQuantity,Decrease quantity for {name},aria stepper
-mock.common.increaseQuantity,Increase quantity for {name},aria stepper
-mock.common.quantityFor,Quantity for {name},aria quantity input
-mock.common.filters,Filters,PLP filters
-mock.common.category,Category,facet / nav / title
-mock.common.brand,Brand,facet
-mock.common.clearAll,Clear all,filters
-mock.common.productsCount,{count} products,listing / category count
-mock.common.sortBy,Sort by,listing sort
-mock.common.appliedFilters,Applied filters,aria chips
-mock.common.removeFilter,Remove filter {value},aria chip
-mock.common.clearAllFilters,Clear all filters,aria clear chips
-mock.common.noResultsHelp,"Try a different search term, check the SKU, or browse a category:",search recovery
-mock.common.browseCatalog,Browse Catalog,catalog action
-mock.common.clearFilters,Clear filters,search recovery
-mock.common.featuredProducts,Featured products,home heading
-mock.common.quickOrder,Quick Order,home action
-mock.common.search,Search,nav / title / button
-mock.common.searchResultsFor,"Search Results for ""{query}""",search title
-mock.common.cart,Cart,nav / title
-mock.common.cartCount,Cart ({count}),nav cart count
-mock.common.removedFromCart,{name} was removed from your cart.,cart undo banner
-mock.common.undo,Undo,cart undo
-mock.common.dismiss,Dismiss,aria dismiss
-mock.common.cartEmpty,Your cart is empty.,cart / checkout empty
-mock.common.remove,Remove,cart trash tooltip
-mock.common.removeFromCart,Remove {name} from cart,aria cart trash
-mock.common.lineTotal,Line total {total},aria cart line total
-mock.common.orderSummary,Order Summary,cart / order rail
-mock.common.subtotalCount,Subtotal ({count} {unit}),summary subtotal
-mock.common.item,item,singular unit
-mock.common.items,items,plural unit
-mock.common.promotionCoupon,Promotion ({code}),cart promotion
-mock.common.shipping,Shipping,summary / address type
-mock.common.free,Free,shipping fee
-mock.common.tax,Tax,summary
-mock.common.total,Total,summary / table
-mock.common.couponToggle,Have a coupon code?,collapsed coupon
-mock.common.couponCode,Coupon code,coupon input
-mock.common.apply,Apply,coupon action
-mock.common.couponApplied,Coupon applied: 10% off.,notice
-mock.common.couponNotRecognized,Coupon not recognized.,notice
-mock.common.checkout,Checkout,nav / title / action
-mock.common.addedToCart,{name} added to cart.,notice
-mock.common.orderConfirmed,Order Confirmed,confirmation title
-mock.common.orderConfirmedBody,Thank you. Your order is confirmed.,confirmation body
-mock.common.orderNumberLabel,Order Number:,confirmation
-mock.common.totalLabel,Total:,confirmation
-mock.common.receiptSent,Receipt sent to {email}.,confirmation
-mock.common.yourEmail,your email,confirmation fallback
-mock.common.viewOrders,View orders,confirmation action
-mock.common.continueShopping,Continue shopping,confirmation action
-mock.common.orderHistory,Order History,orders title
-mock.common.orderHash,Order #,orders table
-mock.common.orderDate,Order Date,orders table
-mock.common.status,Status,orders table
-mock.common.viewDetails,View Details,orders action
-mock.common.orderTitle,Order {number},order detail title
-mock.common.statusLabel,Status:,order detail
-mock.common.orderDateLabel,Order Date:,order detail
-mock.common.paymentLabel,Payment:,order detail
-mock.common.poNumberLabel,Purchase Order Number:,order detail
-mock.common.trackingLabel,Tracking Number:,order detail
-mock.common.product,Product,nav / table
-mock.common.qty,Qty,order table
-mock.common.unitPrice,Unit Price,order table
-mock.common.reorder,Reorder,order action
-mock.common.subtotal,Subtotal,summary
-mock.common.discount,Discount,summary
-mock.common.promotion,Promotion,checkout summary
-mock.brand.part1,Med,logo
-mock.brand.part2,Supply,logo highlighted
-mock.brand.storefront,Storefront,logo
-mock.common.searchProducts,Search products,aria search
-mock.common.searchPlaceholder,"Search by product, SKU or brand",search placeholder
-mock.common.mainNav,Main,aria nav
-mock.common.signIn,Sign in,nav / auth
-mock.common.sampleData,Prices and availability are sample data.,footer
-mock.common.home,Home,nav / breadcrumb
-mock.common.viewImage,View image {number},aria PDP thumb
-mock.common.skuLabel,SKU: {sku},PDP sku
-mock.common.listPrice,List {price},PDP list price
-mock.common.inStockCount,{count} in stock,PDP stock
-mock.common.quantity,Quantity,PDP label
-mock.common.quantityRange,Enter {min}–{max} in steps of {step}.,PDP quantity error
-mock.common.quantityRule,"Minimum {min}, in steps of {step}.",PDP quantity help
-mock.common.detailAlt,Nitrile gloves detail view,PDP detail image alt
-mock.checkout.guestNote,Guest checkout — no account needed.,checkout guest
-mock.checkout.signInFaster,for faster checkout.,checkout guest
-mock.checkout.stepShippingAddress,Shipping Address,checkout step / heading
-mock.checkout.stepShippingMethod,Shipping Method,checkout step / heading
-mock.checkout.stepPayment,Payment,checkout step / heading
-mock.checkout.stepReview,Review & Place Order,checkout step / heading
-mock.common.fullName,Full name,form label
-mock.common.emailAddress,Email Address,form label
-mock.common.streetAddress,Street Address,form label
-mock.common.city,City,form label
-mock.common.stateProvince,State / Province,form label
-mock.common.postalCode,Postal Code,form label
-mock.checkout.businessDays,({days} business days),delivery method
-mock.checkout.billingAddress,Billing Address,checkout heading
-mock.checkout.billingSame,Billing address same as shipping,checkout checkbox
-mock.checkout.billingStreet,Billing Street Address,form label
-mock.checkout.poOptional,Purchase Order Number (optional),form label
-mock.checkout.placeOrder,Place Order,checkout action
-mock.common.required,Required,validation
-mock.common.validEmail,Enter a valid email,validation
-mock.order.statusProcessing,Processing,new order status
-mock.auth.createAccount,Create account,auth title / action
-mock.auth.forgotPassword,Forgot password,auth title / nav
-mock.auth.changePassword,Change password,auth title / action
-mock.auth.validEmail,Enter a valid email address.,validation
-mock.auth.passwordMin,Password must be at least 8 characters.,validation
-mock.auth.resetSent,Password reset link sent to your email.,notice
-mock.auth.passwordChanged,Password changed.,notice
-mock.auth.accountCreated,Account created. Welcome!,notice
-mock.auth.welcomeBack,Welcome back!,notice
-mock.common.password,Password,form label
-mock.auth.newPassword,New password,form label
-mock.auth.sendResetLink,Send reset link,auth action
-mock.auth.forgotPasswordLink,Forgot password?,auth link
-mock.auth.alreadyAccount,Already have an account? Sign in,auth link
-mock.auth.guestAvailable,Guest checkout is available — no account needed to order.,auth note
-mock.common.profile,Profile,nav / title
-mock.profile.edit,Edit Profile,profile action
-mock.common.savedAddresses,Saved Addresses,addresses title / link
-mock.common.firstName,First Name,form label
-mock.common.lastName,Last Name,form label
-mock.common.phoneNumber,Phone Number,form label
-mock.common.saveChanges,Save Changes,profile action
-mock.common.cancel,Cancel,form action
-mock.profile.updated,Profile updated,notice
-mock.address.saved,Address saved,notice
-mock.address.add,Add Address,addresses title / action
-mock.address.none,No saved addresses yet,addresses empty
-mock.address.defaultType,Default {type},address badge
-mock.address.makeDefault,Make default,address action
-mock.address.confirmDelete,Confirm Delete,address action
-mock.address.delete,Delete,address action
-mock.address.defaultUpdated,Default address updated,notice
-mock.address.deleted,Address deleted,notice
-mock.address.name,Address Name,form label
-mock.address.companyName,Company Name,form label
-mock.address.type,Address Type,form label
-mock.address.billing,Billing,address type option
-mock.address.save,Save Address,address action
-mock.address.completeRequired,Complete the required address fields.,validation
-mock.nav.confirmation,Confirmation,route label
-mock.nav.register,Register,route label
-mock.nav.addresses,Addresses,route label
-mock.nav.addressForm,Address form,route label
-mock.nav.orders,Orders,route label
-mock.nav.orderDetails,Order details,route label
-storybook.common.productImage,Product image,fallback alt
-storybook.gallery.mainView,Main view,gallery thumb label
-storybook.gallery.detailView,Detail view,gallery thumb label
-storybook.gallery.views,Product image views,aria gallery thumbs
-storybook.variation.illustrative,Illustrative only — variation selection is not connected in this mock.,variation helper
-storybook.preview.example,Preview example — static only; no action connected in this mock.,static action note
-storybook.bundle.selected,Selected,bundle item state
-storybook.bundle.addSelected,Add selected products,bundle action
-storybook.bundle.title,Bundle and set,bundle heading
-storybook.nav.categories,Categories,nav item
-storybook.nav.quotes,Quotes,nav item
-storybook.nav.account,Account,nav item
-storybook.page.productState,Product state,aria state row
-storybook.page.eyebrow,Synthetic full-page preview,preview eyebrow
-storybook.page.subtitle,Synthetic screen preview. Navigation and unconnected actions are illustrative.,preview subtitle
-storybook.page.brand,Synthetic Storefront,preview brand / SEO store name
-storybook.page.guestCheckout,Guest checkout,persona label
-storybook.page.buyerAccount,Buyer account,persona label
-storybook.page.navLabel,Synthetic storefront navigation,aria nav
-storybook.page.stateLabel,Page state,aria state row
-storybook.cart.summaryLabel,Cart summary and checkout,aria cart rail
-storybook.review.details,Review details,review disclosure
-storybook.review.screen,Screen:,review label
-storybook.review.route,Route:,review label
-storybook.review.scenarioState,Scenario state:,review label
-storybook.review.trigger,Trigger:,review label
-storybook.review.nextStep,Next step:,review label
-storybook.review.components,Components:,review label
-storybook.review.mappingNotes,Mapping notes:,review label
-storybook.review.gapNote,{count} gap component(s) carry visible GAP labels and register notes in the page body.,review gap note
-storybook.filters.productFilters,Product filters,aria filters form
-storybook.filters.price,Price,facet legend
-storybook.card.inStockBadge,In Stock,card badge
-storybook.card.outOfStockBadge,Out of Stock,card badge
-storybook.card.priceOnRequestBadge,Price on Request,card badge
-storybook.card.reviews,({count} reviews),card rating
-storybook.card.noReviews,No reviews yet,card rating empty
-storybook.card.inStockCount,In stock: {count},card stock
-storybook.summary.promotion,Promotion ({code}),cart summary promotion
-storybook.gap.badge,GAP placeholder,gap badge
-storybook.state.disabledBadge,Disabled in this state,disabled badge
-storybook.buyer.product,Product,buyer field label
-storybook.buyer.lineTotal,Line total,buyer field label
-storybook.buyer.quantity,Quantity,buyer field label
-storybook.buyer.couponCode,Coupon code,buyer field label
-storybook.buyer.promotionApplied,Promotion applied,buyer field label
-storybook.buyer.subtotal,Subtotal,buyer field label
-storybook.buyer.quoteHelp,Need a quote?,buyer field label
-storybook.action.gapNote,GAP placeholder — static example; no action connected; fixture state: {state}.,gap action note
-storybook.action.previewNote,Preview example — static only; no action connected; fixture state: {state}.,preview action note
-storybook.state.disabled,disabled,fixture state word
-storybook.state.enabled,enabled,fixture state word
-storybook.quantity.decrease,Decrease quantity,aria stepper
-storybook.quantity.increase,Increase quantity,aria stepper
-storybook.story.purchasePreview,Product purchase preview,quantity story heading
-storybook.story.appliedFilters,Applied filters,aria stress chips
-storybook.page.statePrefix,Page state: {state},state row label
-storybook.page.placeholderBadge,Placeholder state — preview only, pending source-verified behavior,placeholder badge
-storybook.review.deferredNote,"Deferred source question: DP-129 quoted-cart coupon restriction is listed under populated, but no quoted-cart condition is proven; hidden in this preview pending source decision.",review deferred note
-storybook.gallery.viewLabel,View {label}: {alt},aria gallery thumb
+key,text,screenIds,componentIds,notes
+mock.common.priceOnRequest,Price on request,SCR-012;SCR-013;SCR-014;SCR-015,ProductCard;CMP-137,price missing state
+mock.common.outOfStock,Out of stock,SCR-012;SCR-013;SCR-014;SCR-015,ProductCard;CMP-137,stock state
+mock.common.inStock,In stock,SCR-012;SCR-013;SCR-014;SCR-015,ProductCard;CMP-137,stock badge
+mock.common.reviews,({count} reviews),SCR-012;SCR-013;SCR-014;SCR-015,ProductCard;CMP-137,rating review count (shared mock+Storybook card)
+mock.common.noRatings,No ratings yet,SCR-012;SCR-013;SCR-014;SCR-015,ProductCard;CMP-137,rating empty
+mock.common.requestQuote,Request quote,SCR-013;SCR-014;SCR-015;SCR-001,BuyRow;CMP-110;CMP-125,quote action
+mock.common.addToCart,Add to cart,SCR-012;SCR-013;SCR-014;SCR-015,ProductCard;CMP-137,buy action
+mock.common.decreaseQuantity,Decrease quantity for {name},SCR-013;SCR-014;SCR-015;SCR-001,QuantitySelector;CMP-107;CMP-118,aria stepper
+mock.common.increaseQuantity,Increase quantity for {name},SCR-013;SCR-014;SCR-015;SCR-001,QuantitySelector;CMP-107;CMP-118,aria stepper
+mock.common.quantityFor,Quantity for {name},SCR-013;SCR-014;SCR-015;SCR-001,QuantitySelector;CMP-107;CMP-118,aria quantity input
+mock.common.filters,Filters,SCR-013;SCR-014,Filters;CMP-138,PLP filters
+mock.common.category,Category,SCR-013;SCR-014,Filters;CMP-138,facet / nav / title
+mock.common.brand,Brand,SCR-013;SCR-014,Filters;CMP-138,facet
+mock.common.clearAll,Clear all,SCR-013;SCR-014,Filters;CMP-138,filters
+mock.common.productsCount,{count} products,SCR-013;SCR-014,Filters;CMP-138,listing / category count
+mock.common.sortBy,Sort by,SCR-013;SCR-014,Filters;CMP-138,listing sort
+mock.common.appliedFilters,Applied filters,SCR-013;SCR-014,Filters;CMP-138,aria chips (shared mock+Storybook)
+mock.common.removeFilter,Remove filter {value},SCR-013;SCR-014,Filters;CMP-138,aria chip
+mock.common.clearAllFilters,Clear all filters,SCR-013;SCR-014,Filters;CMP-138,aria clear chips
+mock.common.noResultsHelp,"Try a different search term, check the SKU, or browse a category:",SCR-014,SearchResults;CMP-137,search recovery
+mock.common.browseCatalog,Browse Catalog,SCR-014,SearchResults;CMP-137,catalog action
+mock.common.clearFilters,Clear filters,SCR-013;SCR-014,Filters;CMP-138,search recovery
+mock.common.featuredProducts,Featured products,SCR-012,HomeSections,home heading
+mock.common.quickOrder,Quick Order,SCR-012,HomeSections,home action
+mock.common.search,Search,SCR-014,SearchResults;CMP-137,nav / title / button
+mock.common.searchResultsFor,"Search Results for ""{query}""",SCR-014,SearchResults;CMP-137,search title
+mock.common.cart,Cart,SCR-012;SCR-013;SCR-014;SCR-015;SCR-001;SCR-002;SCR-003;SCR-004;SCR-005;SCR-006;SCR-007;SCR-009;SCR-010;SCR-011;SCR-027;SCR-028,Header;Footer,nav / title
+mock.common.cartCount,Cart ({count}),SCR-012;SCR-013;SCR-014;SCR-015;SCR-001;SCR-002;SCR-003;SCR-004;SCR-005;SCR-006;SCR-007;SCR-009;SCR-010;SCR-011;SCR-027;SCR-028,Header;Footer,nav cart count
+mock.common.removedFromCart,{name} was removed from your cart.,SCR-001,CartLine;CMP-116;CMP-119,cart undo banner
+mock.common.undo,Undo,SCR-001,CartLine;CMP-116;CMP-119,cart undo
+mock.common.dismiss,Dismiss,SCR-001,CartLine;CMP-116;CMP-119,aria dismiss
+mock.common.cartEmpty,Your cart is empty.,SCR-001,CartLine;CMP-116;CMP-119,cart / checkout empty
+mock.common.remove,Remove,SCR-001,CartLine;CMP-116;CMP-119,cart trash tooltip
+mock.common.removeFromCart,Remove {name} from cart,SCR-001,CartLine;CMP-116;CMP-119,aria cart trash
+mock.common.lineTotal,Line total {total},SCR-001,CartLine;CMP-116;CMP-119,aria cart line total
+mock.common.orderSummary,Order Summary,SCR-001;SCR-002,OrderSummary;CMP-120,cart / order rail
+mock.common.subtotalCount,Subtotal ({count} {unit}),SCR-001;SCR-002,OrderSummary;CMP-120,summary subtotal
+mock.common.item,item,SCR-001;SCR-002,OrderSummary;CMP-120,singular unit
+mock.common.items,items,SCR-001;SCR-002,OrderSummary;CMP-120,plural unit
+mock.common.promotionCoupon,Promotion ({code}),SCR-001;SCR-002;SCR-028,OrderSummary;CMP-120;OrderDetail,cart/checkout/order promotion (shared)
+mock.common.shipping,Shipping,SCR-001;SCR-002,OrderSummary;CMP-120,summary / address type
+mock.common.free,Free,SCR-001;SCR-002,OrderSummary;CMP-120,shipping fee
+mock.common.tax,Tax,SCR-001;SCR-002,OrderSummary;CMP-120,summary
+mock.common.total,Total,SCR-001;SCR-002,OrderSummary;CMP-120,summary / table
+mock.common.couponToggle,Have a coupon code?,SCR-001,CartLine;CMP-116;CMP-119,collapsed coupon
+mock.common.couponCode,Coupon code,SCR-001,CartLine;CMP-116;CMP-119,coupon input / buyer field label (shared)
+mock.common.apply,Apply,SCR-001,CartLine;CMP-116;CMP-119,coupon action
+mock.common.couponApplied,Coupon applied: 10% off.,SCR-001,CartLine;CMP-116;CMP-119,notice
+mock.common.couponNotRecognized,Coupon not recognized.,SCR-001,CartLine;CMP-116;CMP-119,notice
+mock.common.checkout,Checkout,SCR-001;SCR-002,OrderSummary;CMP-120,nav / title / action
+mock.common.addedToCart,{name} added to cart.,SCR-012;SCR-013;SCR-014;SCR-015,ProductCard;CMP-137,notice
+mock.common.orderConfirmed,Order Confirmed,SCR-003,Confirmation,confirmation title
+mock.common.orderConfirmedBody,Thank you. Your order is confirmed.,SCR-003,Confirmation,confirmation body
+mock.common.orderNumberLabel,Order Number:,SCR-003,Confirmation,confirmation
+mock.common.totalLabel,Total:,SCR-003,Confirmation,confirmation
+mock.common.receiptSent,Receipt sent to {email}.,SCR-003,Confirmation,confirmation
+mock.common.yourEmail,your email,SCR-003,Confirmation,confirmation fallback
+mock.common.viewOrders,View orders,SCR-003,Confirmation,confirmation action
+mock.common.continueShopping,Continue shopping,SCR-003,Confirmation,confirmation action
+mock.common.orderHistory,Order History,SCR-027,OrderList,orders title
+mock.common.orderHash,Order #,SCR-027,OrderList,orders table
+mock.common.orderDate,Order Date,SCR-027,OrderList,orders table
+mock.common.status,Status,SCR-027,OrderList,orders table
+mock.common.viewDetails,View Details,SCR-027,OrderList,orders action
+mock.common.orderTitle,Order {number},SCR-028,OrderDetail,order detail title
+mock.common.statusLabel,Status:,SCR-028,OrderDetail,order detail
+mock.common.orderDateLabel,Order Date:,SCR-028,OrderDetail,order detail
+mock.common.paymentLabel,Payment:,SCR-028,OrderDetail,order detail
+mock.common.poNumberLabel,Purchase Order Number:,SCR-028,OrderDetail,order detail
+mock.common.trackingLabel,Tracking Number:,SCR-028,OrderDetail,order detail
+mock.common.product,Product,SCR-028;SCR-001;SCR-015,OrderDetail;CartLine,nav / order table / cart line product (shared)
+mock.common.qty,Qty,SCR-028,OrderDetail,order table
+mock.common.unitPrice,Unit Price,SCR-028,OrderDetail,order table
+mock.common.reorder,Reorder,SCR-028,OrderDetail,order action
+mock.common.subtotal,Subtotal,SCR-001;SCR-002,OrderSummary;CMP-120,summary / buyer field label (shared)
+mock.common.discount,Discount,SCR-028,OrderDetail,summary
+mock.common.promotion,Promotion,SCR-028,OrderDetail,checkout summary
+mock.brand.part1,Med,SCR-012;SCR-013;SCR-014;SCR-015;SCR-001;SCR-002;SCR-003;SCR-004;SCR-005;SCR-006;SCR-007;SCR-009;SCR-010;SCR-011;SCR-027;SCR-028,Header;Footer,logo
+mock.brand.part2,Supply,SCR-012;SCR-013;SCR-014;SCR-015;SCR-001;SCR-002;SCR-003;SCR-004;SCR-005;SCR-006;SCR-007;SCR-009;SCR-010;SCR-011;SCR-027;SCR-028,Header;Footer,logo highlighted
+mock.brand.storefront,Storefront,SCR-012;SCR-013;SCR-014;SCR-015;SCR-001;SCR-002;SCR-003;SCR-004;SCR-005;SCR-006;SCR-007;SCR-009;SCR-010;SCR-011;SCR-027;SCR-028,Header;Footer,logo
+mock.common.searchProducts,Search products,SCR-012;SCR-013;SCR-014;SCR-015;SCR-001;SCR-002;SCR-003;SCR-004;SCR-005;SCR-006;SCR-007;SCR-009;SCR-010;SCR-011;SCR-027;SCR-028,Header;Footer,aria search
+mock.common.searchPlaceholder,"Search by product, SKU or brand",SCR-012;SCR-013;SCR-014;SCR-015;SCR-001;SCR-002;SCR-003;SCR-004;SCR-005;SCR-006;SCR-007;SCR-009;SCR-010;SCR-011;SCR-027;SCR-028,Header;Footer,search placeholder
+mock.common.mainNav,Main,SCR-012;SCR-013;SCR-014;SCR-015;SCR-001;SCR-002;SCR-003;SCR-004;SCR-005;SCR-006;SCR-007;SCR-009;SCR-010;SCR-011;SCR-027;SCR-028,Header;Footer,aria nav
+mock.common.signIn,Sign in,SCR-012;SCR-013;SCR-014;SCR-015;SCR-001;SCR-002;SCR-003;SCR-004;SCR-005;SCR-006;SCR-007;SCR-009;SCR-010;SCR-011;SCR-027;SCR-028,Header;Footer,nav / auth
+mock.common.sampleData,Prices and availability are sample data.,SCR-012;SCR-013;SCR-014;SCR-015;SCR-001;SCR-002;SCR-003;SCR-004;SCR-005;SCR-006;SCR-007;SCR-009;SCR-010;SCR-011;SCR-027;SCR-028,Header;Footer,footer
+mock.common.home,Home,SCR-012;SCR-013;SCR-014;SCR-015;SCR-001;SCR-002;SCR-003;SCR-004;SCR-005;SCR-006;SCR-007;SCR-009;SCR-010;SCR-011;SCR-027;SCR-028,Header;Footer,nav / breadcrumb
+mock.common.viewImage,View image {number},SCR-015,ProductDetail;CMP-101;CMP-107,aria PDP thumb
+mock.common.skuLabel,SKU: {sku},SCR-015,ProductDetail;CMP-101;CMP-107,PDP sku
+mock.common.listPrice,List {price},SCR-015,ProductDetail;CMP-101;CMP-107,PDP list price
+mock.common.inStockCount,{count} in stock,SCR-015,ProductDetail;CMP-101;CMP-107,PDP stock
+mock.common.quantity,Quantity,SCR-015;SCR-001,ProductDetail;CMP-101;CMP-107;CMP-118,PDP label / cart line quantity (shared)
+mock.common.quantityRange,Enter {min}–{max} in steps of {step}.,SCR-015,ProductDetail;CMP-101;CMP-107,PDP quantity error
+mock.common.quantityRule,"Minimum {min}, in steps of {step}.",SCR-015,ProductDetail;CMP-101;CMP-107,PDP quantity help
+mock.checkout.guestNote,Guest checkout — no account needed.,SCR-002,CheckoutForm;CMP-124,checkout guest
+mock.checkout.signInFaster,for faster checkout.,SCR-002,CheckoutForm;CMP-124,checkout guest
+mock.checkout.stepShippingAddress,Shipping Address,SCR-002,CheckoutForm;CMP-124,checkout step / heading
+mock.checkout.stepShippingMethod,Shipping Method,SCR-002,CheckoutForm;CMP-124,checkout step / heading
+mock.checkout.stepPayment,Payment,SCR-002,CheckoutForm;CMP-124,checkout step / heading
+mock.checkout.stepReview,Review & Place Order,SCR-002,CheckoutForm;CMP-124,checkout step / heading
+mock.common.fullName,Full name,SCR-002,CheckoutForm;CMP-124,form label
+mock.common.emailAddress,Email Address,SCR-002,CheckoutForm;CMP-124,form label
+mock.common.streetAddress,Street Address,SCR-002,CheckoutForm;CMP-124,form label
+mock.common.city,City,SCR-002,CheckoutForm;CMP-124,form label
+mock.common.stateProvince,State / Province,SCR-002,CheckoutForm;CMP-124,form label
+mock.common.postalCode,Postal Code,SCR-002,CheckoutForm;CMP-124,form label
+mock.checkout.businessDays,({days} business days),SCR-002,CheckoutForm;CMP-124,delivery method
+mock.checkout.billingAddress,Billing Address,SCR-002,CheckoutForm;CMP-124,checkout heading
+mock.checkout.billingSame,Billing address same as shipping,SCR-002,CheckoutForm;CMP-124,checkout checkbox
+mock.checkout.billingStreet,Billing Street Address,SCR-002,CheckoutForm;CMP-124,form label
+mock.checkout.poOptional,Purchase Order Number (optional),SCR-002,CheckoutForm;CMP-124,form label
+mock.checkout.placeOrder,Place Order,SCR-002,CheckoutForm;CMP-124,checkout action
+mock.common.required,Required,SCR-002,CheckoutForm;CMP-124,validation
+mock.common.validEmail,Enter a valid email,SCR-002,CheckoutForm;CMP-124,validation
+mock.order.statusProcessing,Processing,SCR-028,OrderDetail,new order status
+mock.auth.createAccount,Create account,SCR-004;SCR-005;SCR-006;SCR-007,AuthForm,auth title / action
+mock.auth.forgotPassword,Forgot password,SCR-004;SCR-005;SCR-006;SCR-007,AuthForm,auth title / nav
+mock.auth.changePassword,Change password,SCR-004;SCR-005;SCR-006;SCR-007,AuthForm,auth title / action
+mock.auth.validEmail,Enter a valid email address.,SCR-002,CheckoutForm;CMP-124,validation
+mock.auth.passwordMin,Password must be at least 8 characters.,SCR-004;SCR-005;SCR-006;SCR-007,AuthForm,validation
+mock.auth.resetSent,Password reset link sent to your email.,SCR-004;SCR-005;SCR-006;SCR-007,AuthForm,notice
+mock.auth.passwordChanged,Password changed.,SCR-004;SCR-005;SCR-006;SCR-007,AuthForm,notice
+mock.auth.accountCreated,Account created. Welcome!,SCR-004;SCR-005;SCR-006;SCR-007,AuthForm,notice
+mock.auth.welcomeBack,Welcome back!,SCR-004;SCR-005;SCR-006;SCR-007,AuthForm,notice
+mock.common.password,Password,SCR-004;SCR-005;SCR-006;SCR-007,AuthForm,form label
+mock.auth.newPassword,New password,SCR-004;SCR-005;SCR-006;SCR-007,AuthForm,form label
+mock.auth.sendResetLink,Send reset link,SCR-004;SCR-005;SCR-006;SCR-007,AuthForm,auth action
+mock.auth.forgotPasswordLink,Forgot password?,SCR-004;SCR-005;SCR-006;SCR-007,AuthForm,auth link
+mock.auth.alreadyAccount,Already have an account? Sign in,SCR-004;SCR-005;SCR-006;SCR-007,AuthForm,auth link
+mock.auth.guestAvailable,Guest checkout is available — no account needed to order.,SCR-004;SCR-005;SCR-006;SCR-007,AuthForm,auth note
+mock.common.profile,Profile,SCR-012;SCR-013;SCR-014;SCR-015;SCR-001;SCR-002;SCR-003;SCR-004;SCR-005;SCR-006;SCR-007;SCR-009;SCR-010;SCR-011;SCR-027;SCR-028,Header;Footer,nav / title
+mock.profile.edit,Edit Profile,SCR-009,ProfileForm,profile action
+mock.common.savedAddresses,Saved Addresses,SCR-012;SCR-013;SCR-014;SCR-015;SCR-001;SCR-002;SCR-003;SCR-004;SCR-005;SCR-006;SCR-007;SCR-009;SCR-010;SCR-011;SCR-027;SCR-028,Header;Footer,addresses title / link
+mock.common.firstName,First Name,SCR-009,ProfileForm,form label
+mock.common.lastName,Last Name,SCR-009,ProfileForm,form label
+mock.common.phoneNumber,Phone Number,SCR-009,ProfileForm,form label
+mock.common.saveChanges,Save Changes,SCR-009,ProfileForm,profile action
+mock.common.cancel,Cancel,SCR-009,ProfileForm,form action
+mock.profile.updated,Profile updated,SCR-009,ProfileForm,notice
+mock.address.saved,Address saved,SCR-010;SCR-011,AddressList;AddressForm,notice
+mock.address.add,Add Address,SCR-010;SCR-011,AddressList;AddressForm,addresses title / action
+mock.address.none,No saved addresses yet,SCR-010;SCR-011,AddressList;AddressForm,addresses empty
+mock.address.defaultType,Default {type},SCR-010;SCR-011,AddressList;AddressForm,address badge
+mock.address.makeDefault,Make default,SCR-010;SCR-011,AddressList;AddressForm,address action
+mock.address.confirmDelete,Confirm Delete,SCR-010;SCR-011,AddressList;AddressForm,address action
+mock.address.delete,Delete,SCR-010;SCR-011,AddressList;AddressForm,address action
+mock.address.defaultUpdated,Default address updated,SCR-010;SCR-011,AddressList;AddressForm,notice
+mock.address.deleted,Address deleted,SCR-010;SCR-011,AddressList;AddressForm,notice
+mock.address.name,Address Name,SCR-010;SCR-011,AddressList;AddressForm,form label
+mock.address.companyName,Company Name,SCR-010;SCR-011,AddressList;AddressForm,form label
+mock.address.type,Address Type,SCR-010;SCR-011,AddressList;AddressForm,form label
+mock.address.billing,Billing,SCR-010;SCR-011,AddressList;AddressForm,address type option
+mock.address.save,Save Address,SCR-010;SCR-011,AddressList;AddressForm,address action
+mock.address.completeRequired,Complete the required address fields.,SCR-010;SCR-011,AddressList;AddressForm,validation
+mock.nav.confirmation,Confirmation,SCR-012;SCR-013;SCR-014;SCR-015;SCR-001;SCR-002;SCR-003;SCR-004;SCR-005;SCR-006;SCR-007;SCR-009;SCR-010;SCR-011;SCR-027;SCR-028,Header,route label
+mock.nav.register,Register,SCR-012;SCR-013;SCR-014;SCR-015;SCR-001;SCR-002;SCR-003;SCR-004;SCR-005;SCR-006;SCR-007;SCR-009;SCR-010;SCR-011;SCR-027;SCR-028,Header,route label
+mock.nav.addresses,Addresses,SCR-012;SCR-013;SCR-014;SCR-015;SCR-001;SCR-002;SCR-003;SCR-004;SCR-005;SCR-006;SCR-007;SCR-009;SCR-010;SCR-011;SCR-027;SCR-028,Header,route label
+mock.nav.addressForm,Address form,SCR-012;SCR-013;SCR-014;SCR-015;SCR-001;SCR-002;SCR-003;SCR-004;SCR-005;SCR-006;SCR-007;SCR-009;SCR-010;SCR-011;SCR-027;SCR-028,Header,route label
+mock.nav.orders,Orders,SCR-012;SCR-013;SCR-014;SCR-015;SCR-001;SCR-002;SCR-003;SCR-004;SCR-005;SCR-006;SCR-007;SCR-009;SCR-010;SCR-011;SCR-027;SCR-028,Header,route label
+mock.nav.orderDetails,Order details,SCR-012;SCR-013;SCR-014;SCR-015;SCR-001;SCR-002;SCR-003;SCR-004;SCR-005;SCR-006;SCR-007;SCR-009;SCR-010;SCR-011;SCR-027;SCR-028,Header,route label
+storybook.common.productImage,Product image,SCR-015,Gallery;CMP-101,fallback alt
+storybook.gallery.mainView,Main view,SCR-015,Gallery;CMP-101,gallery thumb label
+storybook.gallery.detailView,Detail view,SCR-015,Gallery;CMP-101,gallery thumb label
+storybook.gallery.views,Product image views,SCR-015,Gallery;CMP-101,aria gallery thumbs
+storybook.variation.illustrative,Illustrative only — variation selection is not connected in this mock.,SCR-015,Variation;CMP-106,variation helper
+storybook.preview.example,Preview example — static only; no action connected in this mock.,SCR-012;SCR-013;SCR-014;SCR-015;SCR-001;SCR-002;SCR-003;SCR-004;SCR-005;SCR-006;SCR-007;SCR-009;SCR-010;SCR-011;SCR-027;SCR-028,StorybookChrome,static action note
+storybook.bundle.selected,Selected,SCR-015,Bundle;CMP-111,bundle item state
+storybook.bundle.addSelected,Add selected products,SCR-015,Bundle;CMP-111,bundle action
+storybook.bundle.title,Bundle and set,SCR-015,Bundle;CMP-111,bundle heading
+storybook.nav.categories,Categories,SCR-012;SCR-013;SCR-014;SCR-015;SCR-001;SCR-002;SCR-003;SCR-004;SCR-005;SCR-006;SCR-007;SCR-009;SCR-010;SCR-011;SCR-027;SCR-028,Header,nav item
+storybook.nav.quotes,Quotes,SCR-012;SCR-013;SCR-014;SCR-015;SCR-001;SCR-002;SCR-003;SCR-004;SCR-005;SCR-006;SCR-007;SCR-009;SCR-010;SCR-011;SCR-027;SCR-028,Header,nav item
+storybook.nav.account,Account,SCR-012;SCR-013;SCR-014;SCR-015;SCR-001;SCR-002;SCR-003;SCR-004;SCR-005;SCR-006;SCR-007;SCR-009;SCR-010;SCR-011;SCR-027;SCR-028,Header,nav item
+storybook.page.productState,Product state,SCR-012;SCR-013;SCR-014;SCR-015;SCR-001;SCR-002;SCR-003;SCR-004;SCR-005;SCR-006;SCR-007;SCR-009;SCR-010;SCR-011;SCR-027;SCR-028,StorybookChrome,aria state row
+storybook.page.eyebrow,Synthetic full-page preview,SCR-012;SCR-013;SCR-014;SCR-015;SCR-001;SCR-002;SCR-003;SCR-004;SCR-005;SCR-006;SCR-007;SCR-009;SCR-010;SCR-011;SCR-027;SCR-028,StorybookChrome,preview eyebrow
+storybook.page.subtitle,Synthetic screen preview. Navigation and unconnected actions are illustrative.,SCR-012;SCR-013;SCR-014;SCR-015;SCR-001;SCR-002;SCR-003;SCR-004;SCR-005;SCR-006;SCR-007;SCR-009;SCR-010;SCR-011;SCR-027;SCR-028,StorybookChrome,preview subtitle
+storybook.page.brand,Synthetic Storefront,SCR-013;SCR-014,Filters;CMP-138,preview brand / SEO store name
+storybook.page.guestCheckout,Guest checkout,SCR-012;SCR-013;SCR-014;SCR-015;SCR-001;SCR-002;SCR-003;SCR-004;SCR-005;SCR-006;SCR-007;SCR-009;SCR-010;SCR-011;SCR-027;SCR-028,StorybookChrome,persona label
+storybook.page.buyerAccount,Buyer account,SCR-012;SCR-013;SCR-014;SCR-015;SCR-001;SCR-002;SCR-003;SCR-004;SCR-005;SCR-006;SCR-007;SCR-009;SCR-010;SCR-011;SCR-027;SCR-028,StorybookChrome,persona label
+storybook.page.navLabel,Synthetic storefront navigation,SCR-012;SCR-013;SCR-014;SCR-015;SCR-001;SCR-002;SCR-003;SCR-004;SCR-005;SCR-006;SCR-007;SCR-009;SCR-010;SCR-011;SCR-027;SCR-028,StorybookChrome,aria nav
+storybook.page.stateLabel,Page state,SCR-012;SCR-013;SCR-014;SCR-015;SCR-001;SCR-002;SCR-003;SCR-004;SCR-005;SCR-006;SCR-007;SCR-009;SCR-010;SCR-011;SCR-027;SCR-028,StorybookChrome,aria state row
+storybook.cart.summaryLabel,Cart summary and checkout,SCR-001,Cart;CMP-115,aria cart rail
+storybook.review.details,Review details,SCR-012;SCR-013;SCR-014;SCR-015;SCR-001;SCR-002;SCR-003;SCR-004;SCR-005;SCR-006;SCR-007;SCR-009;SCR-010;SCR-011;SCR-027;SCR-028,StorybookChrome,review disclosure
+storybook.review.screen,Screen:,SCR-012;SCR-013;SCR-014;SCR-015;SCR-001;SCR-002;SCR-003;SCR-004;SCR-005;SCR-006;SCR-007;SCR-009;SCR-010;SCR-011;SCR-027;SCR-028,StorybookChrome,review label
+storybook.review.route,Route:,SCR-012;SCR-013;SCR-014;SCR-015;SCR-001;SCR-002;SCR-003;SCR-004;SCR-005;SCR-006;SCR-007;SCR-009;SCR-010;SCR-011;SCR-027;SCR-028,StorybookChrome,review label
+storybook.review.scenarioState,Scenario state:,SCR-012;SCR-013;SCR-014;SCR-015;SCR-001;SCR-002;SCR-003;SCR-004;SCR-005;SCR-006;SCR-007;SCR-009;SCR-010;SCR-011;SCR-027;SCR-028,StorybookChrome,review label
+storybook.review.trigger,Trigger:,SCR-012;SCR-013;SCR-014;SCR-015;SCR-001;SCR-002;SCR-003;SCR-004;SCR-005;SCR-006;SCR-007;SCR-009;SCR-010;SCR-011;SCR-027;SCR-028,StorybookChrome,review label
+storybook.review.nextStep,Next step:,SCR-012;SCR-013;SCR-014;SCR-015;SCR-001;SCR-002;SCR-003;SCR-004;SCR-005;SCR-006;SCR-007;SCR-009;SCR-010;SCR-011;SCR-027;SCR-028,StorybookChrome,review label
+storybook.review.components,Components:,SCR-012;SCR-013;SCR-014;SCR-015;SCR-001;SCR-002;SCR-003;SCR-004;SCR-005;SCR-006;SCR-007;SCR-009;SCR-010;SCR-011;SCR-027;SCR-028,StorybookChrome,review label
+storybook.review.mappingNotes,Mapping notes:,SCR-012;SCR-013;SCR-014;SCR-015;SCR-001;SCR-002;SCR-003;SCR-004;SCR-005;SCR-006;SCR-007;SCR-009;SCR-010;SCR-011;SCR-027;SCR-028,StorybookChrome,review label
+storybook.review.gapNote,{count} gap component(s) carry visible GAP labels and register notes in the page body.,SCR-012;SCR-013;SCR-014;SCR-015;SCR-001;SCR-002;SCR-003;SCR-004;SCR-005;SCR-006;SCR-007;SCR-009;SCR-010;SCR-011;SCR-027;SCR-028,StorybookChrome,review gap note
+storybook.filters.productFilters,Product filters,SCR-013;SCR-014,Filters;CMP-138,aria filters form
+storybook.filters.price,Price,SCR-013;SCR-014,Filters;CMP-138,facet legend
+storybook.card.inStockBadge,In Stock,SCR-013,ProductCard;CMP-137,card badge
+storybook.card.outOfStockBadge,Out of Stock,SCR-013,ProductCard;CMP-137,card badge
+storybook.card.priceOnRequestBadge,Price on Request,SCR-013,ProductCard;CMP-137,card badge
+storybook.card.noReviews,No reviews yet,SCR-013,ProductCard;CMP-137,card rating empty
+storybook.card.inStockCount,In stock: {count},SCR-015,ProductDetail;CMP-101;CMP-107,card stock
+storybook.gap.badge,GAP placeholder,SCR-012;SCR-013;SCR-014;SCR-015;SCR-001;SCR-002;SCR-003;SCR-004;SCR-005;SCR-006;SCR-007;SCR-009;SCR-010;SCR-011;SCR-027;SCR-028,StorybookChrome,gap badge
+storybook.state.disabledBadge,Disabled in this state,SCR-012;SCR-013;SCR-014;SCR-015;SCR-001;SCR-002;SCR-003;SCR-004;SCR-005;SCR-006;SCR-007;SCR-009;SCR-010;SCR-011;SCR-027;SCR-028,StorybookChrome,disabled badge
+storybook.buyer.lineTotal,Line total,SCR-001,CartLine;CMP-116;CMP-119,buyer field label
+storybook.buyer.promotionApplied,Promotion applied,SCR-001,CartLine;OrderSummary;CMP-116;CMP-120,buyer field label
+storybook.buyer.quoteHelp,Need a quote?,SCR-001,CartLine;OrderSummary;CMP-116;CMP-120,buyer field label
+storybook.action.gapNote,GAP placeholder — static example; no action connected; fixture state: {state}.,SCR-012;SCR-013;SCR-014;SCR-015;SCR-001;SCR-002;SCR-003;SCR-004;SCR-005;SCR-006;SCR-007;SCR-009;SCR-010;SCR-011;SCR-027;SCR-028,StorybookChrome,gap action note
+storybook.action.previewNote,Preview example — static only; no action connected; fixture state: {state}.,SCR-012;SCR-013;SCR-014;SCR-015;SCR-001;SCR-002;SCR-003;SCR-004;SCR-005;SCR-006;SCR-007;SCR-009;SCR-010;SCR-011;SCR-027;SCR-028,StorybookChrome,preview action note
+storybook.state.disabled,disabled,SCR-012;SCR-013;SCR-014;SCR-015;SCR-001;SCR-002;SCR-003;SCR-004;SCR-005;SCR-006;SCR-007;SCR-009;SCR-010;SCR-011;SCR-027;SCR-028,StorybookChrome,fixture state word
+storybook.state.enabled,enabled,SCR-012;SCR-013;SCR-014;SCR-015;SCR-001;SCR-002;SCR-003;SCR-004;SCR-005;SCR-006;SCR-007;SCR-009;SCR-010;SCR-011;SCR-027;SCR-028,StorybookChrome,fixture state word
+storybook.quantity.decrease,Decrease quantity,SCR-015;SCR-001,QuantitySelector;CMP-107,aria stepper
+storybook.quantity.increase,Increase quantity,SCR-015;SCR-001,QuantitySelector;CMP-107,aria stepper
+storybook.story.purchasePreview,Product purchase preview,SCR-012;SCR-013;SCR-014;SCR-015;SCR-001;SCR-002;SCR-003;SCR-004;SCR-005;SCR-006;SCR-007;SCR-009;SCR-010;SCR-011;SCR-027;SCR-028,StorybookChrome,quantity story heading
+storybook.page.statePrefix,Page state: {state},SCR-012;SCR-013;SCR-014;SCR-015;SCR-001;SCR-002;SCR-003;SCR-004;SCR-005;SCR-006;SCR-007;SCR-009;SCR-010;SCR-011;SCR-027;SCR-028,StorybookChrome,state row label
+storybook.page.placeholderBadge,Placeholder state — preview only,SCR-012;SCR-013;SCR-014;SCR-015;SCR-001;SCR-002;SCR-003;SCR-004;SCR-005;SCR-006;SCR-007;SCR-009;SCR-010;SCR-011;SCR-027;SCR-028,StorybookChrome, pending source-verified behavior
+storybook.review.deferredNote,"Deferred source question: DP-129 quoted-cart coupon restriction is listed under populated, but no quoted-cart condition is proven; hidden in this preview pending source decision.",SCR-012;SCR-013;SCR-014;SCR-015;SCR-001;SCR-002;SCR-003;SCR-004;SCR-005;SCR-006;SCR-007;SCR-009;SCR-010;SCR-011;SCR-027;SCR-028,StorybookChrome,review deferred note
+storybook.gallery.viewLabel,View {label}: {alt},SCR-015,Gallery;CMP-101,aria gallery thumb
+storybook.story.chromeNote,Page chrome lives in the story; component text comes from ui-copy keys.,SCR-012;SCR-013;SCR-014;SCR-015;SCR-001;SCR-002;SCR-003;SCR-004;SCR-005;SCR-006;SCR-007;SCR-009;SCR-010;SCR-011;SCR-027;SCR-028,StorybookChrome,quantity story subtitle
+storybook.story.fixtureMeta,Synthetic fixture: {name} | fixture rule min {min},SCR-012;SCR-013;SCR-014;SCR-015;SCR-001;SCR-002;SCR-003;SCR-004;SCR-005;SCR-006;SCR-007;SCR-009;SCR-010;SCR-011;SCR-027;SCR-028,StorybookChrome, max {max}
+storybook.stress.filter,Filter {number},SCR-012;SCR-013;SCR-014;SCR-015;SCR-001;SCR-002;SCR-003;SCR-004;SCR-005;SCR-006;SCR-007;SCR-009;SCR-010;SCR-011;SCR-027;SCR-028,StorybookChrome,stress chip
+storybook.stress.removeFilter,Remove filter Filter {number},SCR-013;SCR-014,Filters;CMP-138,aria stress chip
+storybook.stress.priceUnit,{price} / {uom},SCR-012;SCR-013;SCR-014;SCR-015;SCR-001;SCR-002;SCR-003;SCR-004;SCR-005;SCR-006;SCR-007;SCR-009;SCR-010;SCR-011;SCR-027;SCR-028,StorybookChrome,stress price
+storybook.stress.skuStock,{sku} · {stock},SCR-012;SCR-013;SCR-014;SCR-015;SCR-001;SCR-002;SCR-003;SCR-004;SCR-005;SCR-006;SCR-007;SCR-009;SCR-010;SCR-011;SCR-027;SCR-028,StorybookChrome,stress meta
+storybook.quote.targetPrice, Target price: {price}.,SCR-015,RequestQuote;CMP-110,quote help suffix
+storybook.page.mockNotice,"Synthetic mock only — Add to cart updates temporary browser-only cart memory; no order, quote, or Salesforce transaction is created.",SCR-012;SCR-013;SCR-014;SCR-015;SCR-001;SCR-002;SCR-003;SCR-004;SCR-005;SCR-006;SCR-007;SCR-009;SCR-010;SCR-011;SCR-027;SCR-028,StorybookChrome,mock notice
+storybook.page.previewNotice,"Preview actions only — Add to cart, Request quote and Add selected products do not create a cart, quote, or order.",SCR-012;SCR-013;SCR-014;SCR-015;SCR-001;SCR-002;SCR-003;SCR-004;SCR-005;SCR-006;SCR-007;SCR-009;SCR-010;SCR-011;SCR-027;SCR-028,StorybookChrome,preview notice
+storybook.story.componentsSubtitle,Synthetic preview from frozen CSV contracts. State messages and disabled actions come from the screen registers.,SCR-012;SCR-013;SCR-014;SCR-015;SCR-001;SCR-002;SCR-003;SCR-004;SCR-005;SCR-006;SCR-007;SCR-009;SCR-010;SCR-011;SCR-027;SCR-028,StorybookChrome,components story subtitle
+storybook.story.componentMeta,Synthetic fixture: {name} | state {state} | {trigger},SCR-012;SCR-013;SCR-014;SCR-015;SCR-001;SCR-002;SCR-003;SCR-004;SCR-005;SCR-006;SCR-007;SCR-009;SCR-010;SCR-011;SCR-027;SCR-028,StorybookChrome,components story meta

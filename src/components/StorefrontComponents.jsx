@@ -6,6 +6,7 @@ import catalog from '../generated/storefront-components.json';
 import fixtures from '../../fixtures/storefront-components.fixtures.json';
 import slice from '../../fixtures/slice-products.json';
 import { ProductImage, resolveProductImage } from './ProductImage.jsx';
+import { copy } from '../lib/ui-copy.js';
 
 const product = fixtures.product;
 const uiCopy = catalog.uiCopy;
@@ -52,10 +53,10 @@ function ProductMediaGallery({ stateId, hideMessages = false, hideNotice = false
     );
   }
   if (dataPointVisible('DP-104', stateId)) {
-    const sliceProduct = slice.products.find((item) => item.id === 'SKU-NIT-100');
+    const sliceProduct = slice.products.find((item) => item.detailImageUrl) || slice.products[0];
     const views = [
-      { src: resolveProductImage(sliceProduct?.imageUrl), alt: sliceProduct?.imageAlt || 'Product image', label: 'Main view' },
-      { src: resolveProductImage('assets/products/sku-nit-100-detail.png'), alt: 'Nitrile exam gloves detail view', label: 'Detail view' },
+      { src: resolveProductImage(sliceProduct?.imageUrl), alt: sliceProduct?.imageAlt || copy('storybook.common.productImage'), label: copy('storybook.gallery.mainView') },
+      { src: resolveProductImage(sliceProduct?.detailImageUrl), alt: sliceProduct?.detailImageAlt || copy('storybook.common.productImage'), label: copy('storybook.gallery.detailView') },
     ].filter((view) => view.src);
     if (!views.length) {
       return <ProductImage product={sliceProduct} className="slice-pdp-image" />;
@@ -71,13 +72,13 @@ function ProductMediaGallery({ stateId, hideMessages = false, hideNotice = false
           data-testid="product-image"
         />
         {views.length > 1 ? (
-          <div className="slice-pdp-thumbs" role="group" aria-label="Product image views">
+          <div className="slice-pdp-thumbs" role="group" aria-label={copy('storybook.gallery.views')}>
             {views.map((view, index) => (
               <button
                 key={view.label}
                 type="button"
                 className="slice-pdp-thumb-btn"
-                aria-label={`View ${view.label.toLowerCase()}: ${view.alt}`}
+                aria-label={copy('storybook.gallery.viewLabel', { label: view.label.toLowerCase(), alt: view.alt })}
                 aria-pressed={index === selectedView}
                 data-testid={`product-image-thumb-${index}`}
                 onClick={() => setSelectedView(index)}
@@ -128,7 +129,7 @@ function VariationSelector({ stateId, hideMessages = false, hideNotice = false, 
           <option key={variation} value={variation}>{variation}</option>
         ))}
       </select>
-      {mockMode ? <p className="helper-text">Illustrative only — variation selection is not connected in this mock.</p> : null}
+      {mockMode ? <p className="helper-text">{copy('storybook.variation.illustrative')}</p> : null}
     </div>
   );
 }
@@ -157,7 +158,7 @@ function RequestQuote({ stateId, hideMessages = false, hideNotice = false, mockM
     return (
       <div className="screen-action-example" data-action-example="true">
         <span className="screen-action-label">{uiCopy['storefront.pdp.requestQuote.label']}</span>
-        <span className="screen-action-note">Preview example — static only; no action connected in this mock.</span>
+        <span className="screen-action-note">{copy('storybook.preview.example')}</span>
       </div>
     );
   }
@@ -168,7 +169,7 @@ function RequestQuote({ stateId, hideMessages = false, hideNotice = false, mockM
       </button>
       <p className="helper-text">
         {uiCopy['storefront.pdp.quote.help']}
-        {stateId === 'available' ? ` Target price: ${product.quoteTargetPrice}.` : ''}
+        {stateId === 'available' ? copy('storybook.quote.targetPrice', { price: product.quoteTargetPrice }) : ''}
       </p>
     </div>
   );
@@ -194,12 +195,12 @@ function ProductSetActions({ stateId, hideMessages = false, hideNotice = false, 
   return (
     <div className="set-actions">
       <ul className="bundle-list">
-        {product.setItems.map((item) => <li key={item}><span>{item}</span><strong>Selected</strong></li>)}
+        {product.setItems.map((item) => <li key={item}><span>{item}</span><strong>{copy('storybook.bundle.selected')}</strong></li>)}
       </ul>
       {mockMode ? (
         <div className="screen-action-example" data-action-example="true">
-          <span className="screen-action-label">Add selected products</span>
-          <span className="screen-action-note">Preview example — static only; no action connected in this mock.</span>
+          <span className="screen-action-label">{copy('storybook.bundle.addSelected')}</span>
+          <span className="screen-action-note">{copy('storybook.preview.example')}</span>
         </div>
       ) : (
         <button type="button" className="btn btn-primary" disabled={disabledFor(stateId, 'CMP-113')}>
@@ -335,7 +336,7 @@ function contentFor(componentId, stateId, options = {}) {
       if (!children.length) return <StateMessage stateId={stateId} container suppress={hideNotice} />;
       return (
         <div className="component-stack">
-          <h2 className="section-title">Bundle and set</h2>
+          <h2 className="section-title">{copy('storybook.bundle.title')}</h2>
           {children.map((childId) => (
             <div data-child={childId} data-component={childId} key={childId}>
               {contentFor(childId, stateId, { hideMessages: true, hideNotice, mockMode })}

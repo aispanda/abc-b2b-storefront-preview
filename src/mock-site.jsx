@@ -149,7 +149,7 @@ function App() {
   const [path, setPath] = useState(() => normalizeHashPath(window.location.hash));
   const [query, setQuery] = useState('');
   const [sort, setSort] = useState('relevance');
-  const [cart, setCart] = useState([{ sku: 'SKU-NIT-100', quantity: 2 }]);
+  const [cart, setCart] = useState(slice.cart.lines.map(({ sku, quantity }) => ({ sku, quantity })));
   const [coupon, setCoupon] = useState('');
   const [couponOpen, setCouponOpen] = useState(false); // Baymard: coupon collapsed by default
   const [discount, setDiscount] = useState(0);
@@ -227,7 +227,7 @@ function App() {
     body = <Listing title={q ? copy('mock.common.searchResultsFor', { query: q }) : copy('mock.common.search')} items={items} add={add} go={go} sort={sort} setSort={setSort} />;
   }
 
-  else if (route.key === 'product') body = <ProductPage sku={route.param || 'SKU-NIT-100'} add={add} go={go} />;
+  else if (route.key === 'product') body = <ProductPage sku={route.param || PRODUCTS[0].id} add={add} go={go} />;
   else if (route.key === 'cart') body = (<>
     <h1 id="mock-site-page-title" tabIndex={-1}>{copy('mock.common.cart')}</h1>
     {removed && <div className="ms-undo" role="status"><span>{copy('mock.common.removedFromCart', { name: removed.name })}</span>
@@ -263,7 +263,7 @@ function App() {
               onClick={() => setCouponOpen(true)}>{copy('mock.common.couponToggle')}</button>
           : <div className="ms-coupon-row">
           <input aria-label={copy('mock.common.couponCode')} placeholder={copy('mock.common.couponCode')} value={coupon}
-            onChange={(e) => setCoupon(e.target.value)} style={{ flex: 1, padding: 9, border: '1px solid #747474', borderRadius: 4 }} />
+            onChange={(e) => setCoupon(e.target.value)} style={{ flex: 1, padding: 9, border: '1px solid var(--color-line)', borderRadius: 4 }} />
           <button className="btn2" onClick={() => { setDiscount(coupon.trim().toUpperCase() === 'WELCOME10' ? 1 : 0);
             setNotice(coupon.trim().toUpperCase() === 'WELCOME10' ? copy('mock.common.couponApplied') : copy('mock.common.couponNotRecognized')); }}>{copy('mock.common.apply')}</button></div>}
         <button className="btn ms-checkout-btn" onClick={() => go('/checkout')}>{copy('mock.common.checkout')}</button>
@@ -353,8 +353,8 @@ function ProductPage({ sku, add, go }) {
   const [qty, setQty] = useState(rule.min);
   const [img, setImg] = useState(0);
   const valid = qty >= rule.min && qty <= rule.max && (qty - rule.min) % rule.step === 0;
-  const images = p.id === 'SKU-NIT-100'
-    ? [p, { ...p, imageUrl: 'assets/products/sku-nit-100-detail.png', imageAlt: copy('mock.common.detailAlt') }] : [p];
+  const images = p.detailImageUrl
+    ? [p, { ...p, imageUrl: p.detailImageUrl, imageAlt: p.detailImageAlt }] : [p];
   return (<><p className="ms-crumb"><a href={routeHref('/')}>{copy('mock.common.home')}</a> <Icon name="chevron" /> <a href={routeHref('/category')}>{p.category}</a> <Icon name="chevron" /> {p.name}</p>
     <div className="ms-pdp"><section>
       <ProductImage product={images[img]} className="ms-img" />
@@ -417,10 +417,12 @@ function Checkout({ cart, totals, go, user, onPlace }) {
       if (first) { first.scrollIntoView({ block: 'center' }); first.focus(); }
       return; }
     setPlacing(true);
-    setTimeout(() => onPlace({ orderSummaryId: 'ORD-10501', orderNumber: 'ORD-2026-10501',
-      orderedDate: '2026-12-31', status: copy('mock.order.statusProcessing'),
+    const existing = ordersBff.fixtures.flatMap((fx) => fx.orderSummaries || []);
+    const next = Math.max(...existing.map((o) => Number(o.orderSummaryId.split('-').pop()) || 0)) + 1;
+    setTimeout(() => onPlace({ orderSummaryId: `ORD-${next}`, orderNumber: `ORD-${new Date().getFullYear()}-${next}`,
+      orderedDate: new Date().toISOString().slice(0, 10), status: copy('mock.order.statusProcessing'),
       grandTotalAmount: Math.round((totals.total + shipFee) * 100) / 100,
-      currencyIsoCode: 'USD', receiptEmail: form.email }), 600);
+      currencyIsoCode: PRODUCTS[0].currency, receiptEmail: form.email }), 600);
   };
   return (<><h1 id="mock-site-page-title" tabIndex={-1}>{copy('mock.common.checkout')}</h1>
     {!user && <p className="ms-guest-note">{copy('mock.checkout.guestNote')} <a href={routeHref('/login')}>{copy('mock.common.signIn')}</a> {copy('mock.checkout.signInFaster')}</p>}

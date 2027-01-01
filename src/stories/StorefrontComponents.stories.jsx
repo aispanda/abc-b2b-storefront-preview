@@ -1,4 +1,5 @@
 import React from 'react';
+import { copy } from '../lib/ui-copy.js';
 import { expect } from '@storybook/test';
 import { StorefrontComponent } from '../components/StorefrontComponents.jsx';
 import fixtures from '../../fixtures/storefront-components.fixtures.json';
@@ -13,8 +14,8 @@ function Frame({ componentId, stateId }) {
         <header className="preview-header">
           <p className="preview-eyebrow">SCR-015 / {componentId}</p>
           <h1 className="preview-title">{component.name}</h1>
-          <p className="preview-subtitle">Synthetic preview from frozen CSV contracts. State messages and disabled actions come from the screen registers.</p>
-          <p className="story-meta">Synthetic fixture: {component.name} | state {stateId} | {state.trigger}</p>
+          <p className="preview-subtitle">{copy('storybook.story.componentsSubtitle')}</p>
+          <p className="story-meta">{copy('storybook.story.componentMeta', { name: component.name, state: stateId, trigger: state.trigger })}</p>
         </header>
         <StorefrontComponent componentId={componentId} stateId={stateId} />
       </div>

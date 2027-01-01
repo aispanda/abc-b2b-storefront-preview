@@ -1,0 +1,85 @@
+// REG-HARD checker (owner direction 2026-12-31: nothing hard-coded).
+// Labels live in fixtures/registers/ui-copy.csv (REG-COPY), product/data
+// in fixtures/registers, colors in token CSS only. This checker fails:
+//  REG-HARD-001 hex color outside token files (CSS or inline style)
+//  REG-HARD-002 hardcoded data literal (SKU/order/asset path) in
+//               components or mock (stories stress fixture data exempt)
+//  REG-HARD-003 hardcoded price literal in components or mock
+//  REG-HARD-004 hardcoded label (delegates to REG-COPY ui-copy checker)
+//  REG-HARD-005 generated story drift guard missing from generate:check
+import { readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { checkUiCopy } from './check-ui-copy.mjs';
+
+const root = new URL('..', import.meta.url).pathname;
+const read = (p) => readFileSync(join(root, p), 'utf8');
+const TOKEN_CSS = new Set(['tokens.generated.css', 'spec-tokens.css']);
+const stripComments = (s) => s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/[^\n]*/g, '');
+
+export function checkNoHardcode({ css, code, uiCopyFindings, packageJson }) {
+  const f = [];
+  for (const [file, raw] of Object.entries(css)) {
+    if (TOKEN_CSS.has(file.split('/').pop())) continue;
+    for (const m of stripComments(raw).matchAll(/#[0-9a-fA-F]{3,8}\b/g))
+      f.push(`REG-HARD-001 hex color ${m[0]} in ${file} (use var(--token) from spec-tokens.css)`);
+  }
+  for (const [file, raw] of Object.entries(code)) {
+    const src = stripComments(raw);
+    for (const m of src.matchAll(/#[0-9a-fA-F]{6}\b/g))
+      f.push(`REG-HARD-001 hex color ${m[0]} in ${file} (use var(--token))`);
+    if (!file.includes('/stories/')) {
+      for (const m of src.matchAll(/'(SKU-[A-Z0-9-]+|ORD-[A-Z0-9-]+|assets\/products\/[^']+)'/g))
+        f.push(`REG-HARD-002 hardcoded data literal "${m[1]}" in ${file} (move to fixtures/registers)`);
+      for (const m of src.matchAll(/\$\d+\.\d{2}\b/g))
+        f.push(`REG-HARD-003 hardcoded price "${m[0]}" in ${file} (move to fixture data)`);
+    }
+  }
+  for (const finding of uiCopyFindings)
+    f.push(`REG-HARD-004 hardcoded label: ${finding}`);
+  const genCheck = packageJson?.scripts?.['generate:check'] || '';
+  if (!genCheck.includes('generate-screen-catalog.mjs --check') || !genCheck.includes('generate-ui-copy.mjs --check'))
+    f.push('REG-HARD-005 generate:check must include screen-catalog (generated stories) and ui-copy drift checks');
+  return f;
+}
+
+function load() {
+  const css = Object.fromEntries(readdirSync(join(root, 'src/styles'))
+    .filter((f) => f.endsWith('.css')).map((f) => [`src/styles/${f}`, read(`src/styles/${f}`)]));
+  const codeFiles = [
+    ...readdirSync(join(root, 'src/components')).filter((f) => f.endsWith('.jsx')).map((f) => `src/components/${f}`),
+    'src/mock-site.jsx', 'src/mock-site-config.js', 'src/lib/seo.js',
+    'src/stories/Phase1Interactions.stories.jsx', 'src/stories/QuantitySelector.stories.jsx',
+    'src/stories/StorefrontComponents.stories.jsx',
+  ];
+  const code = Object.fromEntries(codeFiles.map((f) => [f, read(f)]));
+  const uiCopySources = Object.fromEntries([
+    'src/mock-site.jsx', 'src/mock-site-config.js', 'src/lib/seo.js',
+    ...codeFiles.filter((f) => f.startsWith('src/components/') || f.startsWith('src/stories/')),
+  ].map((f) => [f, read(f)]));
+  return {
+    css, code,
+    uiCopyFindings: checkUiCopy({
+      csvText: read('fixtures/registers/ui-copy.csv'),
+      generatedText: read('src/generated/ui-copy.json'),
+      sources: uiCopySources,
+    }),
+    packageJson: JSON.parse(read('package.json')),
+  };
+}
+
+const findings = checkNoHardcode(load());
+if (process.argv.includes('--seeded')) {
+  const seeded = checkNoHardcode({
+    css: { 'src/styles/components.css': '.x{color:#0176d3}', 'src/styles/spec-tokens.css': ':root{--a:#0176d3}' },
+    code: { 'src/components/X.jsx': "const a='SKU-NIT-100'; const b='$18.49'; const c='#ba0517';" },
+    uiCopyFindings: ['REG-COPY-007 hardcoded JSX label in X: "Order Summary"'],
+    packageJson: { scripts: { 'generate:check': 'node scripts/generate.mjs --check' } },
+  });
+  const codes = ['REG-HARD-001', 'REG-HARD-002', 'REG-HARD-003', 'REG-HARD-004', 'REG-HARD-005'];
+  const ok = codes.every((c) => seeded.some((x) => x.startsWith(c)))
+    && seeded.filter((x) => x.startsWith('REG-HARD-001')).length === 2;
+  console.log(ok ? `PASS seeded REG-HARD findings=${seeded.length}` : `FAIL seeded ${seeded.join('; ')}`);
+  process.exit(ok && !findings.length ? 0 : 1);
+}
+console.log(findings.length ? `FAIL\n${findings.join('\n')}` : 'PASS REG-HARD findings=0');
+process.exit(findings.length ? 1 : 0);

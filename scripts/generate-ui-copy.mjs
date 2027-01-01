@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Generates src/generated/ui-copy.json from fixtures/registers/ui-copy.csv
-// (human-edited, key,text,notes — same schema as upstream ui-copy.csv).
+// (human-edited, key,text,screenIds,componentIds,notes — same schema as upstream ui-copy.csv).
 // Never hand-edit the generated JSON; edit the CSV and regenerate.
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';

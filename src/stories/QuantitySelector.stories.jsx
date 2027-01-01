@@ -1,6 +1,7 @@
 import React from 'react';
 import { expect, within } from '@storybook/test';
 import { QuantitySelector } from '../components/QuantitySelector.jsx';
+import { copy } from '../lib/ui-copy.js';
 import {
   labels,
   propsForStoryName as propsFor,
@@ -24,10 +25,10 @@ const meta = {
           <div className="preview-page">
             <header className="preview-header">
               <p className="preview-eyebrow">SCR-015 / CMP-107</p>
-              <h1 className="preview-title">Product purchase preview</h1>
-              <p className="preview-subtitle">Page chrome lives in the story; component text comes from ui-copy keys.</p>
+              <h1 className="preview-title">{copy('storybook.story.purchasePreview')}</h1>
+              <p className="preview-subtitle">{copy('storybook.story.chromeNote')}</p>
               <p className="story-meta">
-                Synthetic fixture: {context.name} | fixture rule min {rule.minimum}, max {rule.maximum}, step {rule.increment}
+                {copy('storybook.story.fixtureMeta', { name: context.name, min: rule.minimum, max: rule.maximum, step: rule.increment })}
               </p>
             </header>
             <Story />

@@ -2,6 +2,7 @@ import React from 'react';
 import { expect, userEvent, within } from '@storybook/test';
 import { StorefrontPage } from '../components/StorefrontPages.jsx';
 import { ProductImage } from '../components/ProductImage.jsx';
+import { copy } from '../lib/ui-copy.js';
 
 // CSF3 play() interaction stories (Storybook 8.6.15): stakeholders watch
 // live transitions; Playwright/a11y verify. Persona comes from the
@@ -68,7 +69,7 @@ export const OrderDetailGuestDenied = {
 const STRESS_TITLE = 'Nitrile Examination Gloves Powder-Free Textured Fingertips Medical Grade Extra Long Cuff 100';
 const stressProduct = {
   id: 'SKU-STRESS-90', name: STRESS_TITLE, imageUrl: 'broken-image.png',
-  imageAlt: 'Stress product image unavailable',
+  imageAlt: 'Stress product image unavailable', price: '$12,450.00', uom: 'case', stock: 'In stock',
 };
 
 // Stress: 90-char title, $12,450.00, broken image -> box-icon fallback
@@ -76,16 +77,16 @@ const stressProduct = {
 export const StressCardAndChips = {
   render: () => (
     <main style={{ maxWidth: 390, padding: 16, boxSizing: 'border-box' }}>
-      <div aria-label="Applied filters" style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+      <div aria-label={copy('mock.common.appliedFilters')} style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
         {Array.from({ length: 12 }, (_, i) => (
-          <button key={i} type="button" aria-label={`Remove filter Filter ${i + 1}`}>Filter {i + 1} ×</button>
+          <button key={i} type="button" aria-label={copy('storybook.stress.removeFilter', { number: i + 1 })}>{copy('storybook.stress.filter', { number: i + 1 })} ×</button>
         ))}
       </div>
-      <article style={{ border: '1px solid #c9c9c9', borderRadius: 8, padding: 16, marginTop: 16, overflowWrap: 'anywhere' }}>
+      <article style={{ border: '1px solid var(--spec-border-card)', borderRadius: 8, padding: 16, marginTop: 16, overflowWrap: 'anywhere' }}>
         <ProductImage product={stressProduct} />
         <h2 style={{ fontSize: 16 }}>{STRESS_TITLE}</h2>
-        <p><strong>$12,450.00</strong> / case</p>
-        <p>SKU-STRESS-90 · In stock</p>
+        <p><strong>{copy('storybook.stress.priceUnit', { price: stressProduct.price, uom: stressProduct.uom })}</strong></p>
+        <p>{copy('storybook.stress.skuStock', { sku: stressProduct.id, stock: stressProduct.stock })}</p>
       </article>
     </main>
   ),

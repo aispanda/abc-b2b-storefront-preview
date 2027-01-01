@@ -4,6 +4,7 @@ import slice from '../../fixtures/slice-products.json';
 import { DEFERRED_POINT_IDS, isActionComponent } from '../lib/page-applicability.js';
 import { ProductImage } from './ProductImage.jsx';
 import { Icon, IconSprite } from './Icon.jsx';
+import { copy } from '../lib/ui-copy.js';
 
 function visibleDataPoints(screen, componentId, stateId) {
   return Object.values(screen.dataPoints).filter(
@@ -30,15 +31,15 @@ function FieldValue({ point }) {
   return <span className="screen-value">{point.value}</span>;
 }
 
-const money = (v) => v == null ? 'Price on request' : `$${v.toFixed(2)}`;
+const money = (v) => v == null ? copy('mock.common.priceOnRequest') : `$${v.toFixed(2)}`;
 
 function SliceFilters() {
-  const [selected, setSelected] = React.useState({ category: ['PPE'], brand: [], price: '$10-$25' });
+  const [selected, setSelected] = React.useState({ category: [slice.facets.category[0]], brand: [], price: slice.facets.price[1] });
   const countBy = (fn) => slice.products.reduce((acc, prod) => { const k = fn(prod); if (k) acc[k] = (acc[k] || 0) + 1; return acc; }, {});
   const counts = {
     category: countBy((prod) => prod.category.split(' /')[0]),
     brand: countBy((prod) => prod.brand),
-    price: countBy((prod) => prod.price == null ? null : prod.price < 10 ? 'Under $10' : prod.price <= 25 ? '$10-$25' : '$25+'),
+    price: countBy((prod) => prod.price == null ? null : prod.price < 10 ? slice.facets.price[0] : prod.price <= 25 ? slice.facets.price[1] : slice.facets.price[2]),
   };
   const toggle = (group, value) => setSelected((current) => ({
     ...current,
@@ -49,10 +50,10 @@ function SliceFilters() {
   const clearAll = () => setSelected({ category: [], brand: [], price: '' });
   const hasSelection = selected.category.length > 0 || selected.brand.length > 0 || selected.price !== '';
   return (
-    <form className="slice-filters" data-testid="slice-filters" aria-label="Product filters" onSubmit={(event) => event.preventDefault()}>
+    <form className="slice-filters" data-testid="slice-filters" aria-label={copy('storybook.filters.productFilters')} onSubmit={(event) => event.preventDefault()}>
       {['category', 'brand'].map((group) => (
         <fieldset key={group} className="slice-filter-group">
-          <legend>{group[0].toUpperCase() + group.slice(1)}</legend>
+          <legend>{copy(group === 'category' ? 'mock.common.category' : 'mock.common.brand')}</legend>
           {slice.facets[group].map((value) => (
             <label key={value} className="slice-filter-option">
               <span>
@@ -65,13 +66,13 @@ function SliceFilters() {
                 />{' '}
                 {value}
               </span>
-              <span className="slice-filter-count" aria-label={`${counts[group][value] || 0} products`}>{counts[group][value] || 0}</span>
+              <span className="slice-filter-count" aria-label={copy('mock.common.productsCount', { count: counts[group][value] || 0 })}>{counts[group][value] || 0}</span>
             </label>
           ))}
         </fieldset>
       ))}
       <fieldset className="slice-filter-group">
-        <legend>Price</legend>
+        <legend>{copy('storybook.filters.price')}</legend>
         {slice.facets.price.map((value) => (
           <label key={value} className="slice-filter-option">
             <span>
@@ -84,14 +85,14 @@ function SliceFilters() {
               />{' '}
               {value}
             </span>
-            <span className="slice-filter-count" aria-label={`${counts.price[value] || 0} products`}>{counts.price[value] || 0}</span>
+            <span className="slice-filter-count" aria-label={copy('mock.common.productsCount', { count: counts.price[value] || 0 })}>{counts.price[value] || 0}</span>
           </label>
         ))}
       </fieldset>
       {hasSelection && (
-        <div className="slice-filter-chips" aria-label="Applied filters">
+        <div className="slice-filter-chips" aria-label={copy('mock.common.appliedFilters')}>
           {[...selected.category, ...selected.brand, ...(selected.price ? [selected.price] : [])].map((value) => (
-            <button type="button" key={value} className="slice-filter-chip" aria-label={`Remove filter ${value}`}
+            <button type="button" key={value} className="slice-filter-chip" aria-label={copy('mock.common.removeFilter', { value })}
               onClick={() => setSelected((current) => ({
                 category: current.category.filter((item) => item !== value),
                 brand: current.brand.filter((item) => item !== value),
@@ -101,7 +102,7 @@ function SliceFilters() {
         </div>
       )}
       <button type="button" className="slice-filter-clear" onClick={clearAll} disabled={!hasSelection}>
-        Clear all filters
+        {copy('mock.common.clearAllFilters')}
       </button>
     </form>
   );
@@ -118,25 +119,25 @@ function SliceProductCard({ prod }) {
       <div className="slice-product-media">
         <ProductImage product={prod} />
         <span className={`slice-product-badge slice-product-badge--${state}`}>
-          {state === 'available' ? <><Icon name="check" /> In Stock</> : state === 'out-of-stock' ? 'Out of Stock' : 'Price on Request'}
+          {state === 'available' ? <><Icon name="check" /> {copy('storybook.card.inStockBadge')}</> : state === 'out-of-stock' ? copy('storybook.card.outOfStockBadge') : copy('storybook.card.priceOnRequestBadge')}
         </span>
       </div>
       <p className="slice-product-sku">{prod.id}</p>
       <h2 className="slice-product-title">{prod.name}</h2>
-      <p className="slice-product-meta">{prod.brand} · {prod.rating ? <><Icon name="star" /> {prod.rating} ({prod.reviews} reviews)</> : 'No reviews yet'}</p>
+      <p className="slice-product-meta">{prod.brand} · {prod.rating ? <><Icon name="star" /> {prod.rating} {copy('mock.common.reviews', { count: prod.reviews })}</> : copy('storybook.card.noReviews')}</p>
       <p className="slice-product-price"><strong>{money(prod.price)}</strong>{prod.listPrice ? <> <s>{money(prod.listPrice)}</s></> : null} <span>/ {prod.uom}</span></p>
-      <p className="slice-product-stock">{prod.stock > 0 ? `In stock: ${prod.stock.toLocaleString()}` : 'Out of stock'}</p>
+      <p className="slice-product-stock">{prod.stock > 0 ? copy('storybook.card.inStockCount', { count: prod.stock.toLocaleString() }) : copy('mock.common.outOfStock')}</p>
       <div className="slice-product-footer">
         {state === 'available' && (
           <span className="slice-stepper">
-            <button type="button" aria-label={`Decrease quantity for ${prod.name}`} disabled={qty <= rule.min} onClick={() => stepBy(-1)}>−</button>
-            <input aria-label={`Quantity for ${prod.name}`} type="number" inputMode="numeric" min={rule.min} max={rule.max} step={rule.step}
+            <button type="button" aria-label={copy('mock.common.decreaseQuantity', { name: prod.name })} disabled={qty <= rule.min} onClick={() => stepBy(-1)}>−</button>
+            <input aria-label={copy('mock.common.quantityFor', { name: prod.name })} type="number" inputMode="numeric" min={rule.min} max={rule.max} step={rule.step}
               value={qty} onFocus={(e) => e.target.select()} onChange={(e) => setQty(e.target.value === '' ? '' : Number(e.target.value))} />
-            <button type="button" aria-label={`Increase quantity for ${prod.name}`} disabled={qty >= rule.max} onClick={() => stepBy(1)}>+</button>
+            <button type="button" aria-label={copy('mock.common.increaseQuantity', { name: prod.name })} disabled={qty >= rule.max} onClick={() => stepBy(1)}>+</button>
           </span>)}
         <button type="button" disabled={state === 'out-of-stock' || (state === 'available' && !valid)}
           className={`btn slice-product-action${state === 'available' ? ' btn-primary' : ' btn-secondary'}`}>
-          {state === 'price-on-request' ? 'Request quote' : state === 'out-of-stock' ? 'Out of stock' : <><Icon name="cart" /> Add to cart</>}
+          {state === 'price-on-request' ? copy('mock.common.requestQuote') : state === 'out-of-stock' ? copy('mock.common.outOfStock') : <><Icon name="cart" /> {copy('mock.common.addToCart')}</>}
         </button>
       </div>
     </article>);
@@ -156,11 +157,11 @@ function SlicePanel({ screenId, componentId, stateId }) {
   }
   if (screenId === 'SCR-001' && componentId === 'CMP-120') return (
     <dl className="slice-panel" data-testid="slice-cart-summary">
-      <div><dt>Subtotal</dt><dd>{money(slice.cart.subtotal)}</dd></div>
-      <div><dt>Promotion ({slice.cart.coupon})</dt><dd>{money(slice.cart.promotion)}</dd></div>
-      <div><dt>Shipping</dt><dd>{money(slice.cart.shipping)}</dd></div>
-      <div><dt>Tax</dt><dd>{money(slice.cart.tax)}</dd></div>
-      <div><dt>Total</dt><dd><strong>{money(slice.cart.total)}</strong></dd></div>
+      <div><dt>{copy('mock.common.subtotal')}</dt><dd>{money(slice.cart.subtotal)}</dd></div>
+      <div><dt>{copy('mock.common.promotionCoupon', { code: slice.cart.coupon })}</dt><dd>{money(slice.cart.promotion)}</dd></div>
+      <div><dt>{copy('mock.common.shipping')}</dt><dd>{money(slice.cart.shipping)}</dd></div>
+      <div><dt>{copy('mock.common.tax')}</dt><dd>{money(slice.cart.tax)}</dd></div>
+      <div><dt>{copy('mock.common.total')}</dt><dd><strong>{money(slice.cart.total)}</strong></dd></div>
     </dl>);
   return null;
 }
@@ -199,9 +200,9 @@ function ScreenNode({
   const buyerMode = pageMode && stateId === 'populated' && ['SCR-001', 'SCR-013'].includes(screen.id);
   if (buyerMode && component.id === 'CMP-126') return null;
   const buyerActionLabel = {
-    'CMP-119': 'Remove',
-    'CMP-124': 'Checkout',
-    'CMP-125': 'Request quote',
+    'CMP-119': copy('mock.common.remove'),
+    'CMP-124': copy('mock.common.checkout'),
+    'CMP-125': copy('mock.common.requestQuote'),
   }[component.id] || component.name.replace(/ button$| action$/i, '');
 
   return (
@@ -221,8 +222,8 @@ function ScreenNode({
         <div className="screen-component-head">
           {!pageMode ? <span className="screen-component-kind">{component.lwrComponent}</span> : null}
           <h2 className="screen-component-name">{component.name}</h2>
-          {isGap ? <span className="screen-gap-badge">GAP placeholder</span> : null}
-          {disabled && !action ? <span className="screen-disabled-badge">Disabled in this state</span> : null}
+          {isGap ? <span className="screen-gap-badge">{copy('storybook.gap.badge')}</span> : null}
+          {disabled && !action ? <span className="screen-disabled-badge">{copy('storybook.state.disabledBadge')}</span> : null}
         </div>
       ) : null}
       {!buyerMode && isGap && component.notes ? <p className="screen-gap-note">{component.notes}</p> : null}
@@ -243,13 +244,13 @@ function ScreenNode({
           {fields.map((point) => (
             <div key={point.id} data-dp={point.id} data-owner={component.id} className={`screen-field screen-field--${point.kind}`}>
               <dt>{buyerMode ? ({
-                'Cart line product name': 'Product',
-                'Cart line total': 'Line total',
-                'Cart line quantity': 'Quantity',
-                'Coupon code placeholder': 'Coupon code',
-                'Applied promotion adjustment': 'Promotion applied',
-                'Cart product subtotal': 'Subtotal',
-                'Cart quote help': 'Need a quote?',
+                'Cart line product name': copy('mock.common.product'),
+                'Cart line total': copy('storybook.buyer.lineTotal'),
+                'Cart line quantity': copy('mock.common.quantity'),
+                'Coupon code placeholder': copy('mock.common.couponCode'),
+                'Applied promotion adjustment': copy('storybook.buyer.promotionApplied'),
+                'Cart product subtotal': copy('mock.common.subtotal'),
+                'Cart quote help': copy('storybook.buyer.quoteHelp'),
               }[point.name] || point.name) : point.name}</dt>
               <dd><FieldValue point={{ ...point, value: valueOverrides?.[point.id] ?? point.value }} /></dd>
             </div>
@@ -262,8 +263,8 @@ function ScreenNode({
           className={`btn screen-action${component.id === 'CMP-124' ? ' btn-primary' : component.id === 'CMP-119' ? ' screen-action--icon-only' : ' btn-secondary'}`}
           disabled={disabled}
           onClick={actionHandler?.onClick}
-          aria-label={component.id === 'CMP-119' ? 'Remove' : undefined}
-          title={component.id === 'CMP-119' ? 'Remove' : undefined}
+          aria-label={component.id === 'CMP-119' ? copy('mock.common.remove') : undefined}
+          title={component.id === 'CMP-119' ? copy('mock.common.remove') : undefined}
         >
           {component.id === 'CMP-119' ? (
             <Icon name="trash" />
@@ -286,7 +287,7 @@ function ScreenNode({
         >
           <span className="screen-action-label">{component.name}</span>
           <span className="screen-action-note">
-            GAP placeholder — static example; no action connected; fixture state: {disabled ? 'disabled' : 'enabled'}.
+            {copy('storybook.action.gapNote', { state: copy(disabled ? 'storybook.state.disabled' : 'storybook.state.enabled') })}
           </span>
         </div>
       ) : (
@@ -297,7 +298,7 @@ function ScreenNode({
         >
           <span className="screen-action-label">{component.name}</span>
           <span className="screen-action-note">
-            Preview example — static only; no action connected; fixture state: {disabled ? 'disabled' : 'enabled'}.
+            {copy('storybook.action.previewNote', { state: copy(disabled ? 'storybook.state.disabled' : 'storybook.state.enabled') })}
           </span>
         </div>
       ))}

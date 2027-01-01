@@ -24,7 +24,9 @@
         "step": 1
       },
       "imageUrl": "assets/products/sku-nit-100.png",
-      "imageAlt": "Box of powder-free nitrile exam gloves, medium"
+      "imageAlt": "Box of powder-free nitrile exam gloves, medium",
+      "detailImageUrl": "assets/products/sku-nit-100-detail.png",
+      "detailImageAlt": "Nitrile exam gloves detail view"
     },
     {
       "id": "SKU-MSK-50",

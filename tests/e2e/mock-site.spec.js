@@ -1,5 +1,8 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import ordersBff from '../../src/data/mock-bff/order-summaries.json' with { type: 'json' };
+// New order id is derived from fixture data (max existing + 1), not hardcoded.
+const NEXT_ORDER = `ORD-${new Date().getFullYear()}-${Math.max(...ordersBff.fixtures.flatMap((f) => f.orderSummaries || []).map((o) => Number(o.orderSummaryId.split('-').pop()))) + 1}`;
 
 // Clickable Phase 1 mock: JSON in GitHub mimics Salesforce responses.
 const ROUTES = [
@@ -60,10 +63,10 @@ test('journey category -> product -> cart -> checkout -> confirmation -> orders'
   await page.getByLabel('Purchase Order Number').fill('PO-TEST-1');
   await page.getByRole('button', { name: 'Place Order' }).click();
   await expect(page.locator('[data-mock-route="confirmation"]')).toBeVisible();
-  await expect(page.getByText('ORD-2026-10501')).toBeVisible();
+  await expect(page.getByText(NEXT_ORDER)).toBeVisible();
   await page.getByRole('link', { name: 'View orders' }).click();
   await expect(page.locator('[data-mock-route="orders"]')).toBeVisible();
-  await expect(page.getByText('ORD-2026-10501')).toBeVisible();
+  await expect(page.getByText(NEXT_ORDER)).toBeVisible();
   await page.getByRole('link', { name: 'ORD-2026-10471' }).click();
   await expect(page.locator('[data-mock-route="order"]')).toBeVisible();
   await expect(page.getByText(/Tracking Number/)).toBeVisible();
