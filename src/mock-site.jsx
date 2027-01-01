@@ -4,6 +4,7 @@ import { ProductImage } from './components/ProductImage.jsx';
 import { Icon, IconSprite } from './components/Icon.jsx';
 import { normalizeHashPath, routeHref } from './lib/mock-store-router.js';
 import { resolveMockSiteRoute, buildMockSiteNavItems } from './mock-site-config.js';
+import { buildSeo, applySeoHead } from './lib/seo.js';
 import slice from '../fixtures/slice-products.json';
 import homeBff from './data/mock-bff/home.json';
 import searchBff from './data/mock-bff/search.json';
@@ -110,7 +111,10 @@ function App() {
     if (!window.location.hash) window.location.hash = routeHref('/');
     return () => window.removeEventListener('hashchange', on);
   }, []);
-  useEffect(() => { document.title = `${route.label} | Storefront`; }, [route.label]);
+  // Site-wide SEO head from seo-metadata.csv register (all screens).
+  useEffect(() => applySeoHead(buildSeo({ screenId: route.screenId, stateId: route.stateId,
+    products: route.param && bySku(route.param) ? [bySku(route.param), ...PRODUCTS] : PRODUCTS })),
+  [route.screenId, route.stateId, route.param]);
   const add = (p, qty = 1) => {
     setCart((c) => c.some((l) => l.sku === p.id)
       ? c.map((l) => l.sku === p.id ? { ...l, quantity: l.quantity + qty } : l)

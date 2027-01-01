@@ -26,3 +26,17 @@ test('VQA-SEO PLP CollectionPage ItemList; cart noindex no canonical', () => {
   const cart = buildSeo({ screenId: 'SCR-001', stateId: 'populated', products });
   assert.match(cart.robots, /noindex/); assert.equal(cart.canonical, null);
 });
+test('VQA-SEO site-wide: home Organization/WebSite, search + private noindex', () => {
+  const home = buildSeo({ screenId: 'SCR-012', stateId: 'ready', products });
+  assert.equal(home.robots, 'index, follow'); assert.match(home.canonical, /\/$/);
+  assert.ok(home.jsonLd.some((b) => b['@type'] === 'Organization'));
+  assert.ok(home.jsonLd.some((b) => b['@type'] === 'WebSite' && b.potentialAction));
+  const search = buildSeo({ screenId: 'SCR-014', stateId: 'results', products });
+  assert.match(search.robots, /noindex/); assert.doesNotMatch(search.canonical, /\?/);
+  for (const id of ['SCR-002','SCR-004','SCR-009','SCR-027','SCR-023','SCR-031']) {
+    const seo = buildSeo({ screenId: id, stateId: '*', products });
+    assert.equal(seo.robots, 'noindex, nofollow', id);
+    assert.equal(seo.canonical, null, id); assert.deepEqual(seo.jsonLd, [], id);
+    assert.ok(seo.title.length <= 60 && !/SCR-/.test(seo.title), id);
+  }
+});

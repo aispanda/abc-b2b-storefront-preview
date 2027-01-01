@@ -161,3 +161,27 @@ test('VQA-NEST: no nested card/panel on any mock screen', async ({ page }) => {
     expect(bad, hash).toEqual([]);
   }
 });
+
+test('VQA-SEO site-wide head: indexable catalog, noindex private, sitemap/robots', async ({ page, request }) => {
+  const head = () => page.evaluate(() => ({
+    title: document.title,
+    canonical: document.querySelector('link[rel="canonical"][data-seo]')?.href || null,
+    robots: document.querySelector('meta[name="robots"][data-seo]')?.content || null,
+    jsonLd: [...document.querySelectorAll('script[type="application/ld+json"][data-seo]')]
+      .map((n) => JSON.parse(n.textContent)['@type']),
+  }));
+  await page.goto('/mock-site.html#/'); let h = await head();
+  expect(h.robots).toBe('index, follow'); expect(h.jsonLd).toEqual(expect.arrayContaining(['Organization', 'WebSite']));
+  await page.goto('/mock-site.html#/product/SKU-NIT-100'); h = await head();
+  expect(h.canonical).toContain('/product/sku-nit-100'); expect(h.jsonLd).toContain('Product');
+  await page.goto('/mock-site.html#/search?q=gloves'); h = await head();
+  expect(h.robots).toContain('noindex'); expect(h.canonical).not.toContain('?');
+  for (const hash of ['#/cart', '#/checkout', '#/login', '#/orders', '#/profile']) {
+    await page.goto(`/mock-site.html${hash}`); h = await head();
+    expect(h.robots, hash).toBe('noindex, nofollow'); expect(h.canonical, hash).toBeNull();
+  }
+  const sitemap = await (await request.get('/sitemap.xml')).text();
+  expect(sitemap).toContain('/product/sku-nit-100'); expect(sitemap).not.toContain('/cart');
+  const robots = await (await request.get('/robots.txt')).text();
+  expect(robots).toContain('Disallow: /cart'); expect(robots).toContain('Sitemap:');
+});

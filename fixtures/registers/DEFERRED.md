@@ -1,9 +1,11 @@
 # Deferred registers tracker
 
-Priority now: `assets.csv` only (checked by `scripts/check-registers.mjs`).
+Priority now: `assets.csv` (checked by `scripts/check-registers.mjs`) and
+`seo-metadata.csv` — all 30 screens, robots/canonical/title/OG/JSON-LD +
+generated `public/sitemap.xml`/`public/robots.txt` (checked by
+`scripts/check-seo.mjs`).
 
 Deferred, not yet registers of record:
-- seo.csv — 16 Phase 1 screens, robots/canonical/title/OG/JSON-LD
 - personas.csv — PER-GUEST, PER-BUYER
 - fixtures-manifest.csv — 69 mock-BFF rows fixturePath|fixtureId|screenId|stateId|persona
 - routes.csv — 16 Phase 1 routes, authMode, personas, SEO link

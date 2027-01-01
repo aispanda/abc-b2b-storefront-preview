@@ -3,31 +3,15 @@ import previewNotice from '../generated/preview-notice.json';
 import pagesCatalog from '../generated/storefront-pages.json';
 import { StorefrontComponent } from './StorefrontComponents.jsx';
 import { ScreenPageBody } from './StorefrontScreens.jsx';
-import { buildSeo } from '../lib/seo.js';
+import { buildSeo, applySeoHead } from '../lib/seo.js';
 import slice from '../../fixtures/slice-products.json';
 
-const SEO_SCREENS = ['SCR-001', 'SCR-013', 'SCR-015'];
 // Renders SEO head contract (canonical/robots/title/description/OG/JSON-LD)
-// for slice screens; production host serves same tags via SSR/ISR.
+// for every screen from fixtures/registers/seo-metadata.csv via buildSeo;
+// production host serves same tags via SSR/ISR.
 function SeoHead({ screenId, stateId }) {
-  useEffect(() => {
-    if (!SEO_SCREENS.includes(screenId)) return undefined;
-    const seo = buildSeo({ screenId, stateId, products: slice.products });
-    const prevTitle = document.title;
-    document.title = seo.title;
-    const tags = [];
-    const add = (el) => { el.dataset.seo = 'slice'; document.head.appendChild(el); tags.push(el); };
-    const meta = (attrs) => { const el = document.createElement('meta');
-      Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v)); add(el); };
-    meta({ name: 'description', content: seo.description });
-    meta({ name: 'robots', content: seo.robots });
-    Object.entries(seo.og).forEach(([k, v]) => { if (v) meta({ property: k, content: v }); });
-    if (seo.canonical) { const el = document.createElement('link');
-      el.rel = 'canonical'; el.href = seo.canonical; add(el); }
-    seo.jsonLd.forEach((block) => { const el = document.createElement('script');
-      el.type = 'application/ld+json'; el.textContent = JSON.stringify(block); add(el); });
-    return () => { document.title = prevTitle; tags.forEach((el) => el.remove()); };
-  }, [screenId, stateId]);
+  useEffect(() => applySeoHead(buildSeo({ screenId, stateId, products: slice.products })),
+    [screenId, stateId]);
   return null;
 }
 

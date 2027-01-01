@@ -1,0 +1,29 @@
+# Generated from fixtures/registers/seo-metadata.csv by scripts/generate-seo.mjs.
+# Public catalog (home/category/product) is crawlable; search and every
+# private/auth/transaction route is disallowed and noindexed.
+User-agent: *
+Allow: /
+Disallow: /search
+Disallow: /account
+Disallow: /account/switch
+Disallow: /address-form
+Disallow: /addresses
+Disallow: /cart
+Disallow: /cart-lists
+Disallow: /change-password
+Disallow: /checkout
+Disallow: /checkout/confirmation
+Disallow: /checkout/split-shipment
+Disallow: /forgot-password
+Disallow: /lists
+Disallow: /login
+Disallow: /order-templates
+Disallow: /orders
+Disallow: /profile
+Disallow: /quick-order
+Disallow: /quotes
+Disallow: /quotes/confirmation
+Disallow: /register
+Disallow: /subscriptions
+
+Sitemap: https://storefront.example.com/sitemap.xml

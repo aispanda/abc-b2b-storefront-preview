@@ -101,7 +101,7 @@ const findings = [
   ...checkImagesAndBlue({ css }),
 ];
 if (existsSync(join(root, 'fixtures/icons.csv'))) findings.push('REG-AST-011 duplicate register fixtures/icons.csv exists; icons belong in assets.csv type=icon');
-if (!/seo\.csv/.test(deferred) || !/personas\.csv/.test(deferred) || !/fixtures-manifest\.csv/.test(deferred))
+if (!/seo-metadata\.csv/.test(deferred) || !/personas\.csv/.test(deferred) || !/fixtures-manifest\.csv/.test(deferred))
   findings.push('REG-DEF-001 deferred tracker incomplete');
 if (process.argv.includes('--seeded')) {
   const bad = structuredClone(assets);
