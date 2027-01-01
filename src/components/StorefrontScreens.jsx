@@ -95,36 +95,47 @@ function SliceFilters() {
   );
 }
 
+function SliceProductCard({ prod }) {
+  const state = prod.price == null ? 'price-on-request' : prod.stock === 0 ? 'out-of-stock' : 'available';
+  const rule = prod.quantityRule || { min: 1, max: 100, step: 1 };
+  const [qty, setQty] = React.useState(rule.min);
+  const valid = Number.isFinite(qty) && qty >= rule.min && qty <= rule.max && (qty - rule.min) % rule.step === 0;
+  const stepBy = (d) => setQty(Math.min(rule.max, Math.max(rule.min, (Number(qty) || rule.min) + d * rule.step)));
+  return (
+    <article className="slice-product" data-testid="slice-product-card" data-state={state}>
+      <div className="slice-product-media">
+        <ProductImage product={prod} />
+        <span className={`slice-product-badge slice-product-badge--${state}`}>
+          {state === 'available' ? <><Icon name="check" /> In Stock</> : state === 'out-of-stock' ? 'Out of Stock' : 'Price on Request'}
+        </span>
+      </div>
+      <p className="slice-product-sku">{prod.id}</p>
+      <h2 className="slice-product-title">{prod.name}</h2>
+      <p className="slice-product-meta">{prod.brand} · {prod.rating ? <><Icon name="star" /> {prod.rating} ({prod.reviews} reviews)</> : 'No reviews yet'}</p>
+      <p className="slice-product-price"><strong>{money(prod.price)}</strong>{prod.listPrice ? <> <s>{money(prod.listPrice)}</s></> : null} <span>/ {prod.uom}</span></p>
+      <p className="slice-product-stock">{prod.stock > 0 ? `In stock: ${prod.stock.toLocaleString()}` : 'Out of stock'}</p>
+      <div className="slice-product-footer">
+        {state === 'available' && (
+          <span className="slice-stepper">
+            <button type="button" aria-label={`Decrease quantity for ${prod.name}`} disabled={qty <= rule.min} onClick={() => stepBy(-1)}>−</button>
+            <input aria-label={`Quantity for ${prod.name}`} type="number" inputMode="numeric" min={rule.min} max={rule.max} step={rule.step}
+              value={qty} onChange={(e) => setQty(e.target.value === '' ? '' : Number(e.target.value))} />
+            <button type="button" aria-label={`Increase quantity for ${prod.name}`} disabled={qty >= rule.max} onClick={() => stepBy(1)}>+</button>
+          </span>)}
+        <button type="button" disabled={state === 'out-of-stock' || (state === 'available' && !valid)}
+          className={`btn slice-product-action${state === 'available' ? ' btn-primary' : ' btn-secondary'}`}>
+          {state === 'price-on-request' ? 'Request quote' : state === 'out-of-stock' ? 'Out of stock' : <><Icon name="cart" /> Add to cart</>}
+        </button>
+      </div>
+    </article>);
+}
+
 function SlicePanel({ screenId, componentId, stateId }) {
   if (stateId !== 'populated') return null;
   if (screenId === 'SCR-013' && componentId === 'CMP-138') return <SliceFilters />;
   if (screenId === 'SCR-013' && componentId === 'CMP-137') return (
     <div className="slice-products" data-testid="slice-products">
-      {slice.products.map(prod => {
-        const state = prod.price == null ? 'price-on-request' : prod.stock === 0 ? 'out-of-stock' : 'available';
-        return (
-        <article key={prod.id} className="slice-product" data-testid="slice-product-card" data-state={state}>
-          <div className="slice-product-media">
-            <ProductImage product={prod} />
-            <span className={`slice-product-badge slice-product-badge--${state}`}>
-              {state === 'available' ? <><Icon name="check" /> In Stock</> : state === 'out-of-stock' ? 'Out of Stock' : 'Price on Request'}
-            </span>
-          </div>
-          <p className="slice-product-sku">{prod.id}</p>
-          <h2 className="slice-product-title">{prod.name}</h2>
-          <p className="slice-product-meta">{prod.brand} · {prod.rating ? <><Icon name="star" /> {prod.rating} ({prod.reviews} reviews)</> : 'No reviews yet'}</p>
-          <p className="slice-product-price"><strong>{money(prod.price)}</strong>{prod.listPrice ? <> <s>{money(prod.listPrice)}</s></> : null} <span>/ {prod.uom}</span></p>
-          <p className="slice-product-stock">{prod.stock > 0 ? `In stock: ${prod.stock.toLocaleString()}` : 'Out of stock'}</p>
-          <div className="slice-product-footer">
-            <button
-              type="button"
-              className={`btn slice-product-action${state === 'available' ? ' btn-primary' : ' btn-secondary'}`}
-              disabled={state === 'out-of-stock'}
-            >
-              {state === 'price-on-request' ? 'Request quote' : state === 'out-of-stock' ? 'Out of stock' : 'Add to cart'}
-            </button>
-          </div>
-        </article>);})}
+      {slice.products.map(prod => <SliceProductCard key={prod.id} prod={prod} />)}
     </div>);
   if (screenId === 'SCR-001' && componentId === 'CMP-117') {
     const line = slice.cart.lines[0];

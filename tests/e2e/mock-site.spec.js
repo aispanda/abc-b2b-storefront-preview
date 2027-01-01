@@ -45,7 +45,7 @@ test('journey category -> product -> cart -> checkout -> confirmation -> orders'
   // product page, quantity, add
   await page.getByRole('link', { name: /Nitrile Exam Gloves/ }).first().click();
   await expect(page.locator('[data-mock-route="product"]')).toBeVisible();
-  await page.getByLabel('Quantity').fill('3');
+  await page.getByRole('spinbutton', { name: /Quantity for Nitrile/ }).fill('3');
   await page.getByRole('button', { name: 'Add to cart' }).click();
   await expect(page.locator('[data-mock-route="cart"]')).toBeVisible();
   await expect(page.getByLabel(/Quantity for Nitrile/)).toHaveValue('5'); // 2 seeded + 3

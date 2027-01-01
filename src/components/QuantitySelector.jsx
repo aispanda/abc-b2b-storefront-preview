@@ -59,6 +59,10 @@ export function QuantitySelector({
         <fieldset className="quantity-fieldset" disabled={!editable}>
           <legend className="field-label">{quantityLabel}</legend>
           <div className="quantity-row">
+            <span className="quantity-stepper">
+            <button type="button" className="quantity-step" aria-label="Decrease quantity"
+              disabled={!editable || Number(quantity) <= (rule?.minimum ?? 1)}
+              onClick={() => setQuantity(String(Math.max(rule?.minimum ?? 1, (Number(quantity) || rule?.minimum || 1) - (rule?.increment || 1))))}>−</button>
             <input
               id={`${baseId}-input`}
               className="quantity-input"
@@ -75,6 +79,10 @@ export function QuantitySelector({
               aria-invalid={displayState === 'invalid-quantity'}
               data-testid="quantity-input"
             />
+            <button type="button" className="quantity-step" aria-label="Increase quantity"
+              disabled={!editable || Number(quantity) >= (rule?.maximum ?? Infinity)}
+              onClick={() => setQuantity(String(Math.min(rule?.maximum ?? Infinity, (Number(quantity) || rule?.minimum || 1) + (rule?.increment || 1))))}>+</button>
+            </span>
           </div>
           <p id={helpId} className="helper-text" data-testid="quantity-help">
             {helperText}

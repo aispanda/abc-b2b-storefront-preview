@@ -35,7 +35,7 @@ const labels = {
 for (const fixture of fixtures.states) {
   test(`${fixture.storyName}: renders expected state, copy, action flags, rule and no axe violations`, async ({ page }) => {
     await openStory(page, fixture.storyName);
-    const input = page.getByLabel(labels.quantity);
+    const input = page.getByLabel(labels.quantity, { exact: true });
     const addToCart = page.getByRole('button', { name: labels.addToCart });
     const requestQuote = page.getByRole('button', { name: labels.requestQuote });
     const notice = page.getByTestId('state-message');
@@ -84,6 +84,7 @@ for (const fixture of fixtures.states) {
         body: get('body'),
         card: get('.quantity-card'),
         input: get('.quantity-input'),
+        stepper: get('.quantity-stepper'),
         primary: get('.btn-primary'),
         secondary: get('.btn-secondary'),
         notice: get('.state-notice'),
@@ -98,12 +99,13 @@ for (const fixture of fixtures.states) {
     expect(computed.card.boxShadow).toBe('none');
     // No top disclaimer banner; single footer notice only.
     expect(await page.locator('.preview-disclaimer').count()).toBe(0);
-    expect(computed.input.width).toBe('88px');
-    expect(computed.input.minHeight).toBe('40px');
+    expect(computed.input.width).toBe('48px'); // segmented stepper centre
+    expect(computed.input.minHeight).toBe('auto');
     if (editable) {
       expect(computed.input.background).toBe('rgb(255, 255, 255)');
-      expect(computed.input.borderColor).toBe(fixture.stateId === 'invalid-quantity' ? 'rgb(142, 3, 15)' : 'rgb(116, 116, 116)');
-      expect(computed.input.borderWidth).toBe('1px');
+      expect(computed.stepper.borderColor).toBe('rgb(116, 116, 116)');
+      expect(computed.input.borderWidth).toBe('0px'); // dividers only; stepper owns outer border
+      expect(computed.stepper.borderWidth).toBe('1px');
     } else {
       expect(computed.input.background).toBe('rgb(243, 243, 243)');
       expect(computed.input.borderColor).toBe('rgb(201, 201, 201)');
@@ -150,7 +152,7 @@ for (const fixture of fixtures.states) {
 
 test('Available: live input changes resolve invalid and valid states', async ({ page }) => {
   await openStory(page, 'Available');
-  const input = page.getByLabel(labels.quantity);
+  const input = page.getByLabel(labels.quantity, { exact: true });
   const root = page.locator('[data-state]');
   const addToCart = page.getByRole('button', { name: labels.addToCart });
   const requestQuote = page.getByRole('button', { name: labels.requestQuote });
@@ -180,7 +182,7 @@ test('Available: live input changes resolve invalid and valid states', async ({ 
 
 test('InvalidQuantity: correcting the quantity returns to Available', async ({ page }) => {
   await openStory(page, 'InvalidQuantity');
-  const input = page.getByLabel(labels.quantity);
+  const input = page.getByLabel(labels.quantity, { exact: true });
   const root = page.locator('[data-state]');
   await expect(input).toHaveValue('5');
   await expect(root).toHaveAttribute('data-state', 'invalid-quantity');
@@ -191,7 +193,7 @@ test('InvalidQuantity: correcting the quantity returns to Available', async ({ p
 
 test('Available: SLDS focus outline and button hover are visible and accessible', async ({ page }) => {
   await openStory(page, 'Available');
-  const input = page.getByLabel(labels.quantity);
+  const input = page.getByLabel(labels.quantity, { exact: true });
   const primary = page.getByRole('button', { name: labels.addToCart });
   const secondary = page.getByRole('button', { name: labels.requestQuote });
 

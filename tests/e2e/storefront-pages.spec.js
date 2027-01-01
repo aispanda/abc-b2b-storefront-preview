@@ -203,7 +203,7 @@ test('PDP quantity feedback syncs Add to cart, one message region, aria-describe
 
     await openPage(page, pdp, 'available');
     let root = page.locator('[data-page-screen="SCR-015"][data-page-state="available"]');
-    let input = root.getByLabel('Quantity');
+    let input = root.getByLabel('Quantity', { exact: true });
     let addToCart = root.getByRole('button', { name: 'Add to cart' });
     let message = root.locator('[data-testid="page-state-message"]');
     await expect(input).toHaveValue('2');
@@ -230,7 +230,7 @@ test('PDP quantity feedback syncs Add to cart, one message region, aria-describe
 
     await openPage(page, pdp, 'invalid-quantity');
     root = page.locator('[data-page-screen="SCR-015"][data-page-state="invalid-quantity"]');
-    input = root.getByLabel('Quantity');
+    input = root.getByLabel('Quantity', { exact: true });
     addToCart = root.getByRole('button', { name: 'Add to cart' });
     message = root.locator('[data-testid="page-state-message"]');
     await expect(input).toHaveValue('5');

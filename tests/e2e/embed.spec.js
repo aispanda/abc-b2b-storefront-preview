@@ -24,7 +24,7 @@ async function openEmbed(page, stateId) {
 for (const fixture of fixtures.states) {
   test(`compact embed ${fixture.storyName}: state, notice and accessibility`, async ({ page }) => {
     await openEmbed(page, fixture.stateId);
-    const input = page.getByLabel(labels.quantity);
+    const input = page.getByLabel(labels.quantity, { exact: true });
     const addToCart = page.getByRole('button', { name: labels.addToCart });
     const requestQuote = page.getByRole('button', { name: labels.requestQuote });
     const noticeRegion = page.getByTestId('state-message');
@@ -68,7 +68,7 @@ for (const fixture of fixtures.states) {
 test('compact embed supports hash state and keeps validation behaviour', async ({ page }) => {
   await page.goto('/embed.html#invalid-quantity');
   await expect(page.locator('[data-state="invalid-quantity"]')).toBeVisible();
-  const input = page.getByLabel(labels.quantity);
+  const input = page.getByLabel(labels.quantity, { exact: true });
   const addToCart = page.getByRole('button', { name: labels.addToCart });
   const requestQuote = page.getByRole('button', { name: labels.requestQuote });
 
@@ -84,7 +84,7 @@ test('compact embed supports hash state and keeps validation behaviour', async (
 
 test('compact embed preserves keyboard focus outline', async ({ page }) => {
   await openEmbed(page, 'available');
-  const input = page.getByLabel(labels.quantity);
+  const input = page.getByLabel(labels.quantity, { exact: true });
   await input.focus();
   const focus = await input.evaluate((element) => {
     const style = getComputedStyle(element);

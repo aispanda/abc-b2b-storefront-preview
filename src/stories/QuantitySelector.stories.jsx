@@ -46,7 +46,7 @@ export const Loading = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const fixture = stateById('loading');
-    const input = canvas.getByLabelText(labels.quantity);
+    const input = canvas.getByLabelText(labels.quantity, { exact: true });
     expect(canvasElement.querySelector('[data-state]').getAttribute('data-state')).toBe('loading');
     expect(canvasElement.querySelector('[data-state]').getAttribute('aria-busy')).toBe('true');
     expect(input.disabled).toBe(true);
@@ -60,7 +60,7 @@ export const Available = {
   args: propsFor('Available'),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const input = canvas.getByLabelText(labels.quantity);
+    const input = canvas.getByLabelText(labels.quantity, { exact: true });
     expect(canvasElement.querySelector('[data-state]').getAttribute('data-state')).toBe('available');
     expect(input.disabled).toBe(false);
     expect(input.value).toBe('2');
@@ -76,7 +76,7 @@ export const OutOfStock = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const fixture = stateById('out-of-stock');
-    const input = canvas.getByLabelText(labels.quantity);
+    const input = canvas.getByLabelText(labels.quantity, { exact: true });
     expect(canvasElement.querySelector('[data-state]').getAttribute('data-state')).toBe('out-of-stock');
     expect(input.disabled).toBe(true);
     expect(canvas.getByRole('button', { name: labels.addToCart }).disabled).toBe(true);
@@ -90,7 +90,7 @@ export const InvalidQuantity = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const fixture = stateById('invalid-quantity');
-    const input = canvas.getByLabelText(labels.quantity);
+    const input = canvas.getByLabelText(labels.quantity, { exact: true });
     expect(canvasElement.querySelector('[data-state]').getAttribute('data-state')).toBe('invalid-quantity');
     expect(input.disabled).toBe(false);
     expect(input.value).toBe('5');
@@ -107,7 +107,7 @@ export const Error = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const fixture = stateById('error');
-    const input = canvas.getByLabelText(labels.quantity);
+    const input = canvas.getByLabelText(labels.quantity, { exact: true });
     expect(canvasElement.querySelector('[data-state]').getAttribute('data-state')).toBe('error');
     expect(input.disabled).toBe(true);
     expect(canvas.getByRole('button', { name: labels.addToCart }).disabled).toBe(true);
@@ -121,7 +121,7 @@ export const Unavailable = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const fixture = stateById('unavailable');
-    const input = canvas.getByLabelText(labels.quantity);
+    const input = canvas.getByLabelText(labels.quantity, { exact: true });
     expect(canvasElement.querySelector('[data-state]').getAttribute('data-state')).toBe('unavailable');
     expect(input.disabled).toBe(true);
     expect(canvas.getByRole('button', { name: labels.addToCart }).disabled).toBe(true);
@@ -135,7 +135,7 @@ export const PriceMissing = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const fixture = stateById('price-missing');
-    const input = canvas.getByLabelText(labels.quantity);
+    const input = canvas.getByLabelText(labels.quantity, { exact: true });
     expect(canvasElement.querySelector('[data-state]').getAttribute('data-state')).toBe('price-missing');
     expect(input.disabled).toBe(true);
     expect(canvas.getByRole('button', { name: labels.addToCart }).disabled).toBe(true);

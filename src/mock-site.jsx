@@ -30,16 +30,36 @@ const badge = (p) => p.price == null ? <span className="ms-badge req">Price on r
   : p.stock === 0 ? <span className="ms-badge out">Out of stock</span>
   : <span className="ms-badge"><Icon name="check" /> In stock</span>;
 
+// One elegant quantity control everywhere: segmented [-][editable qty][+],
+// single border, same height as Add. No pill card, no shadow, no Remove
+// here — Remove (trash) exists on the cart line only.
+function QtyStepper({ p, qty, setQty, rule, size = '' }) {
+  const stepBy = (d) => setQty(Math.min(rule.max, Math.max(rule.min, (Number(qty) || rule.min) + d * rule.step)));
+  return (<span className={`ms-stepper ${size}`}>
+    <button type="button" aria-label={`Decrease quantity for ${p.name}`} disabled={qty <= rule.min} onClick={() => stepBy(-1)}>−</button>
+    <input aria-label={`Quantity for ${p.name}`} type="number" inputMode="numeric"
+      min={rule.min} max={rule.max} step={rule.step} value={qty}
+      onChange={(e) => setQty(e.target.value === '' ? '' : Number(e.target.value))} />
+    <button type="button" aria-label={`Increase quantity for ${p.name}`} disabled={qty >= rule.max} onClick={() => stepBy(1)}>+</button>
+  </span>);
+}
+const qtyValid = (qty, rule) => Number.isFinite(qty) && qty >= rule.min && qty <= rule.max && (qty - rule.min) % rule.step === 0;
+
 function Card({ p, add, go }) {
+  const rule = p.quantityRule || { min: 1, max: 100, step: 1 };
+  const [qty, setQty] = useState(rule.min);
+  const available = p.price != null && p.stock > 0;
   return (<article className="ms-card">{badge(p)}
     <a href={routeHref(`/product/${p.id}`)} aria-label={p.name}><ProductImage product={p} className="ms-img" /></a>
     <div className="ms-sku">{p.id}</div>
     <a className="ms-title" href={routeHref(`/product/${p.id}`)}>{p.name}</a>
     <div>{p.brand} · {p.rating ? <><Icon name="star" /> {p.rating} ({p.reviews} reviews)</> : 'No ratings yet'}</div>
     <div><span className="ms-price">{money(p.price)}</span> <span className="ms-uom">/ {p.uom}</span></div>
-    <div className="ms-foot">
-      {p.price == null ? <button className="btn2" onClick={() => go('/checkout')}>Request quote</button>
-        : <button className="btn" disabled={p.stock === 0} onClick={() => add(p, p.quantityRule?.min || 1)}>Add to cart</button>}
+    <div className="ms-foot ms-buy-row">
+      {p.price == null ? <button className="btn2 ms-add" onClick={() => go('/checkout')}>Request quote</button>
+        : !available ? <button className="btn ms-add" disabled>Out of stock</button>
+        : <><QtyStepper p={p} qty={qty} setQty={setQty} rule={rule} size="ms-stepper--buy" />
+            <button className="btn ms-add" disabled={!qtyValid(qty, rule)} onClick={() => add(p, qty)}><Icon name="cart" /> Add to cart</button></>}
     </div></article>);
 }
 
@@ -162,15 +182,9 @@ function App() {
             <div><a href={routeHref(`/product/${p.id}`)}><strong>{p.name}</strong></a>
               <div className="ms-sku">{p.id} · {money(p.price)} / {p.uom}</div>
               <div className="ms-qty">
-                <span className="ms-stepper">
-                  <button aria-label={`Decrease quantity for ${p.name}`} onClick={() =>
-                    setCart(cart.map((x) => x.sku === l.sku ? { ...x, quantity: Math.max(1, x.quantity - 1) } : x))}>−</button>
-                  <input aria-label={`Quantity for ${p.name}`} type="number" min="1" value={l.quantity}
-                    onChange={(e) => setCart(cart.map((x) => x.sku === l.sku
-                      ? { ...x, quantity: Math.max(1, Number(e.target.value) || 1) } : x))} />
-                  <button aria-label={`Increase quantity for ${p.name}`} onClick={() =>
-                    setCart(cart.map((x) => x.sku === l.sku ? { ...x, quantity: x.quantity + 1 } : x))}>+</button>
-                </span>
+                <QtyStepper p={p} qty={l.quantity} rule={p.quantityRule || { min: 1, max: 100, step: 1 }}
+                  setQty={(q) => setCart(cart.map((x) => x.sku === l.sku
+                    ? { ...x, quantity: Math.max(1, Number(q) || 1) } : x))} />
                 <button className="ms-remove" title="Remove" aria-label={`Remove ${p.name} from cart`} onClick={() => setCart(cart.filter((x) => x.sku !== l.sku))}><Icon name="trash" /></button>
               </div></div>
             <strong>{money(p.price * l.quantity)}</strong></div>); })}
@@ -275,7 +289,7 @@ function ProductPage({ sku, add, go }) {
   const valid = qty >= rule.min && qty <= rule.max && (qty - rule.min) % rule.step === 0;
   const images = p.id === 'SKU-NIT-100'
     ? [p, { ...p, imageUrl: 'assets/products/sku-nit-100-detail.png', imageAlt: 'Nitrile gloves detail view' }] : [p];
-  return (<><p><a href={routeHref('/')}>Home</a> <Icon name="chevron" /> <a href={routeHref('/category')}>{p.category}</a> <Icon name="chevron" /> {p.name}</p>
+  return (<><p className="ms-crumb"><a href={routeHref('/')}>Home</a> <Icon name="chevron" /> <a href={routeHref('/category')}>{p.category}</a> <Icon name="chevron" /> {p.name}</p>
     <div className="ms-pdp"><section>
       <ProductImage product={images[img]} className="ms-img" />
       {images.length > 1 && <div className="ms-thumbs">{images.map((im, i) => (
@@ -294,14 +308,16 @@ function ProductPage({ sku, add, go }) {
           <tr key={k}><th>{k}</th><td>{String(v)}</td></tr>))}
       </tbody></table>
       {p.price != null && p.stock > 0 && (<>
-        <div className="ms-field" style={{ maxWidth: 160, marginTop: 16 }}>
-          <label htmlFor="pdp-qty">Quantity</label>
-          <input id="pdp-qty" type="number" min={rule.min} max={rule.max} step={rule.step}
-            value={qty} onChange={(e) => setQty(Number(e.target.value))} />
-          {!valid && <div className="ms-err">Enter {rule.min}–{rule.max} in steps of {rule.step}.</div>}
+        <div className="ms-buy-label">Quantity <span className="ms-uom">({p.uom})</span></div>
+        <div className="ms-buy-row ms-buy-row--pdp">
+          <QtyStepper p={p} qty={qty} setQty={setQty} rule={rule} size="ms-stepper--buy" />
+          <button className="btn ms-add" disabled={!valid} onClick={() => { add(p, qty); go('/cart'); }}><Icon name="cart" /> Add to cart</button>
+          <button className="btn2" onClick={() => go('/checkout')}>Request quote</button>
         </div>
-        <button className="btn" disabled={!valid} onClick={() => { add(p, qty); go('/cart'); }}>Add to cart</button>{' '}</>)}
-      <button className="btn2" onClick={() => go('/checkout')}>Request quote</button>
+        {!valid && <div className="ms-err">Enter {rule.min}–{rule.max} in steps of {rule.step}.</div>}
+        {(rule.min > 1 || rule.step > 1) && valid && <div className="ms-uom">Minimum {rule.min}, in steps of {rule.step}.</div>}
+      </>)}
+      {(p.price == null || p.stock === 0) && <button className="btn2" onClick={() => go('/checkout')}>Request quote</button>}
     </section></div></>);
 }
 

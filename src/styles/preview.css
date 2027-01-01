@@ -98,17 +98,49 @@ body {
   gap: var(--space-3);
 }
 
-.quantity-input {
-  width: var(--dxp-c-number-input-width, 5.5rem);
-  min-height: var(--dxp-c-number-input-height, 2.5rem);
-  padding: 0 var(--space-3);
-  border: var(--dxp-s-form-element-width-border, 1px) solid var(--color-line);
+/* Elegant simple stepper: one segmented [-][editable qty][+] control,
+   single border, 40px tall to match Add. No separate boxes/shadow. */
+.quantity-stepper {
+  display: inline-flex;
+  align-items: stretch;
+  height: 40px;
+  border: 1px solid #747474;
   border-radius: var(--radius-sm, 0.25rem);
+  overflow: hidden;
+  background: var(--color-surface);
+}
+.quantity-step {
+  width: 36px;
+  flex: 0 0 auto;
+  border: 0;
   background: var(--color-surface);
   color: var(--color-ink);
   font: inherit;
-  line-height: 1.875rem;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
 }
+.quantity-step:hover:not(:disabled) { background: #f3f3f3; }
+.quantity-step:disabled { color: #c9c9c9; cursor: not-allowed; }
+.quantity-input {
+  width: 48px;
+  height: 38px;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid var(--color-line);
+  border-right: 1px solid var(--color-line);
+  border-radius: 0;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font: inherit;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+.quantity-input::-webkit-outer-spin-button,
+.quantity-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 
 .quantity-input:focus-visible,
 .btn:focus-visible {
@@ -188,7 +220,7 @@ body {
   width: auto;
   max-width: 100%;
   white-space: nowrap;
-  min-height: 2.75rem;
+  min-height: 40px;
   padding: 0 var(--space-4);
   border: 1px solid transparent;
   border-radius: var(--radius-sm, 0.25rem);

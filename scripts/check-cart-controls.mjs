@@ -7,7 +7,7 @@ import { join } from 'node:path';
 const root = new URL('..', import.meta.url).pathname;
 export function checkCartControls({ mockJsx, mockCss, screensJsx, componentsCss }) {
   const findings = [];
-  if (!/className="ms-stepper"/.test(mockJsx))
+  if (!/className=\{`ms-stepper/.test(mockJsx) || !/<QtyStepper[^>]*setQty=/.test(mockJsx))
     findings.push('VQA-CART-001 mock cart quantity is not one segmented .ms-stepper');
   if (!/\.ms-qty\{[^}]*flex-wrap:nowrap/.test(mockCss))
     findings.push('VQA-CART-002 .ms-qty may wrap (stepper/remove must stay inline)');

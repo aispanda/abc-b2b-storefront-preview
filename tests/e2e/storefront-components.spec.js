@@ -268,7 +268,7 @@ for (const component of catalog.components.filter((item) => item.id !== 'CMP-107
 test('CMP-108 quantity changes control the separate Add to cart action in both directions', async ({ page }) => {
   await openStory(page, 'CMP-108', 'available');
   let root = page.locator('[data-component="CMP-108"][data-state="available"]');
-  let input = root.getByLabel('Quantity');
+  let input = root.getByLabel('Quantity', { exact: true });
   let addToCart = root.getByRole('button', { name: 'Add to cart' });
   let requestQuote = root.getByRole('button', { name: 'Request quote' });
   await expect(addToCart).toBeEnabled();
@@ -288,7 +288,7 @@ test('CMP-108 quantity changes control the separate Add to cart action in both d
 
   await openStory(page, 'CMP-108', 'invalid-quantity');
   root = page.locator('[data-component="CMP-108"][data-state="invalid-quantity"]');
-  input = root.getByLabel('Quantity');
+  input = root.getByLabel('Quantity', { exact: true });
   addToCart = root.getByRole('button', { name: 'Add to cart' });
   requestQuote = root.getByRole('button', { name: 'Request quote' });
   await expect(input).toHaveValue('5');
