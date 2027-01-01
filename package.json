@@ -21,7 +21,8 @@
     "check:buy-row": "node scripts/check-buy-row.mjs && node scripts/check-buy-row.mjs --seeded",
     "check:baymard": "node scripts/check-baymard.mjs && node scripts/check-baymard.mjs --seeded",
     "check:csv": "node scripts/check-csv-consistency.mjs && node scripts/check-csv-consistency.mjs --seeded",
-    "check:registers": "node scripts/check-registers.mjs && node scripts/check-registers.mjs --seeded"
+    "check:registers": "node scripts/check-registers.mjs && node scripts/check-registers.mjs --seeded",
+    "check:home-category": "node scripts/check-home-category.mjs && node scripts/check-home-category.mjs --seeded"
   },
   "dependencies": {
     "react": "18.3.1",

@@ -208,8 +208,9 @@ function App() {
       {home.showQuickOrderLink && <a className="btn2" href={routeHref('/search')}>Quick Order</a>}</section>
     <h2>{home.labels.shopByCategory}</h2>
     <div className="ms-grid">{home.productCategories.map((c) => (
-      <a key={c.id} className="ms-card" href={routeHref('/category')}>
-        <span className="ms-title">{c.name}</span><span>{c.productCount} products</span></a>))}</div>
+      <a key={c.id} className="ms-card ms-category-card" href={routeHref('/category')}>
+        <span className="ms-title ms-category-name">{c.name}</span>
+        <span className="ms-category-count">{c.productCount} products</span></a>))}</div>
     <h2>Featured products</h2>
     <div className="ms-grid">{PRODUCTS.slice(0, 4).map((p) => <Card key={p.id} p={p} add={add} go={go} />)}</div></>);
 

@@ -23,6 +23,11 @@ a{color:#0176d3;text-decoration:none}a:hover{text-decoration:underline}
 .ms-card img,.ms-img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:transparent;border:0;border-radius:0;padding:0}
 .ms-sku{font-family:ui-monospace,monospace;font-size:12px;color:#5c5c5c}
 .ms-title{font-size:14px;line-height:20px;font-weight:600;min-height:40px;color:#032d60}
+/* Home category card: name left, count right, same line (owner feedback
+   2026-12-31). Not the column product card; no wasted vertical space. */
+.ms-category-card{flex-direction:row;align-items:center;justify-content:space-between;gap:12px;flex-wrap:nowrap}
+.ms-category-name{min-height:0;min-width:0}
+.ms-category-count{flex:0 0 auto;margin-left:auto;white-space:nowrap;color:#5c5c5c;font-variant-numeric:tabular-nums}
 .ms-price{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}.ms-uom{font-size:12px;color:#5c5c5c}
 .ms-badge{display:inline-flex;align-items:center;gap:4px;align-self:flex-start;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:#ebf7ee;color:#194e31}
 .ms-badge.out{background:#fde8e8;color:#ba0517}.ms-badge.req{background:#fef3e2;color:#7a4a00}
