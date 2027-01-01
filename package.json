@@ -16,7 +16,8 @@
     "test:generator": "node --test tests/*.test.mjs",
     "test:e2e": "npm run build-storybook && playwright test",
     "test": "npm run generate:check && npm run check:page-contracts && npm run test:generator && npm run test:e2e",
-    "check:seo": "node scripts/check-seo.mjs && node scripts/check-seo.mjs --seeded"
+    "check:seo": "node scripts/check-seo.mjs && node scripts/check-seo.mjs --seeded",
+    "check:sources": "node scripts/check-sources.mjs && node scripts/check-sources.mjs --seeded"
   },
   "dependencies": {
     "react": "18.3.1",

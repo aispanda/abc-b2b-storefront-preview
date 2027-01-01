@@ -3,7 +3,10 @@
 Priority now: `assets.csv` (checked by `scripts/check-registers.mjs`) and
 `seo-metadata.csv` — all 30 screens, robots/canonical/title/OG/JSON-LD +
 generated `public/sitemap.xml`/`public/robots.txt` (checked by
-`scripts/check-seo.mjs`).
+`scripts/check-seo.mjs`), and `sources.csv` — official Salesforce standards
+(quantity/UoM/trash/cart) with topic/keywords/supports/implementationRule/
+unknowns columns so AI can locate the rule before changing a component
+(checked by `scripts/check-sources.mjs`, `npm run check:sources`).
 
 Deferred, not yet registers of record:
 - personas.csv — PER-GUEST, PER-BUYER
