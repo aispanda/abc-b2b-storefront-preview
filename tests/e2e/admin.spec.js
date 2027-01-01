@@ -48,3 +48,12 @@ test('back-office explorer cross-object navigation', async ({ page }) => {
   // View-only: no create/edit/delete affordances.
   await expect(page.getByRole('button', { name: /create|edit|delete/i })).toHaveCount(0);
 });
+
+test('back-office account to contact related list', async ({ page }) => {
+  await page.goto('/admin.html#/accounts');
+  await expect(page.getByText('6 records')).toBeVisible();
+  await page.locator('tr', { hasText: 'Northgate Medical Center' }).first().click();
+  await expect(page.getByRole('heading', { name: 'Contacts' })).toBeVisible();
+  await expect(page.getByText('Jordan Ellis')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Addresses' })).toBeVisible();
+});

@@ -259,3 +259,34 @@ storybook.admin.viewOnly,View only,SCR-027;SCR-028,SchemaListView;SchemaRecordDe
 storybook.admin.totals,Totals,SCR-027;SCR-028,SchemaListView;SchemaRecordDetail,back-office explorer (view only)
 storybook.admin.orderInformation,Order Information,SCR-027;SCR-028,SchemaListView;SchemaRecordDetail,back-office explorer (view only)
 storybook.admin.productInformation,Product Information,SCR-027;SCR-028,SchemaListView;SchemaRecordDetail,back-office explorer (view only)
+storybook.admin.accounts,Accounts,SCR-010,BackOfficeExplorer,admin object plural
+storybook.admin.contacts,Contacts,SCR-009,BackOfficeExplorer,admin object plural
+storybook.admin.contact,Contact,SCR-009,BackOfficeExplorer,admin object
+storybook.admin.address,Address,SCR-010,BackOfficeExplorer,admin object
+storybook.admin.deliveryMethods,Delivery Methods,SCR-002,BackOfficeExplorer,admin object plural
+storybook.admin.deliveryMethod,Delivery Method,SCR-002,BackOfficeExplorer,admin object
+storybook.admin.promotions,Promotions,SCR-001,BackOfficeExplorer,admin object plural
+storybook.admin.region,Region,SCR-010,BackOfficeExplorer,admin field
+storybook.admin.country,Country,SCR-010,BackOfficeExplorer,admin field
+storybook.admin.street,Street,SCR-010,BackOfficeExplorer,admin field
+storybook.admin.isDefault,Default,SCR-010,BackOfficeExplorer,admin field
+storybook.admin.email,Email,SCR-009,BackOfficeExplorer,admin field
+storybook.admin.phone,Phone,SCR-009,BackOfficeExplorer,admin field
+storybook.admin.contactType,Contact Type,SCR-009,BackOfficeExplorer,admin field
+storybook.admin.productCount,Product Count,SCR-012,BackOfficeExplorer,admin field
+storybook.admin.urlSlug,URL Slug,SCR-012,BackOfficeExplorer,admin field
+storybook.admin.shippingFee,Shipping Fee,SCR-002,BackOfficeExplorer,admin field
+storybook.admin.transitDays,Transit Days,SCR-002,BackOfficeExplorer,admin field
+storybook.admin.percentOff,Percent Off,SCR-001,BackOfficeExplorer,admin field
+storybook.admin.appliesTo,Applies To,SCR-001,BackOfficeExplorer,admin field
+storybook.admin.taxRate,Tax Rate Percent,SCR-001,BackOfficeExplorer,admin field
+storybook.admin.accountInfo,Account Information,SCR-010,BackOfficeExplorer,admin section
+storybook.admin.contactInfo,Contact Information,SCR-009,BackOfficeExplorer,admin section
+storybook.admin.addressInfo,Address Information,SCR-010,BackOfficeExplorer,admin section
+storybook.admin.categoryInfo,Category Information,SCR-012,BackOfficeExplorer,admin section
+storybook.admin.deliveryInfo,Delivery Information,SCR-002,BackOfficeExplorer,admin section
+storybook.admin.promotionInfo,Promotion Information,SCR-001,BackOfficeExplorer,admin section
+storybook.admin.yes,Yes,SCR-010,BackOfficeExplorer,admin badge
+storybook.admin.no,No,SCR-010,BackOfficeExplorer,admin badge
+storybook.admin.buyer,Buyer,SCR-009,BackOfficeExplorer,admin badge
+storybook.admin.guest,Guest,SCR-002,BackOfficeExplorer,admin badge
