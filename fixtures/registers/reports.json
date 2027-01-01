@@ -1,0 +1,46 @@
+{
+  "reports": {
+    "RPT-ORDERS-BY-STATUS": {
+      "columns": [
+        {
+          "field": "status",
+          "type": "badge",
+          "labelKey": "mock.common.status"
+        },
+        {
+          "field": "orderCount",
+          "type": "number",
+          "labelKey": "storybook.analytics.orderCount"
+        },
+        {
+          "field": "grandTotalAmount",
+          "type": "currency",
+          "labelKey": "storybook.admin.grandTotal"
+        }
+      ],
+      "groupRows": [
+        "status"
+      ],
+      "groupColumns": [],
+      "filters": [],
+      "summaryFields": [
+        {
+          "field": "id",
+          "agg": "count",
+          "as": "orderCount"
+        },
+        {
+          "field": "grandTotalAmount",
+          "agg": "sum",
+          "as": "grandTotalAmount"
+        }
+      ],
+      "calculatedFields": [],
+      "sort": {
+        "field": "status",
+        "dir": "asc"
+      },
+      "blocks": []
+    }
+  }
+}

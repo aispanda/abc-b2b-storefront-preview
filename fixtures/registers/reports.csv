@@ -1,0 +1,2 @@
+reportId,nameKey,object,format,kpiId,rowLimit,status
+RPT-ORDERS-BY-STATUS,storybook.analytics.ordersByStatus,orders,summary,KPI-011,,Candidate

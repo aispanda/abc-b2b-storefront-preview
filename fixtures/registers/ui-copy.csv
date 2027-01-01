@@ -333,3 +333,9 @@ storybook.admin.recurringAmount,Recurring Amount,SCR-027;SCR-028,SchemaListView;
 storybook.admin.shippingOrders,Shipping Orders,SCR-027;SCR-028,SchemaRecordDetail,address related list orders shipped to this address
 storybook.admin.billingOrders,Billing Orders,SCR-027;SCR-028,SchemaRecordDetail,address related list orders billed to this address
 storybook.admin.ordersSearchPlaceholder,"Search order, PO, customer or contact",SCR-027;SCR-028,SchemaListView,orders search placeholder naming searchable order PO account contact
+storybook.analytics.dbOps,Operations and service,SCR-027,AnalyticsDashboard,dashboard DB-OPS name
+storybook.analytics.ordersByStatus,Orders by Status,SCR-027,AnalyticsDashboard,report RPT-ORDERS-BY-STATUS name
+storybook.analytics.orderCount,Order Count,SCR-027,AnalyticsDashboard,summary count column
+storybook.analytics.allAccounts,All Accounts,SCR-027,AnalyticsDashboard,account filter empty value
+storybook.analytics.kpiLabel,KPI-011 Order status transparency,SCR-027,AnalyticsDashboard,KPI badge on dashboard component
+storybook.analytics.noData,No orders match this filter.,SCR-027,AnalyticsDashboard,empty report state

@@ -1,0 +1,93 @@
+{
+  "widgets": {
+    "WGT-OPS-ORDERS-BY-STATUS": {
+      "structure": {
+        "type": "block",
+        "definition": "tile/widget",
+        "attributes": {},
+        "children": [
+          {
+            "type": "block",
+            "definition": "tile/container",
+            "attributes": {},
+            "children": [
+              {
+                "type": "block",
+                "definition": "tile/column",
+                "attributes": {
+                  "gap": "md"
+                },
+                "children": [
+                  {
+                    "type": "block",
+                    "definition": "tile/row",
+                    "attributes": {
+                      "gap": "sm",
+                      "align": "center",
+                      "justify": "between",
+                      "isWrapped": true
+                    },
+                    "children": [
+                      {
+                        "type": "block",
+                        "definition": "tile/text",
+                        "attributes": {
+                          "text": "{!$attrs.title}",
+                          "variant": "h2",
+                          "weight": "bold"
+                        },
+                        "children": []
+                      },
+                      {
+                        "type": "block",
+                        "definition": "tile/badge",
+                        "attributes": {
+                          "label": "{!$attrs.kpiLabel}",
+                          "variant": "success"
+                        },
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "type": "block",
+                    "definition": "tile/chart",
+                    "attributes": {
+                      "chartType": "column",
+                      "series": "{!$attrs.series}",
+                      "measureLabel": "{!$attrs.measureLabel}"
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "block",
+                    "definition": "tile/table",
+                    "attributes": {
+                      "columns": "{!$attrs.columns}",
+                      "rows": "{!$attrs.rows}"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "data": {
+        "$meta": {
+          "env": {
+            "orgUrl": ""
+          }
+        },
+        "$i18n": {
+          "locale": "en_US",
+          "language": "en",
+          "dir": "ltr",
+          "currency": "USD"
+        },
+        "$attrs": {}
+      }
+    }
+  }
+}
