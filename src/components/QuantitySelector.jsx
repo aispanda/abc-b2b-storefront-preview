@@ -1,6 +1,6 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
 import { QUANTITY_COPY_KEYS, resolveQuantityState } from '../lib/quantity.js';
-import { copy } from '../lib/ui-copy.js';
+import { copy as uiCopyText } from '../lib/ui-copy.js'; // prop `copy` is a map; do not shadow
 
 function noticeTone(state) {
   if (state === 'out-of-stock' || state === 'price-missing') return 'warning';
@@ -61,7 +61,7 @@ export function QuantitySelector({
           <legend className="field-label">{quantityLabel}</legend>
           <div className="quantity-row">
             <span className="quantity-stepper">
-            <button type="button" className="quantity-step" aria-label={copy('storybook.quantity.decrease')}
+            <button type="button" className="quantity-step" aria-label={uiCopyText('storybook.quantity.decrease')}
               disabled={!editable || Number(quantity) <= (rule?.minimum ?? 1)}
               onClick={() => setQuantity(String(Math.max(rule?.minimum ?? 1, (Number(quantity) || rule?.minimum || 1) - (rule?.increment || 1))))}>−</button>
             <input
@@ -81,7 +81,7 @@ export function QuantitySelector({
               aria-invalid={displayState === 'invalid-quantity'}
               data-testid="quantity-input"
             />
-            <button type="button" className="quantity-step" aria-label={copy('storybook.quantity.increase')}
+            <button type="button" className="quantity-step" aria-label={uiCopyText('storybook.quantity.increase')}
               disabled={!editable || Number(quantity) >= (rule?.maximum ?? Infinity)}
               onClick={() => setQuantity(String(Math.min(rule?.maximum ?? Infinity, (Number(quantity) || rule?.minimum || 1) + (rule?.increment || 1))))}>+</button>
             </span>

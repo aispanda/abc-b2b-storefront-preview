@@ -26,7 +26,7 @@ export function checkBuyRow({ mockJsx, mockCss, screensJsx, componentsCss, quant
     findings.push('VQA-BUY-007 Storybook PLP card lacks segmented 40px stepper');
   if (/name="trash"/.test(screensJsx.slice(screensJsx.indexOf('function SliceProductCard'), screensJsx.indexOf('function SlicePanel'))))
     findings.push('VQA-BUY-008 Storybook PLP card shows trash/Remove');
-  if (!/quantity-stepper/.test(quantityJsx) || !/Decrease quantity/.test(quantityJsx) || !/Increase quantity/.test(quantityJsx)
+  if (!/quantity-stepper/.test(quantityJsx) || !/(Decrease quantity|storybook\.quantity\.decrease)/.test(quantityJsx) || !/(Increase quantity|storybook\.quantity\.increase)/.test(quantityJsx)
       || !/\.quantity-stepper \{[^}]*height: 40px/.test(previewCss))
     findings.push('VQA-BUY-009 Storybook QuantitySelector is not a segmented stepper');
   if (!/type="number"/.test(mockJsx) || !/value=\{(qty|draft)\}/.test(mockJsx))
@@ -37,7 +37,7 @@ export function checkBuyRow({ mockJsx, mockCss, screensJsx, componentsCss, quant
 }
 const read = (p) => readFileSync(join(root, p), 'utf8');
 const files = () => ({
-  mockJsx: read('src/mock-site.jsx'), mockCss: read('src/styles/mock-site.css'),
+  mockJsx: read('src/mock-site.jsx') + read('src/components/QtyStepper.jsx') + read('src/components/StockBadge.jsx'), mockCss: read('src/styles/mock-site.css'),
   screensJsx: read('src/components/StorefrontScreens.jsx'),
   componentsCss: read('src/styles/components.css'),
   quantityJsx: read('src/components/QuantitySelector.jsx'),

@@ -34,7 +34,7 @@ export function checkBaymard({ mockJsx, mockCss, screensJsx, componentsCss, quan
   // Uniform card attributes: every mock card renders badge/sku/title/
   // brand-rating/price-uom/foot from the one Card component.
   const card = mockJsx.slice(mockJsx.indexOf('function Card'), mockJsx.indexOf('function Filters'));
-  if (!['ms-badge', 'ms-sku', 'ms-title', 'ms-price', 'ms-foot'].every((c) => card.includes(c) || c === 'ms-badge' && /badge\(p\)/.test(card)))
+  if (!['ms-badge', 'ms-sku', 'ms-title', 'ms-price', 'ms-foot'].every((c) => card.includes(c) || c === 'ms-badge' && /<StockBadge/.test(card)))
     f.push('VQA-BAY-009 product card attributes are not uniform (single Card anatomy)');
   if (!/ms-filters-toggle/.test(mockJsx) || !/aria-expanded=\{open\}/.test(mockJsx)
       || !mockCss.includes('@media(max-width:1023px)') || !mockCss.includes('.ms-filters{display:none')
@@ -57,7 +57,7 @@ export function checkBaymard({ mockJsx, mockCss, screensJsx, componentsCss, quan
 }
 const read = (p) => readFileSync(join(root, p), 'utf8');
 const files = () => ({
-  mockJsx: read('src/mock-site.jsx'), mockCss: read('src/styles/mock-site.css'),
+  mockJsx: read('src/mock-site.jsx') + read('src/components/QtyStepper.jsx') + read('src/components/StockBadge.jsx'), mockCss: read('src/styles/mock-site.css'),
   screensJsx: read('src/components/StorefrontScreens.jsx'),
   componentsCss: read('src/styles/components.css'),
   quantityJsx: read('src/components/QuantitySelector.jsx'),

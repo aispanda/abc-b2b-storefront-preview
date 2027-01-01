@@ -2,6 +2,8 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { ProductImage } from './components/ProductImage.jsx';
 import { Icon, IconSprite } from './components/Icon.jsx';
+import { StockBadge } from './components/StockBadge.jsx';
+import { QtyStepper, qtyValid } from './components/QtyStepper.jsx';
 import { normalizeHashPath, routeHref } from './lib/mock-store-router.js';
 import { resolveMockSiteRoute, buildMockSiteNavItems } from './mock-site-config.js';
 import { buildSeo, applySeoHead } from './lib/seo.js';
@@ -26,54 +28,11 @@ const searchFx = searchBff.fixtures[0];
 const checkoutFx = checkoutBff.fixtures[0];
 const money = (v) => v == null ? copy('mock.common.priceOnRequest') : `$${Number(v).toFixed(2)}`;
 const bySku = (sku) => PRODUCTS.find((p) => p.id === sku);
-const badge = (p) => p.price == null ? <span className="ms-badge req">{copy('mock.common.priceOnRequest')}</span>
-  : p.stock === 0 ? <span className="ms-badge out">{copy('mock.common.outOfStock')}</span>
-  : <span className="ms-badge"><Icon name="check" /> {copy('mock.common.inStock')}</span>;
-
-// One elegant quantity control everywhere: segmented [-][editable qty][+],
-// single border, same height as Add. No pill card, no shadow, no Remove
-// here — Remove (trash) exists on the cart line only.
-// Baymard cart rules: typing commits after 250ms debounce (typing "21"
-// must not fire on "2"), focus auto-selects, "-" at minimum goes to 0
-// (cart only, allowZero) which removes the line with Undo.
-function QtyStepper({ p, qty, setQty, rule, size = '', allowZero = false, debounceMs = 0 }) {
-  const [draft, setDraft] = useState(qty);
-  const timer = useRef(null);
-  useEffect(() => { setDraft(qty); }, [qty]);
-  useEffect(() => () => clearTimeout(timer.current), []);
-  const commit = (v) => { clearTimeout(timer.current); setDraft(v); setQty(v); };
-  const stepBy = (d) => {
-    const cur = Number(draft) || rule.min;
-    if (d < 0 && allowZero && cur <= rule.min) return commit(0);
-    commit(Math.min(rule.max, Math.max(rule.min, cur + d * rule.step)));
-  };
-  const onType = (e) => {
-    const raw = e.target.value;
-    setDraft(raw);
-    if (!debounceMs) return setQty(raw === '' ? '' : Number(raw));
-    clearTimeout(timer.current);
-    timer.current = setTimeout(() => {
-      if (raw === '') return setDraft(qty);
-      const v = Number(raw);
-      if (Number.isFinite(v)) setQty(allowZero && v <= 0 ? 0 : Math.min(rule.max, Math.max(rule.min, v)));
-    }, debounceMs);
-  };
-  return (<span className={`ms-stepper ${size}`}>
-    <button type="button" aria-label={copy('mock.common.decreaseQuantity', { name: p.name })} disabled={!allowZero && draft <= rule.min} onClick={() => stepBy(-1)}>−</button>
-    <input aria-label={copy('mock.common.quantityFor', { name: p.name })} type="number" inputMode="numeric"
-      min={allowZero ? 0 : rule.min} max={rule.max} step={rule.step} value={draft}
-      onFocus={(e) => e.target.select()} onChange={onType}
-      onBlur={() => { if (draft === '') setDraft(qty); }} />
-    <button type="button" aria-label={copy('mock.common.increaseQuantity', { name: p.name })} disabled={draft >= rule.max} onClick={() => stepBy(1)}>+</button>
-  </span>);
-}
-const qtyValid = (qty, rule) => Number.isFinite(qty) && qty >= rule.min && qty <= rule.max && (qty - rule.min) % rule.step === 0;
-
 function Card({ p, add, go }) {
   const rule = p.quantityRule || { min: 1, max: 100, step: 1 };
   const [qty, setQty] = useState(rule.min);
   const available = p.price != null && p.stock > 0;
-  return (<article className="ms-card">{badge(p)}
+  return (<article className="ms-card"><StockBadge product={p} />
     <a href={routeHref(`/product/${p.id}`)} aria-label={p.name}><ProductImage product={p} className="ms-img" /></a>
     <div className="ms-sku">{p.id}</div>
     <a className="ms-title" href={routeHref(`/product/${p.id}`)}>{p.name}</a>
@@ -362,7 +321,7 @@ function ProductPage({ sku, add, go }) {
         <button key={i} aria-pressed={img === i} aria-label={copy('mock.common.viewImage', { number: i + 1 })}
           onClick={() => setImg(i)}><ProductImage product={im} className="" /></button>))}</div>}
     </section>
-    <section className="ms-buy">{badge(p)}
+    <section className="ms-buy"><StockBadge product={p} />
       <h1 id="mock-site-page-title" tabIndex={-1}>{p.name}</h1>
       <div className="ms-sku">{copy('mock.common.skuLabel', { sku: p.id })}</div>
       <p>{p.brand} · {p.rating ? <><Icon name="star" /> {p.rating} {copy('mock.common.reviews', { count: p.reviews })}</> : copy('mock.common.noRatings')}</p>

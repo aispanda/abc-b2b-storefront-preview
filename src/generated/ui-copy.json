@@ -193,9 +193,6 @@
     "storybook.review.gapNote": "{count} gap component(s) carry visible GAP labels and register notes in the page body.",
     "storybook.filters.productFilters": "Product filters",
     "storybook.filters.price": "Price",
-    "storybook.card.inStockBadge": "In Stock",
-    "storybook.card.outOfStockBadge": "Out of Stock",
-    "storybook.card.priceOnRequestBadge": "Price on Request",
     "storybook.card.noReviews": "No reviews yet",
     "storybook.card.inStockCount": "In stock: {count}",
     "storybook.gap.badge": "GAP placeholder",
@@ -224,6 +221,7 @@
     "storybook.page.mockNotice": "Synthetic mock only — Add to cart updates temporary browser-only cart memory; no order, quote, or Salesforce transaction is created.",
     "storybook.page.previewNotice": "Preview actions only — Add to cart, Request quote and Add selected products do not create a cart, quote, or order.",
     "storybook.story.componentsSubtitle": "Synthetic preview from frozen CSV contracts. State messages and disabled actions come from the screen registers.",
-    "storybook.story.componentMeta": "Synthetic fixture: {name} | state {state} | {trigger}"
+    "storybook.story.componentMeta": "Synthetic fixture: {name} | state {state} | {trigger}",
+    "storybook.chrome.syntheticFixture": "Synthetic fixture: {title} | {component} | state {state} | {trigger}"
   }
 }

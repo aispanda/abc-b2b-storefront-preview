@@ -7,7 +7,7 @@ import { join } from 'node:path';
 const root = new URL('..', import.meta.url).pathname;
 export function checkCartControls({ mockJsx, mockCss, screensJsx, componentsCss }) {
   const findings = [];
-  if (!/className=\{`ms-stepper/.test(mockJsx) || !/<QtyStepper[^>]*setQty=/.test(mockJsx))
+  if (!/(className=\{`ms-stepper|className = 'ms-stepper')/.test(mockJsx) || !/<QtyStepper[^>]*setQty=/.test(mockJsx))
     findings.push('VQA-CART-001 mock cart quantity is not one segmented .ms-stepper');
   if (!/\.ms-qty\{[^}]*flex-wrap:nowrap/.test(mockCss))
     findings.push('VQA-CART-002 .ms-qty may wrap (stepper must stay inline)');
@@ -19,7 +19,7 @@ export function checkCartControls({ mockJsx, mockCss, screensJsx, componentsCss 
     findings.push('VQA-CART-005 mock Remove aria-label must carry "Remove ..."');
   if (!/\.ms-remove\{[^}]*width:40px[^}]*height:40px[^}]*border:0[^}]*background:transparent/.test(mockCss))
     findings.push('VQA-CART-006 mock Remove is not a 40px borderless icon button (owner: bigger, top-right)');
-  if (!/screen-action--icon-only/.test(screensJsx) || !/aria-label=\{component\.id === 'CMP-119' \? 'Remove'/.test(screensJsx))
+  if (!/screen-action--icon-only/.test(screensJsx) || !/aria-label=\{component\.id === 'CMP-119' \? (copy\('mock\.common\.remove'\)|'Remove')/.test(screensJsx))
     findings.push('VQA-CART-007 Storybook CMP-119 is not icon-only with aria-label Remove');
   if (!/\.screen-action--icon-only\{[^}]*width:32px[^}]*min-height:32px[^}]*border:0/.test(componentsCss))
     findings.push('VQA-CART-008 Storybook icon-only Remove is not compact 32px borderless');
@@ -29,7 +29,7 @@ export function checkCartControls({ mockJsx, mockCss, screensJsx, componentsCss 
 }
 const read = (p) => readFileSync(join(root, p), 'utf8');
 const findings = checkCartControls({
-  mockJsx: read('src/mock-site.jsx'), mockCss: read('src/styles/mock-site.css'),
+  mockJsx: read('src/mock-site.jsx') + read('src/components/QtyStepper.jsx') + read('src/components/StockBadge.jsx'), mockCss: read('src/styles/mock-site.css'),
   screensJsx: read('src/components/StorefrontScreens.jsx'),
   componentsCss: read('src/styles/components.css'),
 });

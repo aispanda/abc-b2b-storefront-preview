@@ -190,9 +190,6 @@ storybook.review.mappingNotes,Mapping notes:,SCR-012;SCR-013;SCR-014;SCR-015;SCR
 storybook.review.gapNote,{count} gap component(s) carry visible GAP labels and register notes in the page body.,SCR-012;SCR-013;SCR-014;SCR-015;SCR-001;SCR-002;SCR-003;SCR-004;SCR-005;SCR-006;SCR-007;SCR-009;SCR-010;SCR-011;SCR-027;SCR-028,StorybookChrome,review gap note
 storybook.filters.productFilters,Product filters,SCR-013;SCR-014,Filters;CMP-138,aria filters form
 storybook.filters.price,Price,SCR-013;SCR-014,Filters;CMP-138,facet legend
-storybook.card.inStockBadge,In Stock,SCR-013,ProductCard;CMP-137,card badge
-storybook.card.outOfStockBadge,Out of Stock,SCR-013,ProductCard;CMP-137,card badge
-storybook.card.priceOnRequestBadge,Price on Request,SCR-013,ProductCard;CMP-137,card badge
 storybook.card.noReviews,No reviews yet,SCR-013,ProductCard;CMP-137,card rating empty
 storybook.card.inStockCount,In stock: {count},SCR-015,ProductDetail;CMP-101;CMP-107,card stock
 storybook.gap.badge,GAP placeholder,SCR-012;SCR-013;SCR-014;SCR-015;SCR-001;SCR-002;SCR-003;SCR-004;SCR-005;SCR-006;SCR-007;SCR-009;SCR-010;SCR-011;SCR-027;SCR-028,StorybookChrome,gap badge
@@ -222,3 +219,4 @@ storybook.page.mockNotice,"Synthetic mock only — Add to cart updates temporary
 storybook.page.previewNotice,"Preview actions only — Add to cart, Request quote and Add selected products do not create a cart, quote, or order.",SCR-012;SCR-013;SCR-014;SCR-015;SCR-001;SCR-002;SCR-003;SCR-004;SCR-005;SCR-006;SCR-007;SCR-009;SCR-010;SCR-011;SCR-027;SCR-028,StorybookChrome,preview notice
 storybook.story.componentsSubtitle,Synthetic preview from frozen CSV contracts. State messages and disabled actions come from the screen registers.,SCR-012;SCR-013;SCR-014;SCR-015;SCR-001;SCR-002;SCR-003;SCR-004;SCR-005;SCR-006;SCR-007;SCR-009;SCR-010;SCR-011;SCR-027;SCR-028,StorybookChrome,components story subtitle
 storybook.story.componentMeta,Synthetic fixture: {name} | state {state} | {trigger},SCR-012;SCR-013;SCR-014;SCR-015;SCR-001;SCR-002;SCR-003;SCR-004;SCR-005;SCR-006;SCR-007;SCR-009;SCR-010;SCR-011;SCR-027;SCR-028,StorybookChrome,components story meta
+storybook.chrome.syntheticFixture,Synthetic fixture: {title} | {component} | state {state} | {trigger},SCR-013,StorybookChrome,generated story frame meta

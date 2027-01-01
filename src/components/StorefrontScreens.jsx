@@ -3,6 +3,8 @@ import fixtures from '../../fixtures/storefront-screens.fixtures.json';
 import slice from '../../fixtures/slice-products.json';
 import { DEFERRED_POINT_IDS, isActionComponent } from '../lib/page-applicability.js';
 import { ProductImage } from './ProductImage.jsx';
+import { StockBadge, stockState } from './StockBadge.jsx';
+import { QtyStepper } from './QtyStepper.jsx';
 import { Icon, IconSprite } from './Icon.jsx';
 import { copy } from '../lib/ui-copy.js';
 
@@ -109,18 +111,15 @@ function SliceFilters() {
 }
 
 function SliceProductCard({ prod }) {
-  const state = prod.price == null ? 'price-on-request' : prod.stock === 0 ? 'out-of-stock' : 'available';
+  const state = stockState(prod);
   const rule = prod.quantityRule || { min: 1, max: 100, step: 1 };
   const [qty, setQty] = React.useState(rule.min);
   const valid = Number.isFinite(qty) && qty >= rule.min && qty <= rule.max && (qty - rule.min) % rule.step === 0;
-  const stepBy = (d) => setQty(Math.min(rule.max, Math.max(rule.min, (Number(qty) || rule.min) + d * rule.step)));
   return (
     <article className="slice-product" data-testid="slice-product-card" data-state={state}>
       <div className="slice-product-media">
         <ProductImage product={prod} />
-        <span className={`slice-product-badge slice-product-badge--${state}`}>
-          {state === 'available' ? <><Icon name="check" /> {copy('storybook.card.inStockBadge')}</> : state === 'out-of-stock' ? copy('storybook.card.outOfStockBadge') : copy('storybook.card.priceOnRequestBadge')}
-        </span>
+        <StockBadge product={prod} className="slice-product-badge" />
       </div>
       <p className="slice-product-sku">{prod.id}</p>
       <h2 className="slice-product-title">{prod.name}</h2>
@@ -129,12 +128,7 @@ function SliceProductCard({ prod }) {
       <p className="slice-product-stock">{prod.stock > 0 ? copy('storybook.card.inStockCount', { count: prod.stock.toLocaleString() }) : copy('mock.common.outOfStock')}</p>
       <div className="slice-product-footer">
         {state === 'available' && (
-          <span className="slice-stepper">
-            <button type="button" aria-label={copy('mock.common.decreaseQuantity', { name: prod.name })} disabled={qty <= rule.min} onClick={() => stepBy(-1)}>−</button>
-            <input aria-label={copy('mock.common.quantityFor', { name: prod.name })} type="number" inputMode="numeric" min={rule.min} max={rule.max} step={rule.step}
-              value={qty} onFocus={(e) => e.target.select()} onChange={(e) => setQty(e.target.value === '' ? '' : Number(e.target.value))} />
-            <button type="button" aria-label={copy('mock.common.increaseQuantity', { name: prod.name })} disabled={qty >= rule.max} onClick={() => stepBy(1)}>+</button>
-          </span>)}
+          <QtyStepper p={prod} qty={qty} setQty={setQty} rule={rule} className="slice-stepper" />)}
         <button type="button" disabled={state === 'out-of-stock' || (state === 'available' && !valid)}
           className={`btn slice-product-action${state === 'available' ? ' btn-primary' : ' btn-secondary'}`}>
           {state === 'price-on-request' ? copy('mock.common.requestQuote') : state === 'out-of-stock' ? copy('mock.common.outOfStock') : <><Icon name="cart" /> {copy('mock.common.addToCart')}</>}

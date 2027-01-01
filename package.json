@@ -15,7 +15,7 @@
     "validate-fixture": "node scripts/validate-fixture.mjs",
     "test:generator": "node --test tests/*.test.mjs",
     "test:e2e": "npm run build-storybook && playwright test",
-    "test": "npm run generate:check && npm run check:page-contracts && npm run test:generator && npm run test:e2e",
+    "test": "npm run check:all && npm run generate:check && npm run check:page-contracts && npm run test:generator && npm run test:e2e",
     "check:seo": "node scripts/check-seo.mjs && node scripts/check-seo.mjs --seeded",
     "check:sources": "node scripts/check-sources.mjs && node scripts/check-sources.mjs --seeded",
     "check:buy-row": "node scripts/check-buy-row.mjs && node scripts/check-buy-row.mjs --seeded",
@@ -26,7 +26,12 @@
     "check:cart-layout": "node scripts/check-cart-layout.mjs && node scripts/check-cart-layout.mjs --seeded",
     "check:ui-copy": "node scripts/check-ui-copy.mjs && node scripts/check-ui-copy.mjs --seeded",
     "check:no-hardcode": "node scripts/check-no-hardcode.mjs && node scripts/check-no-hardcode.mjs --seeded",
-    "check:tokens": "node scripts/check-tokens.mjs && node scripts/check-tokens.mjs --seeded"
+    "check:tokens": "node scripts/check-tokens.mjs && node scripts/check-tokens.mjs --seeded",
+    "check:cart-controls": "node scripts/check-cart-controls.mjs && node scripts/check-cart-controls.mjs --seeded",
+    "check:nested": "node scripts/check-nested.mjs && node scripts/check-nested.mjs --seeded",
+    "check:storybook-patterns": "node scripts/check-storybook-patterns.mjs && node scripts/check-storybook-patterns.mjs --seeded",
+    "check:duplicate-components": "node scripts/check-duplicate-components.mjs && node scripts/check-duplicate-components.mjs --seeded",
+    "check:all": "npm run check:baymard && npm run check:buy-row && npm run check:cart-controls && npm run check:cart-layout && npm run check:csv && npm run check:duplicate-components && npm run check:home-category && npm run check:nested && npm run check:no-hardcode && npm run check:page-contracts && npm run check:registers && npm run check:seo && npm run check:sources && npm run check:storybook-patterns && npm run check:tokens && npm run check:ui-copy"
   },
   "dependencies": {
     "react": "18.3.1",

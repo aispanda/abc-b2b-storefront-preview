@@ -4,7 +4,7 @@
 // (src/mock-site.jsx + src/mock-site-config.js): JSX text and
 // capitalized / multi-word string literals fail unless allowlisted
 // as data/code (routes, ids, class names, fixture values).
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseCsv } from './lib/seo-register.mjs';
 const root = new URL('..', import.meta.url).pathname;
@@ -45,9 +45,9 @@ export function checkUiCopy({ csvText, generatedText, sources, askText = '' }) {
   // Duplicate text: never auto-merge (context may differ); each duplicate
   // must be on the owner ask list ui-copy-duplicates-ask.md.
   const byText = {};
-  for (const r of rows) (byText[r.text] ||= []).push(r.key);
+  for (const r of rows) (byText[r.text.trim().toLowerCase()] ||= []).push(r.key); // case-only dupes are dupes (owner: same thing)
   for (const [text, ks] of Object.entries(byText))
-    if (ks.length > 1 && !askText.includes(`"${text}"`))
+    if (ks.length > 1 && !askText.toLowerCase().includes(`"${text}"`))
       f.push(`REG-COPY-013 duplicate text "${text}" (${ks.join(', ')}) not on ui-copy-duplicates-ask.md ask list`);
   let generated = null;
   try { generated = JSON.parse(generatedText); } catch { f.push('REG-COPY-005 generated ui-copy.json is not valid JSON'); }
@@ -57,8 +57,10 @@ export function checkUiCopy({ csvText, generatedText, sources, askText = '' }) {
       f.push('REG-COPY-005 generated ui-copy.json drifted from ui-copy.csv (run node scripts/generate-ui-copy.mjs)');
   }
   const used = new Set();
-  for (const [file, raw] of Object.entries(sources)) {
-    const src = raw.replace(/\/\/[^\n]*/g, '') // strip line comments
+  for (const [file, raw0] of Object.entries(sources)) {
+    // Generated story meta titles are screen-title register data, not labels.
+    const raw = /src\/stories\/(pages|screens)\//.test(file) ? raw0.replace(/^\s*title:.*$/gm, '') : raw0;
+    const src = raw.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/[^\n]*/g, '') // strip block+line comments
       .replace(/new Error\(`[^`]*`\)/g, ''); // developer errors, not buyer labels
     for (const m of src.matchAll(/copy\('([^']+)'/g)) {
       used.add(m[1]);
@@ -83,6 +85,7 @@ export function checkUiCopy({ csvText, generatedText, sources, askText = '' }) {
       if (/^[a-z0-9][a-z0-9\-_./#?=&%@:;+*()[\]]*$/.test(lit)) continue; // code/data token
       if (/^[a-z0-9][a-z0-9\-_ ]*(\$\{[^}]*\}[a-z0-9\-_ ]*)*$/.test(lit) && lit.includes('-')) continue; // class names
       if (lit.startsWith('[')) continue; // DOM selector in play() tests
+      if (/^--[a-z-]+( [a-z-]+)?$/.test(lit)) continue; // class-name suffix
       if (/^[A-Z][A-Za-z]*( [A-Za-z]+)+/.test(lit) || /^[A-Z][a-z]+$/.test(lit) || /[a-z] [a-z]/.test(lit))
         f.push(`REG-COPY-008 hardcoded label literal in ${file}: "${lit}" (move to ui-copy.csv)`);
     }
@@ -97,11 +100,11 @@ const files = () => ({
   generatedText: existsSync(join(root, 'src/generated/ui-copy.json')) ? read('src/generated/ui-copy.json') : '',
   sources: Object.fromEntries([
     'src/mock-site.jsx', 'src/mock-site-config.js',
-    'src/components/Icon.jsx', 'src/components/ProductImage.jsx',
-    'src/components/QuantitySelector.jsx', 'src/components/StorefrontComponents.jsx',
-    'src/components/StorefrontPages.jsx', 'src/components/StorefrontScreens.jsx',
+    ...readdirSync(join(root, 'src/components')).filter((x) => x.endsWith('.jsx')).map((x) => `src/components/${x}`),
     'src/stories/Phase1Interactions.stories.jsx', 'src/stories/QuantitySelector.stories.jsx',
     'src/stories/StorefrontComponents.stories.jsx', 'src/lib/seo.js',
+    ...['pages', 'screens'].flatMap((d) => readdirSync(join(root, 'src/stories', d))
+      .filter((x) => x.endsWith('.stories.jsx')).map((x) => `src/stories/${d}/${x}`)),
   ].map((f) => [f, read(f)])),
 });
 const isMain = process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).href;
@@ -109,7 +112,7 @@ const findings = isMain ? checkUiCopy(files()) : [];
 if (isMain && process.argv.includes('--seeded')) {
   const base = files();
   const seeded = checkUiCopy({
-    csvText: 'key,text,screenIds,componentIds,notes\nmock.common.cart,Cart,,,seeded\nmock.common.cart,Cart again,SCR-001,Cart,seeded\nbadkey,,SCR-001,Cart,\nmock.unused.key,Never used,SCR-001,Cart,seeded\nmock.common.dup,Same text,SCR-001,Cart,seeded\nmock.common.dup2,Same text,BAD,bad-comp,seeded\n',
+    csvText: 'key,text,screenIds,componentIds,notes\nmock.common.cart,Cart,,,seeded\nmock.common.cart,Cart again,SCR-001,Cart,seeded\nbadkey,,SCR-001,Cart,\nmock.unused.key,Never used,SCR-001,Cart,seeded\nmock.common.dup,Same text,SCR-001,Cart,seeded\nmock.common.dup2,same TEXT,BAD,bad-comp,seeded\n',
     generatedText: '{"copy":{}}',
     sources: { 'src/mock-site.jsx': "copy('mock.missing.key') <h2>Order Summary</h2> const x = 'Have a coupon code?';",
       'src/mock-site-config.js': "labelKey:'mock.also.missing'" },
