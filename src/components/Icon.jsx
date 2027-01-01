@@ -28,6 +28,12 @@ const PATHS = {
   folder: 'M3 6h7l2 2h9v11H3z',
   truck: 'M3 6h11v10H3zM14 9h4l3 3v4h-7zM7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
   tag: 'M3 12l9-9h6v6l-9 9zM15 7h.01',
+  heart: 'M12 21s-7-4.6-9.3-9A5.3 5.3 0 0 1 12 5.6 5.3 5.3 0 0 1 21.3 12C19 16.4 12 21 12 21z',
+  bookmark: 'M6 3h12v18l-6-4-6 4z',
+  file: 'M6 3h8l4 4v14H6zM14 3v4h4',
+  quote: 'M5 7h6v6H8a5 5 0 0 1-3 4M13 7h6v6h-3a5 5 0 0 1-3 4',
+  list: 'M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01',
+  repeat: 'M4 12a8 8 0 0 1 13.5-5.5L20 9M20 4v5h-5M20 12a8 8 0 0 1-13.5 5.5L4 15M4 20v-5h5',
 };
 
 export function IconSprite() {

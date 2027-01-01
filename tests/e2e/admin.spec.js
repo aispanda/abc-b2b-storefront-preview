@@ -103,6 +103,45 @@ test('back-office search honors schema searchFields/lookup labels and shipmentGr
   await expect(page.getByText('FedEx', { exact: true }).first()).toBeVisible();
 });
 
+test('Phase 2 realistic fixtures render for all six CRM objects and quote lines relate', async ({ page }) => {
+  const objects = [
+    ['wishlists', '3 records'],
+    ['savedCarts', '4 records'],
+    ['orderTemplates', '3 records'],
+    ['quotes', '4 records'],
+    ['quoteLines', '10 records'],
+    ['subscriptions', '4 records'],
+  ];
+  for (const [resource, count] of objects) {
+    await page.goto(`/admin.html#/${resource}`);
+    await page.reload();
+    await expect(page.getByText(count)).toBeVisible();
+  }
+
+  await page.goto('/admin.html#/quotes');
+  await page.reload();
+  await page.getByRole('link', { name: 'Q-2026-0102', exact: true }).click();
+  await expect(page).toHaveURL(/#\/quotes\/Q-2026-0102\/show/);
+  await expect(page.getByRole('heading', { name: 'Quote Lines' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Q-2026-0102-01', exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Q-2026-0102-02', exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Q-2026-0102-03', exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Luer-Lock Syringe 10 mL, Sterile', exact: true }).first()).toBeVisible();
+
+  await page.goto('/admin.html#/quoteLines');
+  await page.reload();
+  await page.getByPlaceholder(/Line Number/).fill('Q-2026-0102');
+  await expect(page.getByText('3 records')).toBeVisible();
+  await page.getByPlaceholder(/Line Number/).fill('gauze');
+  await expect(page.getByText('1 records')).toBeVisible();
+
+  await page.goto('/admin.html#/subscriptions');
+  await page.reload();
+  await page.getByPlaceholder(/Name/).fill('Lakeside Surgical Gauze');
+  await expect(page.getByText('1 records')).toBeVisible();
+  await expect(page.getByText('$284.00', { exact: true }).first()).toBeVisible();
+});
+
 test('SCR-031 Account Switcher copy is not quote copy', () => {
   const fixtures = JSON.parse(fs.readFileSync(
     new URL('../../fixtures/storefront-screens.fixtures.json', import.meta.url), 'utf8'));
