@@ -10,3 +10,11 @@ description = "Public product image sha256 hashes in assets register"
 condition = "AND"
 paths = ['''^fixtures/registers/assets\.csv$''']
 regexes = ['''^[0-9a-f]{64}$''']
+
+# Synthetic image alt-text keys (alt.sku-*) in mock BFF data; not secrets.
+# Historical commits keep these lines, so allowlist by path + value shape.
+[[allowlists]]
+description = "Synthetic alt-text keys in mock BFF home data"
+condition = "AND"
+paths = ['''^src/data/mock-bff/home\.json$''']
+regexes = ['''^alt\.[a-z0-9-]+$''']
