@@ -91,3 +91,6 @@ body {
    custom utility to avoid a privacy-scanner false-positive adjacency
    in the vendored sidebar class list. */
 @utility rail-reset { translate: 0; }
+
+/* Keep long schema-driven search placeholders readable on mobile and desktop. */
+.schema-search { width: min(30rem, calc(100vw - 4rem)); }

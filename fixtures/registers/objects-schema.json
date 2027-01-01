@@ -5,7 +5,7 @@
       "apiName": "Account",
       "labelKey": "storybook.nav.account",
       "pluralLabelKey": "storybook.admin.accounts",
-      "iconName": "user",
+      "iconName": "building",
       "idField": "id",
       "titleField": "name",
       "listColumns": [
@@ -36,19 +36,23 @@
       "fields": {
         "name": {
           "type": "text",
-          "labelKey": "storybook.admin.name"
+          "labelKey": "storybook.admin.name",
+          "apiName": "Name"
         },
         "city": {
           "type": "text",
-          "labelKey": "mock.common.city"
+          "labelKey": "mock.common.city",
+          "apiName": "BillingCity"
         },
         "region": {
           "type": "text",
-          "labelKey": "storybook.admin.region"
+          "labelKey": "storybook.admin.region",
+          "apiName": "BillingState"
         },
         "country": {
           "type": "text",
-          "labelKey": "storybook.admin.country"
+          "labelKey": "storybook.admin.country",
+          "apiName": "BillingCountry"
         }
       },
       "relatedLists": [
@@ -79,7 +83,7 @@
       "apiName": "Contact",
       "labelKey": "storybook.admin.contact",
       "pluralLabelKey": "storybook.admin.contacts",
-      "iconName": "user",
+      "iconName": "contact",
       "idField": "id",
       "titleField": "name",
       "listColumns": [
@@ -114,32 +118,39 @@
       "fields": {
         "name": {
           "type": "text",
-          "labelKey": "storybook.admin.name"
+          "labelKey": "storybook.admin.name",
+          "apiName": "Name"
         },
         "firstName": {
           "type": "text",
-          "labelKey": "mock.common.firstName"
+          "labelKey": "mock.common.firstName",
+          "apiName": "FirstName"
         },
         "lastName": {
           "type": "text",
-          "labelKey": "mock.common.lastName"
+          "labelKey": "mock.common.lastName",
+          "apiName": "LastName"
         },
         "email": {
           "type": "text",
-          "labelKey": "storybook.admin.email"
+          "labelKey": "storybook.admin.email",
+          "apiName": "Email"
         },
         "phoneNumber": {
           "type": "text",
-          "labelKey": "storybook.admin.phone"
+          "labelKey": "storybook.admin.phone",
+          "apiName": "Phone"
         },
         "accountId": {
           "type": "lookup",
           "labelKey": "storybook.nav.account",
-          "lookupTarget": "accounts"
+          "lookupTarget": "accounts",
+          "apiName": "AccountId"
         },
         "contactType": {
           "type": "badge",
-          "labelKey": "storybook.admin.contactType"
+          "labelKey": "storybook.admin.contactType",
+          "apiName": "ContactType"
         }
       },
       "relatedLists": []
@@ -148,7 +159,7 @@
       "apiName": "ContactPointAddress",
       "labelKey": "storybook.admin.address",
       "pluralLabelKey": "mock.nav.addresses",
-      "iconName": "box",
+      "iconName": "pin",
       "idField": "id",
       "titleField": "name",
       "listColumns": [
@@ -188,44 +199,54 @@
       "fields": {
         "name": {
           "type": "text",
-          "labelKey": "storybook.admin.name"
+          "labelKey": "storybook.admin.name",
+          "apiName": "Name"
         },
         "accountId": {
           "type": "lookup",
           "labelKey": "storybook.nav.account",
-          "lookupTarget": "accounts"
+          "lookupTarget": "accounts",
+          "apiName": "ParentId"
         },
         "companyName": {
           "type": "text",
-          "labelKey": "storybook.nav.account"
+          "labelKey": "storybook.nav.account",
+          "apiName": "CompanyName"
         },
         "street": {
           "type": "text",
-          "labelKey": "storybook.admin.street"
+          "labelKey": "storybook.admin.street",
+          "apiName": "Street"
         },
         "city": {
           "type": "text",
-          "labelKey": "mock.common.city"
+          "labelKey": "mock.common.city",
+          "apiName": "City"
         },
         "region": {
           "type": "text",
-          "labelKey": "storybook.admin.region"
+          "labelKey": "storybook.admin.region",
+          "apiName": "State"
         },
         "postalCode": {
           "type": "text",
-          "labelKey": "mock.common.postalCode"
+          "labelKey": "mock.common.postalCode",
+          "apiName": "PostalCode"
         },
         "country": {
           "type": "text",
-          "labelKey": "storybook.admin.country"
+          "labelKey": "storybook.admin.country",
+          "apiName": "Country"
         },
         "addressType": {
           "type": "badge",
-          "labelKey": "mock.address.type"
+          "labelKey": "mock.address.type",
+          "apiName": "AddressType"
         },
         "isDefault": {
           "type": "badge",
-          "labelKey": "storybook.admin.isDefault"
+          "labelKey": "storybook.admin.isDefault",
+          "apiName": "IsDefault"
         }
       },
       "relatedLists": []
@@ -235,57 +256,93 @@
       "fields": {
         "currencyIsoCode": {
           "labelKey": "storybook.admin.currency",
-          "type": "text"
+          "type": "text",
+          "apiName": "CurrencyIsoCode"
         },
         "discountTotal": {
           "labelKey": "mock.common.discount",
-          "type": "currency"
+          "type": "currency",
+          "apiName": "DiscountTotal"
         },
         "grandTotalAmount": {
           "labelKey": "storybook.admin.grandTotal",
-          "type": "currency"
+          "type": "currency",
+          "apiName": "GrandTotalAmount"
         },
         "orderNumber": {
           "labelKey": "mock.common.orderHash",
-          "type": "text"
+          "type": "text",
+          "apiName": "OrderNumber"
         },
         "orderedDate": {
           "labelKey": "mock.common.orderDate",
-          "type": "date"
+          "type": "date",
+          "apiName": "OrderedDate"
         },
         "paymentMethodLabel": {
           "labelKey": "storybook.admin.paymentMethod",
-          "type": "text"
+          "type": "text",
+          "apiName": "PaymentMethodLabel"
         },
         "poNumber": {
           "labelKey": "storybook.admin.poNumber",
-          "type": "text"
+          "type": "text",
+          "apiName": "PoNumber"
         },
         "shippingTotal": {
           "labelKey": "mock.common.shipping",
-          "type": "currency"
+          "type": "currency",
+          "apiName": "ShippingTotal"
         },
         "status": {
           "labelKey": "mock.common.status",
-          "type": "badge"
+          "type": "badge",
+          "apiName": "Status"
         },
         "subtotal": {
           "labelKey": "mock.common.subtotal",
-          "type": "currency"
+          "type": "currency",
+          "apiName": "Subtotal"
         },
         "taxTotal": {
           "labelKey": "mock.common.tax",
-          "type": "currency"
+          "type": "currency",
+          "apiName": "TaxTotal"
+        },
+        "accountId": {
+          "type": "lookup",
+          "labelKey": "storybook.nav.account",
+          "lookupTarget": "accounts",
+          "apiName": "AccountId"
+        },
+        "contactId": {
+          "type": "lookup",
+          "labelKey": "storybook.admin.contact",
+          "lookupTarget": "contacts",
+          "apiName": "ContactId"
+        },
+        "shippingAddressId": {
+          "type": "lookup",
+          "labelKey": "mock.checkout.stepShippingAddress",
+          "lookupTarget": "addresses",
+          "apiName": "ShippingAddressId"
+        },
+        "billingAddressId": {
+          "type": "lookup",
+          "labelKey": "mock.checkout.billingAddress",
+          "lookupTarget": "addresses",
+          "apiName": "BillingAddressId"
         }
       },
       "filterFields": [
         "status"
       ],
-      "iconName": "cart",
+      "iconName": "receipt",
       "idField": "id",
       "labelKey": "storybook.admin.order",
       "listColumns": [
         "orderNumber",
+        "accountId",
         "orderedDate",
         "status",
         "grandTotalAmount",
@@ -303,12 +360,25 @@
           ],
           "foreignKey": "orderId",
           "titleKey": "storybook.admin.orderItems"
+        },
+        {
+          "titleKey": "storybook.admin.shipmentGroups",
+          "childResource": "shipmentGroups",
+          "foreignKey": "orderId",
+          "columns": [
+            "carrier",
+            "trackingNumber",
+            "status",
+            "shippedDate"
+          ]
         }
       ],
       "searchFields": [
         "orderNumber",
         "status",
-        "poNumber"
+        "poNumber",
+        "accountId",
+        "contactId"
       ],
       "sections": [
         {
@@ -317,6 +387,10 @@
             "orderNumber",
             "orderedDate",
             "status",
+            "accountId",
+            "contactId",
+            "shippingAddressId",
+            "billingAddressId",
             "paymentMethodLabel",
             "poNumber",
             "currencyIsoCode"
@@ -343,41 +417,54 @@
         "orderId": {
           "labelKey": "storybook.admin.order",
           "lookupTarget": "orders",
-          "type": "lookup"
+          "type": "lookup",
+          "apiName": "OrderId"
         },
         "productId": {
           "labelKey": "mock.common.product",
           "lookupTarget": "products",
-          "type": "lookup"
+          "type": "lookup",
+          "apiName": "Product2Id"
         },
         "quantity": {
           "labelKey": "mock.common.quantity",
-          "type": "text"
+          "type": "text",
+          "apiName": "Quantity"
         },
         "sku": {
           "labelKey": "storybook.admin.sku",
-          "type": "text"
+          "type": "text",
+          "apiName": "ProductCode"
         },
         "status": {
           "labelKey": "mock.common.status",
-          "type": "badge"
+          "type": "badge",
+          "apiName": "Status"
         },
         "totalPrice": {
           "labelKey": "storybook.buyer.lineTotal",
-          "type": "currency"
+          "type": "currency",
+          "apiName": "TotalPrice"
         },
         "unitPrice": {
           "labelKey": "mock.common.unitPrice",
-          "type": "currency"
+          "type": "currency",
+          "apiName": "UnitPrice"
+        },
+        "orderItemNumber": {
+          "type": "text",
+          "labelKey": "storybook.admin.orderItemNumber",
+          "apiName": "OrderItemNumber"
         }
       },
       "filterFields": [
         "status"
       ],
-      "iconName": "cart",
+      "iconName": "layers",
       "idField": "id",
-      "labelKey": "storybook.admin.orderItems",
+      "labelKey": "storybook.admin.orderItem",
       "listColumns": [
+        "orderItemNumber",
         "orderId",
         "productId",
         "quantity",
@@ -388,6 +475,9 @@
       "pluralLabelKey": "storybook.admin.orderItems",
       "relatedLists": [],
       "searchFields": [
+        "orderItemNumber",
+        "orderId",
+        "productId",
         "sku",
         "status"
       ],
@@ -395,8 +485,10 @@
         {
           "defaultOpen": true,
           "fields": [
+            "orderItemNumber",
             "orderId",
             "productId",
+            "sku",
             "quantity",
             "unitPrice",
             "totalPrice",
@@ -405,61 +497,72 @@
           "titleKey": "storybook.admin.information"
         }
       ],
-      "titleField": "sku"
+      "titleField": "orderItemNumber"
     },
     "products": {
       "apiName": "Product2",
       "fields": {
         "brand": {
           "labelKey": "mock.common.brand",
-          "type": "text"
+          "type": "text",
+          "apiName": "BrandName"
         },
         "category": {
           "labelKey": "mock.common.category",
-          "type": "badge"
+          "type": "badge",
+          "apiName": "Category"
         },
         "currency": {
           "labelKey": "storybook.admin.currency",
-          "type": "text"
+          "type": "text",
+          "apiName": "CurrencyIsoCode"
         },
         "listPrice": {
           "labelKey": "storybook.admin.listPrice",
-          "type": "currency"
+          "type": "currency",
+          "apiName": "ListPrice"
         },
         "name": {
           "labelKey": "storybook.admin.name",
-          "type": "text"
+          "type": "text",
+          "apiName": "Name"
         },
         "price": {
           "labelKey": "storybook.filters.price",
-          "type": "currency"
+          "type": "currency",
+          "apiName": "UnitPrice"
         },
         "rating": {
           "labelKey": "storybook.admin.rating",
-          "type": "text"
+          "type": "text",
+          "apiName": "Rating"
         },
         "reviews": {
           "labelKey": "mock.common.reviews",
-          "type": "text"
+          "type": "text",
+          "apiName": "ReviewCount"
         },
         "sku": {
           "labelKey": "storybook.admin.sku",
-          "type": "text"
+          "type": "text",
+          "apiName": "StockKeepingUnit"
         },
         "stock": {
           "labelKey": "storybook.admin.stock",
-          "type": "text"
+          "type": "text",
+          "apiName": "StockQuantity"
         },
         "uom": {
           "labelKey": "storybook.admin.unitOfMeasure",
-          "type": "text"
+          "type": "text",
+          "apiName": "QuantityUnitOfMeasure"
         }
       },
       "filterFields": [
         "category",
         "brand"
       ],
-      "iconName": "box",
+      "iconName": "catalog",
       "idField": "id",
       "labelKey": "mock.common.product",
       "listColumns": [
@@ -527,7 +630,7 @@
       "apiName": "ProductCategory",
       "labelKey": "mock.common.category",
       "pluralLabelKey": "storybook.nav.categories",
-      "iconName": "box",
+      "iconName": "folder",
       "idField": "id",
       "titleField": "name",
       "listColumns": [
@@ -553,15 +656,18 @@
       "fields": {
         "name": {
           "type": "text",
-          "labelKey": "storybook.admin.name"
+          "labelKey": "storybook.admin.name",
+          "apiName": "Name"
         },
         "urlSlug": {
           "type": "text",
-          "labelKey": "storybook.admin.urlSlug"
+          "labelKey": "storybook.admin.urlSlug",
+          "apiName": "UrlSlug"
         },
         "productCount": {
           "type": "text",
-          "labelKey": "storybook.admin.productCount"
+          "labelKey": "storybook.admin.productCount",
+          "apiName": "ProductCount"
         }
       },
       "relatedLists": []
@@ -570,7 +676,7 @@
       "apiName": "OrderDeliveryMethod",
       "labelKey": "storybook.admin.deliveryMethod",
       "pluralLabelKey": "storybook.admin.deliveryMethods",
-      "iconName": "box",
+      "iconName": "truck",
       "idField": "id",
       "titleField": "name",
       "listColumns": [
@@ -596,15 +702,18 @@
       "fields": {
         "name": {
           "type": "text",
-          "labelKey": "storybook.admin.name"
+          "labelKey": "storybook.admin.name",
+          "apiName": "Name"
         },
         "shippingFee": {
           "type": "currency",
-          "labelKey": "storybook.admin.shippingFee"
+          "labelKey": "storybook.admin.shippingFee",
+          "apiName": "ShippingFee"
         },
         "estimatedTransitDays": {
           "type": "text",
-          "labelKey": "storybook.admin.transitDays"
+          "labelKey": "storybook.admin.transitDays",
+          "apiName": "EstimatedTransitDays"
         }
       },
       "relatedLists": []
@@ -613,7 +722,7 @@
       "apiName": "Promotion",
       "labelKey": "mock.common.promotion",
       "pluralLabelKey": "storybook.admin.promotions",
-      "iconName": "star",
+      "iconName": "tag",
       "idField": "id",
       "titleField": "name",
       "listColumns": [
@@ -640,23 +749,138 @@
       "fields": {
         "name": {
           "type": "text",
-          "labelKey": "storybook.admin.name"
+          "labelKey": "storybook.admin.name",
+          "apiName": "Name"
         },
         "percentOff": {
           "type": "text",
-          "labelKey": "storybook.admin.percentOff"
+          "labelKey": "storybook.admin.percentOff",
+          "apiName": "PercentOff"
         },
         "appliesTo": {
           "type": "text",
-          "labelKey": "storybook.admin.appliesTo"
+          "labelKey": "storybook.admin.appliesTo",
+          "apiName": "AppliesTo"
         },
         "taxRatePercent": {
           "type": "text",
-          "labelKey": "storybook.admin.taxRate"
+          "labelKey": "storybook.admin.taxRate",
+          "apiName": "TaxRatePercent"
+        }
+      },
+      "relatedLists": []
+    },
+    "shipmentGroups": {
+      "apiName": "FulfillmentOrder",
+      "labelKey": "storybook.admin.shipmentGroup",
+      "pluralLabelKey": "storybook.admin.shipmentGroups",
+      "iconName": "truck",
+      "idField": "id",
+      "titleField": "shipmentNumber",
+      "listColumns": [
+        "shipmentNumber",
+        "orderId",
+        "carrier",
+        "trackingNumber",
+        "status",
+        "shippedDate"
+      ],
+      "searchFields": [
+        "shipmentNumber",
+        "orderId",
+        "carrier",
+        "trackingNumber",
+        "status"
+      ],
+      "filterFields": [
+        "status",
+        "carrier"
+      ],
+      "sections": [
+        {
+          "titleKey": "storybook.admin.shipmentInfo",
+          "defaultOpen": true,
+          "fields": [
+            "shipmentNumber",
+            "orderId",
+            "carrier",
+            "trackingNumber",
+            "status",
+            "shippedDate"
+          ]
+        }
+      ],
+      "fields": {
+        "shipmentNumber": {
+          "type": "text",
+          "labelKey": "storybook.admin.shipmentNumber",
+          "apiName": "ShipmentNumber"
+        },
+        "orderId": {
+          "type": "lookup",
+          "labelKey": "storybook.admin.order",
+          "lookupTarget": "orders",
+          "apiName": "OrderId"
+        },
+        "carrier": {
+          "type": "text",
+          "labelKey": "storybook.admin.carrier",
+          "apiName": "Carrier"
+        },
+        "trackingNumber": {
+          "type": "text",
+          "labelKey": "storybook.admin.trackingNumber",
+          "apiName": "TrackingNumber"
+        },
+        "status": {
+          "type": "badge",
+          "labelKey": "mock.common.status",
+          "apiName": "Status"
+        },
+        "shippedDate": {
+          "type": "date",
+          "labelKey": "storybook.admin.shippedDate",
+          "apiName": "ShippedDate"
         }
       },
       "relatedLists": []
     }
   },
-  "version": 1
+  "version": 1,
+  "integrityRules": [
+    {
+      "id": "order-grand-total",
+      "object": "orders",
+      "type": "formula",
+      "target": "grandTotalAmount",
+      "terms": [
+        {
+          "field": "subtotal",
+          "sign": 1
+        },
+        {
+          "field": "discountTotal",
+          "sign": -1
+        },
+        {
+          "field": "shippingTotal",
+          "sign": 1
+        },
+        {
+          "field": "taxTotal",
+          "sign": 1
+        }
+      ],
+      "round": 2
+    },
+    {
+      "id": "order-item-line-total",
+      "object": "orderItems",
+      "type": "product",
+      "target": "totalPrice",
+      "left": "quantity",
+      "right": "unitPrice",
+      "round": 2
+    }
+  ]
 }

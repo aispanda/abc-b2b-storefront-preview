@@ -290,3 +290,13 @@ storybook.admin.yes,Yes,SCR-010,BackOfficeExplorer,admin badge
 storybook.admin.no,No,SCR-010,BackOfficeExplorer,admin badge
 storybook.admin.buyer,Buyer,SCR-009,BackOfficeExplorer,admin badge
 storybook.admin.guest,Guest,SCR-002,BackOfficeExplorer,admin badge
+storybook.admin.orderItem,Order Item,SCR-027;SCR-028,SchemaListView;SchemaRecordDetail,admin object
+storybook.admin.orderItemNumber,Order Item Number,SCR-027;SCR-028,SchemaListView;SchemaRecordDetail,admin field
+storybook.admin.shipmentGroup,Shipment Group,SCR-027;SCR-028,BackOfficeExplorer,admin object
+storybook.admin.shipmentGroups,Shipment Groups,SCR-027;SCR-028,BackOfficeExplorer,admin object plural
+storybook.admin.shipmentNumber,Shipment Number,SCR-027;SCR-028,SchemaListView;SchemaRecordDetail,admin field
+storybook.admin.carrier,Carrier,SCR-027;SCR-028,SchemaListView;SchemaRecordDetail,admin field
+storybook.admin.trackingNumber,Tracking Number,SCR-027;SCR-028,SchemaListView;SchemaRecordDetail,admin field
+storybook.admin.shippedDate,Shipped Date,SCR-027;SCR-028,SchemaListView;SchemaRecordDetail,admin field
+storybook.admin.shipmentInfo,Shipment Information,SCR-027;SCR-028,SchemaRecordDetail,admin section
+storybook.admin.searchPlaceholder,Search {fields},SCR-027;SCR-028,SchemaListView,admin search placeholder naming schema fields

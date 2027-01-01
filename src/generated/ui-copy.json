@@ -292,6 +292,16 @@
     "storybook.admin.yes": "Yes",
     "storybook.admin.no": "No",
     "storybook.admin.buyer": "Buyer",
-    "storybook.admin.guest": "Guest"
+    "storybook.admin.guest": "Guest",
+    "storybook.admin.orderItem": "Order Item",
+    "storybook.admin.orderItemNumber": "Order Item Number",
+    "storybook.admin.shipmentGroup": "Shipment Group",
+    "storybook.admin.shipmentGroups": "Shipment Groups",
+    "storybook.admin.shipmentNumber": "Shipment Number",
+    "storybook.admin.carrier": "Carrier",
+    "storybook.admin.trackingNumber": "Tracking Number",
+    "storybook.admin.shippedDate": "Shipped Date",
+    "storybook.admin.shipmentInfo": "Shipment Information",
+    "storybook.admin.searchPlaceholder": "Search {fields}"
   }
 }

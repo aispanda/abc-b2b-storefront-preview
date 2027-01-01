@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 import { test, expect } from '@playwright/test';
 
 // View-only Back-Office Explorer: Orders list -> search/filter ->
@@ -41,7 +42,7 @@ test('back-office explorer cross-object navigation', async ({ page }) => {
   await expect(page.getByText('Product Information')).toBeVisible();
 
   // Order link in Order History -> back to Order detail.
-  await page.getByRole('link', { name: /ORD-2026-10471/ }).first().click();
+  await page.getByRole('link', { name: 'ORD-2026-10471', exact: true }).first().click();
   await expect(page).toHaveURL(/#\/orders\/ORD-10471\/show/);
   await expect(page.getByRole('heading', { name: 'Order Items' })).toBeVisible();
 
@@ -56,4 +57,57 @@ test('back-office account to contact related list', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Contacts' })).toBeVisible();
   await expect(page.getByText('Jordan Ellis')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Addresses' })).toBeVisible();
+});
+
+test('back-office record titles are keyboard links; order account/contact/address and shipment groups', async ({ page }) => {
+  await page.goto('/admin.html#/orders');
+  const orderLink = page.getByRole('link', { name: 'ORD-2026-10471', exact: true });
+  await expect(orderLink).toHaveAttribute('href', /#\/orders\/ORD-10471\/show/);
+  await orderLink.focus();
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/#\/orders\/ORD-10471\/show/);
+  await expect(page.getByRole('link', { name: 'Northgate Medical Center', exact: true }).first()).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Jordan Ellis', exact: true }).first()).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Main Receiving Dock', exact: true }).first()).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Shipment Groups' })).toBeVisible();
+  await expect(page.getByText('UPS', { exact: true }).first()).toBeVisible();
+  await expect(page.getByText('1Z884W120391746205', { exact: true }).first()).toBeVisible();
+});
+
+test('back-office search honors schema searchFields/lookup labels and shipmentGroups list', async ({ page }) => {
+  await page.goto('/admin.html#/orderItems');
+  const search = page.getByPlaceholder(/Order Item Number/);
+  await search.fill('ORD-2026-10471');
+  await expect(page.getByText('3 records')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'ORD-2026-10471-01', exact: true })).toBeVisible();
+  await search.fill('syringe');
+  await expect(page.getByText('2 records')).toBeVisible();
+  await expect(page.getByText('Luer-Lock Syringe 10 mL, Sterile').first()).toBeVisible();
+
+  await page.goto('/admin.html#/orders');
+  const orderSearch = page.getByPlaceholder(/Order #/);
+  await orderSearch.fill('Northgate');
+  await expect(page.getByText('4 records')).toBeVisible();
+  await orderSearch.fill('Lakeside');
+  await expect(page.getByText('4 records')).toBeVisible();
+
+  await page.goto('/admin.html#/shipmentGroups');
+  await page.reload();
+  await expect(page).toHaveURL(/#\/shipmentGroups/);
+  await expect(page.getByText('8 records')).toBeVisible();
+  await page.getByPlaceholder(/Shipment Number/).fill('784512096633');
+  await expect(page.getByText('1 records')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'ORD-2026-10488-SG1', exact: true })).toBeVisible();
+  await page.getByRole('link', { name: 'ORD-2026-10488-SG1', exact: true }).click();
+  await expect(page).toHaveURL(/#\/shipmentGroups\/ORD-10488-SG-1\/show/);
+  await expect(page.getByText('FedEx', { exact: true }).first()).toBeVisible();
+});
+
+test('SCR-031 Account Switcher copy is not quote copy', () => {
+  const fixtures = JSON.parse(fs.readFileSync(
+    new URL('../../fixtures/storefront-screens.fixtures.json', import.meta.url), 'utf8'));
+  const open = fixtures.screens['SCR-031'].states.find((state) => state.stateId === 'open');
+  expect(open.trigger).not.toMatch(/quote/i);
+  expect(open.nextAction).not.toMatch(/quote/i);
+  expect(open.nextAction).toMatch(/account/i);
 });
