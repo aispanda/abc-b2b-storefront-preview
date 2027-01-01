@@ -96,6 +96,17 @@ export function checkDuplicateComponents({ mock, components, journeyStories = ''
       f.push(`REG-DUP-004 ${file} re-implements qty stepper markup (use <QtyStepper>)`);
     if (!file.endsWith('/Icon.jsx') && /<svg[\s/>]/.test(src))
       f.push(`REG-DUP-004 ${file} inline <svg> (use <Icon>)`);
+    // Renamed-duplicate bypass (Grok post-merge): a CatalogTile copy
+    // of ProductCard/Filters evades name checks, so card/filter
+    // markup signatures and the card composition (image + badge +
+    // stepper in one file) only live in StorefrontJourney.jsx.
+    if (!file.endsWith('/StorefrontJourney.jsx')) {
+      if (/\bms-card\b/.test(src) || /["'`]slice-product(?=["'`\s}])/.test(src)
+          || (/<ProductImage[\s>]/.test(src) && /<StockBadge[\s>]/.test(src) && /<QtyStepper[\s>]/.test(src)))
+        f.push(`REG-DUP-004 ${file} re-implements product card markup (use <ProductCard> from StorefrontJourney.jsx, whatever the local name)`);
+      if (/\bms-filters\b/.test(src) || /\bslice-filters\b/.test(src))
+        f.push(`REG-DUP-004 ${file} re-implements filters markup (use <Filters> from StorefrontJourney.jsx, whatever the local name)`);
+    }
   }
   const quantitySelector = components['src/components/QuantitySelector.jsx'] || '';
   if (quantitySelector && (!/<QtyStepper/.test(quantitySelector) || /<button[^>]*quantity-step/.test(quantitySelector)))
@@ -142,6 +153,9 @@ if (isMain) {
         'src/components/QtyStepper.jsx': 'export function QtyStepper(){}',
         'src/components/nested/Deep.jsx': 'export function Wrapper(){\n  function QtyStepper(){}\n  return <span className="ms-stepper"><svg/></span>;\n}',
         'src/components/StorefrontJourney.jsx': 'function Card(){} function QuotePanel(){} function Unstoried(){} export { Card as ProductCard, QuotePanel };',
+        // Renamed duplicates: new names, copied card/filter markup.
+        'src/components/CatalogTile.jsx': 'export function CatalogTile(){ return <article className="ms-card"><ProductImage/><StockBadge/><QtyStepper/></article>; }',
+        'src/components/CatalogFilters.jsx': 'export function CatalogFilters(){ return <aside className="slice-filters"/>; }',
       },
       journeyStories: '<ProductCard />',
       exemptions: { Ghost: 'seeded exemption must fail' },
@@ -152,7 +166,9 @@ if (isMain) {
       && seeded.some((x) => x.includes('nested/Deep.jsx re-implements qty stepper'))
       && seeded.some((x) => x.includes('nested/Deep.jsx inline <svg>'))
       && seeded.some((x) => x.includes('QuotePanel has no Storybook story'))
-      && seeded.some((x) => x.includes('Unstoried defined in StorefrontJourney.jsx but not exported'));
+      && seeded.some((x) => x.includes('Unstoried defined in StorefrontJourney.jsx but not exported'))
+      && seeded.some((x) => x.includes('CatalogTile.jsx re-implements product card'))
+      && seeded.some((x) => x.includes('CatalogFilters.jsx re-implements filters'));
     console.log(ok ? `PASS seeded REG-DUP findings=${seeded.length}` : `FAIL seeded ${seeded.join('; ')}`);
     process.exit(ok && !findings.length ? 0 : 1);
   }

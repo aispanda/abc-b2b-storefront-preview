@@ -306,12 +306,18 @@ test('buyer slice: professional filters, Remove label, one border level, axe 0',
   const filters = page.getByTestId('slice-filters');
   // Role locators: getByLabel(/PPE/) also matches the Remove-filter chip
   // (aria-label "Remove filter PPE"), a strict-mode collision.
-  await expect(filters.getByRole('checkbox', { name: /PPE/ })).toBeChecked();
-  await expect(filters.getByRole('checkbox', { name: /MedSupply Pro/ })).not.toBeChecked();
-  await expect(filters.getByRole('radio', { name: /\$10-\$25/ })).toBeChecked();
-  await expect(filters).toContainText('Wound Care');
-  await filters.getByRole('button', { name: 'Clear all filters' }).click();
+  // Empty selection initially: every product shows. Ticking a facet
+  // filters the cards (shared selection), clearing restores all.
   await expect(filters.getByRole('checkbox', { name: /PPE/ })).not.toBeChecked();
+  await expect(filters.getByRole('checkbox', { name: /MedSupply Pro/ })).not.toBeChecked();
+  await expect(filters.getByRole('radio', { name: /\$10-\$25/ })).not.toBeChecked();
+  await expect(filters).toContainText('Wound Care');
+  await filters.getByRole('checkbox', { name: /Injection/ }).check();
+  await expect(page.getByTestId('slice-product-card')).toHaveCount(1);
+  await expect(page.getByTestId('slice-product-card')).toContainText('SKU-SYR-10');
+  await filters.getByRole('button', { name: 'Clear all filters' }).click();
+  await expect(filters.getByRole('checkbox', { name: /Injection/ })).not.toBeChecked();
+  await expect(page.getByTestId('slice-product-card')).toHaveCount(6);
   await expect(page.getByText('Remove cart line', { exact: true })).toHaveCount(0);
   const cards = page.getByTestId('slice-product-card');
   await expect(cards).toHaveCount(6);

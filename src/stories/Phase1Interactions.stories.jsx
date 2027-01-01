@@ -3,6 +3,7 @@ import { expect, userEvent, within } from '@storybook/test';
 import { StorefrontPage } from '../components/StorefrontPages.jsx';
 import { ProductImage } from '../components/ProductImage.jsx';
 import { copy } from '../lib/ui-copy.js';
+import slice from '../../fixtures/slice-products.json';
 
 // CSF3 play() interaction stories (Storybook 8.6.15): stakeholders watch
 // live transitions; Playwright/a11y verify. Persona comes from the
@@ -35,16 +36,25 @@ export const CartQuantityInteraction = {
   },
 };
 
-// SCR-013: facet toggle -> removable applied-filter chip (Baymard PLP).
+// SCR-013: facet toggle -> cards actually filter + removable
+// applied-filter chip (Baymard PLP; Grok post-merge item).
 export const CategoryFacetChipInteraction = {
   ...page('SCR-013', 'populated'),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const box = canvas.queryAllByRole('checkbox')[0];
-    if (box) {
-      await userEvent.click(box);
-      await expect(canvas.queryByLabelText(/Remove filter/i)).not.toBeNull();
-    }
+    const cards = () => canvasElement.querySelectorAll('[data-testid="slice-product-card"]');
+    const before = cards().length;
+    await expect(before).toBeGreaterThan(1);
+    const box = canvas.queryAllByRole('checkbox')
+      .find((input) => input.closest('label')?.textContent.includes(slice.facets.category[1]));
+    await expect(box).toBeTruthy();
+    await userEvent.click(box);
+    await expect(cards()).toHaveLength(1);
+    await expect(cards()[0].textContent).toContain(
+      slice.products.find((p) => p.category.startsWith(slice.facets.category[1])).id);
+    await expect(canvas.queryByLabelText(/Remove filter/i)).not.toBeNull();
+    await userEvent.click(box);
+    await expect(cards()).toHaveLength(before);
   },
 };
 

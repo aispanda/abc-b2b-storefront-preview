@@ -105,8 +105,12 @@ function Filters({ cats, brands, sel, setSel, variant = 'journey', facets = null
   const [open, setOpen] = useState(false);
   const [internal, setInternal] = useState(() => initialSel
     || (facets ? { category: [facets.category[0]], brand: [], price: facets.price[1] } : { category: [], brand: [], price: '' }));
-  const selected = slice ? internal : sel;
-  const setSelected = slice ? setInternal : setSel;
+  // Controlled when sel/setSel are passed (SCR-013 page story shares
+  // one selection between Filters and the cards); slice stories
+  // without them keep internal selection.
+  const controlled = sel != null && typeof setSel === 'function';
+  const selected = controlled ? sel : slice ? internal : sel;
+  const setSelected = controlled ? setSel : slice ? setInternal : setSel;
   const countBy = (fn) => products.reduce((acc, prod) => { const k = fn(prod); if (k) acc[k] = (acc[k] || 0) + 1; return acc; }, {});
   const counts = slice ? {
     category: countBy((prod) => prod.category.split(' /')[0]),
@@ -616,6 +620,10 @@ function Checkout({ cart, totals, go, user, existingOrders = [], onPlace }) {
   }, [focusFirstError]);
   const [billingSame, setBillingSame] = useState(true); // Baymard: billing same as shipping by default
   const [placing, setPlacing] = useState(false);
+  // 600ms simulated processing must not fire after leaving checkout:
+  // cancel the pending place-order timer on unmount.
+  const placeTimer = useRef(null);
+  useEffect(() => () => { if (placeTimer.current) clearTimeout(placeTimer.current); }, []);
   const shipFee = checkoutFx.availableDeliveryMethods.find((m) => m.id === form.method)?.shippingFee || 0;
   const set = (k) => (e) => setForm((prev) => ({ ...prev, [k]: e.target.value }));
   const blurCheck = (k, msg) => (e) => setErrors((er) => ({ ...er,
@@ -643,7 +651,8 @@ function Checkout({ cart, totals, go, user, existingOrders = [], onPlace }) {
     const identity = nextOrderIdentity([
       ordersBff.fixtures.flatMap((fx) => fx.orderSummaries || []),
       orderDetailBff.fixtures, checkoutBff.fixtures, existingOrders]);
-    setTimeout(() => onPlace({ ...identity,
+    if (placeTimer.current) clearTimeout(placeTimer.current);
+    placeTimer.current = setTimeout(() => onPlace({ ...identity,
       orderedDate: new Date().toISOString().slice(0, 10), status: copy('mock.order.statusProcessing'),
       items: cart.map((l) => { const p = bySku(l.sku); return { sku: l.sku, productName: p.name,
         quantity: l.quantity, unitPrice: p.price, totalPrice: Math.round(p.price * l.quantity * 100) / 100 }; }),
