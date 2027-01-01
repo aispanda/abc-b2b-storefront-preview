@@ -14,6 +14,8 @@ mock.common.category,Category,SCR-013;SCR-014,Filters;CMP-138,facet / nav / titl
 mock.common.brand,Brand,SCR-013;SCR-014,Filters;CMP-138,facet
 mock.common.clearAll,Clear all,SCR-013;SCR-014,Filters;CMP-138,filters
 mock.common.productsCount,{count} products,SCR-013;SCR-014,Filters;CMP-138,listing / category count
+mock.common.productCountOne,{count} product,SCR-013;SCR-014,Filters;CMP-138,listing / category count singular
+mock.common.noProductsFound,No products found,SCR-013;SCR-014,Filters;CMP-138,empty filtered result
 mock.common.sortBy,Sort by,SCR-013;SCR-014,Filters;CMP-138,listing sort
 mock.common.appliedFilters,Applied filters,SCR-013;SCR-014,Filters;CMP-138,aria chips (shared mock+Storybook)
 mock.common.removeFilter,Remove filter {value},SCR-013;SCR-014,Filters;CMP-138,aria chip

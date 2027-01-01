@@ -102,7 +102,7 @@ test('PLP: facet counts, multi-select, removable chips, Clear all', async ({ pag
   await expect(chips).toHaveCount(2);
   await page.getByRole('button', { name: 'Remove filter PPE / Gloves' }).click();
   await expect(chips).toHaveCount(1);
-  await expect(page.getByText('1 products')).toBeVisible();
+  await expect(page.getByText('1 product')).toBeVisible();
   await page.getByRole('button', { name: 'Clear all filters' }).click();
   await expect(chips).toHaveCount(0);
   await expect(page.getByText('6 products')).toBeVisible();
