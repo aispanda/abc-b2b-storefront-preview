@@ -15,7 +15,6 @@ import orderDetailBff from './data/mock-bff/order-detail.json';
 import profileBff from './data/mock-bff/profile.json';
 import addressesBff from './data/mock-bff/addresses.json';
 import './styles/tokens.generated.css';
-import './styles/spec-tokens.css';
 import './styles/mock-site.css';
 
 // Clickable mock: JSON in GitHub (src/data/mock-bff) mimics Salesforce

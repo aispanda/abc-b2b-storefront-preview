@@ -24,7 +24,8 @@
     "check:registers": "node scripts/check-registers.mjs && node scripts/check-registers.mjs --seeded",
     "check:home-category": "node scripts/check-home-category.mjs && node scripts/check-home-category.mjs --seeded",
     "check:cart-layout": "node scripts/check-cart-layout.mjs && node scripts/check-cart-layout.mjs --seeded",
-    "check:ui-copy": "node scripts/check-ui-copy.mjs && node scripts/check-ui-copy.mjs --seeded"
+    "check:ui-copy": "node scripts/check-ui-copy.mjs && node scripts/check-ui-copy.mjs --seeded",
+    "check:tokens": "node scripts/check-tokens.mjs && node scripts/check-tokens.mjs --seeded"
   },
   "dependencies": {
     "react": "18.3.1",

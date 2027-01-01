@@ -1,5 +1,4 @@
 import '../src/styles/tokens.generated.css';
-import '../src/styles/spec-tokens.css';
 import '../src/styles/preview.css';
 import '../src/styles/components.css';
 import '../src/styles/pages.css';

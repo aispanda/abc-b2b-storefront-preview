@@ -1,4 +1,6 @@
-/* GENERATED TOKEN LAYERS — from upstream DeliveryGuide/design/tokens.json and dxp-hook-inventory.json.
+/* GENERATED — SINGLE TOKEN FILE. Layers: upstream DeliveryGuide/design/tokens.json,
+   dxp-hook-inventory.json, and fixtures/registers/tokens.csv (slice spec tokens).
+   Do not hand-edit; do not add a second token CSS file (REG-TOK-001).
    Upstream: aispanda/B2B-Commerce @ 2f497589a7ea6b82a0885454006fff5e20909773.
    salesforce_standard: only T2 literal fallbacks and T3 dxp dependencies; 24 unknown U hooks stay unset.
    preview_fallback: verified Salesforce Lightning Design System 2.264.3 preview values; not LWR runtime org values. */
@@ -44,7 +46,6 @@
   --color-surface: #ffffff; /* SLDS 2.264.3 — color-neutral-base-100 */
   --color-surface-2: #eef4ff; /* SLDS 2.264.3 — color-brand-base-95 */
   --color-surface-3: #f3f3f3; /* SLDS 2.264.3 — color-neutral-base-95 */
-  --font-family-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol"; /* SLDS 2.264.3 — font-family */
   --font-size-md: 16px; /* SLDS 2.264.3 — font-size-base */
   --font-size-sm: 14px; /* SLDS 2.264.3 — font-scale-neg-1 */
   --font-size-xs: 12px; /* SLDS 2.264.3 — font-scale-neg-3 */
@@ -56,4 +57,25 @@
   --space-4: 1rem; /* SLDS 2.264.3 — spacing-4 */
   --space-5: 1.5rem; /* SLDS 2.264.3 — spacing-5 */
   --space-6: 2rem; /* SLDS 2.264.3 — spacing-6 */
+
+  /* slice spec tokens (fixtures/registers/tokens.csv) */
+  --font-family-sans: 'Salesforce Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; /* font stack for all storefront text */
+  --spec-text: #2e2e2e; /* body text (high emphasis neutral) */
+  --spec-text-muted: var(--color-ink-muted); /* secondary text (low emphasis) */
+  --spec-border-card: var(--color-disabled-line); /* card and panel border */
+  --spec-border-soft: #e5e5e5; /* soft divider inside cards */
+  --spec-surface-panel: var(--color-surface-3); /* panel background fill */
+  --spec-error: #ba0517; /* error text and invalid state */
+  --spec-badge-in-bg: #ebf7ee; /* in-stock badge background */
+  --spec-badge-in-ink: var(--color-positive-ink); /* in-stock badge text */
+  --spec-badge-out-bg: #fde8e8; /* out-of-stock badge background */
+  --spec-badge-out-ink: var(--spec-error); /* out-of-stock badge text */
+  --spec-warning-bg: #fef3e2; /* warning notice background */
+  --spec-warning-ink: #7a4a00; /* warning notice text */
+  --spec-accent-hover: #0168bd; /* primary button hover */
+  --spec-radius-card: 8px; /* card corner radius */
+  --spec-radius-control: 4px; /* button and input corner radius */
+  --spec-image-aspect: 4 / 3; /* product photo aspect ratio */
+  --spec-image-fit: contain; /* product photo fit */
+  --spec-container: 1180px; /* desktop page container max width */
 }

@@ -19,6 +19,12 @@ Registers of record (checked, do not duplicate):
   upstream); generated to `src/generated/ui-copy.json`, never hand-edit
   the JSON, no hardcoded labels in the mock. Checked by
   `scripts/check-ui-copy.mjs` (REG-COPY).
+- `tokens.csv` — ONE design-token register (name,value,role,source,notes);
+  merged with upstream SLDS/dxp layers into the single generated
+  `src/styles/tokens.generated.css`. No second token CSS file; same value
+  with a different role (muted vs disabled, card border vs disabled line)
+  is a semantic variant kept as an alias, not a duplicate. Checked by
+  `scripts/check-tokens.mjs` (REG-TOK).
 - Fixtures manifest is JSON only (`fixtures-manifest.json` in phase1-data);
   no fixtures-manifest.csv duplicate, and it is not a showcase asset.
 

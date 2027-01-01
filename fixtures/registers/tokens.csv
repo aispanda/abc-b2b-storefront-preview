@@ -1,0 +1,20 @@
+name,value,role,source,notes
+--font-family-sans,"'Salesforce Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",font stack for all storefront text,slice spec,Replaces upstream preview font stack in merged output; defined once here
+--spec-text,#2e2e2e,body text (high emphasis neutral),slice spec,Headings keep SLDS navy --color-ink; body reading text is neutral
+--spec-text-muted,var(--color-ink-muted),secondary text (low emphasis),alias of SLDS neutral-40,Same role/value as --color-ink-muted; alias so the hex lives once
+--spec-border-card,var(--color-disabled-line),card and panel border,alias of SLDS neutral-80,Same value as disabled line today; split the value here if card border role diverges
+--spec-border-soft,#e5e5e5,soft divider inside cards,slice spec,Lighter than card border; emphasis variant not a duplicate
+--spec-surface-panel,var(--color-surface-3),panel background fill,alias of SLDS neutral-95,Same value as page bg/disabled bg; panel role kept as its own name
+--spec-error,#ba0517,error text and invalid state,slice spec,Stronger than --color-negative-ink for form errors
+--spec-badge-in-bg,#ebf7ee,in-stock badge background,slice spec,Paired with badge-in ink
+--spec-badge-in-ink,var(--color-positive-ink),in-stock badge text,alias of SLDS success-30,AA on badge bg; same role as positive ink
+--spec-badge-out-bg,#fde8e8,out-of-stock badge background,slice spec,Paired with badge-out ink
+--spec-badge-out-ink,var(--spec-error),out-of-stock badge text,alias of error,Same value as error text; badge role kept as its own name
+--spec-warning-bg,#fef3e2,warning notice background,slice spec,Paired with warning ink
+--spec-warning-ink,#7a4a00,warning notice text,slice spec,AA on warning bg
+--spec-accent-hover,#0168bd,primary button hover,slice spec owner blue #0176d3,Lighter step from accent; --color-accent-ink #014486 is the darker pressed/ink step
+--spec-radius-card,8px,card corner radius,slice spec,Larger than control radius; emphasis variant
+--spec-radius-control,4px,button and input corner radius,slice spec,Matches --radius-md value; control role kept separate
+--spec-image-aspect,4 / 3,product photo aspect ratio,owner direction native photo ratio,Flush native 4:3; 1:1 letterboxed into nested panel
+--spec-image-fit,contain,product photo fit,owner direction,Whole product visible; no crop
+--spec-container,1180px,desktop page container max width,owner kept measured container,Not proposed 1280
