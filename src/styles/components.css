@@ -280,7 +280,7 @@
 .slice-product-price strong{font-size:18px;line-height:24px;font-weight:700;color:var(--spec-text,#2e2e2e)}
 .slice-product-price s,.slice-product-price span{font-size:12px;color:var(--spec-text-muted,#5c5c5c)}
 .slice-product-footer{margin-top:auto;padding-top:12px;border-top:1px solid var(--spec-surface-panel,#f3f3f3);display:flex;gap:8px;align-items:center}
-.slice-product-action{flex:1;min-height:40px;border-radius:var(--spec-radius-control,4px)}
+.slice-product-action{flex:1;min-width:max-content;white-space:nowrap;min-height:40px;border-radius:var(--spec-radius-control,4px)}
 .slice-filters{display:grid;gap:var(--space-4);box-sizing:border-box;width:100%;border:1px solid var(--spec-border-card,#c9c9c9);border-radius:var(--spec-radius-card,8px);padding:16px;background:var(--color-surface);position:sticky;top:16px}
 .slice-filter-group{display:grid;gap:var(--space-2);margin:0;padding:0 0 12px;border:0;border-bottom:1px solid var(--spec-border-soft,#e5e5e5)}
 .slice-filter-group legend{padding:0 0 var(--space-2);color:var(--color-ink);font-weight:700}
@@ -294,7 +294,7 @@
 
 /* Border/whitespace audit vs SLDS card + adopted spec: ONE bordered
    grouping level only. Kept (standard): product cards, filter panel,
-   cart line/summary/promotion cards, PDP image stage + thumbs, dividers.
+   cart line/summary/promotion cards, PDP thumbs (controls), dividers.
    Removed (non-standard nesting): page wrapper around PLP cards, PDP
    preview panels around gallery/buy-box/bundle, cart boxes inside boxes,
    action-only panels. Nested padding compounded whitespace at each level. */
@@ -315,24 +315,26 @@
 [data-screen="SCR-001"] [data-component="CMP-123"] .screen-field,
 [data-screen="SCR-001"] [data-component="CMP-125"] .screen-field{border-top:0;padding-top:0}
 /* PDP: gallery/buy-box are columns, not cards (spec); bundle is a
-   border-top section. Price panel surface and stage border stay. */
+   border-top section. Photo flush, no stage panel (owner audit). */
 [data-page-screen="SCR-015"] .product-page-grid .component-preview,
 [data-page-screen="SCR-015"] .product-page-bundle .component-preview{padding:0;background:transparent;border:0;border-radius:0}
 [data-page-screen="SCR-015"] .product-page-bundle{border-top:1px solid var(--spec-border-card,#c9c9c9);padding-top:24px}
 @media (max-width:700px){[data-screen="SCR-013"].screen-component--buyer>.screen-children{grid-template-columns:1fr}}
-/* Product photos: 1/1 contain on panel surface (spec) — never cover,
-   which cropped packaging/labels in the previous 4/3 cover treatment. */
-/* Image surface inside a card needs no second border (spec: surface,
-   radius, padding only); PDP stage below keeps its spec border. */
-.slice-product-image{display:block;box-sizing:border-box;width:100%;aspect-ratio:var(--spec-image-aspect,1/1);object-fit:var(--spec-image-fit,contain);padding:12px;border:0;border-radius:var(--spec-radius-image,6px);background:var(--spec-surface-panel,#f3f3f3)}
+/* Product photos are 4/3 with a light studio background baked in.
+   Owner audit 2026-12-31: forcing 1/1 contain + grey fill + padding +
+   stage border nested the photo in a second panel inside the card
+   (double border, wasted whitespace). One separation only: the photo
+   itself is the surface, flush at native 4/3, no fill/padding/border;
+   the outer card border (PLP) or page whitespace (PDP) separates. */
+.slice-product-image{display:block;box-sizing:border-box;width:100%;aspect-ratio:var(--spec-image-aspect,4/3);object-fit:var(--spec-image-fit,contain);padding:0;border:0;border-radius:0;background:transparent}
 .slice-pdp-gallery{display:grid;gap:12px;width:100%;max-width:560px;min-width:0}
-.slice-pdp-image{display:block;box-sizing:border-box;width:100%;max-width:560px;aspect-ratio:var(--spec-image-aspect,1/1);max-height:520px;object-fit:var(--spec-image-fit,contain);padding:24px;border:1px solid var(--spec-border-card,#c9c9c9);border-radius:var(--spec-radius-card,8px);background:var(--spec-surface-panel,#f3f3f3)}
+.slice-pdp-image{display:block;box-sizing:border-box;width:100%;max-width:560px;aspect-ratio:var(--spec-image-aspect,4/3);object-fit:var(--spec-image-fit,contain);padding:0;border:0;border-radius:0;background:transparent}
 .slice-pdp-thumbs{display:flex;gap:8px;flex-wrap:wrap;overflow-x:auto}
-.slice-pdp-thumb-btn{box-sizing:border-box;width:64px;height:64px;padding:4px;border:1px solid var(--spec-border-card,#c9c9c9);border-radius:var(--spec-radius-image,6px);background:var(--spec-surface-panel,#f3f3f3);cursor:pointer;overflow:hidden}
-.slice-pdp-thumb-btn[aria-pressed="true"]{border:2px solid var(--color-accent)}
+.slice-pdp-thumb-btn{box-sizing:border-box;width:64px;height:48px;padding:0;border:1px solid var(--spec-border-card,#c9c9c9);border-radius:0;background:transparent;cursor:pointer;overflow:hidden}
+.slice-pdp-thumb-btn[aria-pressed="true"]{border-color:var(--color-accent);outline:2px solid var(--color-accent);outline-offset:1px}
 .slice-pdp-thumb-btn:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px}
 .slice-pdp-thumb{display:block;width:100%;height:100%;object-fit:contain}
-.slice-cart-image{display:block;box-sizing:border-box;width:120px;aspect-ratio:var(--spec-image-aspect,1/1);object-fit:var(--spec-image-fit,contain);padding:6px;border:0;border-radius:var(--spec-radius-image,6px);background:var(--spec-surface-panel,#f3f3f3)}
+.slice-cart-image{display:block;box-sizing:border-box;width:120px;aspect-ratio:var(--spec-image-aspect,4/3);object-fit:var(--spec-image-fit,contain);padding:0;border:0;border-radius:0;background:transparent}
 /* Cart line: thumbnail beside product fields, quantity/remove on one row
    instead of full-width stacked boxes with empty right side. */
 [data-screen="SCR-001"] [data-component="CMP-117"]{grid-template-columns:120px minmax(0,1fr);align-items:start}
@@ -354,7 +356,7 @@
   .slice-cart-layout{grid-template-columns:minmax(0,1fr) 360px;gap:24px}
   .slice-cart-aside{position:sticky;top:16px}
 }
-.slice-product-image--placeholder{display:grid;place-items:center;gap:8px;color:var(--spec-text-muted,#5c5c5c);font-family:ui-monospace,monospace;font-size:12px}
+.slice-product-image--placeholder{display:grid;place-items:center;gap:8px;background:var(--spec-surface-panel,#f3f3f3);color:var(--spec-text-muted,#5c5c5c);font-family:ui-monospace,monospace;font-size:12px}
 
 /* PDP buy box (spec proportions, current component structure kept):
    H1 24/32, price panel, description 14/22, CTA min-height 44. */

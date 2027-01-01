@@ -25,7 +25,7 @@
   --spec-radius-card: 8px;
   --spec-radius-image: 6px;
   --spec-radius-control: 4px;
-  --spec-image-aspect: 1 / 1;
+  --spec-image-aspect: 4 / 3; /* native photo ratio; 1/1 letterboxed into a nested panel */
   --spec-image-fit: contain;
   --spec-container: 1180px; /* kept: measured/ideal container, not proposed 1280 */
 }

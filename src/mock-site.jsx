@@ -164,7 +164,7 @@ function App() {
                     ? { ...x, quantity: Math.max(1, Number(e.target.value) || 1) } : x))} />
                 <button aria-label={`Increase quantity for ${p.name}`} onClick={() =>
                   setCart(cart.map((x) => x.sku === l.sku ? { ...x, quantity: x.quantity + 1 } : x))}>+</button>
-                <button className="btn2" onClick={() => setCart(cart.filter((x) => x.sku !== l.sku))}>Remove</button>
+                <button className="btn2 ms-remove" aria-label={`Remove ${p.name} from cart`} onClick={() => setCart(cart.filter((x) => x.sku !== l.sku))}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m1 0-1 14H8L7 6m4 4v6m4-6v6"/></svg>Remove</button>
               </div></div>
             <strong>{money(p.price * l.quantity)}</strong></div>); })}
       </section>

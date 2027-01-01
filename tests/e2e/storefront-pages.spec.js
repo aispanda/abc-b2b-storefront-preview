@@ -153,7 +153,7 @@ test('region order puts notice first, filters before results, and hides the empt
   const detailsBox = await page.locator('.product-page-details').boundingBox();
   expect(mainBox.width).toBeLessThanOrEqual(560);
   expect(Math.round(thumbBox.width)).toBe(64);
-  expect(Math.round(thumbBox.height)).toBe(64);
+  expect(Math.round(thumbBox.height)).toBe(48); // 64 wide, native 4/3
   expect(thumbBox.y).toBeGreaterThanOrEqual(mainBox.y + mainBox.height - 1);
   expect(detailsBox.x).toBeGreaterThanOrEqual(galleryBox.x + galleryBox.width - 1);
   await thumbs.nth(1).click();
@@ -323,15 +323,18 @@ test('buyer slice: professional filters, Remove label, one border level, axe 0',
       await expect(cards.nth(i)).not.toContainText(dropped);
     }
     await expect(cards.nth(i).getByRole('button')).toHaveCount(1);
-    // Gemini spec adopted: SKU row + state badge on every card, 1/1 contain image.
+    // SKU row + state badge on every card; photo flush native 4/3, no inner panel.
     await expect(cards.nth(i).locator('.slice-product-sku')).toHaveText(/^SKU-/);
     await expect(cards.nth(i).locator('.slice-product-badge')).toHaveCount(1);
     const imgStyle = await cards.nth(i).locator('img[data-testid="product-image"]').evaluate((n) => {
       const s = getComputedStyle(n); const r = n.getBoundingClientRect();
-      return { fit: s.objectFit, ratio: r.width / r.height };
+      return { fit: s.objectFit, ratio: r.width / r.height, padding: s.paddingTop,
+        background: s.backgroundColor, border: s.borderTopWidth };
     });
     expect(imgStyle.fit).toBe('contain');
-    expect(Math.abs(imgStyle.ratio - 1)).toBeLessThan(0.02);
+    expect(Math.abs(imgStyle.ratio - 4 / 3)).toBeLessThan(0.02);
+    // One separation: no fill/padding/border panel around photo inside card.
+    expect(imgStyle).toMatchObject({ padding: '0px', background: 'rgba(0, 0, 0, 0)', border: '0px' });
   }
   // One bound image per product, alt text matching that exact product, all loaded.
   const expectedAlts = [
@@ -404,7 +407,7 @@ test('buyer slice: professional filters, Remove label, one border level, axe 0',
   expect(await borderOf('[data-testid="slice-product-card"]')).toEqual(['1px', '1px', '1px', '1px']);
   expect(await borderOf('[data-testid="slice-product-card"] img[data-testid="product-image"]')).toEqual(['0px', '0px', '0px', '0px']);
 
-  // PDP: gallery/buy-box columns are not preview panels; stage border kept.
+  // PDP: gallery/buy-box columns are not preview panels; photo flush, no stage panel.
   const pdp = pagesCatalog.pages.find((screen) => screen.id === 'SCR-015');
   await openPage(page, pdp, 'available');
   const panel = await page.locator('.product-page-details .component-preview').first().evaluate((node) => {
@@ -412,10 +415,17 @@ test('buyer slice: professional filters, Remove label, one border level, axe 0',
     return { padding: style.paddingTop, shadow: style.boxShadow, background: style.backgroundColor };
   });
   expect(panel).toEqual({ padding: '0px', shadow: 'none', background: 'rgba(0, 0, 0, 0)' });
-  expect(await borderOf('.slice-pdp-image')).toEqual(['1px', '1px', '1px', '1px']);
+  expect(await borderOf('.slice-pdp-image')).toEqual(['0px', '0px', '0px', '0px']);
+  const pdpImg = await page.locator('.slice-pdp-image').evaluate((n) => {
+    const s = getComputedStyle(n); const r = n.getBoundingClientRect();
+    return { padding: s.paddingTop, background: s.backgroundColor, ratio: r.width / r.height };
+  });
+  expect(pdpImg.padding).toBe('0px');
+  expect(pdpImg.background).toBe('rgba(0, 0, 0, 0)');
+  expect(Math.abs(pdpImg.ratio - 4 / 3)).toBeLessThan(0.02);
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 
-  // VQA-GAL-001: gallery stage bounded, thumbs 64px (skill b2b-storefront-visual-qa).
+  // VQA-GAL-001: gallery bounded, thumbs 64px wide native 4/3 (skill b2b-storefront-visual-qa).
   const stage = await page.locator('.slice-pdp-image').boundingBox();
   expect(stage.height).toBeLessThanOrEqual(520);
   // VQA-FLT-001: filters are controls, never bullets.

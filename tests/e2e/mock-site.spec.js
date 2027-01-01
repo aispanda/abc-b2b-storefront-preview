@@ -95,3 +95,44 @@ test('auth, profile and address interactions', async ({ page }) => {
   await page.getByRole('button', { name: 'Send reset link' }).click();
   await expect(page.locator('[data-mock-route="login"]')).toBeVisible();
 });
+
+test('product images flush: no inner panel on home/category/search/product/cart', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  for (const hash of ['#/', '#/category', '#/search?q=gloves', '#/product/SKU-NIT-100', '#/cart']) {
+    await page.goto(`/mock-site.html${hash}`);
+    const imgs = page.locator('main img[data-testid="product-image"]');
+    expect(await imgs.count(), hash).toBeGreaterThan(0);
+    const styles = await imgs.evaluateAll((nodes) => nodes.map((n) => {
+      const s = getComputedStyle(n); const r = n.getBoundingClientRect();
+      return { padding: s.paddingTop, background: s.backgroundColor,
+        border: s.borderTopWidth, ratio: r.width / r.height, inThumb: !!n.closest('.ms-thumbs') };
+    }));
+    for (const st of styles) {
+      expect(st.padding, hash).toBe('0px');
+      expect(st.background, hash).toBe('rgba(0, 0, 0, 0)');
+      expect(st.border, hash).toBe('0px');
+      expect(Math.abs(st.ratio - 4 / 3), hash).toBeLessThan(0.03);
+    }
+  }
+});
+
+test('no button label overflow on any screen; cart Remove icon+label auto width', async ({ page }) => {
+  for (const width of [1280, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const [hash] of ROUTES) {
+      await page.goto(`/mock-site.html${hash}`);
+      const bad = await page.evaluate(() => [...document.querySelectorAll('button, a.btn, a.btn2')]
+        .filter((n) => n.offsetParent !== null)
+        .map((n) => ({ t: (n.innerText || '').trim().slice(0, 40), sw: n.scrollWidth, cw: n.clientWidth, sh: n.scrollHeight, ch: n.clientHeight }))
+        .filter((x) => x.sw > x.cw + 1 || x.sh > x.ch + 1));
+      expect(bad, `${hash} at ${width}`).toEqual([]);
+    }
+  }
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/mock-site.html#/cart');
+  const remove = page.getByRole('button', { name: /Remove .* from cart/ });
+  await expect(remove).toContainText('Remove');
+  expect(await remove.locator('svg').count()).toBe(1);
+  const box = await remove.boundingBox();
+  expect(box.width).toBeGreaterThan(80); // auto width, not 32px stepper box
+});
