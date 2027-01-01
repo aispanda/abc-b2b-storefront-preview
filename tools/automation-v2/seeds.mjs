@@ -22,7 +22,10 @@ const cases=[
  ['pdpFeedback.available/7.ariaInvalid',c=>c.pdpFeedback[1].ariaInvalid=false],
  ['synthetic',c=>c.synthetic=false],
  ['index.membership',(_,i)=>{const id=Object.keys(i.entries)[0];i.entries[id].importPath='wrong'}],
- ['index.membership',(_,i)=>{const id=Object.keys(i.entries).find(x=>x.startsWith('pages-'));i.entries.changed={...i.entries[id],id:'changed'};delete i.entries[id]}]
+ ['index.membership',(_,i)=>{const id=Object.keys(i.entries).find(x=>x.startsWith('pages-'));i.entries.changed={...i.entries[id],id:'changed'};delete i.entries[id]}],
+ ['index.missing.phase-1-journey-components--quote-request',(_,i)=>{delete i.entries['phase-1-journey-components--quote-request']}],
+ ['index.extra.phase-1-journey-components--seeded-extra',(_,i)=>{i.entries['phase-1-journey-components--seeded-extra']={id:'phase-1-journey-components--seeded-extra',importPath:'./src/stories/StorefrontJourney.stories.jsx',title:'Phase 1/Journey Components',type:'story'}}],
+ ['index.mutated.phase-1-interactions-stress--stress-card-and-chips',(_,i)=>{i.entries['phase-1-interactions-stress--stress-card-and-chips'].title='Phase 1/Mutated'}]
 ];
 for(const r of base.contract.pdpRestrictions)for(const k of ['addToCartDisabled','requestQuoteDisabled','hasBuyActions'])
  cases.push(['pdpRestrictions.'+r.stateId+'.'+k,c=>{const row=c.pdpRestrictions.find(x=>x.stateId===r.stateId);row[k]=!row[k]}]);

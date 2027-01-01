@@ -6,6 +6,8 @@ import { formatMoney } from '../lib/format.js';
 // checkout review, order detail, and the SCR-001 CMP-120 slice panel).
 // rows: [{ label, value, grand?, negative?, strong? }]
 //   value: number -> formatMoney; string -> rendered as-is (e.g. Free).
+//   Discounts: pass a positive value with negative:true, OR a negative
+//   value (formatMoney signs it −$3.70). Both together never double-sign.
 // variant 'journey' = ms-tot divs; 'slice' = dl/dt/dd slice panel.
 // One JSX tree; only element/class mapping is prop-driven.
 export function OrderSummary({ rows, variant = 'journey', testId }) {
@@ -22,7 +24,9 @@ export function OrderSummary({ rows, variant = 'journey', testId }) {
       {rows.map((r, i) => (
         <Row key={`${r.label}-${i}`} className={slice ? undefined : `ms-tot${r.grand ? ' grand' : ''}`}>
           <Label>{r.label}</Label>
-          <Value>{r.negative ? '−' : ''}{r.strong || r.grand
+          <Value>{r.negative
+            && !(typeof r.value === 'number' && r.value < 0)
+            && !(typeof r.value === 'string' && /^[−-]/.test(r.value)) ? '−' : ''}{r.strong || r.grand
             ? <strong>{typeof r.value === 'number' ? formatMoney(r.value) : r.value}</strong>
             : (typeof r.value === 'number' ? formatMoney(r.value) : r.value)}</Value>
         </Row>

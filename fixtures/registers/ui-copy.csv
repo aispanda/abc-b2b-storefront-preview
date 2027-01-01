@@ -46,10 +46,12 @@ mock.common.total,Total,SCR-001;SCR-002,OrderSummary;CMP-120,summary / table
 mock.common.couponToggle,Have a coupon code?,SCR-001,CartLine;CMP-116;CMP-119,collapsed coupon
 mock.common.couponCode,Coupon code,SCR-001,CartLine;CMP-116;CMP-119,coupon input / buyer field label (shared)
 mock.common.apply,Apply,SCR-001,CartLine;CMP-116;CMP-119,coupon action
-mock.common.couponApplied,Coupon applied: 10% off.,SCR-001,CartLine;CMP-116;CMP-119,notice
+mock.common.couponApplied,Coupon applied: {percent}% off.,SCR-001,CartLine;CMP-116;CMP-119,notice
 mock.common.couponNotRecognized,Coupon not recognized.,SCR-001,CartLine;CMP-116;CMP-119,notice
 mock.common.checkout,Checkout,SCR-001;SCR-002,OrderSummary;CMP-120,nav / title / action
 mock.common.addedToCart,{name} added to cart.,SCR-012;SCR-013;SCR-014;SCR-015,ProductCard;CMP-137,notice
+mock.common.addedToCartMax,"{name} added to cart up to the maximum of {max}.",SCR-012;SCR-013;SCR-014;SCR-015,ProductCard;CMP-137,notice when cumulative add clamps at quantity rule maximum
+mock.common.cartAtMax,"{name} is already in your cart at the maximum of {max}.",SCR-012;SCR-013;SCR-014;SCR-015,ProductCard;CMP-137,notice when add cannot increase a line already at quantity rule maximum
 mock.common.orderConfirmed,Order Confirmed,SCR-003,Confirmation,confirmation title
 mock.common.orderConfirmedBody,Thank you. Your order is confirmed.,SCR-003,Confirmation,confirmation body
 mock.common.orderNumberLabel,Order Number:,SCR-003,Confirmation,confirmation
@@ -218,3 +220,20 @@ storybook.page.previewNotice,"Preview actions only — Add to cart, Request quot
 storybook.story.componentsSubtitle,Synthetic preview from frozen CSV contracts. State messages and disabled actions come from the screen registers.,SCR-012;SCR-013;SCR-014;SCR-015;SCR-001;SCR-002;SCR-003;SCR-004;SCR-005;SCR-006;SCR-007;SCR-009;SCR-010;SCR-011;SCR-027;SCR-028,StorybookChrome,components story subtitle
 storybook.story.componentMeta,Synthetic fixture: {name} | state {state} | {trigger},SCR-012;SCR-013;SCR-014;SCR-015;SCR-001;SCR-002;SCR-003;SCR-004;SCR-005;SCR-006;SCR-007;SCR-009;SCR-010;SCR-011;SCR-027;SCR-028,StorybookChrome,components story meta
 storybook.chrome.syntheticFixture,Synthetic fixture: {title} | {component} | state {state} | {trigger},SCR-013,StorybookChrome,generated story frame meta
+mock.quote.title,Request a quote,SCR-001;SCR-013;SCR-014;SCR-015,QuoteRequest;CMP-110;CMP-125,quote panel title
+mock.quote.intro,"Tell us where to send pricing for the items below. This is a quote request only — it does not place an order or start checkout.",SCR-001;SCR-013;SCR-014;SCR-015,QuoteRequest;CMP-110;CMP-125,quote panel intro honest scope
+mock.quote.itemsLabel,Items for this quote,SCR-001;SCR-013;SCR-014;SCR-015,QuoteRequest;CMP-110;CMP-125,quote items heading
+mock.quote.itemLine,{name} ({sku}) × {quantity},SCR-001;SCR-013;SCR-014;SCR-015,QuoteRequest;CMP-110;CMP-125,quote item line with product context
+mock.quote.notes,Notes (optional),SCR-001;SCR-013;SCR-014;SCR-015,QuoteRequest;CMP-110;CMP-125,quote notes label
+mock.quote.submit,Send quote request,SCR-001;SCR-013;SCR-014;SCR-015,QuoteRequest;CMP-110;CMP-125,quote submit action
+mock.quote.forProduct,Request quote for {name},SCR-013;SCR-014;SCR-015,QuoteRequest;CMP-110;CMP-125,quote button aria label product context
+mock.quote.forCart,Request quote for your cart,SCR-001,QuoteRequest;CMP-125,quote button aria label cart context
+mock.quote.empty,There are no items to quote yet. Open a product or add items to your cart first.,SCR-001;SCR-013;SCR-014;SCR-015,QuoteRequest;CMP-110;CMP-125,quote empty state
+mock.quote.sentTitle,Quote request sent,SCR-001;SCR-013;SCR-014;SCR-015,QuoteRequest;CMP-110;CMP-125,quote confirmation title
+mock.quote.sentBody,"Your quote request was recorded in this sample storefront. No order was placed and no checkout was started; a sales representative would follow up at {email}.",SCR-001;SCR-013;SCR-014;SCR-015,QuoteRequest;CMP-110;CMP-125,quote confirmation body honest scope
+mock.quote.back,Back to shopping,SCR-001;SCR-013;SCR-014;SCR-015,QuoteRequest;CMP-110;CMP-125,quote close action
+mock.order.notFoundTitle,Order not found,SCR-028,OrderDetail,unknown order title
+mock.order.notFoundBody,"We could not find an order with ID {id}. Check the ID, or choose an order from your order history.",SCR-028,OrderDetail,unknown order body
+mock.order.noPo,Not provided,SCR-028,OrderDetail,missing purchase order value
+mock.confirmation.noRecentTitle,No recent order to confirm,SCR-003,Confirmation,direct confirmation without placed order title
+mock.confirmation.noRecentBody,"You have not placed an order in this session, so there is no confirmation to show. Sample orders in the order history are not presented as your order.",SCR-003,Confirmation,direct confirmation without placed order body

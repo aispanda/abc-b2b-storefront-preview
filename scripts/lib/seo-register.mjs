@@ -28,7 +28,7 @@ export function parseCsv(text) {
 }
 
 const SAMPLE = { storeName: 'Synthetic Storefront', categoryName: 'Category', categorySlug: 'ppe-gloves',
-  productName: 'Nitrile Exam Gloves, Powder-Free, Medium', productSlug: 'sku-nit-100', sku: 'SKU-NIT-100',
+  productName: 'Nitrile Exam Gloves, Powder-Free, Medium', productSlug: 'SKU-NIT-100', sku: 'SKU-NIT-100',
   brand: 'MedSupply Pro', uom: 'box of 100', stockLabel: 'In stock', origin: SEO_ORIGIN };
 export const renderTemplate = (t, vars = SAMPLE) =>
   String(t || '').replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
@@ -85,7 +85,9 @@ export function buildSitemap({ rows, products }) {
       for (const c of [...new Set(products.map((p) => p.category))])
         urls.push({ loc: `${SEO_ORIGIN}/category/${slug(c)}`, ...r });
     } else if (r.screenId === 'SCR-015') {
-      for (const p of products) urls.push({ loc: `${SEO_ORIGIN}/product/${slug(p.id)}`, ...r });
+      // SKU verbatim, never slugified: /product/{sku} resolves against
+      // the catalog id case-sensitively (Grok PR28 M6).
+      for (const p of products) urls.push({ loc: `${SEO_ORIGIN}/product/${p.id}`, ...r });
     }
   }
   const body = urls.map((u) => `  <url><loc>${u.loc}</loc><changefreq>${u.changefreq}</changefreq><priority>${u.priority}</priority></url>`).join('\n');
@@ -98,16 +100,27 @@ export function buildRobots({ rows }) {
   return `# Generated from fixtures/registers/seo-metadata.csv by scripts/generate-seo.mjs.\n# Public catalog (home/category/product) is crawlable; search and every\n# private/auth/transaction route is disallowed and noindexed.\nUser-agent: *\nAllow: /\nDisallow: /search\n${disallow.map((p) => `Disallow: ${p}`).join('\n')}\n\nSitemap: ${SEO_ORIGIN}/sitemap.xml\n`;
 }
 
-export function checkSitemapRobots({ rows, sitemap, robots }) {
+export function checkSitemapRobots({ rows, products = [], sitemap, robots }) {
   const f = [];
+  // Exact <loc> paths and exact Disallow lines: substring matching let
+  // "Disallow: /orders" satisfy the /order route, so /order shipped
+  // crawlable (Grok PR28 M6).
+  const locPaths = [...String(sitemap).matchAll(/<loc>([^<]+)<\/loc>/g)]
+    .map((m) => m[1].replace(SEO_ORIGIN, ''));
+  const disallowed = new Set(String(robots).split('\n').map((l) => l.trim())
+    .filter((l) => l.startsWith('Disallow: ')).map((l) => l.slice('Disallow: '.length)));
   for (const r of rows.filter((x) => x.indexable !== 'true')) {
     const path = r.routePath.replace(/\/\{[^}]+\}.*$/, '');
-    if (path && path !== '/' && sitemap.includes(`${SEO_ORIGIN}${path}`) && r.screenId !== 'SCR-015')
+    if (path && path !== '/' && r.screenId !== 'SCR-015'
+        && locPaths.some((p) => p === path || p.startsWith(`${path}/`)))
       f.push(`VQA-SEO-009 private route in sitemap: ${path}`);
-    if (path && path !== '/' && !robots.includes(`Disallow: ${path}`) && r.screenId !== 'SCR-015')
+    if (path && path !== '/' && r.screenId !== 'SCR-015' && !disallowed.has(path))
       f.push(`VQA-SEO-010 private route not disallowed in robots.txt: ${path}`);
   }
-  if (!sitemap.includes(`${SEO_ORIGIN}/product/`)) f.push('VQA-SEO-009 sitemap missing product URLs');
+  if (!locPaths.some((p) => p.startsWith('/product/'))) f.push('VQA-SEO-009 sitemap missing product URLs');
+  for (const p of products)
+    if (!locPaths.includes(`/product/${p.id}`))
+      f.push(`VQA-SEO-009 sitemap missing verbatim-case product URL /product/${p.id}`);
   if (!robots.includes(`Sitemap: ${SEO_ORIGIN}/sitemap.xml`)) f.push('VQA-SEO-010 robots.txt missing Sitemap line');
   return f;
 }
@@ -131,7 +144,7 @@ export function buildLlmsTxt({ rows, products }) {
     '',
     '## Products',
     '',
-    ...products.map((x) => `- [${x.name} (${x.id})](${SEO_ORIGIN}/product/${slug(x.id)}): ${x.brand}, ${x.category}, sold by ${x.uom}.`),
+    ...products.map((x) => `- [${x.name} (${x.id})](${SEO_ORIGIN}/product/${x.id}): ${x.brand}, ${x.category}, sold by ${x.uom}.`),
     '',
     '## Optional',
     '',
@@ -158,7 +171,7 @@ export function checkLlmsTxt({ rows, products, llms }) {
   for (const c of [...new Set(products.map((x) => x.category))])
     if (!links.includes(`${SEO_ORIGIN}/category/${slug(c)}`)) f.push(`VQA-SEO-012 llms.txt missing category ${c}`);
   for (const x of products)
-    if (!links.includes(`${SEO_ORIGIN}/product/${slug(x.id)}`)) f.push(`VQA-SEO-012 llms.txt missing product ${x.id}`);
+    if (!links.includes(`${SEO_ORIGIN}/product/${x.id}`)) f.push(`VQA-SEO-012 llms.txt missing product ${x.id} (SKU must be verbatim case)`);
   if (!links.includes(`${SEO_ORIGIN}/sitemap.xml`)) f.push('VQA-SEO-012 llms.txt missing sitemap link');
   for (const r of rows.filter((x) => x.indexable !== 'true')) {
     const path = r.routePath.replace(/\/\{[^}]+\}.*$/, '');

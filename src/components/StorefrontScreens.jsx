@@ -8,6 +8,7 @@ import { Icon, IconSprite } from './Icon.jsx';
 import { copy } from '../lib/ui-copy.js';
 import { formatMoney as money } from '../lib/format.js';
 import { OrderSummary } from './OrderSummary.jsx';
+import { sliceCartTotals } from '../lib/commercial-rules.js';
 
 function visibleDataPoints(screen, componentId, stateId) {
   return Object.values(screen.dataPoints).filter(
@@ -34,8 +35,12 @@ function FieldValue({ point }) {
   return <span className="screen-value">{point.value}</span>;
 }
 
-function ScreenStatePanel({ screenId, componentId, stateId }) {
-  if (stateId !== 'populated') return null;
+// Buyer replacements (rich slice panels with live buttons) render only
+// in pageMode. Component contract stories (!pageMode) keep the generic
+// data-owner/data-dp fields and mount no buttons (Grok PR28 B2:
+// SCR-001 CMP-120, SCR-013 CMP-136/137/138 contract tests).
+function ScreenStatePanel({ screenId, componentId, stateId, pageMode }) {
+  if (!pageMode || stateId !== 'populated') return null;
   if (screenId === 'SCR-013' && componentId === 'CMP-138') return <Filters variant="slice" facets={slice.facets} products={slice.products} />;
   if (screenId === 'SCR-013' && componentId === 'CMP-137') return (
     <div className="slice-products" data-testid="slice-products">
@@ -46,14 +51,18 @@ function ScreenStatePanel({ screenId, componentId, stateId }) {
     const prod = slice.products.find((item) => item.id === line.sku);
     return prod ? <ProductImage product={prod} className="slice-cart-image" /> : null;
   }
-  if (screenId === 'SCR-001' && componentId === 'CMP-120') return (
+  if (screenId === 'SCR-001' && componentId === 'CMP-120') {
+    // Computed from commercial-rules register, not stored fixture totals
+    // (checker verifies the stored slice totals still match).
+    const t = sliceCartTotals(slice);
+    return (
     <OrderSummary variant="slice" rows={[
-      { label: copy('mock.common.subtotal'), value: slice.cart.subtotal },
-      { label: copy('mock.common.promotionCoupon', { code: slice.cart.coupon }), value: slice.cart.promotion },
-      { label: copy('mock.common.shipping'), value: slice.cart.shipping },
-      { label: copy('mock.common.tax'), value: slice.cart.tax },
-      { label: copy('mock.common.total'), value: slice.cart.total, grand: true },
-    ]} />);
+      { label: copy('mock.common.subtotal'), value: t.subtotal },
+      { label: copy('mock.common.promotionCoupon', { code: t.couponCode }), value: -t.disc },
+      { label: copy('mock.common.shipping'), value: t.shipping },
+      { label: copy('mock.common.tax'), value: t.tax },
+      { label: copy('mock.common.total'), value: t.total, grand: true },
+    ]} />); }
   return null;
 }
 
@@ -129,8 +138,8 @@ function ScreenNode({
           {point.value}
         </p>
       ))}
-      <ScreenStatePanel screenId={screen.id} componentId={component.id} stateId={stateId} />
-      {fields.length > 0 && !(stateId === 'populated' && ((screen.id === 'SCR-013' && component.id === 'CMP-137') || (screen.id === 'SCR-001' && component.id === 'CMP-120'))) && (
+      <ScreenStatePanel screenId={screen.id} componentId={component.id} stateId={stateId} pageMode={pageMode} />
+      {fields.length > 0 && !(pageMode && stateId === 'populated' && ((screen.id === 'SCR-013' && component.id === 'CMP-137') || (screen.id === 'SCR-001' && component.id === 'CMP-120'))) && (
         <dl className="screen-fields">
           {fields.map((point) => (
             <div key={point.id} data-dp={point.id} data-owner={component.id} className={`screen-field screen-field--${point.kind}`}>

@@ -52,6 +52,10 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      # Baseline is the story-inventory source of truth for the live
+      # entry count below; checked out at the deployed commit so the
+      # expected count moves with the inventory instead of a hardcode.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: Verify live Storybook
         env:
           PAGE_URL: ${{ steps.deployment.outputs.page_url }}
@@ -74,7 +78,7 @@ jobs:
               && grep -q "assets/mock-site.css" /tmp/mock-site.html \
               && curl -fsS "$BASE/assets/mock-site.js" -o /dev/null \
               && curl -fsS "$BASE/assets/mock-site.css" -o /dev/null \
-              && python3 -c "import json; data=json.load(open('/tmp/storybook-index.json')); assert len(data['entries']) == 666, len(data['entries'])"; then
+              && python3 -c "import json; entries=len(json.load(open('/tmp/storybook-index.json'))['entries']); baseline=json.load(open('tools/automation-v2/baseline.json')); expected=len(baseline['stories']); assert entries == expected, f'live entries {entries} != baseline stories {expected} (contract totalStoryCount {baseline[\"contract\"][\"totalStoryCount\"]} is the component/page contract subset, not the full inventory)'"; then
               echo "Live Storybook verified: $BASE/"
               exit 0
             fi

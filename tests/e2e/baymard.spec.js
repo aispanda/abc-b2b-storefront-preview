@@ -12,9 +12,10 @@ test('cart: debounce typing, focus select, minus to zero, undo', async ({ page }
   // Focus auto-selects: typing replaces "2" (would become 221 if not).
   await qty.click();
   // Typing "21": no commit on "2" inside the 250ms debounce window.
-  await qty.pressSequentially('21', { delay: 60 });
-  await page.waitForTimeout(120);
-  await expect(page.getByText('$388.29').first()).toHaveCount(0); // 21 x 18.49 not yet
+  await qty.pressSequentially('21', { delay: 30 });
+  await page.waitForTimeout(40);
+  // Instant (non-retrying) count inside the 250ms window: not yet committed.
+  expect(await page.getByText('$388.29').count()).toBe(0);
   await expect(qty).toHaveValue('21');
   await expect(page.getByText('$388.29').first()).toBeVisible({ timeout: 2000 }); // auto-updated, no Update button
   await expect(page.getByRole('button', { name: 'Update', exact: true })).toHaveCount(0);
@@ -32,6 +33,40 @@ test('cart: debounce typing, focus select, minus to zero, undo', async ({ page }
   await page.getByRole('button', { name: 'Undo' }).click();
   await expect(page.getByLabel(/Quantity for Nitrile/)).toHaveValue('1');
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+});
+
+test('cart: blur/checkout flush pending qty; invalid reverts, max snaps, zero undoes', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/mock-site.html#/cart');
+  const qty = page.getByLabel(/Quantity for Nitrile/);
+  // Type then click Checkout inside the 250ms debounce window: the
+  // pending quantity must flush, not be lost on navigation.
+  await qty.fill('3');
+  await page.getByRole('button', { name: 'Checkout', exact: true }).click();
+  await expect(page.locator('[data-mock-route="checkout"]')).toBeVisible();
+  await expect(page.getByText(/Nitrile Exam Gloves.*× 3/)).toBeVisible();
+  await expect(page.getByText('Subtotal (3 items)')).toBeVisible();
+  await page.goto('/mock-site.html#/cart');
+  await expect(qty).toHaveValue('3');
+  // Invalid typed value reverts on blur instead of committing.
+  await qty.fill('2.5');
+  await qty.press('Tab');
+  await expect(qty).toHaveValue('3');
+  await expect(page.getByText('Subtotal (3 items)')).toBeVisible();
+  // Empty reverts; above-max snaps visibly to the rule maximum.
+  await qty.fill('');
+  await qty.press('Tab');
+  await expect(qty).toHaveValue('3');
+  await qty.fill('999');
+  await qty.press('Tab');
+  await expect(qty).toHaveValue('100');
+  await expect(page.getByText('Subtotal (100 items)')).toBeVisible();
+  // Typed zero removes with Undo (Baymard minus-to-zero preserved).
+  await qty.fill('0');
+  await qty.press('Tab');
+  await expect(page.getByText(/was removed from your cart/)).toBeVisible();
+  await page.getByRole('button', { name: 'Undo' }).click();
+  await expect(page.getByLabel(/Quantity for Nitrile/)).toHaveValue('1');
 });
 
 test('cart mobile 390: quantity tap targets >=44px, spacing >=8px', async ({ page }) => {

@@ -10,6 +10,7 @@ const pagesCatalog = JSON.parse(fs.readFileSync(path.join(root, 'src/generated/s
 const screenFixtures = JSON.parse(fs.readFileSync(path.join(root, 'fixtures/storefront-screens.fixtures.json'), 'utf8'));
 const componentFixtures = JSON.parse(fs.readFileSync(path.join(root, 'fixtures/storefront-components.fixtures.json'), 'utf8'));
 const storyIndex = JSON.parse(fs.readFileSync(path.join(root, 'storybook-static/index.json'), 'utf8'));
+const baseline = JSON.parse(fs.readFileSync(path.join(root, 'tools/automation-v2/baseline.json'), 'utf8'));
 
 function storyId(screen, stateId) {
   const title = `Pages/${screen.id} ${screen.title}`;
@@ -133,7 +134,7 @@ test('page story index exposes 136 full-page stories and keeps 530 existing stor
   expect(pagesCatalog.pages.reduce((sum, screen) => sum + screen.states.length, 0)).toBe(136);
   expect(pagesCatalog.pages.filter((screen) => screen.layout === 'standard')).toHaveLength(29);
   expect(pagesCatalog.pages.find((screen) => screen.id === 'SCR-015').layout).toBe('product');
-  expect(Object.keys(storyIndex.entries)).toHaveLength(685); // 666 contract previews + 14 journey + 5 interaction/stress
+  expect(Object.keys(storyIndex.entries)).toHaveLength(baseline.stories.length); // derived: 666 contract + journey/interaction inventory
 });
 
 test('region order puts notice first, filters before results, and hides the empty no-results layout', async ({ page }) => {
@@ -303,12 +304,14 @@ test('buyer slice: professional filters, Remove label, one border level, axe 0',
   const plp = pagesCatalog.pages.find((screen) => screen.id === 'SCR-013');
   await openPage(page, plp, 'populated');
   const filters = page.getByTestId('slice-filters');
-  await expect(filters.getByRole('checkbox', { name: /^PPE\b/ })).toBeChecked();
-  await expect(filters.getByRole('checkbox', { name: /^MedSupply Pro\b/ })).not.toBeChecked();
-  await expect(filters.getByRole('radio', { name: /^\$10-\$25/ })).toBeChecked();
+  // Role locators: getByLabel(/PPE/) also matches the Remove-filter chip
+  // (aria-label "Remove filter PPE"), a strict-mode collision.
+  await expect(filters.getByRole('checkbox', { name: /PPE/ })).toBeChecked();
+  await expect(filters.getByRole('checkbox', { name: /MedSupply Pro/ })).not.toBeChecked();
+  await expect(filters.getByRole('radio', { name: /\$10-\$25/ })).toBeChecked();
   await expect(filters).toContainText('Wound Care');
   await filters.getByRole('button', { name: 'Clear all filters' }).click();
-  await expect(filters.getByRole('checkbox', { name: /^PPE\b/ })).not.toBeChecked();
+  await expect(filters.getByRole('checkbox', { name: /PPE/ })).not.toBeChecked();
   await expect(page.getByText('Remove cart line', { exact: true })).toHaveCount(0);
   const cards = page.getByTestId('slice-product-card');
   await expect(cards).toHaveCount(6);
@@ -322,8 +325,7 @@ test('buyer slice: professional filters, Remove label, one border level, axe 0',
     for (const dropped of ['State', 'Category', 'Size', 'Material', 'Quantity']) {
       await expect(cards.nth(i)).not.toContainText(dropped);
     }
-    const cardState = await cards.nth(i).getAttribute('data-state');
-    await expect(cards.nth(i).getByRole('button')).toHaveCount(cardState === 'available' ? 3 : 1);
+    await expect(cards.nth(i).getByRole('button')).toHaveCount((await cards.nth(i).getAttribute('data-state')) === 'available' ? 3 : 1); // stepper -/+ plus Add, else single action
     // SKU row + state badge on every card; photo flush native 4/3, no inner panel.
     await expect(cards.nth(i).locator('.slice-product-sku')).toHaveText(/^SKU-/);
     await expect(cards.nth(i).locator('.slice-product-badge')).toHaveCount(1);

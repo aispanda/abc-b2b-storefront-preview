@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DEFERRED_POINT_IDS, isActionComponent } from '../src/lib/page-applicability.js';
+import { sliceCartTotals } from '../src/lib/commercial-rules.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -133,12 +134,13 @@ function levelOf(componentId, seen = new Set()) {
   return parentId ? 1 + levelOf(parentId, new Set(seen)) : 0;
 }
 
+const sliceTotals = sliceCartTotals(JSON.parse(fs.readFileSync(path.join(root, 'fixtures/slice-products.json'), 'utf8')));
 const SLICE_VALUES = {
   'DP-123': 'Nitrile Exam Gloves, Powder-Free, Medium (SKU-NIT-100) — MedSupply Pro, box of 100, $18.49 each',
   'DP-125': '$36.98',
   'DP-126': '$36.98',
-  'DP-127': 'WELCOME10',
-  'DP-128': '-$3.70 (WELCOME10)',
+  'DP-127': sliceTotals.couponCode,
+  'DP-128': `−$${sliceTotals.disc.toFixed(2)} (${sliceTotals.couponCode})`,
   'DP-147': 'SKU-NIT-100 · SKU-SYR-10 · SKU-MSK-N95',
   'DP-148': 'Nitrile Exam Gloves $18.49 in stock · Luer-Lock Syringe $9.85 out of stock · N95 Respirator price on request',
 };

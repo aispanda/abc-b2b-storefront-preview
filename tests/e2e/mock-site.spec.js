@@ -1,8 +1,16 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import ordersBff from '../../src/data/mock-bff/order-summaries.json' with { type: 'json' };
-// New order id is derived from fixture data (max existing + 1), not hardcoded.
-const NEXT_ORDER = `ORD-${new Date().getFullYear()}-${Math.max(...ordersBff.fixtures.flatMap((f) => f.orderSummaries || []).map((o) => Number(o.orderSummaryId.split('-').pop()))) + 1}`;
+import orderDetailBff from '../../src/data/mock-bff/order-detail.json' with { type: 'json' };
+import checkoutBff from '../../src/data/mock-bff/checkout.json' with { type: 'json' };
+// New order id is derived from ALL fixture groups (summaries, detail,
+// checkout; max existing suffix + 1), not hardcoded.
+const FIXTURE_ORDER_SUFFIXES = [
+  ...ordersBff.fixtures.flatMap((f) => f.orderSummaries || []),
+  ...orderDetailBff.fixtures, ...checkoutBff.fixtures,
+].flatMap((o) => [o.orderSummaryId, o.orderNumber]).filter(Boolean)
+  .map((v) => Number(v.split('-').pop())).filter(Number.isFinite);
+const NEXT_ORDER = `ORD-${new Date().getFullYear()}-${Math.max(...FIXTURE_ORDER_SUFFIXES) + 1}`;
 
 // Clickable Phase 1 mock: JSON in GitHub mimics Salesforce responses.
 const ROUTES = [
@@ -27,11 +35,29 @@ test('all 16 Phase 1 screens render, no overflow, axe 0, buyer labels only', asy
       expect(overflow, `${hash} overflow at ${width}`).toBe(false);
       const text = await page.locator('main').innerText();
       expect(text).not.toMatch(/\b(CMP-\d+|DP-\d+|SCR-\d+|TBD|Lorem|Product field)\b/);
+      // Axe on every route at every width — previously this ran once,
+      // after the loop, on unfiltered category only, which missed the
+      // filtered Clear all and checkout Sign in contrast failures.
+      const axe = await new AxeBuilder({ page }).analyze();
+      expect(axe.violations.map(v=>v.id+':'+v.nodes.map(n=>n.target).join(',')),
+        `${hash} axe at ${width}`).toEqual([]);
     }
-    await page.goto('/mock-site.html#/category');
-    const axe = await new AxeBuilder({ page }).analyze();
-    expect(axe.violations.map(v=>v.id+':'+v.nodes.map(n=>n.target).join(','))).toEqual([]);
   }
+});
+
+test('filtered PLP and guest checkout: axe 0 (Clear all / Sign in on panel)', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/mock-site.html#/category');
+  await page.getByRole('checkbox', { name: /PPE \/ Gloves/ }).check();
+  await expect(page.getByRole('button', { name: 'Clear all', exact: true })).toBeVisible();
+  let axe = await new AxeBuilder({ page }).analyze();
+  expect(axe.violations.map(v=>v.id+':'+v.nodes.map(n=>n.target).join(','))).toEqual([]);
+  await page.goto('/mock-site.html#/checkout');
+  const signIn = page.locator('.ms-guest-note a');
+  await expect(signIn).toBeVisible();
+  await expect(signIn).toHaveCSS('text-decoration-line', 'underline');
+  axe = await new AxeBuilder({ page }).analyze();
+  expect(axe.violations.map(v=>v.id+':'+v.nodes.map(n=>n.target).join(','))).toEqual([]);
 });
 
 test('journey category -> product -> cart -> checkout -> confirmation -> orders', async ({ page }) => {
@@ -178,7 +204,7 @@ test('VQA-SEO site-wide head: indexable catalog, noindex private, sitemap/robots
   await page.goto('/mock-site.html#/'); let h = await head();
   expect(h.robots).toBe('index, follow'); expect(h.jsonLd).toEqual(expect.arrayContaining(['Organization', 'WebSite']));
   await page.goto('/mock-site.html#/product/SKU-NIT-100'); h = await head();
-  expect(h.canonical).toContain('/product/sku-nit-100'); expect(h.jsonLd).toContain('Product');
+  expect(h.canonical).toContain('/product/SKU-NIT-100'); expect(h.jsonLd).toContain('Product');
   await page.goto('/mock-site.html#/search?q=gloves'); h = await head();
   expect(h.robots).toContain('noindex'); expect(h.canonical).not.toContain('?');
   for (const hash of ['#/cart', '#/checkout', '#/login', '#/orders', '#/profile']) {
@@ -186,7 +212,73 @@ test('VQA-SEO site-wide head: indexable catalog, noindex private, sitemap/robots
     expect(h.robots, hash).toBe('noindex, nofollow'); expect(h.canonical, hash).toBeNull();
   }
   const sitemap = await (await request.get('/sitemap.xml')).text();
-  expect(sitemap).toContain('/product/sku-nit-100'); expect(sitemap).not.toContain('/cart');
+  expect(sitemap).toContain('/product/SKU-NIT-100'); expect(sitemap).not.toContain('/cart');
   const robots = await (await request.get('/robots.txt')).text();
   expect(robots).toContain('Disallow: /cart'); expect(robots).toContain('Sitemap:');
+});
+
+test('honest states: direct confirmation and unknown order show no fixture order', async ({ page }) => {
+  await page.goto('/mock-site.html#/confirmation');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('No recent order to confirm');
+  const confirmationText = await page.locator('main').innerText();
+  expect(confirmationText).not.toMatch(/ORD-\d{4}-\d+/); // no sample order presented as the user's
+  await page.goto('/mock-site.html#/order/ORD-99999');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Order not found');
+  await expect(page.getByText(/could not find an order with ID ORD-99999/)).toBeVisible();
+  const detailText = await page.locator('main').innerText();
+  expect(detailText).not.toContain(orderDetailBff.fixtures[0].orderNumber);
+});
+
+test('request quote is an honest panel flow, never checkout or an order', async ({ page }) => {
+  // Product context (price-on-request PDP).
+  await page.goto('/mock-site.html#/product/SKU-MSK-N95');
+  await page.getByRole('button', { name: /Request quote for N95 Respirator/ }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Request a quote');
+  await expect(page.locator('[data-mock-route="product"]')).toBeVisible(); // still on PDP, not checkout
+  await expect(page.getByText(/N95 Respirator.*SKU-MSK-N95.*× 1/)).toBeVisible();
+  await expect(page.getByText(/does not place an order or start checkout/)).toBeVisible();
+  await page.getByRole('button', { name: 'Send quote request' }).click();
+  await expect(page.getByText('Enter a valid email')).toBeVisible();
+  await page.getByLabel('Email Address').fill('buyer' + '@' + 'example.com');
+  await page.getByRole('button', { name: 'Send quote request' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Quote request sent');
+  await expect(page.getByText(/No order was placed and no checkout was started/)).toBeVisible();
+  await page.getByRole('button', { name: 'Back to shopping' }).click();
+  await expect(page.getByRole('button', { name: /Request quote for N95 Respirator/ })).toBeVisible();
+  // Cart context.
+  await page.goto('/mock-site.html#/cart');
+  await page.getByRole('button', { name: 'Request quote for your cart' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Request a quote');
+  await expect(page.locator('[data-mock-route="cart"]')).toBeVisible();
+  await expect(page.getByText(/Nitrile Exam Gloves.*SKU-NIT-100.*× 2/)).toBeVisible();
+  await page.getByRole('button', { name: 'Cancel' }).click();
+  await expect(page.getByRole('button', { name: 'Checkout', exact: true })).toBeVisible();
+});
+
+test('two placed orders get distinct identities; new order detail is its own', async ({ page }) => {
+  const placeOrder = async () => {
+    await page.getByRole('button', { name: 'Checkout', exact: true }).click();
+    await expect(page.locator('[data-mock-route="checkout"]')).toBeVisible();
+    await page.getByLabel('Email Address').fill('buyer' + '@' + 'example.com');
+    await page.getByRole('button', { name: 'Place Order' }).click();
+    await expect(page.locator('[data-mock-route="confirmation"]')).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Order Confirmed');
+    return (await page.locator('main').innerText()).match(/ORD-\d{4}-\d+/)[0];
+  };
+  await page.goto('/mock-site.html#/cart');
+  const first = await placeOrder();
+  expect(first).toBe(NEXT_ORDER);
+  // Refill the cart and place a second order in the same session.
+  await page.getByRole('link', { name: 'Continue shopping' }).click();
+  await page.getByRole('button', { name: 'Add to cart' }).first().click();
+  await page.getByRole('link', { name: /Cart/ }).click();
+  const second = await placeOrder();
+  expect(second).not.toBe(first);
+  expect(Number(second.split('-').pop())).toBe(Number(first.split('-').pop()) + 1);
+  await page.getByRole('link', { name: 'View orders' }).click();
+  await expect(page.getByRole('link', { name: first })).toHaveCount(1);
+  await expect(page.getByRole('link', { name: second })).toHaveCount(1);
+  await page.getByRole('link', { name: second }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(`Order ${second}`);
+  await expect(page.locator('main')).not.toContainText('Tracking Number'); // not a fixture order
 });

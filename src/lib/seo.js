@@ -10,7 +10,10 @@ import { copy } from './ui-copy.js';
 export const SEO_ORIGIN = register.origin;
 export const STORE_NAME = copy('storybook.page.brand');
 const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-export const productUrl = (p) => `${SEO_ORIGIN}/product/${slug(p.id)}`;
+// Product URLs carry the SKU verbatim: the journey route resolves
+// /product/{sku} against the catalog id, so a lowercased slug 404s
+// (Grok PR28 M6). Only category names are slugified.
+export const productUrl = (p) => `${SEO_ORIGIN}/product/${p.id}`;
 const clamp = (s, n) => (s.length <= n ? s : `${s.slice(0, n - 1).trimEnd()}…`);
 const render = (t, vars) => String(t || '').replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
 
@@ -32,7 +35,7 @@ export function buildSeo({ screenId, stateId, products = [], categoryName = copy
   const row = seoRow(screenId, stateId);
   const [product] = products;
   const vars = { storeName: STORE_NAME, origin: SEO_ORIGIN, categoryName, categorySlug,
-    productName: product?.name || '', sku: product?.id || '', productSlug: product ? slug(product.id) : '',
+    productName: product?.name || '', sku: product?.id || '', productSlug: product?.id || '',
     brand: product?.brand || '', uom: product?.uom || '',
     stockLabel: copy(product?.stock > 0 ? 'mock.common.inStock' : 'mock.common.outOfStock') };
   if (!row) return { title: STORE_NAME, description: '', canonical: null,

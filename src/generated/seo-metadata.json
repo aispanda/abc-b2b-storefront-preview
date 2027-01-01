@@ -455,7 +455,7 @@
       "screenId": "SCR-028",
       "stateId": "*",
       "phase": "phase1",
-      "routePath": "/orders/{orderId}",
+      "routePath": "/order/{orderId}",
       "indexable": "false",
       "titleTemplate": "Order Details | {storeName}",
       "metaDescriptionTemplate": "Order Details for your buyer account.",

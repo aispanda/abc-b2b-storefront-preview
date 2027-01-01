@@ -19,10 +19,12 @@ const read = (p) => readFileSync(join(root, p), 'utf8');
 
 export const EXEMPTIONS = {};
 const SHARED = ['StockBadge', 'QtyStepper', 'ProductImage', 'Icon'];
-const JOURNEY = ['ProductCard', 'Filters', 'Listing', 'Field', 'StorefrontJourneyApp',
-  'ProductPage', 'Checkout', 'AuthPage', 'ProfilePage', 'AddressesPage', 'AddressForm'];
-const defs = (src) => [...src.matchAll(/^(?:export (?:default )?)?function ([A-Z][A-Za-z0-9]*)\s*\(/gm),
-  ...src.matchAll(/^(?:export )?const ([A-Z][A-Za-z0-9]*)\s*=\s*(?:\(|function|React\.memo|memo\()/gm)].map((m) => m[1]);
+// Indented/nested defs count too (Grok PR28 M1: anchoring at column 0
+// let an indented duplicate pass). Element-type aliases
+// (const Wrap = slice ? 'form' : 'aside') do not match: a component
+// def needs a function/arrow/memo/forwardRef body.
+const defs = (src) => [...src.matchAll(/(?:^|[;{}])\s*(?:export (?:default )?)?(?:async )?function ([A-Z][A-Za-z0-9]*)\s*\(/gm),
+  ...src.matchAll(/(?:^|[;{}])\s*(?:export )?(?:const|let|var) ([A-Z][A-Za-z0-9]*)\s*=\s*(?:\(|function|(?:React\.)?(?:memo|forwardRef)\()/gm)].map((m) => m[1]);
 
 export function checkDuplicateComponents({ mock, components, journeyStories = '', exemptions = EXEMPTIONS }) {
   const f = [];
@@ -40,14 +42,25 @@ export function checkDuplicateComponents({ mock, components, journeyStories = ''
     f.push(`REG-DUP-002 mock-site.jsx defines component ${name}; move it to src/components/ (Storybook) and import it`);
   for (const name of Object.keys(exemptions))
     f.push(`REG-DUP-002 duplicate-component exemption ${name} not allowed (all 13 fixed, zero exemptions)`);
-  // 003 journey components exist once, exported, storied; slice dupes gone
-  for (const name of JOURNEY) {
-    const exportBlock = journey.match(/export \{([^}]*)\}/s)?.[1] || '';
-    if (!new RegExp(`\\b${name}\\b`).test(exportBlock))
-      f.push(`REG-DUP-003 journey component ${name} missing from StorefrontJourney.jsx exports`);
+  // 003 journey components exported + storied; slice dupes gone.
+  // The expected set is DERIVED from StorefrontJourney.jsx exports,
+  // not a hardcoded list (Grok PR28 M1: the old 11-name list silently
+  // exempted the 12th export, QuotePanel). Every Capitalized def in
+  // the journey file must be exported, and every exported component
+  // must have a story rendering it — a new component cannot slip in
+  // unexported or unstoried.
+  const exportBlock = journey.match(/export \{([^}]*)\}/s)?.[1] || '';
+  const exported = exportBlock.split(',').map((s) => s.trim()).filter(Boolean)
+    .map((s) => { const [local, alias] = s.split(/\s+as\s+/); return { local: local.trim(), name: (alias || local).trim() }; })
+    .filter(({ name }) => /^[A-Z]/.test(name));
+  if (!exported.length)
+    f.push('REG-DUP-003 StorefrontJourney.jsx exports no components (export block missing/empty)');
+  for (const name of new Set(defs(journey)))
+    if (!exported.some((e) => e.local === name))
+      f.push(`REG-DUP-003 journey component ${name} defined in StorefrontJourney.jsx but not exported (export + story it, or delete it)`);
+  for (const { name } of exported)
     if (journeyStories && !journeyStories.includes(`<${name}`))
       f.push(`REG-DUP-003 journey component ${name} has no Storybook story rendering it`);
-  }
   const allSrc = mock + Object.values(components).join('\n');
   for (const gone of ['SliceProductCard', 'SliceFilters'])
     if (new RegExp(`(?:function|const) ${gone}\\b`).test(allSrc))
@@ -68,12 +81,22 @@ export function checkDuplicateComponents({ mock, components, journeyStories = ''
   }
   if (!/from '.\/OrderSummary\.jsx'/.test(journey) || (journey.match(/<OrderSummary/g) || []).length < 3)
     f.push('REG-DUP-006 StorefrontJourney must reuse <OrderSummary> in cart/checkout/order-detail');
-  // 004 shared primitive re-implemented in mock (markup signatures)
-  if (/slice-product-badge|ms-badge[^>]*>\s*(<Icon[^>]*>\s*)?\{copy\('mock\.common\.(inStock|outOfStock|priceOnRequest)'/.test(mock))
-    f.push('REG-DUP-004 mock re-implements stock badge markup (use <StockBadge>)');
-  if (/className=\{?`?ms-stepper|className="slice-stepper"|className="quantity-stepper"/.test(mock))
-    f.push('REG-DUP-004 mock re-implements qty stepper markup (use <QtyStepper>)');
-  if (/<svg[\s>]/.test(mock)) f.push('REG-DUP-004 mock inline <svg> (use <Icon>)');
+  // 004 shared primitive re-implemented (markup signatures) — mock AND
+  // every component file, not mock only (Grok PR28 M1). Owner files
+  // exempt for their own markup; passing a stepper className/size to
+  // <QtyStepper> is composition, so the stepper signature only fires
+  // in a file that does not render <QtyStepper>.
+  const badgeMarkup = /slice-product-badge|ms-badge[^>]*>\s*(<Icon[^>]*>\s*)?\{copy\('mock\.common\.(inStock|outOfStock|priceOnRequest)'/;
+  const stepperMarkup = /className=\{?["'`][^"'`]*\b(?:ms-stepper|slice-stepper|quantity-stepper)\b/;
+  for (const [file, src] of [['src/mock-site.jsx', mock], ...Object.entries(components)]) {
+    if (!file.endsWith('/StockBadge.jsx')
+        && badgeMarkup.test(src.replace(/<StockBadge[^>]*>/g, '')))
+      f.push(`REG-DUP-004 ${file} re-implements stock badge markup (use <StockBadge>)`);
+    if (!file.endsWith('/QtyStepper.jsx') && stepperMarkup.test(src) && !/<QtyStepper[\s>]/.test(src))
+      f.push(`REG-DUP-004 ${file} re-implements qty stepper markup (use <QtyStepper>)`);
+    if (!file.endsWith('/Icon.jsx') && /<svg[\s/>]/.test(src))
+      f.push(`REG-DUP-004 ${file} inline <svg> (use <Icon>)`);
+  }
   const quantitySelector = components['src/components/QuantitySelector.jsx'] || '';
   if (quantitySelector && (!/<QtyStepper/.test(quantitySelector) || /<button[^>]*quantity-step/.test(quantitySelector)))
     f.push('REG-DUP-004 QuantitySelector must compose shared <QtyStepper> (no third stepper)');
@@ -92,10 +115,14 @@ export function checkDuplicateComponents({ mock, components, journeyStories = ''
   return f;
 }
 function load() {
+  // Recursive: a duplicate hidden in src/components/<subdir>/ must not
+  // escape the scan (Grok PR28 M1).
+  const files = readdirSync(join(root, 'src/components'), { recursive: true })
+    .map((x) => String(x).replaceAll('\\', '/'))
+    .filter((x) => x.endsWith('.jsx') || x.endsWith('.js'));
   return {
     mock: read('src/mock-site.jsx'),
-    components: Object.fromEntries(readdirSync(join(root, 'src/components'))
-      .filter((x) => x.endsWith('.jsx')).map((x) => [`src/components/${x}`, read(`src/components/${x}`)])),
+    components: Object.fromEntries(files.map((x) => [`src/components/${x}`, read(`src/components/${x}`)])),
     journeyStories: read('src/stories/StorefrontJourney.stories.jsx'),
   };
 }
@@ -109,12 +136,23 @@ if (isMain) {
         'src/components/StockBadge.jsx': 'export function StockBadge(){} export function StockBadge(){}',
         'src/components/StorefrontScreens.jsx': 'function SliceProductCard(){}',
         'src/components/QuantitySelector.jsx': 'export function QuantitySelector(){ return <span className="quantity-stepper"/>; }',
+        // Grok M1 bypasses: indented duplicate def, nested-dir file,
+        // primitive markup re-implemented inside a component, and a
+        // journey export beyond any hardcoded list without a story.
+        'src/components/QtyStepper.jsx': 'export function QtyStepper(){}',
+        'src/components/nested/Deep.jsx': 'export function Wrapper(){\n  function QtyStepper(){}\n  return <span className="ms-stepper"><svg/></span>;\n}',
+        'src/components/StorefrontJourney.jsx': 'function Card(){} function QuotePanel(){} function Unstoried(){} export { Card as ProductCard, QuotePanel };',
       },
-      journeyStories: 'nothing',
+      journeyStories: '<ProductCard />',
       exemptions: { Ghost: 'seeded exemption must fail' },
     });
     const codes = ['REG-DUP-001', 'REG-DUP-002', 'REG-DUP-003', 'REG-DUP-004', 'REG-DUP-005', 'REG-DUP-006'];
-    const ok = codes.every((c) => seeded.some((x) => x.startsWith(c)));
+    const ok = codes.every((c) => seeded.some((x) => x.startsWith(c)))
+      && seeded.some((x) => x.startsWith('REG-DUP-001 QtyStepper defined more than once'))
+      && seeded.some((x) => x.includes('nested/Deep.jsx re-implements qty stepper'))
+      && seeded.some((x) => x.includes('nested/Deep.jsx inline <svg>'))
+      && seeded.some((x) => x.includes('QuotePanel has no Storybook story'))
+      && seeded.some((x) => x.includes('Unstoried defined in StorefrontJourney.jsx but not exported'));
     console.log(ok ? `PASS seeded REG-DUP findings=${seeded.length}` : `FAIL seeded ${seeded.join('; ')}`);
     process.exit(ok && !findings.length ? 0 : 1);
   }

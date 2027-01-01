@@ -12,14 +12,26 @@ const baselinePath = path.join(root, 'tools/automation-v2/baseline.json');
 const baselineBytes = fs.readFileSync(baselinePath);
 const baseline = JSON.parse(baselineBytes.toString('utf8'));
 
-test('automation v2 kit is frozen at PR #22 and its 37 seeded mutations catch exact diagnostics', () => {
+test('automation v2 page contract is frozen at PR #22, index inventory is 686, and its 40 seeded mutations catch exact diagnostics', () => {
   assert.equal(baseline.sha, '6c5716284d5f9d702cae3b6b8fa3d2048ac7fa7c');
   assert.equal(
     crypto.createHash('sha256').update(baselineBytes).digest('hex'),
-    '421f444bc1c1b9e461708d7663d4a958245e3d840737c8acdd63da33049a6294',
+    '46487a191ce3f56997db6be801c366c5bb14cb55f24cc10d3aa89743b928f1a4',
     'baseline.json content hash must remain pinned; baseline changes require a separate reviewed commit',
   );
-  assert.equal(baseline.stories.length, 685);
+  // Full Storybook index inventory: 666 page-contract previews
+  // (136 page-state + 530 component-state) plus 15 journey stories
+  // (including QuoteRequest) and 5 interaction/stress stories.
+  assert.equal(baseline.stories.length, 686);
+  assert.equal(baseline.inventory.storyCount, 686);
+  assert.equal(baseline.inventory.contractStoryCount, 666);
+  assert.equal(baseline.contract.totalStoryCount, 666);
+  assert.equal(baseline.inventory.additionalStoryCount, 20);
+  assert.deepEqual(baseline.inventory.additionalStoriesByImportPath, {
+    './src/stories/Phase1Interactions.stories.jsx': 5,
+    './src/stories/StorefrontJourney.stories.jsx': 15,
+  });
+  assert.ok(baseline.stories.some(([id]) => id === 'phase-1-journey-components--quote-request'));
   assert.equal(Object.keys(baseline.pages).length, 136);
   const result = spawnSync(process.execPath, ['tools/automation-v2/seeds.mjs', 'scripts/lib/page-contract-checker.mjs'], {
     cwd: root,
@@ -28,7 +40,7 @@ test('automation v2 kit is frozen at PR #22 and its 37 seeded mutations catch ex
   assert.equal(result.status, 0, `${result.stdout}\n${result.stderr}`);
   const seeds = JSON.parse(result.stdout);
   assert.equal(seeds.result, 'PASS');
-  assert.equal(seeds.caught, 37);
+  assert.equal(seeds.caught, 40);
   assert.equal(seeds.missedByV1Contract, 20);
 });
 
@@ -46,6 +58,9 @@ test('automation v2 gate passes the frozen baseline index and contract', () => {
   assert.equal(result.status, 0, `${result.stdout}\n${result.stderr}`);
   const gate = JSON.parse(result.stdout);
   assert.equal(gate.result, 'PASS');
+  assert.equal(gate.storyCount, 686);
+  assert.equal(gate.contractStoryCount, 666);
+  assert.equal(gate.additionalStoryCount, 20);
   assert.deepEqual(gate.errors, []);
 });
 
@@ -66,4 +81,43 @@ test('automation v2 gate fails with review status on a mutated candidate contrac
   const gate = JSON.parse(result.stdout);
   assert.equal(gate.result, 'REVIEW');
   assert.ok(gate.errors.some((error) => error.startsWith('pdpFeedback.available/2.addToCartDisabled')));
+});
+
+test('automation v2 gate fails with review status on missing, extra and mutated index stories', () => {
+  const cases = [
+    ['missing', (entries) => { delete entries['phase-1-journey-components--quote-request']; },
+      'index.missing.phase-1-journey-components--quote-request'],
+    ['extra', (entries) => {
+      entries['phase-1-journey-components--seeded-extra'] = {
+        id: 'phase-1-journey-components--seeded-extra',
+        importPath: './src/stories/StorefrontJourney.stories.jsx',
+        title: 'Phase 1/Journey Components',
+        type: 'story',
+      };
+    }, 'index.extra.phase-1-journey-components--seeded-extra'],
+    ['mutated', (entries) => {
+      entries['phase-1-interactions-stress--stress-card-and-chips'] = {
+        ...entries['phase-1-interactions-stress--stress-card-and-chips'],
+        title: 'Phase 1/Mutated',
+      };
+    }, 'index.mutated.phase-1-interactions-stress--stress-card-and-chips'],
+  ];
+  for (const [name, mutate, expectedError] of cases) {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), `automation-v2-gate-${name}-`));
+    const entries = Object.fromEntries(baseline.stories.map(([id, importPath, title, type]) => [id, { id, importPath, title, type }]));
+    mutate(entries);
+    const indexPath = path.join(dir, 'index.json');
+    const contractPath = path.join(dir, 'contract.json');
+    fs.writeFileSync(indexPath, JSON.stringify({ entries }));
+    fs.writeFileSync(contractPath, JSON.stringify(baseline.contract));
+    const result = spawnSync(process.execPath, ['tools/automation-v2/gate.mjs', indexPath, contractPath], {
+      cwd: root,
+      encoding: 'utf8',
+    });
+    assert.equal(result.status, 1, `${name}: ${result.stdout}\n${result.stderr}`);
+    const gate = JSON.parse(result.stdout);
+    assert.equal(gate.result, 'REVIEW', name);
+    assert.ok(gate.errors.includes('index.membership'), `${name}: ${gate.errors}`);
+    assert.ok(gate.errors.includes(expectedError), `${name}: ${gate.errors}`);
+  }
 });

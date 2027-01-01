@@ -116,6 +116,7 @@ test('compact embed fits narrow mobile widths with no horizontal overflow', asyn
 });
 
 test('compact embed posts its content height to the parent', async ({ page }) => {
+  await page.goto('/embed.html?state=available');
   const height = await page.evaluate(() => new Promise((resolve) => {
     const listener = (event) => {
       if (event.data?.type === 'quantity-embed-height' && event.data.state === 'invalid-quantity') {
@@ -125,7 +126,7 @@ test('compact embed posts its content height to the parent', async ({ page }) =>
     };
     window.addEventListener('message', listener);
     const iframe = document.createElement('iframe');
-    iframe.src = 'http://127.0.0.1:6006/embed.html?state=invalid-quantity';
+    iframe.src = new URL('/embed.html?state=invalid-quantity', location.href).href;
     iframe.style.width = '323px';
     iframe.style.height = '600px';
     document.body.append(iframe);

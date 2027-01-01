@@ -54,6 +54,10 @@ export function checkBaymard({ mockJsx, mockCss, screensJsx, componentsCss, quan
     f.push('VQA-BAY-014 guest checkout (DEC-007) not prominent at checkout');
   if (!/mock\.common\.noResultsHelp/.test(mockJsx) || !/mock\.common\.browseCatalog/.test(mockJsx))
     f.push('VQA-BAY-015 search no-results has no recovery links');
+  if (!/onBlur=\{\(\) => \{ if \(debounceMs\) flushPending\(\);/.test(mockJsx)
+      || !/resolveTypedQuantity/.test(mockJsx) || !/registerFlush/.test(mockJsx)
+      || !/flushCartQuantities\(\); go\('\/checkout'\)/.test(mockJsx))
+    f.push('VQA-BAY-016 typed qty not flushed/validated on blur + before checkout');
   return f;
 }
 const read = (p) => readFileSync(join(root, p), 'utf8');
@@ -69,7 +73,7 @@ if (process.argv.includes('--seeded')) {
     mockJsx: 'function Card(){} function Filters(){} <button>Update</button> a{color:#066AFE}',
     mockCss: '.ms-qty{gap:2px} a{color:#066AFE}', screensJsx: '', componentsCss: '', quantityJsx: '',
   });
-  const codes = Array.from({ length: 15 }, (_, i) => `VQA-BAY-${String(i + 1).padStart(3, '0')}`);
+  const codes = Array.from({ length: 16 }, (_, i) => `VQA-BAY-${String(i + 1).padStart(3, '0')}`);
   const ok = codes.every((c) => seeded.some((x) => x.startsWith(c)));
   console.log(ok ? `PASS seeded VQA-BAY findings=${seeded.length}` : `FAIL seeded ${seeded.join('; ')}`);
   process.exit(ok && !findings.length ? 0 : 1);

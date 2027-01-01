@@ -27,6 +27,6 @@ SCR-024,*,phase2,/quotes/{quoteId},false,Quote Details | {storeName},Quote Detai
 SCR-025,*,phase2,/quotes/{quoteId}/summary,false,Quote Summary | {storeName},Quote Summary for your buyer account.,,"noindex, nofollow",,none,false,,
 SCR-026,*,phase2,/quotes/confirmation,false,Quote Confirmation | {storeName},Quote Confirmation for your buyer account.,,"noindex, nofollow",,none,false,,
 SCR-027,*,phase1,/orders,false,Order History | {storeName},Order History for your buyer account.,,"noindex, nofollow",,none,false,,
-SCR-028,*,phase1,/orders/{orderId},false,Order Details | {storeName},Order Details for your buyer account.,,"noindex, nofollow",,none,false,,
+SCR-028,*,phase1,/order/{orderId},false,Order Details | {storeName},Order Details for your buyer account.,,"noindex, nofollow",,none,false,,
 SCR-030,*,phase2,/subscriptions,false,Subscriptions | {storeName},Subscriptions for your buyer account.,,"noindex, nofollow",,none,false,,
 SCR-031,*,phase2,/account/switch,false,Switch Account | {storeName},Switch Account for your buyer account.,,"noindex, nofollow",,none,false,,

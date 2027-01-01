@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ProductImage } from './ProductImage.jsx';
 import { Icon, IconSprite } from './Icon.jsx';
 import { StockBadge, stockState } from './StockBadge.jsx';
@@ -9,6 +9,9 @@ import { buildSeo, applySeoHead } from '../lib/seo.js';
 import { copy } from '../lib/ui-copy.js';
 import { formatMoney as money } from '../lib/format.js';
 import { OrderSummary } from './OrderSummary.jsx';
+import { nextOrderIdentity, findOrderDetail } from '../lib/order-identity.js';
+import { commercialRules, computeCartTotals, couponMatches } from '../lib/commercial-rules.js';
+import { resolveCartAdd, applyCartQuantity, removeCartLine, restoreCartLine } from '../lib/quantity-commit.js';
 import slice from '../../fixtures/slice-products.json';
 import homeBff from '../data/mock-bff/home.json';
 import searchBff from '../data/mock-bff/search.json';
@@ -29,13 +32,17 @@ const PRODUCTS = slice.products;
 const home = homeBff.fixtures[0];
 const searchFx = searchBff.fixtures[0];
 const checkoutFx = checkoutBff.fixtures[0];
-const bySku = (sku) => PRODUCTS.find((p) => p.id === sku);
+// Case-insensitive: a lowercased /product/sku-... link (old sitemap,
+// shared URL) must resolve to that product, not fall back to the
+// first catalog item (Grok PR28 M6).
+const bySku = (sku) => PRODUCTS.find((p) => p.id.toLowerCase() === String(sku || '').toLowerCase());
+const categoryHref = (name) => `${routeHref('/category')}?cat=${encodeURIComponent(name)}`;
 // ONE ProductCard (CMP-137), one JSX tree. variant='slice' is the
 // Storybook slice presentation (slice classes/data-testid/list price/
 // stock count); default is the journey presentation (links, ms classes).
 // Prop-driven class/element mapping only — no private SliceCard body
 // (REG-DUP-006, Gemini final-check P1).
-function Card({ p, add, go, variant = 'journey', priority = false }) {
+function Card({ p, add, go, onQuote, variant = 'journey', priority = false }) {
   const slice = variant === 'slice';
   const state = stockState(p);
   const rule = p.quantityRule || { min: 1, max: 100, step: 1 };
@@ -72,12 +79,16 @@ function Card({ p, add, go, variant = 'journey', priority = false }) {
           {...(slice ? { className: 'slice-stepper' } : { size: 'ms-stepper--buy' })} />}
         {slice
           ? <button type="button" disabled={state === 'out-of-stock' || (state === 'available' && !qtyValid(qty, rule))}
-              onClick={() => add && add(p, qty)}
+              aria-label={state === 'price-on-request' ? copy('mock.quote.forProduct', { name: p.name }) : undefined}
+              onClick={() => state === 'price-on-request'
+                ? onQuote && onQuote([{ sku: p.id, name: p.name, quantity: qty }])
+                : add && add(p, qty)}
               className={`btn slice-product-action${state === 'available' ? ' btn-primary' : ' btn-secondary'}`}>
               {state === 'price-on-request' ? copy('mock.common.requestQuote') : state === 'out-of-stock' ? copy('mock.common.outOfStock') : <><Icon name="cart" /> {copy('mock.common.addToCart')}</>}
             </button>
           : p.price == null
-            ? <button className="btn2 ms-add" onClick={() => go('/checkout')}>{copy('mock.common.requestQuote')}</button>
+            ? <button className="btn2 ms-add" aria-label={copy('mock.quote.forProduct', { name: p.name })}
+                onClick={() => onQuote && onQuote([{ sku: p.id, name: p.name, quantity: qty }])}>{copy('mock.common.requestQuote')}</button>
             : !available
               ? <button className="btn ms-add" disabled>{copy('mock.common.outOfStock')}</button>
               : <button className="btn ms-add" disabled={!qtyValid(qty, rule)} onClick={() => add(p, qty)}><Icon name="cart" /> {copy('mock.common.addToCart')}</button>}
@@ -113,11 +124,11 @@ function Filters({ cats, brands, sel, setSel, variant = 'journey', facets = null
        { key: 'brand', type: 'checkbox', values: brands }];
   const legend = (key) => copy(key === 'price' ? 'storybook.filters.price'
     : key === 'category' ? 'mock.common.category' : 'mock.common.brand');
-  const toggle = (group, value, checked) => setSelected({
-    ...selected,
+  const toggle = (group, value, checked) => setSelected((prev) => ({
+    ...prev,
     [group]: group === 'price' ? value
-      : checked ? [...selected[group], value] : selected[group].filter((x) => x !== value),
-  });
+      : checked ? [...prev[group], value] : prev[group].filter((x) => x !== value),
+  }));
   const appliedValues = slice
     ? [...selected.category, ...selected.brand, ...(selected.price ? [selected.price] : [])] : [];
   const applied = selected.category.length + selected.brand.length;
@@ -132,7 +143,7 @@ function Filters({ cats, brands, sel, setSel, variant = 'journey', facets = null
         'aria-label': copy('mock.common.filters') };
   return (<>
     {!slice && <button type="button" className="btn2 ms-filters-toggle" aria-expanded={open}
-      onClick={() => setOpen(!open)}><Icon name="filter" /> {copy('mock.common.filters')}{applied ? ` (${applied})` : ''}</button>}
+      onClick={() => setOpen((prev) => !prev)}><Icon name="filter" /> {copy('mock.common.filters')}{applied ? ` (${applied})` : ''}</button>}
     <Wrap {...wrapProps}>
       {!slice && <h2><Icon name="filter" /> {copy('mock.common.filters')}</h2>}
       {groups.map(({ key, type, values }) => (
@@ -159,11 +170,11 @@ function Filters({ cats, brands, sel, setSel, variant = 'journey', facets = null
           {appliedValues.map((value) => (
             <button type="button" key={value} className="slice-filter-chip"
               aria-label={copy('mock.common.removeFilter', { value })}
-              onClick={() => setSelected({
-                category: selected.category.filter((item) => item !== value),
-                brand: selected.brand.filter((item) => item !== value),
-                price: selected.price === value ? '' : selected.price,
-              })}>{value} <Icon name="close" /></button>
+              onClick={() => setSelected((prev) => ({
+                category: prev.category.filter((item) => item !== value),
+                brand: prev.brand.filter((item) => item !== value),
+                price: prev.price === value ? '' : prev.price,
+              }))}>{value} <Icon name="close" /></button>
           ))}
         </div>
       )}
@@ -174,8 +185,8 @@ function Filters({ cats, brands, sel, setSel, variant = 'journey', facets = null
   </>);
 }
 
-function Listing({ title, items, add, go, sort, setSort }) {
-  const [sel, setSel] = useState({ category: [], brand: [] });
+function Listing({ title, items, add, go, onQuote, sort, setSort, initialCategory = '' }) {
+  const [sel, setSel] = useState({ category: initialCategory ? [initialCategory] : [], brand: [] });
   const cats = [...new Set(PRODUCTS.map((p) => p.category))];
   const brands = [...new Set(PRODUCTS.map((p) => p.brand))];
   let list = items.filter((p) => (!sel.category.length || sel.category.includes(p.category))
@@ -183,7 +194,9 @@ function Listing({ title, items, add, go, sort, setSort }) {
   if (sort === 'priceAsc') list = [...list].sort((a, b) => (a.price ?? 1e9) - (b.price ?? 1e9));
   if (sort === 'priceDesc') list = [...list].sort((a, b) => (b.price ?? -1) - (a.price ?? -1));
   return (<><h1 id="mock-site-page-title" tabIndex={-1}>{title}</h1>
-    <div className="ms-layout"><Filters cats={cats} brands={brands} sel={sel} setSel={setSel} />
+    {/* Facet counts describe the current result set (search/category
+        items), not the full catalog (Grok PR28 M4). */}
+    <div className="ms-layout"><Filters cats={cats} brands={brands} sel={sel} setSel={setSel} products={items} />
       <section><div className="ms-listing-head">
         <span>{copy('mock.common.productsCount', { count: list.length })}</span>
         <label><Icon name="sort" /> {copy('mock.common.sortBy')} <select aria-label={copy('mock.common.sortBy')} value={sort} onChange={(e) => setSort(e.target.value)}>
@@ -194,15 +207,15 @@ function Listing({ title, items, add, go, sort, setSort }) {
             {['category', 'brand'].flatMap((key) => sel[key].map((v) => (
               <button type="button" key={`${key}-${v}`} className="ms-chip"
                 aria-label={copy('mock.common.removeFilter', { value: v })}
-                onClick={() => setSel({ ...sel, [key]: sel[key].filter((x) => x !== v) })}>
+                onClick={() => setSel((prev) => ({ ...prev, [key]: prev[key].filter((x) => x !== v) }))}>
                 {v} <Icon name="close" /></button>)))}
             <button type="button" className="ms-chip-clear" aria-label={copy('mock.common.clearAllFilters')}
               onClick={() => setSel({ category: [], brand: [] })}>{copy('mock.common.clearAll')}</button>
           </div>)}
-        {list.length ? <div className="ms-grid2">{list.map((p) => <Card key={p.id} p={p} add={add} go={go} />)}</div>
+        {list.length ? <div className="ms-grid2">{list.map((p) => <Card key={p.id} p={p} add={add} go={go} onQuote={onQuote} />)}</div>
           : <div className="ms-panel"><p>{searchFx.noResultsMessage}</p>
             <p>{copy('mock.common.noResultsHelp')}</p>
-            <p>{cats.map((c) => <span key={c}><a href={routeHref('/category')}>{c}</a>{' · '}</span>)}
+            <p>{cats.map((c) => <span key={c}><a href={categoryHref(c)}>{c}</a>{' · '}</span>)}
               <a href={routeHref('/category')}>{copy('mock.common.browseCatalog')}</a></p>
             <button className="btn2" onClick={() => setSel({ category: [], brand: [] })}>{copy('mock.common.clearFilters')}</button></div>}
       </section></div></>);
@@ -216,12 +229,18 @@ function Field({ label, error, ...props }) {
 
 function App() {
   const [path, setPath] = useState(() => normalizeHashPath(window.location.hash));
+  // Full hash in state so a ?cat=/?q= change on the SAME path still
+  // re-renders (category link clicked from the category page itself).
+  const [hash, setHash] = useState(() => window.location.hash);
   const [query, setQuery] = useState('');
   const [sort, setSort] = useState('relevance');
   const [cart, setCart] = useState(slice.cart.lines.map(({ sku, quantity }) => ({ sku, quantity })));
   const [coupon, setCoupon] = useState('');
   const [couponOpen, setCouponOpen] = useState(false); // Baymard: coupon collapsed by default
-  const [discount, setDiscount] = useState(0);
+  const [discount, setDiscount] = useState(false); // coupon applied?
+  const cartFlushers = useRef(new Map()); // sku -> flush(apply) for pending typed qty
+  const cartRef = useRef(cart);
+  cartRef.current = cart;
   const [user, setUser] = useState(null);
   const [notice, setNotice] = useState('');
   const [orders, setOrders] = useState(ordersBff.fixtures[0].orderSummaries);
@@ -234,11 +253,12 @@ function App() {
     return [...seen.values()].slice(0, 4);
   });
   const [lastOrder, setLastOrder] = useState(null);
+  const [quote, setQuote] = useState(null); // {items:[{sku,name,quantity}]} — quote request, never checkout
   const [removed, setRemoved] = useState(null); // Baymard Undo: {line,index,name}
   const route = resolveMockSiteRoute(path, cart.reduce((n, l) => n + l.quantity, 0));
   const go = (p) => { window.location.hash = routeHref(p); };
   useEffect(() => {
-    const on = () => { setPath(normalizeHashPath(window.location.hash)); window.scrollTo(0, 0); };
+    const on = () => { setPath(normalizeHashPath(window.location.hash)); setHash(window.location.hash); setQuote(null); window.scrollTo(0, 0); };
     window.addEventListener('hashchange', on);
     if (!window.location.hash) window.location.hash = routeHref('/');
     return () => window.removeEventListener('hashchange', on);
@@ -247,30 +267,76 @@ function App() {
   useEffect(() => applySeoHead(buildSeo({ screenId: route.screenId, stateId: route.stateId,
     products: route.param && bySku(route.param) ? [bySku(route.param), ...PRODUCTS] : PRODUCTS })),
   [route.screenId, route.stateId, route.param]);
+  // Every cart mutation goes through updateCart: the updater receives
+  // the latest lines (cartRef mirrors cart synchronously), never a
+  // render-captured snapshot. A late QtyStepper flush (250ms debounce
+  // timer or unmount) therefore maps over the current cart and cannot
+  // resurrect a line deleted after the quantity was typed, and
+  // sequential mutations in one tick (reorder loop) accumulate.
+  const updateCart = (updater) => {
+    const next = updater(cartRef.current);
+    cartRef.current = next;
+    setCart(next);
+    return next;
+  };
   const add = (p, qty = 1) => {
-    setCart((c) => c.some((l) => l.sku === p.id)
-      ? c.map((l) => l.sku === p.id ? { ...l, quantity: l.quantity + qty } : l)
-      : [...c, { sku: p.id, quantity: qty }]);
-    setNotice(copy('mock.common.addedToCart', { name: p.name }));
+    // Cumulative add clamps at the quantity-rule maximum (H4); the
+    // notice says so instead of claiming the full request was added.
+    const rule = p.quantityRule || { min: 1, max: 100, step: 1 };
+    const current = cartRef.current.find((l) => l.sku === p.id)?.quantity || 0;
+    const resolved = resolveCartAdd(current, qty, rule);
+    if (resolved.added > 0) {
+      updateCart((prev) => (prev.some((l) => l.sku === p.id)
+        ? applyCartQuantity(prev, p.id, resolved.quantity)
+        : [...prev, { sku: p.id, quantity: resolved.quantity }]));
+    }
+    setNotice(resolved.added <= 0
+      ? copy('mock.common.cartAtMax', { name: p.name, max: resolved.cap })
+      : resolved.clamped
+        ? copy('mock.common.addedToCartMax', { name: p.name, max: resolved.cap })
+        : copy('mock.common.addedToCart', { name: p.name }));
   };
   const removeLine = (sku, restoreQty) => {
-    const index = cart.findIndex((x) => x.sku === sku);
+    // Cancel any pending typed quantity for this line first: flushing
+    // with apply=false clears the debounce timer and discards the
+    // pending value, so neither the timer nor the QtyStepper unmount
+    // flush can resurrect the line after removal. The resolved typed
+    // quantity is kept as the Undo restore quantity (typed 0 restores
+    // the rule minimum, matching the minus/typed-zero path).
+    const pendingQty = cartFlushers.current.get(sku)?.(false) ?? null;
+    cartFlushers.current.delete(sku);
+    const index = cartRef.current.findIndex((x) => x.sku === sku);
     if (index < 0) return;
-    const line = restoreQty ? { ...cart[index], quantity: restoreQty } : cart[index];
+    const min = (bySku(sku)?.quantityRule || { min: 1 }).min;
+    const qty = restoreQty ?? (pendingQty === null ? undefined
+      : pendingQty > 0 ? pendingQty : min);
+    const line = qty ? { ...cartRef.current[index], quantity: qty } : cartRef.current[index];
     setRemoved({ line, index, name: bySku(sku)?.name || sku });
-    setCart(cart.filter((x) => x.sku !== sku));
+    updateCart((prev) => removeCartLine(prev, sku));
   };
   const undoRemove = () => {
     if (!removed) return;
-    const next = [...cart]; next.splice(Math.min(removed.index, next.length), 0, removed.line);
-    setCart(next); setRemoved(null);
+    const { line, index } = removed;
+    updateCart((prev) => restoreCartLine(prev, line, index));
+    setRemoved(null);
   };
-  const totals = useMemo(() => {
-    const subtotal = cart.reduce((n, l) => n + (bySku(l.sku)?.price || 0) * l.quantity, 0);
-    const disc = discount ? subtotal * 0.1 : 0;
-    const tax = (subtotal - disc) * 0.08;
-    return { subtotal, disc, tax, total: subtotal - disc + tax };
-  }, [cart, discount]);
+  // Flush pending typed cart quantities before checkout/quote so the
+  // 250ms debounce window never loses an edit; returns the next cart.
+  const flushCartQuantities = () => {
+    let next = cartRef.current;
+    for (const [sku, flush] of cartFlushers.current) {
+      const quantity = flush(false);
+      if (quantity === null) continue;
+      next = quantity <= 0 ? removeCartLine(next, sku)
+        : applyCartQuantity(next, sku, quantity);
+    }
+    if (next !== cartRef.current) updateCart(() => next);
+    return next;
+  };
+  const totals = useMemo(() => computeCartTotals({
+    lines: cart.map((l) => ({ quantity: l.quantity, unitPrice: bySku(l.sku)?.price })),
+    couponApplied: discount,
+  }), [cart, discount]);
   const count = cart.reduce((n, l) => n + l.quantity, 0);
 
   let body = null;
@@ -281,22 +347,30 @@ function App() {
       {home.showQuickOrderLink && <a className="btn2" href={routeHref('/search')}>{copy('mock.common.quickOrder')}</a>}</section>
     <h2>{home.labels.shopByCategory}</h2>
     <div className="ms-grid">{home.productCategories.map((c) => (
-      <a key={c.id} className="ms-card ms-category-card" href={routeHref('/category')}>
+      <a key={c.id} className="ms-card ms-category-card" href={categoryHref(c.name)}>
         <span className="ms-title ms-category-name">{c.name}</span>
         <span className="ms-category-count">{copy('mock.common.productsCount', { count: c.productCount })}</span></a>))}</div>
     <h2>{copy('mock.common.featuredProducts')}</h2>
-    <div className="ms-grid">{PRODUCTS.slice(0, 4).map((p, i) => <Card key={p.id} p={p} add={add} go={go} priority={i === 0} />)}</div></>);
+    <div className="ms-grid">{PRODUCTS.slice(0, 4).map((p, i) => <Card key={p.id} p={p} add={add} go={go} onQuote={(items) => setQuote({ items })} priority={i === 0} />)}</div></>);
 
-  else if (route.key === 'category') body =
-    <Listing title={copy('mock.common.category')} items={PRODUCTS} add={add} go={go} sort={sort} setSort={setSort} />;
-
-  else if (route.key === 'search') {
-    const q = (new URLSearchParams(window.location.hash.split('?')[1] || '').get('q') || query).toLowerCase();
-    const items = PRODUCTS.filter((p) => !q || `${p.name} ${p.brand} ${p.category} ${p.id}`.toLowerCase().includes(q));
-    body = <Listing title={q ? copy('mock.common.searchResultsFor', { query: q }) : copy('mock.common.search')} items={items} add={add} go={go} sort={sort} setSort={setSort} />;
+  else if (route.key === 'category') {
+    // ?cat= from home category cards / breadcrumb / no-results links
+    // preselects that category facet (Grok PR28 M4); key remounts the
+    // listing so a new cat applies even from the category page.
+    const cat = new URLSearchParams(hash.split('?')[1] || '').get('cat') || '';
+    body = <Listing key={cat} title={cat || copy('mock.common.category')} items={PRODUCTS}
+      initialCategory={cat} add={add} go={go} onQuote={(items) => setQuote({ items })} sort={sort} setSort={setSort} />;
   }
 
-  else if (route.key === 'product') body = <ProductPage sku={route.param || PRODUCTS[0].id} add={add} go={go} />;
+  else if (route.key === 'search') {
+    const q = (new URLSearchParams(hash.split('?')[1] || '').get('q') || query).toLowerCase();
+    const items = PRODUCTS.filter((p) => !q || `${p.name} ${p.brand} ${p.category} ${p.id}`.toLowerCase().includes(q));
+    body = <Listing title={q ? copy('mock.common.searchResultsFor', { query: q }) : copy('mock.common.search')} items={items} add={add} go={go} onQuote={(items) => setQuote({ items })} sort={sort} setSort={setSort} />;
+  }
+
+  // key by SKU: navigating PDP -> PDP remounts, so gallery index and
+  // quantity never carry stale state onto the next product (H3).
+  else if (route.key === 'product') body = <ProductPage key={route.param || PRODUCTS[0].id} sku={route.param || PRODUCTS[0].id} add={add} go={go} onQuote={(items) => setQuote({ items })} />;
   else if (route.key === 'cart') body = (<>
     <h1 id="mock-site-page-title" tabIndex={-1}>{copy('mock.common.cart')}</h1>
     {removed && <div className="ms-undo" role="status"><span>{copy('mock.common.removedFromCart', { name: removed.name })}</span>
@@ -313,8 +387,9 @@ function App() {
               <div className="ms-qty">
                 <QtyStepper p={p} qty={l.quantity} rule={p.quantityRule || { min: 1, max: 100, step: 1 }}
                   allowZero debounceMs={250}
+                  registerFlush={(fn) => (fn ? cartFlushers.current.set(l.sku, fn) : cartFlushers.current.delete(l.sku))}
                   setQty={(q) => (Number(q) <= 0 ? removeLine(l.sku, (p.quantityRule || { min: 1 }).min)
-                    : setCart(cart.map((x) => x.sku === l.sku ? { ...x, quantity: Number(q) } : x)))} />
+                    : updateCart((prev) => applyCartQuantity(prev, l.sku, Number(q))))} />
               </div></div>
             <div className="ms-line-side">
               <button className="ms-remove" title={copy('mock.common.remove')} aria-label={copy('mock.common.removeFromCart', { name: p.name })} onClick={() => removeLine(l.sku)}><Icon name="trash" size={20} /></button>
@@ -324,8 +399,8 @@ function App() {
       <aside className="ms-rail"><section className="ms-panel"><h2>{copy('mock.common.orderSummary')}</h2>
         <OrderSummary rows={[
           { label: copy('mock.common.subtotalCount', { count, unit: copy(count === 1 ? 'mock.common.item' : 'mock.common.items') }), value: totals.subtotal },
-          ...(totals.disc > 0 ? [{ label: copy('mock.common.promotionCoupon', { code: 'WELCOME10' }), value: totals.disc, negative: true }] : []),
-          { label: copy('mock.common.shipping'), value: copy('mock.common.free') },
+          ...(totals.disc > 0 ? [{ label: copy('mock.common.promotionCoupon', { code: totals.couponCode }), value: totals.disc, negative: true }] : []),
+          { label: copy('mock.common.shipping'), value: totals.shipping || copy('mock.common.free') },
           { label: copy('mock.common.tax'), value: totals.tax },
           { label: copy('mock.common.total'), value: totals.total, grand: true },
         ]} />
@@ -335,22 +410,33 @@ function App() {
           : <div className="ms-coupon-row">
           <input aria-label={copy('mock.common.couponCode')} placeholder={copy('mock.common.couponCode')} value={coupon}
             onChange={(e) => setCoupon(e.target.value)} className="ms-coupon-input" />
-          <button className="btn2" onClick={() => { setDiscount(coupon.trim().toUpperCase() === 'WELCOME10' ? 1 : 0);
-            setNotice(coupon.trim().toUpperCase() === 'WELCOME10' ? copy('mock.common.couponApplied') : copy('mock.common.couponNotRecognized')); }}>{copy('mock.common.apply')}</button></div>}
-        <button className="btn ms-checkout-btn" onClick={() => go('/checkout')}>{copy('mock.common.checkout')}</button>
-        <button className="btn2 ms-btn-block ms-btn-block--mt8" onClick={() => go('/checkout')}>{copy('mock.common.requestQuote')}</button>
+          <button className="btn2" onClick={() => { const ok = couponMatches(coupon); setDiscount(ok);
+            setNotice(ok ? copy('mock.common.couponApplied', { percent: commercialRules.coupon.percentOff }) : copy('mock.common.couponNotRecognized')); }}>{copy('mock.common.apply')}</button></div>}
+        <button className="btn ms-checkout-btn" onClick={() => { flushCartQuantities(); go('/checkout'); }}>{copy('mock.common.checkout')}</button>
+        <button className="btn2 ms-btn-block ms-btn-block--mt8" aria-label={copy('mock.quote.forCart')}
+          onClick={() => setQuote({ items: flushCartQuantities().map((l) => ({ sku: l.sku, name: bySku(l.sku)?.name || l.sku, quantity: l.quantity })) })}>{copy('mock.common.requestQuote')}</button>
       </section></aside></div>}</>);
 
   else if (route.key === 'checkout') body =
-    <Checkout cart={cart} totals={totals} go={go} user={user} onPlace={(order) => {
-      setOrders([order, ...orders]); setLastOrder(order); setCart([]); setDiscount(0); go('/confirmation'); }} />;
+    <Checkout cart={cart} totals={totals} go={go} user={user} existingOrders={orders} onPlace={(order) => {
+      // Functional orders update: onPlace fires from Checkout's 600ms
+      // timer, so a captured orders snapshot could drop an order.
+      setOrders((prev) => [order, ...prev]); setLastOrder(order);
+      cartFlushers.current.clear(); updateCart(() => []);
+      setDiscount(false); go('/confirmation'); }} />;
   else if (route.key === 'confirmation') {
-    const o = lastOrder || checkoutBff.fixtures.find((f) => f.contractState === 'confirmed');
-    body = (<section className="ms-panel ms-form"><h1 id="mock-site-page-title" tabIndex={-1}><Icon name="check" size={20} /> {copy('mock.common.orderConfirmed')}</h1>
+    // Only an order placed in this session is confirmed here. A direct
+    // visit must not present a fixture/sample order as the user's.
+    const o = lastOrder;
+    body = o ? (<section className="ms-panel ms-form"><h1 id="mock-site-page-title" tabIndex={-1}><Icon name="check" size={20} /> {copy('mock.common.orderConfirmed')}</h1>
       <p>{copy('mock.common.orderConfirmedBody')}</p>
       <p><strong>{copy('mock.common.orderNumberLabel')}</strong> {o.orderNumber || o.orderSummaryId}</p>
       <p><strong>{copy('mock.common.totalLabel')}</strong> {money(o.grandTotalAmount)}</p>
       <p>{copy('mock.common.receiptSent', { email: o.receiptEmail || user?.email || copy('mock.common.yourEmail') })}</p>
+      <a className="btn" href={routeHref('/orders')}>{copy('mock.common.viewOrders')}</a>{' '}
+      <a className="btn2" href={routeHref('/category')}>{copy('mock.common.continueShopping')}</a></section>)
+    : (<section className="ms-panel ms-form"><h1 id="mock-site-page-title" tabIndex={-1}>{copy('mock.confirmation.noRecentTitle')}</h1>
+      <p>{copy('mock.confirmation.noRecentBody')}</p>
       <a className="btn" href={routeHref('/orders')}>{copy('mock.common.viewOrders')}</a>{' '}
       <a className="btn2" href={routeHref('/category')}>{copy('mock.common.continueShopping')}</a></section>);
   }
@@ -361,22 +447,26 @@ function App() {
   else if (route.key === 'addresses') body =
     <AddressesPage addresses={addresses} setAddresses={setAddresses} go={go} setNotice={setNotice} />;
   else if (route.key === 'address-form') body =
-    <AddressForm go={go} onSave={(a) => { setAddresses([...addresses, a]); setNotice(copy('mock.address.saved')); go('/addresses'); }} />;
+    <AddressForm go={go} onSave={(a) => { setAddresses((prev) => [...prev, a]); setNotice(copy('mock.address.saved')); go('/addresses'); }} />;
   else if (route.key === 'orders') body = (<>
     <h1 id="mock-site-page-title" tabIndex={-1}>{copy('mock.common.orderHistory')}</h1>
     <section className="ms-panel ms-panel--flush-scroll">
-      <table className="ms-table"><thead><tr><th>{copy('mock.common.orderHash')}</th><th>{copy('mock.common.orderDate')}</th><th>{copy('mock.common.status')}</th><th>{copy('mock.common.total')}</th><th></th></tr></thead>
+      <table className="ms-table"><thead><tr><th>{copy('mock.common.orderHash')}</th><th>{copy('mock.common.orderDate')}</th><th>{copy('mock.common.status')}</th><th>{copy('mock.common.total')}</th><th><span className="ms-sr-only">{copy('mock.common.viewDetails')}</span></th></tr></thead>
       <tbody>{orders.map((o) => (<tr key={o.orderSummaryId}>
         <td><a href={routeHref(`/order/${o.orderSummaryId}`)}>{o.orderNumber}</a></td>
         <td>{o.orderedDate}</td><td>{o.status}</td><td>{money(o.grandTotalAmount)}</td>
         <td><a href={routeHref(`/order/${o.orderSummaryId}`)}>{copy('mock.common.viewDetails')} <Icon name="chevron" /></a></td></tr>))}</tbody></table>
     </section></>);
   else if (route.key === 'order') {
-    const d = orderDetailBff.fixtures.find((f) => f.orderSummaryId === route.param) || orderDetailBff.fixtures[0];
-    body = (<><h1 id="mock-site-page-title" tabIndex={-1}>{copy('mock.common.orderTitle', { number: d.orderNumber })}</h1>
+    const d = findOrderDetail(route.param, orderDetailBff.fixtures, orders);
+    body = !d ? (<section className="ms-panel ms-form"><h1 id="mock-site-page-title" tabIndex={-1}>{copy('mock.order.notFoundTitle')}</h1>
+      <p role="alert">{copy('mock.order.notFoundBody', { id: route.param || '' })}</p>
+      <a className="btn" href={routeHref('/orders')}>{copy('mock.common.viewOrders')}</a>{' '}
+      <a className="btn2" href={routeHref('/category')}>{copy('mock.common.browseCatalog')}</a></section>)
+    : (<><h1 id="mock-site-page-title" tabIndex={-1}>{copy('mock.common.orderTitle', { number: d.orderNumber })}</h1>
       <div className="ms-cols"><section className="ms-panel">
         <p><strong>{copy('mock.common.statusLabel')}</strong> {d.status} · <strong>{copy('mock.common.orderDateLabel')}</strong> {d.orderedDate}</p>
-        <p><strong>{copy('mock.common.paymentLabel')}</strong> {d.paymentMethodLabel} · <strong>{copy('mock.common.poNumberLabel')}</strong> {d.poNumber}</p>
+        <p><strong>{copy('mock.common.paymentLabel')}</strong> {d.paymentMethodLabel} · <strong>{copy('mock.common.poNumberLabel')}</strong> {d.poNumber || copy('mock.order.noPo')}</p>
         {d.shipments?.[0]?.trackingNumber && <p><strong>{copy('mock.common.trackingLabel')}</strong> {d.shipments[0].trackingNumber} ({d.shipments[0].carrier})</p>}
         <table className="ms-table"><thead><tr><th>{copy('mock.common.product')}</th><th>{copy('mock.common.qty')}</th><th>{copy('mock.common.unitPrice')}</th><th>{copy('mock.common.total')}</th></tr></thead>
         <tbody>{d.items.map((i) => (<tr key={i.sku}><td>{i.productName}<div className="ms-sku">{i.sku}</div></td>
@@ -413,14 +503,14 @@ function App() {
       {notice && <div className="ms-ok" role="status"><Icon name="check" /> {notice}
         <button aria-label={copy('mock.common.dismiss')} className="ms-notice-dismiss"
           onClick={() => setNotice('')}><Icon name="close" /></button></div>}
-      {body}
+      {quote ? <QuotePanel items={quote.items} user={user} onClose={() => setQuote(null)} /> : body}
     </main>
     <footer className="ms-footer"><div className="ms-wrap">
       {copy('mock.common.sampleData')}</div></footer>
   </div>);
 }
 
-function ProductPage({ sku, add, go }) {
+function ProductPage({ sku, add, go, onQuote }) {
   const p = bySku(sku) || PRODUCTS[0];
   const rule = p.quantityRule || { min: 1, max: 100, step: 1 };
   const [qty, setQty] = useState(rule.min);
@@ -428,9 +518,9 @@ function ProductPage({ sku, add, go }) {
   const valid = qty >= rule.min && qty <= rule.max && (qty - rule.min) % rule.step === 0;
   const images = p.detailImageUrl
     ? [p, { ...p, imageUrl: p.detailImageUrl, imageAlt: p.detailImageAlt }] : [p];
-  return (<><p className="ms-crumb"><a href={routeHref('/')}>{copy('mock.common.home')}</a> <Icon name="chevron" /> <a href={routeHref('/category')}>{p.category}</a> <Icon name="chevron" /> {p.name}</p>
+  return (<><p className="ms-crumb"><a href={routeHref('/')}>{copy('mock.common.home')}</a> <Icon name="chevron" /> <a href={categoryHref(p.category)}>{p.category}</a> <Icon name="chevron" /> {p.name}</p>
     <div className="ms-pdp"><section>
-      <ProductImage product={images[img]} className="ms-img" priority />
+      <ProductImage product={images[Math.min(img, images.length - 1)]} className="ms-img" priority />
       {images.length > 1 && <div className="ms-thumbs">{images.map((im, i) => (
         <button key={i} aria-pressed={img === i} aria-label={copy('mock.common.viewImage', { number: i + 1 })}
           onClick={() => setImg(i)}><ProductImage product={im} className="" /></button>))}</div>}
@@ -451,25 +541,83 @@ function ProductPage({ sku, add, go }) {
         <div className="ms-buy-row ms-buy-row--pdp">
           <QtyStepper p={p} qty={qty} setQty={setQty} rule={rule} size="ms-stepper--buy" />
           <button className="btn ms-add" disabled={!valid} onClick={() => { add(p, qty); go('/cart'); }}><Icon name="cart" /> {copy('mock.common.addToCart')}</button>
-          <button className="btn2" onClick={() => go('/checkout')}>{copy('mock.common.requestQuote')}</button>
+          <button className="btn2" aria-label={copy('mock.quote.forProduct', { name: p.name })}
+            onClick={() => onQuote && onQuote([{ sku: p.id, name: p.name, quantity: qty }])}>{copy('mock.common.requestQuote')}</button>
         </div>
         {!valid && <div className="ms-err">{copy('mock.common.quantityRange', { min: rule.min, max: rule.max, step: rule.step })}</div>}
         {(rule.min > 1 || rule.step > 1) && valid && <div className="ms-uom">{copy('mock.common.quantityRule', { min: rule.min, step: rule.step })}</div>}
       </>)}
-      {(p.price == null || p.stock === 0) && <button className="btn2" onClick={() => go('/checkout')}>{copy('mock.common.requestQuote')}</button>}
+      {(p.price == null || p.stock === 0) && <button className="btn2" aria-label={copy('mock.quote.forProduct', { name: p.name })}
+        onClick={() => onQuote && onQuote([{ sku: p.id, name: p.name, quantity: qty }])}>{copy('mock.common.requestQuote')}</button>}
     </section></div></>);
 }
 
-function Checkout({ cart, totals, go, user, onPlace }) {
+// Honest quote request: a panel with the product/cart context, then a
+// recorded-request confirmation. It never routes to checkout and
+// never creates an order. Labels all come from the ui-copy register.
+function QuotePanel({ items = [], user, onClose }) {
+  const [form, setForm] = useState({ name: user?.name || '', email: user?.email || '', notes: '' });
+  const [error, setError] = useState('');
+  const [sent, setSent] = useState(false);
+  const set = (k) => (e) => setForm((prev) => ({ ...prev, [k]: e.target.value }));
+  const itemList = (<><h2>{copy('mock.quote.itemsLabel')}</h2>
+    <ul>{items.map((i) => <li key={i.sku}>{copy('mock.quote.itemLine', i)}</li>)}</ul></>);
+  if (!items.length) return (<section className="ms-panel ms-form">
+    <h1 id="mock-site-page-title" tabIndex={-1}>{copy('mock.quote.title')}</h1>
+    <p role="status">{copy('mock.quote.empty')}</p>
+    <button type="button" className="btn" onClick={onClose}>{copy('mock.quote.back')}</button></section>);
+  if (sent) return (<section className="ms-panel ms-form">
+    <h1 id="mock-site-page-title" tabIndex={-1}><Icon name="check" size={20} /> {copy('mock.quote.sentTitle')}</h1>
+    <p role="status">{copy('mock.quote.sentBody', { email: form.email })}</p>
+    {itemList}
+    <button type="button" className="btn" onClick={onClose}>{copy('mock.quote.back')}</button></section>);
+  const submit = (e) => {
+    e.preventDefault();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(form.email)) {
+      setError(copy('mock.common.validEmail'));
+      requestAnimationFrame(() => document.querySelector('[aria-invalid="true"]')?.focus());
+      return;
+    }
+    setError(''); setSent(true);
+  };
+  return (<section className="ms-panel ms-form">
+    <h1 id="mock-site-page-title" tabIndex={-1}>{copy('mock.quote.title')}</h1>
+    <p>{copy('mock.quote.intro')}</p>
+    {itemList}
+    <form onSubmit={submit} noValidate>
+      <Field label={copy('mock.common.fullName')} value={form.name} onChange={set('name')} autoComplete="name" />
+      <Field label={copy('mock.common.emailAddress')} type="email" value={form.email} onChange={set('email')}
+        autoComplete="email" error={error} />
+      <div className="ms-field"><label htmlFor="quote-notes">{copy('mock.quote.notes')}</label>
+        <textarea id="quote-notes" rows={3} value={form.notes} onChange={set('notes')} /></div>
+      <button className="btn">{copy('mock.quote.submit')}</button>{' '}
+      <button type="button" className="btn2" onClick={onClose}>{copy('mock.common.cancel')}</button>
+    </form></section>);
+}
+
+function Checkout({ cart, totals, go, user, existingOrders = [], onPlace }) {
   const [form, setForm] = useState({ name: checkoutFx.deliveryAddress.name, email: user?.email || '',
     street: checkoutFx.deliveryAddress.street, city: checkoutFx.deliveryAddress.city,
     region: checkoutFx.deliveryAddress.region, postalCode: checkoutFx.deliveryAddress.postalCode,
     po: '', method: checkoutFx.deliveryMethodId });
   const [errors, setErrors] = useState({});
+  const [focusFirstError, setFocusFirstError] = useState(0);
+  // Focus the first invalid field only after React commits the new
+  // errors (aria-invalid) — querying in the submit handler runs before
+  // that commit and focus stays on the button (H5). Dep is the submit
+  // counter only, so later blur validation never steals focus.
+  useEffect(() => {
+    if (!focusFirstError) return undefined;
+    const raf = requestAnimationFrame(() => {
+      const first = document.querySelector('[aria-invalid="true"]');
+      if (first) { first.scrollIntoView({ block: 'center' }); first.focus(); }
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [focusFirstError]);
   const [billingSame, setBillingSame] = useState(true); // Baymard: billing same as shipping by default
   const [placing, setPlacing] = useState(false);
   const shipFee = checkoutFx.availableDeliveryMethods.find((m) => m.id === form.method)?.shippingFee || 0;
-  const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
+  const set = (k) => (e) => setForm((prev) => ({ ...prev, [k]: e.target.value }));
   const blurCheck = (k, msg) => (e) => setErrors((er) => ({ ...er,
     [k]: k === 'email' ? (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e.target.value) ? '' : copy('mock.common.validEmail'))
       : (e.target.value ? '' : msg) })); // Baymard: validate on blur
@@ -486,15 +634,22 @@ function Checkout({ cart, totals, go, user, onPlace }) {
     if (!form.postalCode) er.postalCode = copy('mock.common.required');
     setErrors(er);
     if (Object.keys(er).length) { // Baymard: scroll/focus first error, never clear input
-      const first = document.querySelector('[aria-invalid="true"]');
-      if (first) { first.scrollIntoView({ block: 'center' }); first.focus(); }
+      setFocusFirstError((n) => n + 1); // effect focuses after aria-invalid commits
       return; }
     setPlacing(true);
-    const existing = ordersBff.fixtures.flatMap((fx) => fx.orderSummaries || []);
-    const next = Math.max(...existing.map((o) => Number(o.orderSummaryId.split('-').pop()) || 0)) + 1;
-    setTimeout(() => onPlace({ orderSummaryId: `ORD-${next}`, orderNumber: `ORD-${new Date().getFullYear()}-${next}`,
+    // Identity must be unused across every fixture group (summaries,
+    // detail, checkout) and orders already placed this session, so a
+    // second order never duplicates the first newly placed one.
+    const identity = nextOrderIdentity([
+      ordersBff.fixtures.flatMap((fx) => fx.orderSummaries || []),
+      orderDetailBff.fixtures, checkoutBff.fixtures, existingOrders]);
+    setTimeout(() => onPlace({ ...identity,
       orderedDate: new Date().toISOString().slice(0, 10), status: copy('mock.order.statusProcessing'),
-      grandTotalAmount: Math.round((totals.total + shipFee) * 100) / 100,
+      items: cart.map((l) => { const p = bySku(l.sku); return { sku: l.sku, productName: p.name,
+        quantity: l.quantity, unitPrice: p.price, totalPrice: Math.round(p.price * l.quantity * 100) / 100 }; }),
+      subtotal: totals.subtotal, discountTotal: totals.disc, shippingTotal: shipFee, taxTotal: totals.tax,
+      paymentMethodLabel: checkoutFx.paymentMethodLabel, poNumber: form.po,
+      grandTotalAmount: Math.round((totals.total - (totals.shipping || 0) + shipFee) * 100) / 100,
       currencyIsoCode: PRODUCTS[0].currency, receiptEmail: form.email }), 600);
   };
   return (<><h1 id="mock-site-page-title" tabIndex={-1}>{copy('mock.common.checkout')}</h1>
@@ -513,7 +668,7 @@ function Checkout({ cart, totals, go, user, onPlace }) {
       {checkoutFx.availableDeliveryMethods.map((m) => (
         <div className="ms-check" key={m.id}><label>
           <input type="radio" name="method" checked={form.method === m.id}
-            onChange={() => setForm({ ...form, method: m.id })} />
+            onChange={() => setForm((prev) => ({ ...prev, method: m.id }))} />
           {m.name} {copy('mock.checkout.businessDays', { days: m.estimatedTransitDays })}</label>
           <span>{m.shippingFee ? money(m.shippingFee) : copy('mock.common.free')}</span></div>))}
       <h2>{copy('mock.checkout.billingAddress')}</h2>
@@ -532,7 +687,7 @@ function Checkout({ cart, totals, go, user, onPlace }) {
         ...(totals.disc > 0 ? [{ label: copy('mock.common.promotion'), value: totals.disc, negative: true }] : []),
         { label: copy('mock.common.shipping'), value: shipFee || copy('mock.common.free') },
         { label: copy('mock.common.tax'), value: totals.tax },
-        { label: copy('mock.common.total'), value: totals.total + shipFee, grand: true },
+        { label: copy('mock.common.total'), value: totals.total - (totals.shipping || 0) + shipFee, grand: true },
       ]} />
       <button className="btn ms-btn-block ms-btn-block--mt12" disabled={placing}>
         {placing ? checkoutFx.pendingMessage : copy('mock.checkout.placeOrder')}</button>
@@ -540,7 +695,10 @@ function Checkout({ cart, totals, go, user, onPlace }) {
 }
 
 function AuthPage({ kind, go, setUser, setNotice }) {
-  const [email, setEmail] = useState('jordan.ellis' + '@' + 'example.com');
+  // Persona comes from the profile fixture, never literals in code
+  // (Grok PR28 M2; REG-HARD-007 guards email literals).
+  const persona = profileBff.fixtures[0];
+  const [email, setEmail] = useState(String(persona.email || '').replace(' at ', '@'));
   const [pw, setPw] = useState('');
   const [name, setName] = useState('');
   const [err, setErr] = useState('');
@@ -551,7 +709,7 @@ function AuthPage({ kind, go, setUser, setNotice }) {
     if (kind !== 'forgot' && pw.length < 8) return setErr(copy('mock.auth.passwordMin'));
     if (kind === 'forgot') { setNotice(copy('mock.auth.resetSent')); return go('/login'); }
     if (kind === 'change-password') { setNotice(copy('mock.auth.passwordChanged')); return go('/profile'); }
-    setUser({ name: name || 'Jordan Ellis', email });
+    setUser({ name: name || `${persona.firstName} ${persona.lastName}`, email });
     setNotice(kind === 'register' ? copy('mock.auth.accountCreated') : copy('mock.auth.welcomeBack'));
     go('/');
   };
@@ -573,7 +731,7 @@ function AuthPage({ kind, go, setUser, setNotice }) {
 function ProfilePage({ profile, setProfile, setNotice }) {
   const [edit, setEdit] = useState(false);
   const [form, setForm] = useState(profile);
-  const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
+  const set = (k) => (e) => setForm((prev) => ({ ...prev, [k]: e.target.value }));
   const blurCheck = (k, msg) => (e) => setErrors((er) => ({ ...er,
     [k]: k === 'email' ? (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e.target.value) ? '' : copy('mock.common.validEmail'))
       : (e.target.value ? '' : msg) })); // Baymard: validate on blur
@@ -604,10 +762,10 @@ function AddressesPage({ addresses, setAddresses, go, setNotice }) {
         <span>{a.companyName}</span><span>{a.street}</span>
         <span>{a.city}, {a.region} {a.postalCode}, {a.country}</span>
         <div className="ms-foot">
-          <button className="btn2" onClick={() => { setAddresses(addresses.map((x) =>
+          <button className="btn2" onClick={() => { setAddresses((prev) => prev.map((x) =>
             ({ ...x, isDefault: x.addressId === a.addressId }))); setNotice(copy('mock.address.defaultUpdated')); }}>{copy('mock.address.makeDefault')}</button>
           {confirm === a.addressId
-            ? <button className="btn" onClick={() => { setAddresses(addresses.filter((x) => x.addressId !== a.addressId));
+            ? <button className="btn" onClick={() => { setAddresses((prev) => prev.filter((x) => x.addressId !== a.addressId));
                 setConfirm(null); setNotice(copy('mock.address.deleted')); }}>{copy('mock.address.confirmDelete')}</button>
             : <button className="btn2" onClick={() => setConfirm(a.addressId)}>{copy('mock.address.delete')}</button>}
         </div></article>))}</div></>);
@@ -616,7 +774,7 @@ function AddressesPage({ addresses, setAddresses, go, setNotice }) {
 function AddressForm({ go, onSave }) {
   const [f, setF] = useState({ name: '', companyName: '', street: '', city: '', region: '', postalCode: '', country: 'US', addressType: 'Shipping' });
   const [err, setErr] = useState('');
-  const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
+  const set = (k) => (e) => setF((prev) => ({ ...prev, [k]: e.target.value }));
   return (<section className="ms-panel ms-form"><h1 id="mock-site-page-title" tabIndex={-1}>{copy('mock.address.add')}</h1>
     {err && <div className="ms-alert" role="alert"><Icon name="alert" /> {err}</div>}
     <form onSubmit={(e) => { e.preventDefault();
@@ -637,6 +795,6 @@ function AddressForm({ go, onSave }) {
 }
 
 export { Card as ProductCard, Filters, Listing, Field, App as StorefrontJourneyApp,
-  ProductPage, Checkout, AuthPage, ProfilePage, AddressesPage, AddressForm };
+  ProductPage, Checkout, QuotePanel, AuthPage, ProfilePage, AddressesPage, AddressForm };
 export const journeyProducts = PRODUCTS;
 export const journeyFixtures = { home, checkoutFx, profile: profileBff.fixtures[0] };

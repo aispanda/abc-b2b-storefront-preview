@@ -89,7 +89,10 @@ table.ms-table{width:100%;border-collapse:collapse;background:var(--color-surfac
    44px quantity tap targets on mobile (390px), >=8px spacing. */
 .ms-chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
 .ms-chip{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:4px 10px;border:1px solid var(--color-accent);border-radius:999px;background:var(--color-surface-2);color:var(--color-ink);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
-.ms-chip-clear{border:0;background:none;color:var(--color-accent);font:inherit;font-size:13px;font-weight:600;text-decoration:underline;cursor:pointer;padding:4px}
+/* Clear all sits on the page panel (--spec-surface-panel #f3f3f3):
+   brand --color-accent #0176d3 text there is 4.17:1 (axe serious);
+   --spec-accent-hover #0168bd is 5.09:1. Brand fill/border unchanged. */
+.ms-chip-clear{border:0;background:none;color:var(--spec-accent-hover);font:inherit;font-size:13px;font-weight:600;text-decoration:underline;cursor:pointer;padding:4px}
 .ms-undo{display:flex;align-items:center;gap:12px;background:var(--color-ink);color:var(--color-surface);border-radius:6px;padding:12px 16px;margin-bottom:16px}
 .ms-undo-btn{border:0;background:none;color:var(--color-surface);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;padding:4px}
 .ms-undo-x{margin-left:auto;border:0;background:none;color:var(--color-surface);cursor:pointer;display:inline-flex;padding:4px}
@@ -132,7 +135,12 @@ table.ms-table{width:100%;border-collapse:collapse;background:var(--color-surfac
  .ms-line-title{font-size:15px;line-height:20px}
 }
 
+.ms-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .ms-guest-note{margin:0 0 12px;color:var(--spec-text)}
+/* Guest-note Sign in link is in a text block on the page panel:
+   underline it (link-in-text-block) and use the darker accent step
+   for AA contrast on #f3f3f3; brand #0176d3 stays the fill/border. */
+.ms-guest-note a{color:var(--spec-accent-hover);text-decoration:underline}
 
 /* Gemini final-check P1: no inline style={{}} in components
    (REG-HARD-006); layout lives in classes + tokens. */
