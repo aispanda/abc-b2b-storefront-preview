@@ -8,7 +8,7 @@ import { copy } from '../lib/ui-copy.js';
 // fire on "2"), focus auto-selects, "-" at minimum goes to 0 (cart only,
 // allowZero) which removes the line with Undo.
 // Shared by mock + Storybook slice card (was 2 implementations + inline).
-export function QtyStepper({ p, qty, setQty, rule, className = 'ms-stepper', size = '', allowZero = false, debounceMs = 0 }) {
+export function QtyStepper({ p, qty, setQty, rule, className = 'ms-stepper', size = '', allowZero = false, debounceMs = 0, disabled = false, inputId, inputTestId, inputClassName, buttonClassName, ariaLabel, ariaDescribedBy, ariaInvalid }) {
   const [draft, setDraft] = useState(qty);
   const timer = useRef(null);
   useEffect(() => { setDraft(qty); }, [qty]);
@@ -31,12 +31,12 @@ export function QtyStepper({ p, qty, setQty, rule, className = 'ms-stepper', siz
     }, debounceMs);
   };
   return (<span className={`${className} ${size}`}>
-    <button type="button" aria-label={copy('mock.common.decreaseQuantity', { name: p.name })} disabled={!allowZero && draft <= rule.min} onClick={() => stepBy(-1)}>−</button>
-    <input aria-label={copy('mock.common.quantityFor', { name: p.name })} type="number" inputMode="numeric"
+    <button type="button" className={buttonClassName} aria-label={copy('mock.common.decreaseQuantity', { name: p.name })} disabled={disabled || (!allowZero && draft <= rule.min)} onClick={() => stepBy(-1)}>−</button>
+    <input id={inputId} data-testid={inputTestId} className={inputClassName} aria-label={ariaLabel || copy('mock.common.quantityFor', { name: p.name })} aria-describedby={ariaDescribedBy} aria-invalid={ariaInvalid} disabled={disabled} type="number" inputMode="numeric"
       min={allowZero ? 0 : rule.min} max={rule.max} step={rule.step} value={draft}
       onFocus={(e) => e.target.select()} onChange={onType}
       onBlur={() => { if (draft === '') setDraft(qty); }} />
-    <button type="button" aria-label={copy('mock.common.increaseQuantity', { name: p.name })} disabled={draft >= rule.max} onClick={() => stepBy(1)}>+</button>
+    <button type="button" className={buttonClassName} aria-label={copy('mock.common.increaseQuantity', { name: p.name })} disabled={disabled || draft >= rule.max} onClick={() => stepBy(1)}>+</button>
   </span>);
 }
 export const qtyValid = (qty, rule) => Number.isFinite(qty) && qty >= rule.min && qty <= rule.max && (qty - rule.min) % rule.step === 0;

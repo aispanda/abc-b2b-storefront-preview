@@ -201,8 +201,6 @@ storybook.action.gapNote,GAP placeholder — static example; no action connected
 storybook.action.previewNote,Preview example — static only; no action connected; fixture state: {state}.,SCR-012;SCR-013;SCR-014;SCR-015;SCR-001;SCR-002;SCR-003;SCR-004;SCR-005;SCR-006;SCR-007;SCR-009;SCR-010;SCR-011;SCR-027;SCR-028,StorybookChrome,preview action note
 storybook.state.disabled,disabled,SCR-012;SCR-013;SCR-014;SCR-015;SCR-001;SCR-002;SCR-003;SCR-004;SCR-005;SCR-006;SCR-007;SCR-009;SCR-010;SCR-011;SCR-027;SCR-028,StorybookChrome,fixture state word
 storybook.state.enabled,enabled,SCR-012;SCR-013;SCR-014;SCR-015;SCR-001;SCR-002;SCR-003;SCR-004;SCR-005;SCR-006;SCR-007;SCR-009;SCR-010;SCR-011;SCR-027;SCR-028,StorybookChrome,fixture state word
-storybook.quantity.decrease,Decrease quantity,SCR-015;SCR-001,QuantitySelector;CMP-107,aria stepper
-storybook.quantity.increase,Increase quantity,SCR-015;SCR-001,QuantitySelector;CMP-107,aria stepper
 storybook.story.purchasePreview,Product purchase preview,SCR-012;SCR-013;SCR-014;SCR-015;SCR-001;SCR-002;SCR-003;SCR-004;SCR-005;SCR-006;SCR-007;SCR-009;SCR-010;SCR-011;SCR-027;SCR-028,StorybookChrome,quantity story heading
 storybook.page.statePrefix,Page state: {state},SCR-012;SCR-013;SCR-014;SCR-015;SCR-001;SCR-002;SCR-003;SCR-004;SCR-005;SCR-006;SCR-007;SCR-009;SCR-010;SCR-011;SCR-027;SCR-028,StorybookChrome,state row label
 storybook.page.placeholderBadge,Placeholder state — preview only,SCR-012;SCR-013;SCR-014;SCR-015;SCR-001;SCR-002;SCR-003;SCR-004;SCR-005;SCR-006;SCR-007;SCR-009;SCR-010;SCR-011;SCR-027;SCR-028,StorybookChrome, pending source-verified behavior

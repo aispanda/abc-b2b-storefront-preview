@@ -49,7 +49,7 @@ function load() {
     ...readdirSync(join(root, 'src/components')).filter((f) => f.endsWith('.jsx')).map((f) => `src/components/${f}`),
     'src/mock-site.jsx', 'src/mock-site-config.js', 'src/lib/seo.js',
     'src/stories/Phase1Interactions.stories.jsx', 'src/stories/QuantitySelector.stories.jsx',
-    'src/stories/StorefrontComponents.stories.jsx',
+    'src/stories/StorefrontComponents.stories.jsx', 'src/stories/StorefrontJourney.stories.jsx',
     ...['pages', 'screens'].flatMap((d) => readdirSync(join(root, 'src/stories', d))
       .filter((x) => x.endsWith('.stories.jsx')).map((x) => `src/stories/${d}/${x}`)),
   ];

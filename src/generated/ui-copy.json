@@ -204,8 +204,6 @@
     "storybook.action.previewNote": "Preview example — static only; no action connected; fixture state: {state}.",
     "storybook.state.disabled": "disabled",
     "storybook.state.enabled": "enabled",
-    "storybook.quantity.decrease": "Decrease quantity",
-    "storybook.quantity.increase": "Increase quantity",
     "storybook.story.purchasePreview": "Product purchase preview",
     "storybook.page.statePrefix": "Page state: {state}",
     "storybook.page.placeholderBadge": "Placeholder state — preview only",

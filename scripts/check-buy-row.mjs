@@ -22,11 +22,11 @@ export function checkBuyRow({ mockJsx, mockCss, screensJsx, componentsCss, quant
     findings.push('VQA-BUY-005 Remove/trash appears on PLP or PDP (cart only)');
   if ((mockJsx.match(/className="ms-remove"/g) || []).length !== 1)
     findings.push('VQA-BUY-006 mock must have exactly one Remove (cart line)');
-  if (!/slice-stepper/.test(screensJsx) || !/\.slice-stepper\{[^}]*height:40px[^}]*border:1px solid/.test(componentsCss))
+  if (!/slice-stepper/.test(mockJsx) || !/\.slice-stepper\{[^}]*height:40px[^}]*border:1px solid/.test(componentsCss))
     findings.push('VQA-BUY-007 Storybook PLP card lacks segmented 40px stepper');
-  if (/name="trash"/.test(screensJsx.slice(screensJsx.indexOf('function SliceProductCard'), screensJsx.indexOf('function SlicePanel'))))
+  if (/name="trash"/.test(mockJsx.slice(mockJsx.indexOf('function SliceCard'), mockJsx.indexOf('function Filters'))))
     findings.push('VQA-BUY-008 Storybook PLP card shows trash/Remove');
-  if (!/quantity-stepper/.test(quantityJsx) || !/(Decrease quantity|storybook\.quantity\.decrease)/.test(quantityJsx) || !/(Increase quantity|storybook\.quantity\.increase)/.test(quantityJsx)
+  if (!/quantity-stepper/.test(quantityJsx) || !/<QtyStepper/.test(quantityJsx)
       || !/\.quantity-stepper \{[^}]*height: 40px/.test(previewCss))
     findings.push('VQA-BUY-009 Storybook QuantitySelector is not a segmented stepper');
   if (!/type="number"/.test(mockJsx) || !/value=\{(qty|draft)\}/.test(mockJsx))
@@ -37,7 +37,7 @@ export function checkBuyRow({ mockJsx, mockCss, screensJsx, componentsCss, quant
 }
 const read = (p) => readFileSync(join(root, p), 'utf8');
 const files = () => ({
-  mockJsx: read('src/mock-site.jsx') + read('src/components/QtyStepper.jsx') + read('src/components/StockBadge.jsx'), mockCss: read('src/styles/mock-site.css'),
+  mockJsx: read('src/components/StorefrontJourney.jsx') + read('src/mock-site.jsx') + read('src/components/QtyStepper.jsx') + read('src/components/StockBadge.jsx'), mockCss: read('src/styles/mock-site.css'),
   screensJsx: read('src/components/StorefrontScreens.jsx'),
   componentsCss: read('src/styles/components.css'),
   quantityJsx: read('src/components/QuantitySelector.jsx'),
@@ -46,7 +46,7 @@ const files = () => ({
 const findings = checkBuyRow(files());
 if (process.argv.includes('--seeded')) {
   const seeded = checkBuyRow({
-    mockJsx: 'function Card(){return <button className="ms-remove"><Icon name="trash" />Remove</button>} function App(){return <button className="ms-remove"/>} function ProductPage(){} function Checkout(){}',
+    mockJsx: 'function Card(){return <button className="ms-remove"><Icon name="trash" />Remove</button>} function App(){return <button className="ms-remove"/>} function ProductPage(){} function Checkout(){} function SliceCard(){return <Icon name="trash" />} function Filters(){}',
     mockCss: '.ms-buy-row{display:flex;gap:8px;flex-wrap:wrap;box-shadow:0 2px 8px #000;border-radius:999px} a{color:#066AFE}',
     screensJsx: 'function SliceProductCard(){return <Icon name="trash" />} function SlicePanel(){}',
     componentsCss: '', quantityJsx: '', previewCss: '',

@@ -14,10 +14,13 @@ test('VQA-SEO PDP: canonical, title, Product JSON-LD with sku+offers', () => {
   assert.ok(seo.jsonLd.some((b) => b['@type'] === 'BreadcrumbList'));
   assert.equal(seo.og['og:type'], 'product');
 });
-test('VQA-SEO PDP price-missing omits price; unavailable noindex', () => {
+test('VQA-SEO PDP price-missing omits Offer (merchant-ineligible); unavailable noindex OutOfStock', () => {
   const seo = buildSeo({ screenId: 'SCR-015', stateId: 'price-missing', products });
-  assert.equal(seo.jsonLd[0].offers.price, undefined);
-  assert.match(buildSeo({ screenId: 'SCR-015', stateId: 'unavailable', products }).robots, /noindex/);
+  assert.equal(seo.jsonLd[0].offers, undefined);
+  assert.ok(seo.jsonLd[0].aggregateRating);
+  const un = buildSeo({ screenId: 'SCR-015', stateId: 'unavailable', products });
+  assert.match(un.robots, /noindex/);
+  assert.match(un.jsonLd[0].offers.availability, /OutOfStock/);
 });
 test('VQA-SEO PLP CollectionPage ItemList; cart noindex no canonical', () => {
   const plp = buildSeo({ screenId: 'SCR-013', stateId: 'populated', products });

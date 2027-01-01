@@ -133,7 +133,7 @@ test('page story index exposes 136 full-page stories and keeps 530 existing stor
   expect(pagesCatalog.pages.reduce((sum, screen) => sum + screen.states.length, 0)).toBe(136);
   expect(pagesCatalog.pages.filter((screen) => screen.layout === 'standard')).toHaveLength(29);
   expect(pagesCatalog.pages.find((screen) => screen.id === 'SCR-015').layout).toBe('product');
-  expect(Object.keys(storyIndex.entries)).toHaveLength(666);
+  expect(Object.keys(storyIndex.entries)).toHaveLength(683); // 666 contract previews + 12 journey + 5 interaction/stress
 });
 
 test('region order puts notice first, filters before results, and hides the empty no-results layout', async ({ page }) => {

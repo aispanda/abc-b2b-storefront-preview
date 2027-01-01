@@ -13,7 +13,7 @@ export function checkBaymard({ mockJsx, mockCss, screensJsx, componentsCss, quan
     f.push('VQA-BAY-001 cart typing does not commit after 250ms debounce');
   if (/>Update</.test(mockJsx)) f.push('VQA-BAY-002 separate Update button present');
   if (!/onFocus=\{\(e\) => e\.target\.select\(\)\}/.test(mockJsx)
-      || !/onFocus=\{\(event\) => event\.target\.select\(\)\}/.test(quantityJsx))
+      || !/<QtyStepper/.test(quantityJsx))
     f.push('VQA-BAY-003 quantity input does not auto-select on focus');
   if (!/allowZero/.test(mockJsx) || !/cur <= rule\.min\) return commit\(0\)/.test(mockJsx)
       || !/Number\(q\) <= 0 \? removeLine/.test(mockJsx))
@@ -26,10 +26,10 @@ export function checkBaymard({ mockJsx, mockCss, screensJsx, componentsCss, quan
       || !/\.ms-qty\{[^}]*gap:8px/.test(mockCss))
     f.push('VQA-BAY-006 mobile quantity tap targets <44px or spacing <8px');
   if (!/count\('category', c\)/.test(mockJsx) || !/type="checkbox" checked=\{sel\[key\]\.includes\(v\)\}/.test(mockJsx)
-      || !/slice-filter-count/.test(screensJsx))
+      || !/slice-filter-count/.test(mockJsx))
     f.push('VQA-BAY-007 facet counts / multi-select missing');
   if (!/ms-chips/.test(mockJsx) || !/mock\.common\.removeFilter/.test(mockJsx) || !/mock\.common\.clearAll/.test(mockJsx)
-      || !/slice-filter-chip/.test(screensJsx))
+      || !/slice-filter-chip/.test(mockJsx))
     f.push('VQA-BAY-008 applied filters are not removable chips + Clear all');
   // Uniform card attributes: every mock card renders badge/sku/title/
   // brand-rating/price-uom/foot from the one Card component.
@@ -57,7 +57,7 @@ export function checkBaymard({ mockJsx, mockCss, screensJsx, componentsCss, quan
 }
 const read = (p) => readFileSync(join(root, p), 'utf8');
 const files = () => ({
-  mockJsx: read('src/mock-site.jsx') + read('src/components/QtyStepper.jsx') + read('src/components/StockBadge.jsx'), mockCss: read('src/styles/mock-site.css'),
+  mockJsx: read('src/components/StorefrontJourney.jsx') + read('src/mock-site.jsx') + read('src/components/QtyStepper.jsx') + read('src/components/StockBadge.jsx'), mockCss: read('src/styles/mock-site.css'),
   screensJsx: read('src/components/StorefrontScreens.jsx'),
   componentsCss: read('src/styles/components.css'),
   quantityJsx: read('src/components/QuantitySelector.jsx'),

@@ -38,7 +38,7 @@
     "ogType": "website",
     "ogTitle": "Profile | Storefront",
     "ogDescription": "Your profile.",
-    "ogImage": "https://storefront.example.com/assets/products/sku-nit-100.png",
+    "ogImage": "https://storefront.example.com/assets/products/sku-nit-100.webp",
     "ogUrl": "https://storefront.example.com/account/profile"
    }
   },
@@ -76,7 +76,7 @@
     "ogType": "website",
     "ogTitle": "Profile | Storefront",
     "ogDescription": "Your profile.",
-    "ogImage": "https://storefront.example.com/assets/products/sku-nit-100.png",
+    "ogImage": "https://storefront.example.com/assets/products/sku-nit-100.webp",
     "ogUrl": "https://storefront.example.com/account/profile"
    }
   },
@@ -114,7 +114,7 @@
     "ogType": "website",
     "ogTitle": "Profile | Storefront",
     "ogDescription": "Your profile.",
-    "ogImage": "https://storefront.example.com/assets/products/sku-nit-100.png",
+    "ogImage": "https://storefront.example.com/assets/products/sku-nit-100.webp",
     "ogUrl": "https://storefront.example.com/account/profile"
    }
   },
@@ -152,7 +152,7 @@
     "ogType": "website",
     "ogTitle": "Profile | Storefront",
     "ogDescription": "Your profile.",
-    "ogImage": "https://storefront.example.com/assets/products/sku-nit-100.png",
+    "ogImage": "https://storefront.example.com/assets/products/sku-nit-100.webp",
     "ogUrl": "https://storefront.example.com/account/profile"
    }
   },
@@ -192,7 +192,7 @@
     "ogType": "website",
     "ogTitle": "Profile | Storefront",
     "ogDescription": "Your profile.",
-    "ogImage": "https://storefront.example.com/assets/products/sku-nit-100.png",
+    "ogImage": "https://storefront.example.com/assets/products/sku-nit-100.webp",
     "ogUrl": "https://storefront.example.com/account/profile"
    }
   },
@@ -230,7 +230,7 @@
     "ogType": "website",
     "ogTitle": "Profile | Storefront",
     "ogDescription": "Your profile.",
-    "ogImage": "https://storefront.example.com/assets/products/sku-nit-100.png",
+    "ogImage": "https://storefront.example.com/assets/products/sku-nit-100.webp",
     "ogUrl": "https://storefront.example.com/account/profile"
    }
   },
@@ -268,7 +268,7 @@
     "ogType": "website",
     "ogTitle": "Profile | Storefront",
     "ogDescription": "Your profile.",
-    "ogImage": "https://storefront.example.com/assets/products/sku-nit-100.png",
+    "ogImage": "https://storefront.example.com/assets/products/sku-nit-100.webp",
     "ogUrl": "https://storefront.example.com/account/profile"
    }
   },
@@ -306,7 +306,7 @@
     "ogType": "website",
     "ogTitle": "Profile | Storefront",
     "ogDescription": "Your profile.",
-    "ogImage": "https://storefront.example.com/assets/products/sku-nit-100.png",
+    "ogImage": "https://storefront.example.com/assets/products/sku-nit-100.webp",
     "ogUrl": "https://storefront.example.com/account/profile"
    }
   }

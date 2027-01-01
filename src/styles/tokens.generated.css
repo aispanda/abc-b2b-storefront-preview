@@ -78,4 +78,5 @@
   --spec-image-aspect: 4 / 3; /* product photo aspect ratio */
   --spec-image-fit: contain; /* product photo fit */
   --spec-container: 1180px; /* desktop page container max width */
+  --spec-image-max-width: 800px; /* product photo max display width (intrinsic 800x600) */
 }

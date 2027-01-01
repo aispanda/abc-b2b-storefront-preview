@@ -1,6 +1,6 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
 import { QUANTITY_COPY_KEYS, resolveQuantityState } from '../lib/quantity.js';
-import { copy as uiCopyText } from '../lib/ui-copy.js'; // prop `copy` is a map; do not shadow
+import { QtyStepper } from './QtyStepper.jsx';
 
 function noticeTone(state) {
   if (state === 'out-of-stock' || state === 'price-missing') return 'warning';
@@ -60,31 +60,13 @@ export function QuantitySelector({
         <fieldset className="quantity-fieldset" disabled={!editable}>
           <legend className="field-label">{quantityLabel}</legend>
           <div className="quantity-row">
-            <span className="quantity-stepper">
-            <button type="button" className="quantity-step" aria-label={uiCopyText('storybook.quantity.decrease')}
-              disabled={!editable || Number(quantity) <= (rule?.minimum ?? 1)}
-              onClick={() => setQuantity(String(Math.max(rule?.minimum ?? 1, (Number(quantity) || rule?.minimum || 1) - (rule?.increment || 1))))}>−</button>
-            <input
-              id={`${baseId}-input`}
-              className="quantity-input"
-              type="number"
-              inputMode="numeric"
-              min={rule?.minimum}
-              max={rule?.maximum}
-              step={rule?.increment}
-              value={quantity}
-              onFocus={(event) => event.target.select()}
-              onChange={(event) => setQuantity(event.target.value)}
-              disabled={!editable}
-              aria-label={quantityLabel}
-              aria-describedby={describedBy}
-              aria-invalid={displayState === 'invalid-quantity'}
-              data-testid="quantity-input"
-            />
-            <button type="button" className="quantity-step" aria-label={uiCopyText('storybook.quantity.increase')}
-              disabled={!editable || Number(quantity) >= (rule?.maximum ?? Infinity)}
-              onClick={() => setQuantity(String(Math.min(rule?.maximum ?? Infinity, (Number(quantity) || rule?.minimum || 1) + (rule?.increment || 1))))}>+</button>
-            </span>
+            <QtyStepper p={{ name: quantityLabel }} qty={quantity === '' ? '' : Number(quantity)}
+              setQty={(v) => setQuantity(v === '' ? '' : String(v))}
+              rule={{ min: rule?.minimum ?? 1, max: rule?.maximum ?? Infinity, step: rule?.increment || 1 }}
+              className="quantity-stepper" buttonClassName="quantity-step" inputClassName="quantity-input"
+              disabled={!editable} inputId={`${baseId}-input`} inputTestId="quantity-input"
+              ariaLabel={quantityLabel} ariaDescribedBy={describedBy}
+              ariaInvalid={displayState === 'invalid-quantity'} />
           </div>
           <p id={helpId} className="helper-text" data-testid="quantity-help">
             {helperText}

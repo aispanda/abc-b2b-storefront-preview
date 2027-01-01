@@ -20,7 +20,7 @@ a{color:var(--color-accent);text-decoration:none}a:hover{text-decoration:underli
 .ms-grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 .ms-card{background:var(--color-surface);border:1px solid var(--spec-border-card);border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:8px;height:100%}
 /* Photos 4/3, light bg baked in: flush, no fill/padding/border panel inside card/PDP (one separation). */
-.ms-card img,.ms-img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:transparent;border:0;border-radius:0;padding:0}
+.ms-card img,.ms-img{display:block;width:100%;max-width:var(--spec-image-max-width);aspect-ratio:var(--spec-image-aspect);height:auto;object-fit:contain;background:transparent;border:0;border-radius:0;padding:0}
 .ms-sku{font-family:ui-monospace,monospace;font-size:12px;color:var(--spec-text-muted)}
 .ms-title{font-size:14px;line-height:20px;font-weight:600;min-height:40px;color:var(--color-ink)}
 /* Home category card: name left, count right, same line (owner feedback
@@ -59,7 +59,7 @@ a{color:var(--color-accent);text-decoration:none}a:hover{text-decoration:underli
 .ms-cart{display:grid;grid-template-columns:1fr 360px;gap:20px;align-items:start}
 .ms-rail{position:sticky;top:84px;display:grid;gap:12px}
 .ms-line{display:grid;grid-template-columns:96px 1fr auto;gap:16px;padding:14px 0;border-bottom:1px solid var(--spec-border-soft)}
-.ms-line:last-child{border-bottom:0}.ms-line img{display:block;width:96px;aspect-ratio:4/3;object-fit:contain;background:transparent;border:0;border-radius:0;padding:0}
+.ms-line:last-child{border-bottom:0}.ms-line img{display:block;width:96px;aspect-ratio:4/3;object-fit:contain;background:transparent;border:0;border-radius:0;padding:0;height:auto;aspect-ratio:var(--spec-image-aspect)}
 /* Salesforce cart line controls: one compact segmented stepper
    [-][qty][+] inline, Remove = trash icon only (aria-label carries
    the word), never a full-width labelled button. */
@@ -80,7 +80,7 @@ table.ms-table{width:100%;border-collapse:collapse;background:var(--color-surfac
 .ms-footer{background:var(--color-ink);color:var(--color-surface);padding:24px 0;margin-top:24px;font-size:13px}
 :focus-visible{outline:2px solid var(--color-focus);outline-offset:2px}
 @media(max-width:900px){.ms-grid{grid-template-columns:repeat(2,1fr)}.ms-layout,.ms-pdp,.ms-cart,.ms-cols{grid-template-columns:1fr}.ms-filters,.ms-rail{position:static}}
-@media(max-width:560px){.ms-buy-row .btn,.ms-buy-row .btn2{padding:10px 12px}.ms-wrap{padding:0 16px}.ms-grid,.ms-grid2{grid-template-columns:1fr}.ms-line{grid-template-columns:72px 1fr}.ms-line img{width:72px}}
+@media(max-width:560px){.ms-buy-row .btn,.ms-buy-row .btn2{padding:10px 12px}.ms-wrap{padding:0 16px}.ms-grid,.ms-grid2{grid-template-columns:1fr}.ms-line{grid-template-columns:72px 1fr}.ms-line img{width:72px;height:auto;aspect-ratio:var(--spec-image-aspect)}}
 
 /* VQA-NEST: nested grouping is flat; notices/badges/controls/tables exempt. */
 .ms-panel .ms-panel,.ms-panel .ms-card,.ms-card .ms-card,.ms-card .ms-panel,.ms-hero .ms-card,.ms-hero .ms-panel{border:0;border-radius:0;padding:0;background:transparent;box-shadow:none}
@@ -128,7 +128,7 @@ table.ms-table{width:100%;border-collapse:collapse;background:var(--color-surfac
  /* Total stays right on the title row (was dropping below-left with
     wasted space); smaller thumb buys title/meta room. */
  .ms-line{grid-template-columns:64px minmax(0,1fr) auto;gap:12px}
- .ms-line img{width:64px}
+ .ms-line img{width:64px;height:auto;aspect-ratio:var(--spec-image-aspect)}
  .ms-line-title{font-size:15px;line-height:20px}
 }
 

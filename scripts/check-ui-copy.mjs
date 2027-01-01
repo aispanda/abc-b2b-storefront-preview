@@ -102,7 +102,7 @@ const files = () => ({
     'src/mock-site.jsx', 'src/mock-site-config.js',
     ...readdirSync(join(root, 'src/components')).filter((x) => x.endsWith('.jsx')).map((x) => `src/components/${x}`),
     'src/stories/Phase1Interactions.stories.jsx', 'src/stories/QuantitySelector.stories.jsx',
-    'src/stories/StorefrontComponents.stories.jsx', 'src/lib/seo.js',
+    'src/stories/StorefrontComponents.stories.jsx', 'src/stories/StorefrontJourney.stories.jsx', 'src/lib/seo.js',
     ...['pages', 'screens'].flatMap((d) => readdirSync(join(root, 'src/stories', d))
       .filter((x) => x.endsWith('.stories.jsx')).map((x) => `src/stories/${d}/${x}`)),
   ].map((f) => [f, read(f)])),

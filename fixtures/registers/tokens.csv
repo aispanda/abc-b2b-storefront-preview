@@ -18,3 +18,4 @@ name,value,role,source,notes
 --spec-image-aspect,4 / 3,product photo aspect ratio,owner direction native photo ratio,Flush native 4:3; 1:1 letterboxed into nested panel
 --spec-image-fit,contain,product photo fit,owner direction,Whole product visible; no crop
 --spec-container,1180px,desktop page container max width,owner kept measured container,Not proposed 1280
+--spec-image-max-width,800px,product photo max display width (intrinsic 800x600),image spec PAT-IMG-001,Source 1344x1008 WebP q82 max 153600 bytes in assets.csv; display capped 800px wide native 4:3

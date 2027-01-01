@@ -98,5 +98,5 @@ test('screen story index exposes all non-PDP screen component states', () => {
   const expected = catalog.screens.reduce((sum, screen) => sum + screen.components.length * screen.states.length, 0);
   expect(entries).toHaveLength(expected);
   expect(expected).toBe(432);
-  expect(Object.keys(storyIndex.entries)).toHaveLength(666);
+  expect(Object.keys(storyIndex.entries)).toHaveLength(683); // 666 contract previews + 12 journey + 5 interaction/stress
 });

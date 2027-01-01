@@ -3,8 +3,7 @@ import fixtures from '../../fixtures/storefront-screens.fixtures.json';
 import slice from '../../fixtures/slice-products.json';
 import { DEFERRED_POINT_IDS, isActionComponent } from '../lib/page-applicability.js';
 import { ProductImage } from './ProductImage.jsx';
-import { StockBadge, stockState } from './StockBadge.jsx';
-import { QtyStepper } from './QtyStepper.jsx';
+import { ProductCard, Filters } from './StorefrontJourney.jsx';
 import { Icon, IconSprite } from './Icon.jsx';
 import { copy } from '../lib/ui-copy.js';
 
@@ -35,114 +34,12 @@ function FieldValue({ point }) {
 
 const money = (v) => v == null ? copy('mock.common.priceOnRequest') : `$${v.toFixed(2)}`;
 
-function SliceFilters() {
-  const [selected, setSelected] = React.useState({ category: [slice.facets.category[0]], brand: [], price: slice.facets.price[1] });
-  const countBy = (fn) => slice.products.reduce((acc, prod) => { const k = fn(prod); if (k) acc[k] = (acc[k] || 0) + 1; return acc; }, {});
-  const counts = {
-    category: countBy((prod) => prod.category.split(' /')[0]),
-    brand: countBy((prod) => prod.brand),
-    price: countBy((prod) => prod.price == null ? null : prod.price < 10 ? slice.facets.price[0] : prod.price <= 25 ? slice.facets.price[1] : slice.facets.price[2]),
-  };
-  const toggle = (group, value) => setSelected((current) => ({
-    ...current,
-    [group]: current[group].includes(value)
-      ? current[group].filter((item) => item !== value)
-      : [...current[group], value],
-  }));
-  const clearAll = () => setSelected({ category: [], brand: [], price: '' });
-  const hasSelection = selected.category.length > 0 || selected.brand.length > 0 || selected.price !== '';
-  return (
-    <form className="slice-filters" data-testid="slice-filters" aria-label={copy('storybook.filters.productFilters')} onSubmit={(event) => event.preventDefault()}>
-      {['category', 'brand'].map((group) => (
-        <fieldset key={group} className="slice-filter-group">
-          <legend>{copy(group === 'category' ? 'mock.common.category' : 'mock.common.brand')}</legend>
-          {slice.facets[group].map((value) => (
-            <label key={value} className="slice-filter-option">
-              <span>
-                <input
-                  type="checkbox"
-                  name={group}
-                  value={value}
-                  checked={selected[group].includes(value)}
-                  onChange={() => toggle(group, value)}
-                />{' '}
-                {value}
-              </span>
-              <span className="slice-filter-count" aria-label={copy('mock.common.productsCount', { count: counts[group][value] || 0 })}>{counts[group][value] || 0}</span>
-            </label>
-          ))}
-        </fieldset>
-      ))}
-      <fieldset className="slice-filter-group">
-        <legend>{copy('storybook.filters.price')}</legend>
-        {slice.facets.price.map((value) => (
-          <label key={value} className="slice-filter-option">
-            <span>
-              <input
-                type="radio"
-                name="price"
-                value={value}
-                checked={selected.price === value}
-                onChange={() => setSelected((current) => ({ ...current, price: value }))}
-              />{' '}
-              {value}
-            </span>
-            <span className="slice-filter-count" aria-label={copy('mock.common.productsCount', { count: counts.price[value] || 0 })}>{counts.price[value] || 0}</span>
-          </label>
-        ))}
-      </fieldset>
-      {hasSelection && (
-        <div className="slice-filter-chips" aria-label={copy('mock.common.appliedFilters')}>
-          {[...selected.category, ...selected.brand, ...(selected.price ? [selected.price] : [])].map((value) => (
-            <button type="button" key={value} className="slice-filter-chip" aria-label={copy('mock.common.removeFilter', { value })}
-              onClick={() => setSelected((current) => ({
-                category: current.category.filter((item) => item !== value),
-                brand: current.brand.filter((item) => item !== value),
-                price: current.price === value ? '' : current.price,
-              }))}>{value} <Icon name="close" /></button>
-          ))}
-        </div>
-      )}
-      <button type="button" className="slice-filter-clear" onClick={clearAll} disabled={!hasSelection}>
-        {copy('mock.common.clearAllFilters')}
-      </button>
-    </form>
-  );
-}
-
-function SliceProductCard({ prod }) {
-  const state = stockState(prod);
-  const rule = prod.quantityRule || { min: 1, max: 100, step: 1 };
-  const [qty, setQty] = React.useState(rule.min);
-  const valid = Number.isFinite(qty) && qty >= rule.min && qty <= rule.max && (qty - rule.min) % rule.step === 0;
-  return (
-    <article className="slice-product" data-testid="slice-product-card" data-state={state}>
-      <div className="slice-product-media">
-        <ProductImage product={prod} />
-        <StockBadge product={prod} className="slice-product-badge" />
-      </div>
-      <p className="slice-product-sku">{prod.id}</p>
-      <h2 className="slice-product-title">{prod.name}</h2>
-      <p className="slice-product-meta">{prod.brand} · {prod.rating ? <><Icon name="star" /> {prod.rating} {copy('mock.common.reviews', { count: prod.reviews })}</> : copy('storybook.card.noReviews')}</p>
-      <p className="slice-product-price"><strong>{money(prod.price)}</strong>{prod.listPrice ? <> <s>{money(prod.listPrice)}</s></> : null} <span>/ {prod.uom}</span></p>
-      <p className="slice-product-stock">{prod.stock > 0 ? copy('storybook.card.inStockCount', { count: prod.stock.toLocaleString() }) : copy('mock.common.outOfStock')}</p>
-      <div className="slice-product-footer">
-        {state === 'available' && (
-          <QtyStepper p={prod} qty={qty} setQty={setQty} rule={rule} className="slice-stepper" />)}
-        <button type="button" disabled={state === 'out-of-stock' || (state === 'available' && !valid)}
-          className={`btn slice-product-action${state === 'available' ? ' btn-primary' : ' btn-secondary'}`}>
-          {state === 'price-on-request' ? copy('mock.common.requestQuote') : state === 'out-of-stock' ? copy('mock.common.outOfStock') : <><Icon name="cart" /> {copy('mock.common.addToCart')}</>}
-        </button>
-      </div>
-    </article>);
-}
-
 function SlicePanel({ screenId, componentId, stateId }) {
   if (stateId !== 'populated') return null;
-  if (screenId === 'SCR-013' && componentId === 'CMP-138') return <SliceFilters />;
+  if (screenId === 'SCR-013' && componentId === 'CMP-138') return <Filters variant="slice" facets={slice.facets} products={slice.products} />;
   if (screenId === 'SCR-013' && componentId === 'CMP-137') return (
     <div className="slice-products" data-testid="slice-products">
-      {slice.products.map(prod => <SliceProductCard key={prod.id} prod={prod} />)}
+      {slice.products.map(prod => <ProductCard key={prod.id} p={prod} variant="slice" />)}
     </div>);
   if (screenId === 'SCR-001' && componentId === 'CMP-117') {
     const line = slice.cart.lines[0];

@@ -20,7 +20,7 @@ export function checkHomeCategory({ mockJsx, mockCss }) {
 }
 const read = (p) => readFileSync(join(root, p), 'utf8');
 const findings = checkHomeCategory({
-  mockJsx: read('src/mock-site.jsx') + read('src/components/QtyStepper.jsx') + read('src/components/StockBadge.jsx'), mockCss: read('src/styles/mock-site.css'),
+  mockJsx: read('src/components/StorefrontJourney.jsx') + read('src/mock-site.jsx') + read('src/components/QtyStepper.jsx') + read('src/components/StockBadge.jsx'), mockCss: read('src/styles/mock-site.css'),
 });
 if (process.argv.includes('--seeded')) {
   const seeded = checkHomeCategory({

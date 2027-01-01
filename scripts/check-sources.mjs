@@ -9,8 +9,9 @@ const root = new URL('..', import.meta.url).pathname;
 export const SOURCE_COLUMNS = ['sourceId','topic','claim','title','publisher','sourceType','url',
   'supportsScreens','supportsComponents','supportsAssets','keywords','appliesTo',
   'implementationRule','unknowns','status','dateChecked'];
-export const REQUIRED_TOPICS = ['quantity-rules','quantity-selector','uom','trash-remove','trash-icon','cart-api','baymard-cart-quantity','baymard-plp','baymard-forms','baymard-checkout','baymard-findability','seo-llms-txt'];
-const ALLOWED_HOSTS = ['help.salesforce.com','developer.salesforce.com','v1.lightningdesignsystem.com','www.lightningdesignsystem.com','baymard.com','medium.com'];
+export const REQUIRED_TOPICS = ['quantity-rules','quantity-selector','uom','trash-remove','trash-icon','cart-api','baymard-cart-quantity','baymard-plp','baymard-forms','baymard-checkout','baymard-findability','seo-llms-txt','seo-structured-data','wcag-2-1-aa','flux-image-generation'];
+const TOPIC_HOSTS = { 'seo-structured-data': 'developers.google.com', 'wcag-2-1-aa': 'www.w3.org', 'flux-image-generation': 'huggingface.co' };
+const ALLOWED_HOSTS = ['help.salesforce.com','developer.salesforce.com','v1.lightningdesignsystem.com','www.lightningdesignsystem.com','baymard.com','medium.com','developers.google.com','www.w3.org','huggingface.co'];
 function parseCsv(text) {
   const rows = []; let row = [], cell = '', q = false;
   for (let i = 0; i < text.length; i++) { const c = text[i];
@@ -38,6 +39,8 @@ export function checkSources({ head, rows, assetIds }) {
     let host = ''; try { host = new URL(r.url).hostname; } catch { /* flagged below */ }
     if (!r.url?.startsWith('https://') || !ALLOWED_HOSTS.includes(host))
       f.push(`REG-SRC-007 url not allowed-source https ${r.sourceId}: ${r.url}`);
+    if (TOPIC_HOSTS[r.topic] && host !== TOPIC_HOSTS[r.topic])
+      f.push(`REG-SRC-007 topic ${r.topic} must cite ${TOPIC_HOSTS[r.topic]} ${r.sourceId}: ${r.url}`);
     if (!/SCR-\d{3}/.test(r.supportsScreens || '') || !/CMP-\d{3}/.test(r.supportsComponents || ''))
       f.push(`REG-SRC-008 supportsScreens/Components not ID-linked ${r.sourceId}`);
     if ((r.keywords || '').split(';').filter(Boolean).length < 3)
@@ -64,7 +67,8 @@ if (process.argv.includes('--seeded')) {
   const bad = structuredClone(rows);
   bad[0].url = 'https://example.com/blog'; bad[1].keywords = 'qty'; bad[2].unknowns = '';
   bad[3].supportsScreens = 'product page'; bad.push({ ...bad[0] });
-  const noUom = bad.filter((r) => r.topic !== 'uom');
+  const noUom = bad.filter((r) => !['uom', 'seo-structured-data', 'wcag-2-1-aa', 'flux-image-generation'].includes(r.topic));
+  bad.find((r) => r.topic === 'wcag-2-1-aa').url = 'https://huggingface.co/x';
   const seeded = [...checkSources({ head: [...head, 'extra'], rows: bad, assetIds }),
     ...checkSources({ head, rows: noUom, assetIds })];
   const ok = ['REG-SRC-001','REG-SRC-002','REG-SRC-003','REG-SRC-004','REG-SRC-006',

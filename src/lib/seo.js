@@ -61,11 +61,16 @@ export function buildSeo({ screenId, stateId, products = [], categoryName = copy
     else if (type === 'Product' && product) {
       const priceMissing = product.price == null || stateId === 'price-missing';
       const offer = { '@type': 'Offer', priceCurrency: product.currency || 'USD', url: canonical,
-        availability: `https://schema.org/${product.stock > 0 ? 'InStock' : 'OutOfStock'}` };
+        availability: `https://schema.org/${stateId === 'unavailable' || !(product.stock > 0) ? 'OutOfStock' : 'InStock'}` };
       if (!priceMissing) offer.price = product.price;
+      // Merchant listing requires Offer price > 0: price-missing emits
+      // Product + aggregateRating only (no ineligible Offer).
       jsonLd.push({ '@context': 'https://schema.org', '@type': 'Product', name: product.name,
         sku: product.id, image: [`${SEO_ORIGIN}/${product.imageUrl}`], description,
-        brand: { '@type': 'Brand', name: product.brand }, offers: offer });
+        brand: { '@type': 'Brand', name: product.brand },
+        ...(product.rating ? { aggregateRating: { '@type': 'AggregateRating',
+          ratingValue: product.rating, reviewCount: product.reviews } } : {}),
+        ...(priceMissing ? {} : { offers: offer }) });
     } else if (type === 'BreadcrumbList') {
       jsonLd.push(screenId === 'SCR-015' && product
         ? breadcrumb([[copy('mock.common.home'), `${SEO_ORIGIN}/`],

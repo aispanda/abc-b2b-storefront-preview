@@ -69,7 +69,7 @@
      "unitOfMeasure": "box of 100",
      "availabilityStatus": "InStock",
      "image": {
-      "url": "assets/products/sku-nit-100.png",
+      "url": "assets/products/sku-nit-100.webp",
       "altText": "Box of powder-free nitrile exam gloves, medium",
       "altTextKey": "alt.sku-nit-100",
       "aspectRatio": "1:1",
@@ -89,7 +89,7 @@
      "unitOfMeasure": "box of 50",
      "availabilityStatus": "InStock",
      "image": {
-      "url": "assets/products/sku-msk-50.png",
+      "url": "assets/products/sku-msk-50.webp",
       "altText": "Surgical face mask with earloops",
       "altTextKey": "alt.sku-msk-50",
       "aspectRatio": "1:1",
@@ -210,7 +210,7 @@
     "ogType": "website",
     "ogTitle": "Medical Supplies | Storefront",
     "ogDescription": "Shop PPE, wound care and infection-control supplies with contract pricing.",
-    "ogImage": "https://storefront.example.com/assets/products/sku-nit-100.png",
+    "ogImage": "https://storefront.example.com/assets/products/sku-nit-100.webp",
     "ogUrl": "https://storefront.example.com/"
    }
   },
@@ -420,7 +420,7 @@
     "ogType": "website",
     "ogTitle": "Medical Supplies | Storefront",
     "ogDescription": "Shop PPE, wound care and infection-control supplies with contract pricing.",
-    "ogImage": "https://storefront.example.com/assets/products/sku-nit-100.png",
+    "ogImage": "https://storefront.example.com/assets/products/sku-nit-100.webp",
     "ogUrl": "https://storefront.example.com/"
    }
   },
@@ -481,7 +481,7 @@
      "unitOfMeasure": "box of 100",
      "availabilityStatus": "InStock",
      "image": {
-      "url": "assets/products/sku-nit-100.png",
+      "url": "assets/products/sku-nit-100.webp",
       "altText": "Box of powder-free nitrile exam gloves, medium",
       "altTextKey": "alt.sku-nit-100",
       "aspectRatio": "1:1",
@@ -562,7 +562,7 @@
     "ogType": "website",
     "ogTitle": "Medical Supplies | Storefront",
     "ogDescription": "Shop PPE, wound care and infection-control supplies with contract pricing.",
-    "ogImage": "https://storefront.example.com/assets/products/sku-nit-100.png",
+    "ogImage": "https://storefront.example.com/assets/products/sku-nit-100.webp",
     "ogUrl": "https://storefront.example.com/"
    }
   },
@@ -732,7 +732,7 @@
     "ogType": "website",
     "ogTitle": "Medical Supplies | Storefront",
     "ogDescription": "Shop PPE, wound care and infection-control supplies with contract pricing.",
-    "ogImage": "https://storefront.example.com/assets/products/sku-nit-100.png",
+    "ogImage": "https://storefront.example.com/assets/products/sku-nit-100.webp",
     "ogUrl": "https://storefront.example.com/"
    }
   },
@@ -783,7 +783,7 @@
     "ogType": "website",
     "ogTitle": "Medical Supplies | Storefront",
     "ogDescription": "Shop PPE, wound care and infection-control supplies with contract pricing.",
-    "ogImage": "https://storefront.example.com/assets/products/sku-nit-100.png",
+    "ogImage": "https://storefront.example.com/assets/products/sku-nit-100.webp",
     "ogUrl": "https://storefront.example.com/"
    }
   },
@@ -834,7 +834,7 @@
     "ogType": "website",
     "ogTitle": "Medical Supplies | Storefront",
     "ogDescription": "Shop PPE, wound care and infection-control supplies with contract pricing.",
-    "ogImage": "https://storefront.example.com/assets/products/sku-nit-100.png",
+    "ogImage": "https://storefront.example.com/assets/products/sku-nit-100.webp",
     "ogUrl": "https://storefront.example.com/"
    }
   },
@@ -885,7 +885,7 @@
     "ogType": "website",
     "ogTitle": "Medical Supplies | Storefront",
     "ogDescription": "Shop PPE, wound care and infection-control supplies with contract pricing.",
-    "ogImage": "https://storefront.example.com/assets/products/sku-nit-100.png",
+    "ogImage": "https://storefront.example.com/assets/products/sku-nit-100.webp",
     "ogUrl": "https://storefront.example.com/"
    }
   },
@@ -936,7 +936,7 @@
     "ogType": "website",
     "ogTitle": "Medical Supplies | Storefront",
     "ogDescription": "Shop PPE, wound care and infection-control supplies with contract pricing.",
-    "ogImage": "https://storefront.example.com/assets/products/sku-nit-100.png",
+    "ogImage": "https://storefront.example.com/assets/products/sku-nit-100.webp",
     "ogUrl": "https://storefront.example.com/"
    }
   }
