@@ -12,24 +12,26 @@ const baselinePath = path.join(root, 'tools/automation-v2/baseline.json');
 const baselineBytes = fs.readFileSync(baselinePath);
 const baseline = JSON.parse(baselineBytes.toString('utf8'));
 
-test('automation v2 page contract is frozen at PR #22, index inventory is 686, and its 40 seeded mutations catch exact diagnostics', () => {
+test('automation v2 page contract is frozen at PR #22, index inventory is 690, and its 40 seeded mutations catch exact diagnostics', () => {
   assert.equal(baseline.sha, '6c5716284d5f9d702cae3b6b8fa3d2048ac7fa7c');
   assert.equal(
     crypto.createHash('sha256').update(baselineBytes).digest('hex'),
-    '46487a191ce3f56997db6be801c366c5bb14cb55f24cc10d3aa89743b928f1a4',
+    '4cbf359ab47e32eaaa053ff4e2ab2516819bd3eeed6dba915918617a085d6350',
     'baseline.json content hash must remain pinned; baseline changes require a separate reviewed commit',
   );
   // Full Storybook index inventory: 666 page-contract previews
   // (136 page-state + 530 component-state) plus 15 journey stories
-  // (including QuoteRequest) and 5 interaction/stress stories.
-  assert.equal(baseline.stories.length, 686);
-  assert.equal(baseline.inventory.storyCount, 686);
+  // (including QuoteRequest), 5 interaction/stress stories and
+  // 4 back-office explorer stories.
+  assert.equal(baseline.stories.length, 690);
+  assert.equal(baseline.inventory.storyCount, 690);
   assert.equal(baseline.inventory.contractStoryCount, 666);
   assert.equal(baseline.contract.totalStoryCount, 666);
-  assert.equal(baseline.inventory.additionalStoryCount, 20);
+  assert.equal(baseline.inventory.additionalStoryCount, 24);
   assert.deepEqual(baseline.inventory.additionalStoriesByImportPath, {
     './src/stories/Phase1Interactions.stories.jsx': 5,
     './src/stories/StorefrontJourney.stories.jsx': 15,
+    './src/stories/BackOfficeExplorer.stories.jsx': 4,
   });
   assert.ok(baseline.stories.some(([id]) => id === 'phase-1-journey-components--quote-request'));
   assert.equal(Object.keys(baseline.pages).length, 136);
@@ -58,9 +60,9 @@ test('automation v2 gate passes the frozen baseline index and contract', () => {
   assert.equal(result.status, 0, `${result.stdout}\n${result.stderr}`);
   const gate = JSON.parse(result.stdout);
   assert.equal(gate.result, 'PASS');
-  assert.equal(gate.storyCount, 686);
+  assert.equal(gate.storyCount, 690);
   assert.equal(gate.contractStoryCount, 666);
-  assert.equal(gate.additionalStoryCount, 20);
+  assert.equal(gate.additionalStoryCount, 24);
   assert.deepEqual(gate.errors, []);
 });
 
