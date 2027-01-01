@@ -1,0 +1,4 @@
+pageId,object,mode,recordSelector,patternIds,state,density,viewports
+orders-list,orders,list,none,PAT-HDR-001,Default,comfy,1280x800;390x844
+order-detail,orders,detail,first,PAT-HDR-001;PAT-HDR-002,Details,comfy,1280x800;390x844
+account-detail,accounts,detail,first,PAT-HDR-001;PAT-HDR-002,Details,comfy,1280x800;390x844
