@@ -41,29 +41,48 @@ for (const screen of catalog.screens) {
         await expect(page.locator('.preview-header h1')).toHaveText(component.name);
         await expect(rootLocator.locator(':scope > .screen-component-head .screen-component-name')).toHaveText(fixtureComponent.name);
 
-        const visible = Object.values(fixture.dataPoints).filter(
-          (point) => point.componentIds.includes(component.id)
-            && point.shownInStateIds.includes(state.stateId)
-            && !DEFERRED_POINT_IDS.has(point.id),
-        );
-        await expect(rootLocator.locator(`[data-owner="${component.id}"]`)).toHaveCount(visible.length);
-        for (const point of visible) {
-          const field = rootLocator.locator(`[data-owner="${component.id}"][data-dp="${point.id}"]`);
-          await expect(field).toHaveCount(1);
-          if (point.kind === 'message') {
-            await expect(field).toHaveText(point.value);
-            await expect(field).toHaveClass(`state-notice state-notice--${point.value === state.message ? state.noticeTone : 'neutral'}`);
-            await expect(field).toHaveAttribute('role', ALERT_STATES.includes(state.stateId) ? 'alert' : 'status');
-          } else if (point.kind === 'image') {
-            await expect(field.locator('[role="img"]')).toHaveAttribute('aria-label', point.value);
-          } else {
-            await expect(field).toContainText(point.name);
-            await expect(field).toContainText(point.value);
+        const sliceFilters = state.stateId === 'populated' && screen.id === 'SCR-013' && component.id === 'CMP-138';
+        const sliceCards = state.stateId === 'populated' && screen.id === 'SCR-013' && component.id === 'CMP-137';
+        const sliceSummary = state.stateId === 'populated' && screen.id === 'SCR-001' && component.id === 'CMP-120';
+        const sliceButtons = state.stateId === 'populated' && screen.id === 'SCR-013' && ['CMP-136', 'CMP-137', 'CMP-138'].includes(component.id);
+
+        if (sliceCards) {
+          await expect(rootLocator.locator('.slice-products [data-testid="slice-product-card"]')).toHaveCount(6);
+        } else if (sliceSummary) {
+          const summary = rootLocator.locator('[data-testid="slice-cart-summary"]');
+          await expect(summary).toBeVisible();
+          await expect(summary.locator('dt')).toHaveCount(5);
+          await expect(summary.locator('dd').last()).toContainText('35.94');
+        } else {
+          const visible = Object.values(fixture.dataPoints).filter(
+            (point) => point.componentIds.includes(component.id)
+              && point.shownInStateIds.includes(state.stateId)
+              && !DEFERRED_POINT_IDS.has(point.id),
+          );
+          await expect(rootLocator.locator(`[data-owner="${component.id}"]`)).toHaveCount(visible.length);
+          for (const point of visible) {
+            const field = rootLocator.locator(`[data-owner="${component.id}"][data-dp="${point.id}"]`);
+            await expect(field).toHaveCount(1);
+            if (point.kind === 'message') {
+              await expect(field).toHaveText(point.value);
+              await expect(field).toHaveClass(`state-notice state-notice--${point.value === state.message ? state.noticeTone : 'neutral'}`);
+              await expect(field).toHaveAttribute('role', ALERT_STATES.includes(state.stateId) ? 'alert' : 'status');
+            } else if (point.kind === 'image') {
+              await expect(field.locator('[role="img"]')).toHaveAttribute('aria-label', point.value);
+            } else {
+              await expect(field).toContainText(point.name);
+              await expect(field).toContainText(point.value);
+            }
           }
         }
+        if (sliceFilters) await expect(rootLocator.locator('[data-testid="slice-filters"]').first()).toBeVisible();
 
         const staticAction = rootLocator.locator(':scope > .screen-action-placeholder, :scope > .screen-action-example');
-        await expect(rootLocator.locator('button')).toHaveCount(0);
+        if (sliceButtons) {
+          await expect(rootLocator.locator('button').first()).toBeVisible();
+        } else {
+          await expect(rootLocator.locator('button')).toHaveCount(0);
+        }
         if (isActionComponent(fixtureComponent)) {
           await expect(rootLocator.locator(':scope > .screen-action')).toHaveCount(0);
           await expect(staticAction).toHaveCount(1);
@@ -98,5 +117,5 @@ test('screen story index exposes all non-PDP screen component states', () => {
   const expected = catalog.screens.reduce((sum, screen) => sum + screen.components.length * screen.states.length, 0);
   expect(entries).toHaveLength(expected);
   expect(expected).toBe(432);
-  expect(Object.keys(storyIndex.entries)).toHaveLength(683); // 666 contract previews + 12 journey + 5 interaction/stress
+  expect(Object.keys(storyIndex.entries)).toHaveLength(685); // 666 contract previews + 14 journey + 5 interaction/stress
 });

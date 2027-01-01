@@ -133,7 +133,7 @@ test('page story index exposes 136 full-page stories and keeps 530 existing stor
   expect(pagesCatalog.pages.reduce((sum, screen) => sum + screen.states.length, 0)).toBe(136);
   expect(pagesCatalog.pages.filter((screen) => screen.layout === 'standard')).toHaveLength(29);
   expect(pagesCatalog.pages.find((screen) => screen.id === 'SCR-015').layout).toBe('product');
-  expect(Object.keys(storyIndex.entries)).toHaveLength(683); // 666 contract previews + 12 journey + 5 interaction/stress
+  expect(Object.keys(storyIndex.entries)).toHaveLength(685); // 666 contract previews + 14 journey + 5 interaction/stress
 });
 
 test('region order puts notice first, filters before results, and hides the empty no-results layout', async ({ page }) => {
@@ -303,12 +303,12 @@ test('buyer slice: professional filters, Remove label, one border level, axe 0',
   const plp = pagesCatalog.pages.find((screen) => screen.id === 'SCR-013');
   await openPage(page, plp, 'populated');
   const filters = page.getByTestId('slice-filters');
-  await expect(filters.getByLabel(/PPE/)).toBeChecked();
-  await expect(filters.getByLabel(/MedSupply Pro/)).not.toBeChecked();
-  await expect(filters.getByLabel(/\$10-\$25/)).toBeChecked();
+  await expect(filters.getByRole('checkbox', { name: /^PPE\b/ })).toBeChecked();
+  await expect(filters.getByRole('checkbox', { name: /^MedSupply Pro\b/ })).not.toBeChecked();
+  await expect(filters.getByRole('radio', { name: /^\$10-\$25/ })).toBeChecked();
   await expect(filters).toContainText('Wound Care');
   await filters.getByRole('button', { name: 'Clear all filters' }).click();
-  await expect(filters.getByLabel(/PPE/)).not.toBeChecked();
+  await expect(filters.getByRole('checkbox', { name: /^PPE\b/ })).not.toBeChecked();
   await expect(page.getByText('Remove cart line', { exact: true })).toHaveCount(0);
   const cards = page.getByTestId('slice-product-card');
   await expect(cards).toHaveCount(6);
@@ -322,7 +322,8 @@ test('buyer slice: professional filters, Remove label, one border level, axe 0',
     for (const dropped of ['State', 'Category', 'Size', 'Material', 'Quantity']) {
       await expect(cards.nth(i)).not.toContainText(dropped);
     }
-    await expect(cards.nth(i).getByRole('button')).toHaveCount(1);
+    const cardState = await cards.nth(i).getAttribute('data-state');
+    await expect(cards.nth(i).getByRole('button')).toHaveCount(cardState === 'available' ? 3 : 1);
     // SKU row + state badge on every card; photo flush native 4/3, no inner panel.
     await expect(cards.nth(i).locator('.slice-product-sku')).toHaveText(/^SKU-/);
     await expect(cards.nth(i).locator('.slice-product-badge')).toHaveCount(1);
