@@ -44,7 +44,7 @@ export const CategoryFacetChipInteraction = {
     const canvas = within(canvasElement);
     const cards = () => canvasElement.querySelectorAll('[data-testid="slice-product-card"]');
     const before = cards().length;
-    await expect(before).toBeGreaterThan(1);
+    await expect(before).toBe(6);
     const box = canvas.queryAllByRole('checkbox')
       .find((input) => input.closest('label')?.textContent.includes(slice.facets.category[1]));
     await expect(box).toBeTruthy();
@@ -53,8 +53,9 @@ export const CategoryFacetChipInteraction = {
     await expect(cards()[0].textContent).toContain(
       slice.products.find((p) => p.category.startsWith(slice.facets.category[1])).id);
     await expect(canvas.queryByLabelText(/Remove filter/i)).not.toBeNull();
-    await userEvent.click(box);
-    await expect(cards()).toHaveLength(before);
+    await userEvent.click(canvas.getByRole('button', { name: copy('mock.common.clearAllFilters') }));
+    await expect(cards()).toHaveLength(6);
+    await expect(box).not.toBeChecked();
   },
 };
 

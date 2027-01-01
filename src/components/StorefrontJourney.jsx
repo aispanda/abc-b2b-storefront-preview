@@ -8,6 +8,7 @@ import { resolveMockSiteRoute, buildMockSiteNavItems } from '../mock-site-config
 import { buildSeo, applySeoHead } from '../lib/seo.js';
 import { copy } from '../lib/ui-copy.js';
 import { formatMoney as money } from '../lib/format.js';
+import { EMPTY_SLICE_FILTER } from '../lib/slice-filter.js';
 import { OrderSummary } from './OrderSummary.jsx';
 import { nextOrderIdentity, findOrderDetail } from '../lib/order-identity.js';
 import { commercialRules, computeCartTotals, couponMatches } from '../lib/commercial-rules.js';
@@ -97,12 +98,15 @@ function Card({ p, add, go, onQuote, variant = 'journey', priority = false }) {
 }
 
 // ONE Filters (CMP-138), one JSX tree. Journey: controlled sel/setSel,
-// category+brand, mobile drawer toggle. Slice: internal selection,
-// category+brand+price radio facet, applied chips. Prop-driven only —
-// no private FiltersSliceVariant body (REG-DUP-006).
+// category+brand, mobile drawer toggle. Slice: category+brand+price
+// radio facet, applied chips; controlled when sel/setSel are passed
+// (SCR-013 page shares one selection), otherwise internal fallback.
+// Prop-driven only — no private FiltersSliceVariant body (REG-DUP-006).
 function Filters({ cats, brands, sel, setSel, variant = 'journey', facets = null, products = PRODUCTS, initialSel = null }) {
   const slice = variant === 'slice';
   const [open, setOpen] = useState(false);
+  const wrapRef = useRef(null);
+  const [focusRequest, setFocusRequest] = useState(null);
   const [internal, setInternal] = useState(() => initialSel
     || (facets ? { category: [facets.category[0]], brand: [], price: facets.price[1] } : { category: [], brand: [], price: '' }));
   // Controlled when sel/setSel are passed (SCR-013 page story shares
@@ -137,7 +141,36 @@ function Filters({ cats, brands, sel, setSel, variant = 'journey', facets = null
     ? [...selected.category, ...selected.brand, ...(selected.price ? [selected.price] : [])] : [];
   const applied = selected.category.length + selected.brand.length;
   const hasSelection = applied > 0 || (slice && selected.price !== '');
-  const clearAll = () => setSelected(slice ? { category: [], brand: [], price: '' } : { category: [], brand: [] });
+  const clearAll = () => {
+    setSelected(slice ? EMPTY_SLICE_FILTER : { category: [], brand: [] });
+    if (slice) setFocusRequest({ kind: 'input' });
+  };
+  const removeFilter = (value) => {
+    const index = appliedValues.indexOf(value);
+    const remaining = appliedValues.filter((item) => item !== value);
+    setSelected((prev) => ({
+      category: prev.category.filter((item) => item !== value),
+      brand: prev.brand.filter((item) => item !== value),
+      price: prev.price === value ? '' : prev.price,
+    }));
+    const nextChip = remaining.length
+      ? remaining[Math.max(0, Math.min(index, remaining.length - 1))] : null;
+    setFocusRequest(nextChip ? { kind: 'chip', value: nextChip } : { kind: 'input' });
+  };
+  useEffect(() => {
+    if (!focusRequest || !wrapRef.current) return undefined;
+    const root = wrapRef.current;
+    if (focusRequest.kind === 'chip') {
+      const chips = [...root.querySelectorAll('[data-filter-chip]')];
+      const target = chips.find((chip) => chip.dataset.filterChip === focusRequest.value) || chips[chips.length - 1];
+      if (target) target.focus();
+    } else {
+      const first = root.querySelector('input:not([disabled])');
+      if (first) first.focus();
+    }
+    setFocusRequest(null);
+    return undefined;
+  }, [focusRequest]);
   const Wrap = slice ? 'form' : 'aside';
   const wrapProps = slice
     ? { className: 'slice-filters', 'data-testid': 'slice-filters',
@@ -148,7 +181,7 @@ function Filters({ cats, brands, sel, setSel, variant = 'journey', facets = null
   return (<>
     {!slice && <button type="button" className="btn2 ms-filters-toggle" aria-expanded={open}
       onClick={() => setOpen((prev) => !prev)}><Icon name="filter" /> {copy('mock.common.filters')}{applied ? ` (${applied})` : ''}</button>}
-    <Wrap {...wrapProps}>
+    <Wrap {...wrapProps} ref={wrapRef}>
       {!slice && <h2><Icon name="filter" /> {copy('mock.common.filters')}</h2>}
       {groups.map(({ key, type, values }) => (
         <fieldset key={key} className={slice ? 'slice-filter-group' : undefined}>
@@ -161,7 +194,7 @@ function Filters({ cats, brands, sel, setSel, variant = 'journey', facets = null
             return slice ? (
               <label key={value} className="slice-filter-option">
                 <span>{input}{' '}{value}</span>
-                <span className="slice-filter-count" aria-label={copy('mock.common.productsCount', { count: n })}>{n}</span>
+                <span className="slice-filter-count" aria-label={copy(n === 1 ? 'mock.common.productCountOne' : 'mock.common.productsCount', { count: n })}>{n}</span>
               </label>
             ) : (
               <div className="ms-check" key={value}><label>{input}{value}</label><span>{n}</span></div>
@@ -173,12 +206,9 @@ function Filters({ cats, brands, sel, setSel, variant = 'journey', facets = null
         <div className="slice-filter-chips" aria-label={copy('mock.common.appliedFilters')}>
           {appliedValues.map((value) => (
             <button type="button" key={value} className="slice-filter-chip"
+              data-filter-chip={value}
               aria-label={copy('mock.common.removeFilter', { value })}
-              onClick={() => setSelected((prev) => ({
-                category: prev.category.filter((item) => item !== value),
-                brand: prev.brand.filter((item) => item !== value),
-                price: prev.price === value ? '' : prev.price,
-              }))}>{value} <Icon name="close" /></button>
+              onClick={() => removeFilter(value)}>{value} <Icon name="close" /></button>
           ))}
         </div>
       )}
@@ -191,37 +221,67 @@ function Filters({ cats, brands, sel, setSel, variant = 'journey', facets = null
 
 function Listing({ title, items, add, go, onQuote, sort, setSort, initialCategory = '' }) {
   const [sel, setSel] = useState({ category: initialCategory ? [initialCategory] : [], brand: [] });
+  const [focusRequest, setFocusRequest] = useState(null);
+  const layoutRef = useRef(null);
   const cats = [...new Set(PRODUCTS.map((p) => p.category))];
   const brands = [...new Set(PRODUCTS.map((p) => p.brand))];
   let list = items.filter((p) => (!sel.category.length || sel.category.includes(p.category))
     && (!sel.brand.length || sel.brand.includes(p.brand)));
   if (sort === 'priceAsc') list = [...list].sort((a, b) => (a.price ?? 1e9) - (b.price ?? 1e9));
   if (sort === 'priceDesc') list = [...list].sort((a, b) => (b.price ?? -1) - (a.price ?? -1));
+  const appliedChips = ['category', 'brand'].flatMap((key) => sel[key].map((value) => ({ key, value })));
+  const clearFilterSelection = () => {
+    setSel({ category: [], brand: [] });
+    setFocusRequest({ kind: 'input' });
+  };
+  const removeFilter = (key, value) => {
+    const index = appliedChips.findIndex((chip) => chip.key === key && chip.value === value);
+    const remaining = appliedChips.filter((chip) => !(chip.key === key && chip.value === value));
+    setSel((prev) => ({ ...prev, [key]: prev[key].filter((x) => x !== value) }));
+    const nextChip = remaining.length
+      ? remaining[Math.max(0, Math.min(index, remaining.length - 1))] : null;
+    setFocusRequest(nextChip ? { kind: 'chip', value: nextChip.value } : { kind: 'input' });
+  };
+  useEffect(() => {
+    if (!focusRequest || !layoutRef.current) return undefined;
+    const root = layoutRef.current;
+    if (focusRequest.kind === 'chip') {
+      const chips = [...root.querySelectorAll('[data-ms-chip]')];
+      const target = chips.find((chip) => chip.dataset.msChip === focusRequest.value) || chips[chips.length - 1];
+      if (target) target.focus();
+    } else {
+      const first = root.querySelector('input');
+      if (first) first.focus();
+    }
+    setFocusRequest(null);
+    return undefined;
+  }, [focusRequest]);
   return (<><h1 id="mock-site-page-title" tabIndex={-1}>{title}</h1>
     {/* Facet counts describe the current result set (search/category
         items), not the full catalog (Grok PR28 M4). */}
-    <div className="ms-layout"><Filters cats={cats} brands={brands} sel={sel} setSel={setSel} products={items} />
+    <div className="ms-layout" ref={layoutRef}><Filters cats={cats} brands={brands} sel={sel} setSel={setSel} products={items} />
       <section><div className="ms-listing-head">
-        <span>{copy('mock.common.productsCount', { count: list.length })}</span>
+        <span>{copy(list.length === 1 ? 'mock.common.productCountOne' : 'mock.common.productsCount', { count: list.length })}</span>
         <label><Icon name="sort" /> {copy('mock.common.sortBy')} <select aria-label={copy('mock.common.sortBy')} value={sort} onChange={(e) => setSort(e.target.value)}>
           {searchFx.sortOptions.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
         </select></label></div>
         {(sel.category.length > 0 || sel.brand.length > 0) && (
           <div className="ms-chips" aria-label={copy('mock.common.appliedFilters')}>
-            {['category', 'brand'].flatMap((key) => sel[key].map((v) => (
-              <button type="button" key={`${key}-${v}`} className="ms-chip"
-                aria-label={copy('mock.common.removeFilter', { value: v })}
-                onClick={() => setSel((prev) => ({ ...prev, [key]: prev[key].filter((x) => x !== v) }))}>
-                {v} <Icon name="close" /></button>)))}
+            {appliedChips.map(({ key, value }) => (
+              <button type="button" key={`${key}-${value}`} className="ms-chip"
+                data-ms-chip={value}
+                aria-label={copy('mock.common.removeFilter', { value })}
+                onClick={() => removeFilter(key, value)}>
+                {value} <Icon name="close" /></button>))}
             <button type="button" className="ms-chip-clear" aria-label={copy('mock.common.clearAllFilters')}
-              onClick={() => setSel({ category: [], brand: [] })}>{copy('mock.common.clearAll')}</button>
+              onClick={clearFilterSelection}>{copy('mock.common.clearAll')}</button>
           </div>)}
         {list.length ? <div className="ms-grid2">{list.map((p) => <Card key={p.id} p={p} add={add} go={go} onQuote={onQuote} />)}</div>
           : <div className="ms-panel"><p>{searchFx.noResultsMessage}</p>
             <p>{copy('mock.common.noResultsHelp')}</p>
             <p>{cats.map((c) => <span key={c}><a href={categoryHref(c)}>{c}</a>{' · '}</span>)}
               <a href={routeHref('/category')}>{copy('mock.common.browseCatalog')}</a></p>
-            <button className="btn2" onClick={() => setSel({ category: [], brand: [] })}>{copy('mock.common.clearFilters')}</button></div>}
+            <button className="btn2" onClick={clearFilterSelection}>{copy('mock.common.clearFilters')}</button></div>}
       </section></div></>);
 }
 
@@ -353,7 +413,7 @@ function App() {
     <div className="ms-grid">{home.productCategories.map((c) => (
       <a key={c.id} className="ms-card ms-category-card" href={categoryHref(c.name)}>
         <span className="ms-title ms-category-name">{c.name}</span>
-        <span className="ms-category-count">{copy('mock.common.productsCount', { count: c.productCount })}</span></a>))}</div>
+        <span className="ms-category-count">{copy(c.productCount === 1 ? 'mock.common.productCountOne' : 'mock.common.productsCount', { count: c.productCount })}</span></a>))}</div>
     <h2>{copy('mock.common.featuredProducts')}</h2>
     <div className="ms-grid">{PRODUCTS.slice(0, 4).map((p, i) => <Card key={p.id} p={p} add={add} go={go} onQuote={(items) => setQuote({ items })} priority={i === 0} />)}</div></>);
 
@@ -623,7 +683,10 @@ function Checkout({ cart, totals, go, user, existingOrders = [], onPlace }) {
   // 600ms simulated processing must not fire after leaving checkout:
   // cancel the pending place-order timer on unmount.
   const placeTimer = useRef(null);
-  useEffect(() => () => { if (placeTimer.current) clearTimeout(placeTimer.current); }, []);
+  useEffect(() => () => {
+    if (placeTimer.current) clearTimeout(placeTimer.current);
+    placeTimer.current = null;
+  }, []);
   const shipFee = checkoutFx.availableDeliveryMethods.find((m) => m.id === form.method)?.shippingFee || 0;
   const set = (k) => (e) => setForm((prev) => ({ ...prev, [k]: e.target.value }));
   const blurCheck = (k, msg) => (e) => setErrors((er) => ({ ...er,
@@ -644,6 +707,7 @@ function Checkout({ cart, totals, go, user, existingOrders = [], onPlace }) {
     if (Object.keys(er).length) { // Baymard: scroll/focus first error, never clear input
       setFocusFirstError((n) => n + 1); // effect focuses after aria-invalid commits
       return; }
+    if (placeTimer.current !== null) return;
     setPlacing(true);
     // Identity must be unused across every fixture group (summaries,
     // detail, checkout) and orders already placed this session, so a
@@ -651,15 +715,17 @@ function Checkout({ cart, totals, go, user, existingOrders = [], onPlace }) {
     const identity = nextOrderIdentity([
       ordersBff.fixtures.flatMap((fx) => fx.orderSummaries || []),
       orderDetailBff.fixtures, checkoutBff.fixtures, existingOrders]);
-    if (placeTimer.current) clearTimeout(placeTimer.current);
-    placeTimer.current = setTimeout(() => onPlace({ ...identity,
-      orderedDate: new Date().toISOString().slice(0, 10), status: copy('mock.order.statusProcessing'),
-      items: cart.map((l) => { const p = bySku(l.sku); return { sku: l.sku, productName: p.name,
-        quantity: l.quantity, unitPrice: p.price, totalPrice: Math.round(p.price * l.quantity * 100) / 100 }; }),
-      subtotal: totals.subtotal, discountTotal: totals.disc, shippingTotal: shipFee, taxTotal: totals.tax,
-      paymentMethodLabel: checkoutFx.paymentMethodLabel, poNumber: form.po,
-      grandTotalAmount: Math.round((totals.total - (totals.shipping || 0) + shipFee) * 100) / 100,
-      currencyIsoCode: PRODUCTS[0].currency, receiptEmail: form.email }), 600);
+    placeTimer.current = setTimeout(() => {
+      placeTimer.current = null;
+      onPlace({ ...identity,
+        orderedDate: new Date().toISOString().slice(0, 10), status: copy('mock.order.statusProcessing'),
+        items: cart.map((l) => { const p = bySku(l.sku); return { sku: l.sku, productName: p.name,
+          quantity: l.quantity, unitPrice: p.price, totalPrice: Math.round(p.price * l.quantity * 100) / 100 }; }),
+        subtotal: totals.subtotal, discountTotal: totals.disc, shippingTotal: shipFee, taxTotal: totals.tax,
+        paymentMethodLabel: checkoutFx.paymentMethodLabel, poNumber: form.po,
+        grandTotalAmount: Math.round((totals.total - (totals.shipping || 0) + shipFee) * 100) / 100,
+        currencyIsoCode: PRODUCTS[0].currency, receiptEmail: form.email });
+    }, 600);
   };
   return (<><h1 id="mock-site-page-title" tabIndex={-1}>{copy('mock.common.checkout')}</h1>
     {!user && <p className="ms-guest-note">{copy('mock.checkout.guestNote')} <a href={routeHref('/login')}>{copy('mock.common.signIn')}</a> {copy('mock.checkout.signInFaster')}</p>}

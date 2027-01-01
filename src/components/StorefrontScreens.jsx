@@ -51,11 +51,25 @@ function ScreenStatePanel({ screenId, componentId, stateId, pageMode }) {
   if (screenId === 'SCR-013' && componentId === 'CMP-138') return (
     <Filters variant="slice" facets={slice.facets} products={slice.products}
       sel={sliceFilter?.sel} setSel={sliceFilter?.setSel} />);
-  if (screenId === 'SCR-013' && componentId === 'CMP-137') return (
-    <div className="slice-products" data-testid="slice-products">
-      {filterSliceProducts(slice.products, sliceFilter?.sel, slice.facets)
-        .map(prod => <ProductCard key={prod.id} p={prod} variant="slice" />)}
-    </div>);
+  if (screenId === 'SCR-013' && componentId === 'CMP-137') {
+    const visible = filterSliceProducts(slice.products, sliceFilter?.sel, slice.facets);
+    return (<>
+      <p className="slice-products-count" data-testid="slice-products-count" role="status" aria-live="polite">
+        {copy(visible.length === 1 ? 'mock.common.productCountOne' : 'mock.common.productsCount', { count: visible.length })}
+      </p>
+      {visible.length === 0 && (
+        <div className="slice-empty" data-testid="slice-empty">
+          <p>{copy('mock.common.noProductsFound')}</p>
+          <button type="button" className="btn2" onClick={() => sliceFilter?.setSel(EMPTY_SLICE_FILTER)}>
+            {copy('mock.common.clearFilters')}
+          </button>
+        </div>
+      )}
+      <div className="slice-products" data-testid="slice-products">
+        {visible.map(prod => <ProductCard key={prod.id} p={prod} variant="slice" />)}
+      </div>
+    </>);
+  }
   if (screenId === 'SCR-001' && componentId === 'CMP-117') {
     const line = slice.cart.lines[0];
     const prod = slice.products.find((item) => item.id === line.sku);

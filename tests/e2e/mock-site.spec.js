@@ -68,7 +68,7 @@ test('journey category -> product -> cart -> checkout -> confirmation -> orders'
   await expect(page.locator('[data-mock-route="category"]')).toBeVisible();
   // filter narrows, clear restores
   await page.getByLabel(/PPE \/ Gloves/).check();
-  await expect(page.getByText('1 products')).toBeVisible();
+  await expect(page.getByText('1 product')).toBeVisible();
   await page.getByRole('button', { name: 'Clear all', exact: true }).click();
   await expect(page.getByText('6 products')).toBeVisible();
   // product page, quantity, add
@@ -281,4 +281,56 @@ test('two placed orders get distinct identities; new order detail is its own', a
   await page.getByRole('link', { name: second }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(`Order ${second}`);
   await expect(page.locator('main')).not.toContainText('Tracking Number'); // not a fixture order
+});
+
+test('checkout timer cancellation: cart, Back and double-click do not place stale orders', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/mock-site.html#/cart');
+  await expect(page.locator('[data-mock-route="cart"]')).toBeVisible();
+  const cartCount = () => page.locator('[data-mock-site]').getAttribute('data-cart-count');
+  const go = async (hash) => {
+    await page.evaluate((h) => { window.location.hash = h; }, hash);
+    await expect(page.locator('[data-mock-route]')).toBeVisible();
+  };
+  const orderCount = async () => {
+    await go('#/orders');
+    await expect(page.locator('[data-mock-route="orders"]')).toBeVisible();
+    return page.locator('[data-mock-route="orders"] tbody tr').count();
+  };
+  const startCheckout = async () => {
+    await go('#/cart');
+    await expect(page.locator('[data-mock-route="cart"]')).toBeVisible();
+    await page.getByRole('button', { name: 'Checkout', exact: true }).click();
+    await expect(page.locator('[data-mock-route="checkout"]')).toBeVisible();
+    await page.getByLabel('Email Address').fill('buyer' + '@' + 'example.com');
+  };
+
+  const baselineOrders = await orderCount();
+  const baselineCart = await cartCount();
+
+  // Submit, navigate to cart within the 600 ms window, wait past it: no order.
+  await startCheckout();
+  await page.getByRole('button', { name: 'Place Order' }).click();
+  await go('#/cart');
+  await page.waitForTimeout(1000);
+  await expect(page.locator('[data-mock-route="cart"]')).toBeVisible();
+  await expect(page.locator('[data-mock-site]')).toHaveAttribute('data-cart-count', baselineCart);
+  expect(await orderCount()).toBe(baselineOrders);
+
+  // Submit then browser Back to cart within the window: no order.
+  await startCheckout();
+  await page.getByRole('button', { name: 'Place Order' }).click();
+  await page.goBack();
+  await expect(page.locator('[data-mock-route="cart"]')).toBeVisible();
+  await page.waitForTimeout(1000);
+  await expect(page.locator('[data-mock-route="cart"]')).toBeVisible();
+  await expect(page.locator('[data-mock-site]')).toHaveAttribute('data-cart-count', baselineCart);
+  expect(await orderCount()).toBe(baselineOrders);
+
+  // Double-click Place Order: one order only, not two or a stale one.
+  await startCheckout();
+  await page.getByRole('button', { name: 'Place Order' }).dblclick();
+  await expect(page.locator('[data-mock-route="confirmation"]')).toBeVisible();
+  await page.waitForTimeout(1000);
+  expect(await orderCount()).toBe(baselineOrders + 1);
 });

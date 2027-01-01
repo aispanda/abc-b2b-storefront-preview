@@ -17,6 +17,8 @@
     "mock.common.brand": "Brand",
     "mock.common.clearAll": "Clear all",
     "mock.common.productsCount": "{count} products",
+    "mock.common.productCountOne": "{count} product",
+    "mock.common.noProductsFound": "No products found",
     "mock.common.sortBy": "Sort by",
     "mock.common.appliedFilters": "Applied filters",
     "mock.common.removeFilter": "Remove filter {value}",
