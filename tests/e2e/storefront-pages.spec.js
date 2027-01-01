@@ -414,4 +414,24 @@ test('buyer slice: professional filters, Remove label, one border level, axe 0',
   expect(panel).toEqual({ padding: '0px', shadow: 'none', background: 'rgba(0, 0, 0, 0)' });
   expect(await borderOf('.slice-pdp-image')).toEqual(['1px', '1px', '1px', '1px']);
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+
+  // VQA-GAL-001: gallery stage bounded, thumbs 64px (skill b2b-storefront-visual-qa).
+  const stage = await page.locator('.slice-pdp-image').boundingBox();
+  expect(stage.height).toBeLessThanOrEqual(520);
+  // VQA-FLT-001: filters are controls, never bullets.
+  await openPage(page, plp, 'populated');
+  const listStyles = await filters.evaluate((n) => [...n.querySelectorAll('ul,li')].map((e) => getComputedStyle(e).listStyleType));
+  expect(listStyles.every((s) => s === 'none')).toBe(true);
+  await expect(filters.locator('input[type="checkbox"]').first()).toBeVisible();
+  // VQA-LBL-001: no internal IDs / placeholder labels in buyer slice.
+  for (const screen of [plp, pdp, cart]) {
+    await openPage(page, screen, screen.id === 'SCR-015' ? 'available' : 'populated');
+    const buyerText = await page.locator('[data-testid="slice-product-card"], .slice-pdp-gallery, .slice-cart-main').allInnerTexts();
+    for (const text of buyerText) {
+      expect(text).not.toMatch(/CMP-\d|DP-\d|Product field|Remove cart line|Lorem|TBD/);
+    }
+  }
+  // VQA-A11Y-001: axe 0 on final PDP state.
+  await openPage(page, pdp, 'available');
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 });
