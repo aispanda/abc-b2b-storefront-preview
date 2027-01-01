@@ -161,15 +161,17 @@ function App() {
           <div className="ms-line" key={l.sku}><ProductImage product={p} className="" />
             <div><a href={routeHref(`/product/${p.id}`)}><strong>{p.name}</strong></a>
               <div className="ms-sku">{p.id} · {money(p.price)} / {p.uom}</div>
-              <div className="ms-qty" style={{ marginTop: 8 }}>
-                <button aria-label={`Decrease quantity for ${p.name}`} onClick={() =>
-                  setCart(cart.map((x) => x.sku === l.sku ? { ...x, quantity: Math.max(1, x.quantity - 1) } : x))}>−</button>
-                <input aria-label={`Quantity for ${p.name}`} type="number" min="1" value={l.quantity}
-                  onChange={(e) => setCart(cart.map((x) => x.sku === l.sku
-                    ? { ...x, quantity: Math.max(1, Number(e.target.value) || 1) } : x))} />
-                <button aria-label={`Increase quantity for ${p.name}`} onClick={() =>
-                  setCart(cart.map((x) => x.sku === l.sku ? { ...x, quantity: x.quantity + 1 } : x))}>+</button>
-                <button className="btn2 ms-remove" aria-label={`Remove ${p.name} from cart`} onClick={() => setCart(cart.filter((x) => x.sku !== l.sku))}><Icon name="trash" />Remove</button>
+              <div className="ms-qty">
+                <span className="ms-stepper">
+                  <button aria-label={`Decrease quantity for ${p.name}`} onClick={() =>
+                    setCart(cart.map((x) => x.sku === l.sku ? { ...x, quantity: Math.max(1, x.quantity - 1) } : x))}>−</button>
+                  <input aria-label={`Quantity for ${p.name}`} type="number" min="1" value={l.quantity}
+                    onChange={(e) => setCart(cart.map((x) => x.sku === l.sku
+                      ? { ...x, quantity: Math.max(1, Number(e.target.value) || 1) } : x))} />
+                  <button aria-label={`Increase quantity for ${p.name}`} onClick={() =>
+                    setCart(cart.map((x) => x.sku === l.sku ? { ...x, quantity: x.quantity + 1 } : x))}>+</button>
+                </span>
+                <button className="ms-remove" title="Remove" aria-label={`Remove ${p.name} from cart`} onClick={() => setCart(cart.filter((x) => x.sku !== l.sku))}><Icon name="trash" /></button>
               </div></div>
             <strong>{money(p.price * l.quantity)}</strong></div>); })}
       </section>

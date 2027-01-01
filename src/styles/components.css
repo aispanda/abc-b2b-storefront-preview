@@ -384,6 +384,10 @@
 .slice-cart-aside .screen-page-body{gap:16px}
 .slice-cart-aside [data-component="CMP-124"] .btn{width:100%;min-height:44px}
 .slice-cart-aside [data-component="CMP-125"] .btn{width:100%;min-height:40px}
+/* Cart Remove: trash icon only, compact inline (Salesforce cart line
+   pattern); the word lives in aria-label/title, not visible text. */
+[data-screen="SCR-001"] .screen-action--icon-only{width:32px;height:32px;min-height:32px;padding:0;border:0;background:transparent;color:#5c5c5c}
+[data-screen="SCR-001"] .screen-action--icon-only:hover{background:#f3f3f3;color:#ba0517}
 [data-screen="SCR-001"][data-component="CMP-115"],
 [data-screen="SCR-001"][data-component="CMP-120"],
 [data-screen="SCR-001"][data-component="CMP-121"]{padding:16px}

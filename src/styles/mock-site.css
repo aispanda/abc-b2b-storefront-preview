@@ -44,9 +44,17 @@ a{color:#0176d3;text-decoration:none}a:hover{text-decoration:underline}
 .ms-rail{position:sticky;top:84px;display:grid;gap:12px}
 .ms-line{display:grid;grid-template-columns:96px 1fr auto;gap:16px;padding:14px 0;border-bottom:1px solid #e5e5e5}
 .ms-line:last-child{border-bottom:0}.ms-line img{display:block;width:96px;aspect-ratio:4/3;object-fit:contain;background:transparent;border:0;border-radius:0;padding:0}
-.ms-qty{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
-.ms-remove{margin-left:6px}.ms-remove svg{flex:0 0 auto}.ms-qty>button:not(.btn2){width:32px;height:32px;flex:0 0 auto;border:1px solid #747474;background:#fff;border-radius:4px;cursor:pointer;font-size:16px}
-.ms-qty input{width:56px;padding:7px;border:1px solid #747474;border-radius:4px;text-align:center;font:inherit}
+/* Salesforce cart line controls: one compact segmented stepper
+   [-][qty][+] inline, Remove = trash icon only (aria-label carries
+   the word), never a full-width labelled button. */
+.ms-qty{display:inline-flex;align-items:center;gap:8px;flex-wrap:nowrap;margin-top:8px}
+.ms-stepper{display:inline-flex;align-items:stretch;height:32px;border:1px solid #747474;border-radius:4px;overflow:hidden;background:#fff}
+.ms-stepper button{width:32px;height:30px;flex:0 0 auto;border:0;background:#fff;color:#2e2e2e;cursor:pointer;font-size:16px;line-height:1;padding:0}
+.ms-stepper button:hover{background:#f3f3f3}
+.ms-stepper input{width:44px;height:30px;padding:0;border:0;border-left:1px solid #c9c9c9;border-right:1px solid #c9c9c9;text-align:center;font:inherit;font-variant-numeric:tabular-nums;-moz-appearance:textfield;appearance:textfield}
+.ms-stepper input::-webkit-outer-spin-button,.ms-stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.ms-remove{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;flex:0 0 auto;padding:0;border:0;border-radius:4px;background:transparent;color:#5c5c5c;cursor:pointer}
+.ms-remove:hover{background:#f3f3f3;color:#ba0517}.ms-remove svg{flex:0 0 auto}
 .ms-tot{display:flex;justify-content:space-between;padding:6px 0;font-variant-numeric:tabular-nums}.ms-tot.grand{font-weight:700;font-size:18px;border-top:1px solid #e5e5e5;margin-top:6px;padding-top:12px}
 table.ms-table{width:100%;border-collapse:collapse;background:#fff}table.ms-table th,table.ms-table td{text-align:left;padding:12px;border-bottom:1px solid #e5e5e5}
 .ms-form{max-width:560px}.ms-cols{display:grid;grid-template-columns:1fr 360px;gap:20px;align-items:start}

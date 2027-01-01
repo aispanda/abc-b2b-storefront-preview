@@ -236,14 +236,15 @@ function ScreenNode({
       {action && (buyerMode ? (
         <button
           type="button"
-          className={`btn screen-action${component.id === 'CMP-124' ? ' btn-primary' : ' btn-secondary'}`}
+          className={`btn screen-action${component.id === 'CMP-124' ? ' btn-primary' : component.id === 'CMP-119' ? ' screen-action--icon-only' : ' btn-secondary'}`}
           disabled={disabled}
           onClick={actionHandler?.onClick}
+          aria-label={component.id === 'CMP-119' ? 'Remove' : undefined}
+          title={component.id === 'CMP-119' ? 'Remove' : undefined}
         >
-          {component.id === 'CMP-119' && (
+          {component.id === 'CMP-119' ? (
             <Icon name="trash" />
-          )}
-          {buyerActionLabel}
+          ) : buyerActionLabel}
         </button>
       ) : actionHandler ? (
         <button

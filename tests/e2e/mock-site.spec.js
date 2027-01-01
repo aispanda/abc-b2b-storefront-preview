@@ -116,7 +116,7 @@ test('product images flush: no inner panel on home/category/search/product/cart'
   }
 });
 
-test('no button label overflow on any screen; cart Remove icon+label auto width', async ({ page }) => {
+test('no button label overflow on any screen; cart Remove trash icon only', async ({ page }) => {
   for (const width of [1280, 390]) {
     await page.setViewportSize({ width, height: 900 });
     for (const [hash] of ROUTES) {
@@ -131,10 +131,11 @@ test('no button label overflow on any screen; cart Remove icon+label auto width'
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/mock-site.html#/cart');
   const remove = page.getByRole('button', { name: /Remove .* from cart/ });
-  await expect(remove).toContainText('Remove');
+  expect((await remove.innerText()).trim()).toBe(''); // icon only, word in aria-label
   expect(await remove.locator('svg').count()).toBe(1);
   const box = await remove.boundingBox();
-  expect(box.width).toBeGreaterThan(80); // auto width, not 32px stepper box
+  expect(Math.round(box.width)).toBe(32);
+  expect(Math.round(box.height)).toBe(32);
 });
 
 test('no top banner or mock disclaimer; single footer note only', async ({ page }) => {
