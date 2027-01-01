@@ -132,6 +132,9 @@ function Listing({ title, items, add, go, sort, setSort }) {
           </div>)}
         {list.length ? <div className="ms-grid2">{list.map((p) => <Card key={p.id} p={p} add={add} go={go} />)}</div>
           : <div className="ms-panel"><p>{searchFx.noResultsMessage}</p>
+            <p>Try a different search term, check the SKU, or browse a category:</p>
+            <p>{cats.map((c) => <span key={c}><a href={routeHref('/category')}>{c}</a>{' · '}</span>)}
+              <a href={routeHref('/category')}>Browse Catalog</a></p>
             <button className="btn2" onClick={() => setSel({ category: [], brand: [] })}>Clear filters</button></div>}
       </section></div></>);
 }
@@ -243,9 +246,11 @@ function App() {
                   allowZero debounceMs={250}
                   setQty={(q) => (Number(q) <= 0 ? removeLine(l.sku, (p.quantityRule || { min: 1 }).min)
                     : setCart(cart.map((x) => x.sku === l.sku ? { ...x, quantity: Number(q) } : x)))} />
-                <button className="ms-remove" title="Remove" aria-label={`Remove ${p.name} from cart`} onClick={() => removeLine(l.sku)}><Icon name="trash" /></button>
               </div></div>
-            <strong className="ms-line-total" aria-label={`Line total ${money(p.price * l.quantity)}`}>{money(p.price * l.quantity)}</strong></div>); })}
+            <div className="ms-line-side">
+              <button className="ms-remove" title="Remove" aria-label={`Remove ${p.name} from cart`} onClick={() => removeLine(l.sku)}><Icon name="trash" size={20} /></button>
+              <strong className="ms-line-total" aria-label={`Line total ${money(p.price * l.quantity)}`}>{money(p.price * l.quantity)}</strong>
+            </div></div>); })}
       </section>
       <aside className="ms-rail"><section className="ms-panel"><h2>Order Summary</h2>
         <div className="ms-tot"><span>Subtotal ({count} {count === 1 ? 'item' : 'items'})</span><span>{money(totals.subtotal)}</span></div>
@@ -388,9 +393,13 @@ function Checkout({ cart, totals, go, user, onPlace }) {
     region: checkoutFx.deliveryAddress.region, postalCode: checkoutFx.deliveryAddress.postalCode,
     po: '', method: checkoutFx.deliveryMethodId });
   const [errors, setErrors] = useState({});
+  const [billingSame, setBillingSame] = useState(true); // Baymard: billing same as shipping by default
   const [placing, setPlacing] = useState(false);
   const shipFee = checkoutFx.availableDeliveryMethods.find((m) => m.id === form.method)?.shippingFee || 0;
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
+  const blurCheck = (k, msg) => (e) => setErrors((er) => ({ ...er,
+    [k]: k === 'email' ? (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e.target.value) ? '' : 'Enter a valid email')
+      : (e.target.value ? '' : msg) })); // Baymard: validate on blur
   if (!cart.length) return (<section className="ms-panel ms-form">
     <h1 id="mock-site-page-title" tabIndex={-1}>Checkout</h1><p>Your cart is empty.</p>
     <a className="btn" href={routeHref('/category')}>Browse Catalog</a></section>);
@@ -403,7 +412,10 @@ function Checkout({ cart, totals, go, user, onPlace }) {
     if (!form.city) er.city = 'Required';
     if (!form.postalCode) er.postalCode = 'Required';
     setErrors(er);
-    if (Object.keys(er).length) return;
+    if (Object.keys(er).length) { // Baymard: scroll/focus first error, never clear input
+      const first = document.querySelector('[aria-invalid="true"]');
+      if (first) { first.scrollIntoView({ block: 'center' }); first.focus(); }
+      return; }
     setPlacing(true);
     setTimeout(() => onPlace({ orderSummaryId: 'ORD-10501', orderNumber: 'ORD-2026-10501',
       orderedDate: '2026-12-31', status: 'Processing',
@@ -411,16 +423,17 @@ function Checkout({ cart, totals, go, user, onPlace }) {
       currencyIsoCode: 'USD', receiptEmail: form.email }), 600);
   };
   return (<><h1 id="mock-site-page-title" tabIndex={-1}>Checkout</h1>
+    {!user && <p className="ms-guest-note">Guest checkout — no account needed. <a href={routeHref('/login')}>Sign in</a> for faster checkout.</p>}
     <div className="ms-steps">{['Shipping Address', 'Shipping Method', 'Payment', 'Review & Place Order']
       .map((s, i) => <span key={s} className={i === 3 ? 'on' : ''}>{s}</span>)}</div>
     <form onSubmit={place}><div className="ms-cols"><section className="ms-panel">
       <h2>Shipping Address</h2>
-      <Field label="Full name" value={form.name} onChange={set('name')} error={errors.name} />
-      <Field label="Email Address" type="email" value={form.email} onChange={set('email')} error={errors.email} />
-      <Field label="Street Address" value={form.street} onChange={set('street')} error={errors.street} />
-      <Field label="City" value={form.city} onChange={set('city')} error={errors.city} />
+      <Field label="Full name" value={form.name} onChange={set('name')} onBlur={blurCheck('name', 'Required')} error={errors.name} />
+      <Field label="Email Address" type="email" value={form.email} onChange={set('email')} onBlur={blurCheck('email', 'Required')} error={errors.email} />
+      <Field label="Street Address" value={form.street} onChange={set('street')} onBlur={blurCheck('street', 'Required')} error={errors.street} />
+      <Field label="City" value={form.city} onChange={set('city')} onBlur={blurCheck('city', 'Required')} error={errors.city} />
       <Field label="State / Province" value={form.region} onChange={set('region')} />
-      <Field label="Postal Code" value={form.postalCode} onChange={set('postalCode')} error={errors.postalCode} />
+      <Field label="Postal Code" value={form.postalCode} onChange={set('postalCode')} onBlur={blurCheck('postalCode', 'Required')} error={errors.postalCode} />
       <h2>Shipping Method</h2>
       {checkoutFx.availableDeliveryMethods.map((m) => (
         <div className="ms-check" key={m.id}><label>
@@ -428,8 +441,14 @@ function Checkout({ cart, totals, go, user, onPlace }) {
             onChange={() => setForm({ ...form, method: m.id })} />
           {m.name} ({m.estimatedTransitDays} business days)</label>
           <span>{m.shippingFee ? money(m.shippingFee) : 'Free'}</span></div>))}
+      <h2>Billing Address</h2>
+      <div className="ms-check"><label>
+        <input type="checkbox" checked={billingSame} onChange={(e) => setBillingSame(e.target.checked)} />
+        Billing address same as shipping</label></div>
+      {!billingSame && <Field label="Billing Street Address" value={form.billingStreet || ''}
+        onChange={set('billingStreet')} />}
       <h2>Payment</h2><p>{checkoutFx.paymentMethodLabel}</p>
-      <Field label="Purchase Order Number" value={form.po} maxLength={80} onChange={set('po')} />
+      <Field label="Purchase Order Number (optional)" value={form.po} maxLength={80} onChange={set('po')} />
     </section>
     <aside className="ms-panel"><h2>Review &amp; Place Order</h2>
       {cart.map((l) => { const p = bySku(l.sku); return (
@@ -479,6 +498,9 @@ function ProfilePage({ profile, setProfile, setNotice }) {
   const [edit, setEdit] = useState(false);
   const [form, setForm] = useState(profile);
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
+  const blurCheck = (k, msg) => (e) => setErrors((er) => ({ ...er,
+    [k]: k === 'email' ? (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e.target.value) ? '' : 'Enter a valid email')
+      : (e.target.value ? '' : msg) })); // Baymard: validate on blur
   return (<section className="ms-panel ms-form"><h1 id="mock-site-page-title" tabIndex={-1}>Profile</h1>
     <p><strong>{profile.accountName}</strong></p>
     {!edit ? (<><p>{profile.firstName} {profile.lastName}</p><p>{profile.email}</p><p>{profile.phoneNumber}</p>

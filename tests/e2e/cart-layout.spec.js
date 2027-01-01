@@ -1,8 +1,8 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-// Cart placement/size/color audit: title/meta left, line total pinned
-// right on the title row (desktop + mobile), coupon collapsed,
+// Cart placement/size/color audit: title/meta left, trash top-right
+// with line total below it (desktop + mobile), coupon collapsed,
 // Checkout 44px primary, subtotal carries item count.
 for (const width of [1280, 390]) {
   test(`cart line hierarchy + total right at ${width}`, async ({ page }) => {
@@ -16,9 +16,11 @@ for (const width of [1280, 390]) {
     await expect(unit).toContainText('$18.49 / box of 100');
     const tBox = await title.boundingBox();
     const totBox = await total.boundingBox();
-    // Total right of title, same row (tops within one line-height).
+    // Owner: trash top-right, line total below it, both right-aligned.
+    const rBox = await page.locator('.ms-line-side .ms-remove').first().boundingBox();
     expect(totBox.x).toBeGreaterThan(tBox.x + tBox.width);
-    expect(Math.abs(totBox.y - tBox.y)).toBeLessThan(24);
+    expect(rBox.y + rBox.height).toBeLessThanOrEqual(totBox.y + 1);
+    expect(Math.abs((rBox.x + rBox.width) - (totBox.x + totBox.width))).toBeLessThan(2);
     const styles = await page.evaluate(() => {
       const cs = (s) => getComputedStyle(document.querySelector(s));
       return {

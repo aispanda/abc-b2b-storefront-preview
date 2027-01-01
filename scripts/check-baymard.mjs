@@ -22,7 +22,7 @@ export function checkBaymard({ mockJsx, mockCss, screensJsx, componentsCss, quan
     f.push('VQA-BAY-005 removal has no inline Undo restoring the line');
   if (!mockCss.includes('@media(max-width:560px)') || !mockCss.includes('.ms-qty .ms-stepper{height:46px}')
       || !mockCss.includes('.ms-qty .ms-stepper button{width:44px;height:44px}')
-      || !mockCss.includes('.ms-qty .ms-remove{width:44px;height:44px}')
+      || !mockCss.includes('.ms-line-side .ms-remove{width:44px;height:44px}')
       || !/\.ms-qty\{[^}]*gap:8px/.test(mockCss))
     f.push('VQA-BAY-006 mobile quantity tap targets <44px or spacing <8px');
   if (!/count\('category', c\)/.test(mockJsx) || !/type="checkbox" checked=\{sel\[key\]\.includes\(v\)\}/.test(mockJsx)
@@ -43,6 +43,16 @@ export function checkBaymard({ mockJsx, mockCss, screensJsx, componentsCss, quan
     f.push('VQA-BAY-010 mobile (<1024px) filters are not a sticky drawer toggle');
   if (/#066afe/i.test(mockCss + componentsCss))
     f.push('VQA-BAY-011 brand blue drift #066AFE, owner lock #0176d3');
+  if (!/useState\(true\); \/\/ Baymard: billing same/.test(mockJsx)
+      || !/Billing address same as shipping/.test(mockJsx))
+    f.push('VQA-BAY-012 billing-same-as-shipping not default checked at checkout');
+  if (!/blurCheck/.test(mockJsx) || !/onBlur=\{blurCheck/.test(mockJsx)
+      || !/scrollIntoView/.test(mockJsx) || !/Purchase Order Number \(optional\)/.test(mockJsx))
+    f.push('VQA-BAY-013 checkout lacks blur validation / focus-first-error / optional marking');
+  if (!/Guest checkout — no account needed/.test(mockJsx))
+    f.push('VQA-BAY-014 guest checkout (DEC-007) not prominent at checkout');
+  if (!/Try a different search term/.test(mockJsx) || !/Browse Catalog/.test(mockJsx))
+    f.push('VQA-BAY-015 search no-results has no recovery links');
   return f;
 }
 const read = (p) => readFileSync(join(root, p), 'utf8');
@@ -58,7 +68,7 @@ if (process.argv.includes('--seeded')) {
     mockJsx: 'function Card(){} function Filters(){} <button>Update</button> a{color:#066AFE}',
     mockCss: '.ms-qty{gap:2px} a{color:#066AFE}', screensJsx: '', componentsCss: '', quantityJsx: '',
   });
-  const codes = Array.from({ length: 11 }, (_, i) => `VQA-BAY-${String(i + 1).padStart(3, '0')}`);
+  const codes = Array.from({ length: 15 }, (_, i) => `VQA-BAY-${String(i + 1).padStart(3, '0')}`);
   const ok = codes.every((c) => seeded.some((x) => x.startsWith(c)));
   console.log(ok ? `PASS seeded VQA-BAY findings=${seeded.length}` : `FAIL seeded ${seeded.join('; ')}`);
   process.exit(ok && !findings.length ? 0 : 1);

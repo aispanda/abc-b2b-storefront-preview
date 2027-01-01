@@ -20,10 +20,12 @@ for (const width of [1280, 390]) {
     const target = width === 390 ? 46 : 32;
     expect(Math.round(sBox.height)).toBe(target);
     expect(sBox.width).toBeLessThan(width === 390 ? 160 : 130);
-    expect(Math.round(rBox.width)).toBe(width === 390 ? 44 : 32);
-    expect(Math.round(rBox.height)).toBe(width === 390 ? 44 : 32);
-    // Same row, inline: vertical centres align, remove right of stepper.
-    expect(Math.abs((sBox.y + sBox.height / 2) - (rBox.y + rBox.height / 2))).toBeLessThan(2);
+    expect(Math.round(rBox.width)).toBe(width === 390 ? 44 : 40);
+    expect(Math.round(rBox.height)).toBe(width === 390 ? 44 : 40);
+    // Owner: trash top-right of the line, line total below it.
+    const tBox = await page.locator('.ms-line-total').first().boundingBox();
+    expect(rBox.y + rBox.height).toBeLessThanOrEqual(tBox.y + 1);
+    expect(Math.abs((rBox.x + rBox.width) - (tBox.x + tBox.width))).toBeLessThan(2);
     expect(rBox.x).toBeGreaterThan(sBox.x + sBox.width);
     // Stepper still works.
     const qty = stepper.locator('input');

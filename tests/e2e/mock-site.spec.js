@@ -135,8 +135,8 @@ test('no button label overflow on any screen; cart Remove trash icon only', asyn
   expect((await remove.innerText()).trim()).toBe(''); // icon only, word in aria-label
   expect(await remove.locator('svg').count()).toBe(1);
   const box = await remove.boundingBox();
-  expect(Math.round(box.width)).toBe(32);
-  expect(Math.round(box.height)).toBe(32);
+  expect(Math.round(box.width)).toBe(40); // owner: bigger trash, top-right
+  expect(Math.round(box.height)).toBe(40);
 });
 
 test('no top banner or mock disclaimer; single footer note only', async ({ page }) => {

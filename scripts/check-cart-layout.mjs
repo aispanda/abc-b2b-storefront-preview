@@ -28,6 +28,11 @@ export function checkCartLayout({ mockJsx, mockCss }) {
     findings.push('VQA-CART-017 summary subtotal lacks item count');
   if (/#066afe/i.test(mockCss) || /box-shadow/.test((mockCss.match(/\.ms-(line|coupon|checkout)[^{]*\{[^}]*\}/g) || []).join('')))
     findings.push('VQA-CART-018 cart blue drift #066AFE or shadow (one separation, owner lock)');
+  const side = mockJsx.indexOf('ms-line-side');
+  if (side < 0 || mockJsx.indexOf('ms-remove', side) > mockJsx.indexOf('ms-line-total', side)
+      || !/<Icon name="trash" size=\{20\}/.test(mockJsx)
+      || !/\.ms-line-side\{[^}]*flex-direction:column[^}]*align-items:flex-end/.test(mockCss))
+    findings.push('VQA-CART-019 trash not top-right (bigger 20px icon) with line total below it');
   return findings;
 }
 const read = (p) => readFileSync(join(root, p), 'utf8');
@@ -42,10 +47,10 @@ if (process.argv.includes('--seeded')) {
     mockCss: '.ms-sku{font-size:12px;color:#5c5c5c}.ms-line{grid-template-columns:72px 1fr}'
       + 'a{color:#066AFE}.ms-line-total{box-shadow:0 2px 8px #000}',
   });
-  const codes = Array.from({ length: 9 }, (_, i) => `VQA-CART-${String(i + 10).padStart(3, '0')}`);
+  const codes = Array.from({ length: 10 }, (_, i) => `VQA-CART-${String(i + 10).padStart(3, '0')}`);
   const ok = codes.every((c) => seeded.some((f) => f.startsWith(c)));
   console.log(ok ? `PASS seeded VQA-CART findings=${seeded.length}` : `FAIL seeded ${seeded.join('; ')}`);
   process.exit(ok && !findings.length ? 0 : 1);
 }
-console.log(findings.length ? `FAIL\n${findings.join('\n')}` : 'PASS VQA-CART-010..018 findings=0');
+console.log(findings.length ? `FAIL\n${findings.join('\n')}` : 'PASS VQA-CART-010..019 findings=0');
 process.exit(findings.length ? 1 : 0);

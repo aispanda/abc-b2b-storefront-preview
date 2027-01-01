@@ -41,7 +41,7 @@ test('cart mobile 390: quantity tap targets >=44px, spacing >=8px', async ({ pag
     const q = (s) => document.querySelector(s).getBoundingClientRect();
     const minus = q('.ms-qty .ms-stepper button');
     const input = q('.ms-qty .ms-stepper input');
-    const remove = q('.ms-qty .ms-remove');
+    const remove = q('.ms-line-side .ms-remove');
     return { minus: [minus.width, minus.height], input: [input.width, input.height],
       remove: [remove.width, remove.height], gap: remove.x - q('.ms-qty .ms-stepper').right };
   });
