@@ -15,6 +15,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { checkUiCopy } from './check-ui-copy.mjs';
+import { parseCsv } from './lib/seo-register.mjs';
 
 const root = new URL('..', import.meta.url).pathname;
 const read = (p) => readFileSync(join(root, p), 'utf8');
@@ -78,9 +79,13 @@ function load() {
     'src/mock-site.jsx', 'src/mock-site-config.js', 'src/admin.jsx',
     'fixtures/registers/objects-schema.json', 'fixtures/registers/reports.json',
     'fixtures/registers/reports.csv', 'fixtures/registers/dashboards.json',
+    'fixtures/registers/paths.json', 'fixtures/registers/page-layouts.json',
+    'fixtures/registers/navigation.json',
     ...codeFiles.filter((f) => f.startsWith('src/components/') || f.startsWith('src/lib/')
       || f.startsWith('src/stories/')),
   ].map((f) => [f, read(f)]));
+  uiCopySources['fixtures/registers/actions.csv'] = JSON.stringify(
+    parseCsv(read('fixtures/registers/actions.csv')));
   return {
     css, code,
     uiCopyFindings: checkUiCopy({

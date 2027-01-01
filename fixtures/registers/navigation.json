@@ -1,0 +1,35 @@
+{
+  "apps": [
+    {
+      "id": "back-office",
+      "items": [
+        "accounts",
+        "addresses",
+        "categories",
+        "contacts",
+        "deliveryMethods",
+        "orderItems",
+        "orderTemplates",
+        "orders",
+        "products",
+        "promotions",
+        "quoteLines",
+        "quotes",
+        "savedCarts",
+        "shipmentGroups",
+        "subscriptions",
+        "wishlists"
+      ],
+      "labelKey": "storybook.admin.title"
+    }
+  ],
+  "launcher": {
+    "labelKey": "storybook.admin.action.appLauncher",
+    "layout": "grid"
+  },
+  "search": {
+    "fieldsSource": "objects-schema.searchLayout",
+    "labelKey": "mock.common.search",
+    "scope": "all-objects"
+  }
+}

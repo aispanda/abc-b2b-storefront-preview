@@ -19,7 +19,115 @@ name,value,role,source,notes
 --spec-image-fit,contain,product photo fit,owner direction,Whole product visible; no crop
 --spec-container,1180px,desktop page container max width,owner kept measured container,Not proposed 1280
 --spec-image-max-width,800px,product photo max display width (intrinsic 800x600),image spec PAT-IMG-001,Source 1344x1008 WebP q82 max 153600 bytes in assets.csv; display capped 800px wide native 4:3
+--space-1,0.25rem,spacing step 1 (4px),verified-slds-doc,SLDS spacing-1; already used with fallback in components.css
+--space-2,0.5rem,spacing step 2 (8px),verified-slds-doc,Registering existing generated SLDS 2.264.3 preview value; no value change
+--space-3,0.75rem,spacing step 3 (12px),verified-slds-doc,Registering existing generated SLDS 2.264.3 preview value; no value change
+--space-4,1rem,spacing step 4 (16px),verified-slds-doc,Registering existing generated SLDS 2.264.3 preview value; no value change
+--space-5,1.5rem,spacing step 5 (24px),verified-slds-doc,SLDS scale has no 20px base step; 20px is density padding token below
+--space-6,2rem,spacing step 6 (32px),verified-slds-doc,Registering existing generated SLDS 2.264.3 preview value; no value change
+--space-7,3rem,spacing step 7 (48px),candidate,Extends SLDS scale; verify against org DOM dump EVD-002..009; unused pending Wave 2 shell
+--density-comfy-pad,20px,comfy density card padding,candidate,Brief 20px step lives here not base scale; verify EVD-001 Account card; unused pending Wave 2 shell
+--density-compact-pad,12px,compact density card padding,candidate,Verify org compact density dump; unused pending Wave 2 shell
+--density-comfy-row-height,40px,comfy table row height,candidate,Verify ORG-001 list view dump; unused pending Wave 2 shell
+--density-compact-row-height,32px,compact table row height,candidate,Earlier Lightning review candidate; verify ORG-001; unused pending Wave 2 shell
+--density-comfy-header-height,56px,comfy page header height,candidate,Verify ORG-001/002 header dump; unused pending Wave 2 shell
+--density-compact-header-height,44px,compact page header height,candidate,Verify org dump; unused pending Wave 2 shell
+--density-comfy-control-height,36px,comfy input/button height,candidate,Verify ORG-006 form dump; unused pending Wave 2 shell
+--density-compact-control-height,32px,compact input/button height,candidate,Verify ORG-006 form dump; unused pending Wave 2 shell
+--density-comfy-label-display,block,comfy field label placement,candidate,Labels stacked above fields in comfy; unused pending Wave 2 shell
+--density-compact-label-display,inline-block,compact field label placement,candidate,Labels inline in compact; unused pending Wave 2 shell
+--font-size-xs,12px,font scale extra small,verified-slds-doc,Registering generated SLDS font-scale-neg-3; no value change
+--font-size-sm,14px,font scale small,verified-slds-doc,Registering generated SLDS font-scale-neg-1; no value change
+--font-size-md,16px,font scale base,verified-slds-doc,Registering generated SLDS font-size-base; no value change
+--font-size-lg,18px,font scale large,candidate,Card heading candidate; verify EVD-001; unused pending Wave 2 shell
+--font-size-xl,22px,font scale extra large,candidate,Already used as 1.375rem fallback in components.css; registering
+--font-size-2xl,28px,font scale record title,candidate,EVD-001 title estimate 24-28px; verify dump; unused pending Wave 2 shell
+--font-size-3xl,32px,font scale display,candidate,Top of brief 12-32 scale; verify SLDS doc; unused pending Wave 2 shell
+--font-weight-regular,400,font weight regular,candidate,Verify SLDS doc; unused pending Wave 2 shell
+--font-weight-medium,500,font weight medium,candidate,Verify SLDS doc; unused pending Wave 2 shell
+--font-weight-semibold,600,font weight semibold,candidate,Used in slice headings; verify SLDS doc; unused pending Wave 2 shell
+--font-weight-bold,700,font weight bold,verified-slds-doc,Matches dxp strong text weight 700 in generated layer; unused pending Wave 2 shell
+--line-height-tight,1.25,line height tight,candidate,Headings; verify SLDS doc; unused pending Wave 2 shell
+--line-height-base,1.5,line height base,candidate,Body; verify SLDS doc; unused pending Wave 2 shell
+--surface-1,var(--color-surface),surface level 1 white,verified-slds-doc,Alias SLDS neutral-base-100 already generated; unused pending Wave 2 shell
+--surface-2,var(--color-bg),surface level 2 grey,verified-slds-doc,Alias SLDS neutral-base-95 already generated; unused pending Wave 2 shell
+--surface-container-1,var(--color-surface),container surface level 1,candidate,Card on grey page; alias so hex lives once; unused pending Wave 2 shell
+--surface-container-2,var(--color-surface-2),container surface level 2 tinted,candidate,Alias brand-base-95 generated value; unused pending Wave 2 shell
+--surface-container-3,var(--color-surface-3),container surface level 3 grey,candidate,Alias neutral-base-95 generated value; unused pending Wave 2 shell
+--page-bg,var(--color-bg),CRM page background,candidate,EVD-001 grey-blue page; alias pending org dump; unused pending Wave 2 shell
+--header-bg,var(--color-surface),CRM global header background,candidate,EVD-001 white header; alias pending org dump; unused pending Wave 2 shell
+--header-detail-bg,var(--color-surface-3),record highlights band background,candidate,EVD-001 light grey-blue band; verify dump; unused pending Wave 2 shell
+--shadow-1,var(--shadow-card),elevation level 1 card,verified-slds-doc,Alias generated SLDS shadow-1; unused pending Wave 2 shell
+--shadow-2,"0 2px 8px 0 rgba(24,24,24,0.16)",elevation level 2 popover,candidate,Verify SLDS doc/org dump; unused pending Wave 2 shell
+--shadow-3,"0 8px 24px 0 rgba(24,24,24,0.24)",elevation level 3 modal,candidate,Verify SLDS doc/org dump; unused pending Wave 2 shell
+--focus-ring-color,var(--color-focus),focus ring colour,verified-slds-doc,Alias generated SLDS brand-base-40 focus; unused pending Wave 2 shell
+--focus-ring-width,2px,focus ring width,candidate,Verify org keyboard focus dump; unused pending Wave 2 shell
+--focus-ring-offset,2px,focus ring offset,candidate,Verify org keyboard focus dump; unused pending Wave 2 shell
+--state-hover-bg,var(--color-surface-2),hover state background,candidate,Alias brand-base-95; verify org dump; unused pending Wave 2 shell
+--state-selected-bg,var(--color-surface-2),selected state background,candidate,Same value as hover today; role split kept; unused pending Wave 2 shell
+--state-selected-ink,var(--color-ink),selected state text,candidate,Alias SLDS brand-base-20 ink; unused pending Wave 2 shell
+--state-disabled-bg,var(--color-disabled-bg),disabled state background,verified-slds-doc,Alias generated neutral-base-95 disabled; unused pending Wave 2 shell
+--state-disabled-ink,var(--color-disabled-ink),disabled state text,verified-slds-doc,Alias generated neutral-base-40 disabled; unused pending Wave 2 shell
+--state-disabled-border,var(--color-disabled-line),disabled state border,verified-slds-doc,Alias generated neutral-base-80 disabled line; unused pending Wave 2 shell
+--obj-account,#7f8de1,object icon tile account,candidate,EVD-001 purple tile observed; exact hex only from org DOM dump
+--obj-contact,#a094ed,object icon tile contact,candidate,Exact hex only from org DOM dump; unused pending Wave 2 shell
+--obj-opportunity,#fcb95b,object icon tile opportunity,candidate,Exact hex only from org DOM dump
+--obj-order,#8b9dc3,object icon tile order,candidate,Exact hex only from org DOM dump
+--obj-product,#b8c76a,object icon tile product,candidate,Exact hex only from org DOM dump
+--obj-quote,#5ebb8a,object icon tile quote,candidate,Exact hex only from org DOM dump
+--obj-report,#e67e9b,object icon tile report,candidate,Exact hex only from org DOM dump; unused pending Wave 2 shell
+--obj-dashboard,#f88962,object icon tile dashboard,candidate,Exact hex only from org DOM dump; unused pending Wave 2 shell
+--obj-case,#f2cf5b,object icon tile case,candidate,Exact hex only from org DOM dump; unused pending Wave 2 shell
+--chart-5,var(--color-ink),chart series 5 navy,candidate,Extends chart 1-4 on live main; alias SLDS ink; unused pending Wave 2 shell
+--chart-6,var(--obj-account),chart series 6 violet,candidate,Alias object violet so hex lives once; unused pending Wave 2 shell
+--chart-7,var(--obj-opportunity),chart series 7 amber,candidate,Alias object amber so hex lives once; unused pending Wave 2 shell
+--chart-8,var(--color-line),chart series 8 grey,candidate,Alias generated border grey; unused pending Wave 2 shell
+--bp-sm,640px,breakpoint small mobile stack,candidate,Matches PR37 stacked-card threshold; unused pending Wave 2 shell
+--bp-md,768px,breakpoint medium tablet,candidate,Verify SLDS doc; unused pending Wave 2 shell
+--bp-lg,1024px,breakpoint large desktop,candidate,Verify SLDS doc; unused pending Wave 2 shell
+--bp-xl,1280px,breakpoint extra large evidence viewport,candidate,Evidence capture width 1280; unused pending Wave 2 shell
+--z-dropdown,100,z-index dropdown,candidate,Shell layering contract; unused pending Wave 2 shell
+--z-sticky,200,z-index sticky header,candidate,Shell layering contract; unused pending Wave 2 shell
+--z-modal,900,z-index modal,candidate,Shell layering contract; unused pending Wave 2 shell
+--z-toast,1000,z-index toast,candidate,Shell layering contract; unused pending Wave 2 shell
+--motion-fast,120ms,motion duration fast,candidate,Respect prefers-reduced-motion in shells; unused pending Wave 2 shell
+--motion-base,200ms,motion duration base,candidate,Respect prefers-reduced-motion in shells; unused pending Wave 2 shell
+--motion-slow,320ms,motion duration slow,candidate,Respect prefers-reduced-motion in shells; unused pending Wave 2 shell
+--motion-easing,"cubic-bezier(0.4, 0, 0.2, 1)",motion easing standard,candidate,Verify SLDS doc; unused pending Wave 2 shell
+--radius-pill,999px,pill corner radius,candidate,EVD-001 pill buttons/search observed; unused pending Wave 2 shell
+--border-width,1px,hairline border width,candidate,EVD-001 hairline borders observed; unused pending Wave 2 shell
+--obj-address,var(--obj-account),object icon tile address,candidate,Alias existing object palette token; candidate until org DOM verification; unused pending Wave 2 shell
+--obj-category,var(--obj-product),object icon tile category,candidate,Alias existing object palette token; candidate until org DOM verification; unused pending Wave 2 shell
+--obj-delivery-method,var(--obj-order),object icon tile delivery method,candidate,Alias existing object palette token; candidate until org DOM verification; unused pending Wave 2 shell
+--obj-order-item,var(--obj-order),object icon tile order item,candidate,Alias existing object palette token; candidate until org DOM verification; unused pending Wave 2 shell
+--obj-order-template,var(--obj-order),object icon tile order template,candidate,Alias existing object palette token; candidate until org DOM verification; unused pending Wave 2 shell
+--obj-promotion,var(--obj-product),object icon tile promotion,candidate,Alias existing object palette token; candidate until org DOM verification; unused pending Wave 2 shell
+--obj-quote-line,var(--obj-quote),object icon tile quote line,candidate,Alias existing object palette token; candidate until org DOM verification; unused pending Wave 2 shell
+--obj-saved-cart,var(--obj-order),object icon tile saved cart,candidate,Alias existing object palette token; candidate until org DOM verification; unused pending Wave 2 shell
+--obj-shipment-group,var(--obj-order),object icon tile shipment group,candidate,Alias existing object palette token; candidate until org DOM verification; unused pending Wave 2 shell
+--obj-subscription,var(--obj-order),object icon tile subscription,candidate,Alias existing object palette token; candidate until org DOM verification; unused pending Wave 2 shell
+--obj-wishlist,var(--obj-product),object icon tile wishlist,candidate,Alias existing object palette token; candidate until org DOM verification; unused pending Wave 2 shell
 --chart-1,var(--color-accent),chart series 1 (Salesforce blue),analytics POC,Alias so hex lives once in generated SLDS layer
 --chart-2,var(--color-positive-ink),chart series 2,analytics POC,Alias of SLDS success ink
 --chart-3,var(--color-amber-line),chart series 3,analytics POC,Alias of SLDS warning line
 --chart-4,var(--color-negative-ink),chart series 4,analytics POC,Alias of SLDS error ink
+--badge-processing,var(--spec-warning-bg),picklist badge processing,candidate,Alias existing palette token; candidate until org evidence
+--badge-partially-shipped,var(--spec-badge-in-bg),picklist badge partially-shipped,candidate,Alias existing palette token; candidate until org evidence
+--badge-shipped,var(--spec-badge-in-bg),picklist badge shipped,candidate,Alias existing palette token; candidate until org evidence
+--badge-cancelled,var(--spec-error),picklist badge cancelled,candidate,Alias existing palette token; candidate until org evidence
+--badge-preparing,var(--spec-warning-bg),picklist badge preparing,candidate,Alias existing palette token; candidate until org evidence
+--badge-billing,var(--spec-badge-out-bg),picklist badge billing,candidate,Alias existing palette token; candidate until org evidence
+--badge-shipping,var(--spec-badge-in-bg),picklist badge shipping,candidate,Alias existing palette token; candidate until org evidence
+--badge-ga,var(--spec-badge-out-bg),picklist badge ga,candidate,Alias existing palette token; candidate until org evidence
+--badge-il,var(--spec-badge-out-bg),picklist badge il,candidate,Alias existing palette token; candidate until org evidence
+--badge-tx,var(--spec-badge-out-bg),picklist badge tx,candidate,Alias existing palette token; candidate until org evidence
+--badge-buyer,var(--spec-badge-in-bg),picklist badge buyer,candidate,Alias existing palette token; candidate until org evidence
+--badge-guest,var(--spec-badge-out-bg),picklist badge guest,candidate,Alias existing palette token; candidate until org evidence
+--badge-injection,var(--spec-badge-out-bg),picklist badge injection,candidate,Alias existing palette token; candidate until org evidence
+--badge-ppe-gloves,var(--spec-badge-out-bg),picklist badge ppe-gloves,candidate,Alias existing palette token; candidate until org evidence
+--badge-ppe-gowns,var(--spec-badge-out-bg),picklist badge ppe-gowns,candidate,Alias existing palette token; candidate until org evidence
+--badge-ppe-masks,var(--spec-badge-out-bg),picklist badge ppe-masks,candidate,Alias existing palette token; candidate until org evidence
+--badge-ppe-respiratory,var(--spec-badge-out-bg),picklist badge ppe-respiratory,candidate,Alias existing palette token; candidate until org evidence
+--badge-wound-care,var(--spec-badge-out-bg),picklist badge wound-care,candidate,Alias existing palette token; candidate until org evidence
+--badge-fedex,var(--spec-surface-panel),picklist badge fedex,candidate,Alias existing palette token; candidate until org evidence
+--badge-ups,var(--spec-surface-panel),picklist badge ups,candidate,Alias existing palette token; candidate until org evidence

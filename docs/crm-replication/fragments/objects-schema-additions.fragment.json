@@ -1,0 +1,2098 @@
+{
+  "agent": "W0-C",
+  "contract": "crm-replication-contracts.md \u00a74",
+  "duplicateRelatedListRule": {
+    "alsoFlag": [
+      "childResource",
+      "foreignKey"
+    ],
+    "expected": "checker fails duplicate, passes distinct foreignKey related lists (addresses shipping/billing)",
+    "key": [
+      "childResource",
+      "foreignKey",
+      "titleKey"
+    ],
+    "ruleId": "REG-OBJ-007",
+    "seed": "PR36 duplicate accounts->orders accountId related list"
+  },
+  "mergeTarget": "fixtures/registers/objects-schema.json",
+  "newObjectByConfigTest": {
+    "given": "schema object + records + ui-copy labels + assets icon only",
+    "source": "Grok generic-loader experiment at b9c1120",
+    "then": "list/detail/related/search render, zero JSX, checker green",
+    "when": "add serviceCases fixture in scratch copy"
+  },
+  "objects": {
+    "accounts": {
+      "actions": [
+        {
+          "confirmKey": null,
+          "id": "view-record",
+          "labelKey": "storybook.admin.action.view",
+          "mutation": false,
+          "placement": "row"
+        },
+        {
+          "confirmKey": null,
+          "id": "view-all-related",
+          "labelKey": "storybook.admin.action.viewAll",
+          "mutation": false,
+          "placement": "related-list"
+        }
+      ],
+      "compactLayout": [
+        "city",
+        "region",
+        "country"
+      ],
+      "fieldAdditions": {
+        "city": {
+          "readonly": true,
+          "required": false,
+          "type": "text"
+        },
+        "country": {
+          "readonly": true,
+          "required": false,
+          "type": "text"
+        },
+        "name": {
+          "readonly": true,
+          "required": true,
+          "type": "text"
+        },
+        "region": {
+          "picklistValues": [
+            {
+              "colorToken": "--badge-ga",
+              "labelKey": "storybook.admin.picklist.accounts.region.ga",
+              "value": "GA"
+            },
+            {
+              "colorToken": "--badge-il",
+              "labelKey": "storybook.admin.picklist.accounts.region.il",
+              "value": "IL"
+            },
+            {
+              "colorToken": "--badge-tx",
+              "labelKey": "storybook.admin.picklist.accounts.region.tx",
+              "value": "TX"
+            }
+          ],
+          "readonly": true,
+          "required": false,
+          "type": "picklist"
+        }
+      },
+      "highlightFields": [
+        "city",
+        "region",
+        "country"
+      ],
+      "iconColor": "--obj-account",
+      "listViews": [
+        {
+          "columns": [
+            "name",
+            "city",
+            "region",
+            "country"
+          ],
+          "filter": [],
+          "id": "all",
+          "nameKey": "storybook.admin.listView.all",
+          "pinned": true,
+          "sort": {
+            "direction": "asc",
+            "field": "name"
+          }
+        }
+      ],
+      "recordTypes": [],
+      "relatedLists": [
+        {
+          "actions": [
+            "view-all-related"
+          ],
+          "childResource": "orders",
+          "columns": [
+            "orderedDate",
+            "status",
+            "grandTotalAmount",
+            "poNumber"
+          ],
+          "emptyLabelKey": "storybook.admin.related.empty",
+          "foreignKey": "accountId",
+          "limit": 5,
+          "sort": {
+            "direction": "asc",
+            "field": "orderedDate"
+          },
+          "titleKey": "mock.nav.orders",
+          "viewAll": true
+        },
+        {
+          "actions": [
+            "view-all-related"
+          ],
+          "childResource": "contacts",
+          "columns": [
+            "name",
+            "email",
+            "contactType"
+          ],
+          "emptyLabelKey": "storybook.admin.related.empty",
+          "foreignKey": "accountId",
+          "limit": 5,
+          "sort": {
+            "direction": "asc",
+            "field": "name"
+          },
+          "titleKey": "storybook.admin.contacts",
+          "viewAll": true
+        },
+        {
+          "actions": [
+            "view-all-related"
+          ],
+          "childResource": "addresses",
+          "columns": [
+            "name",
+            "city",
+            "addressType",
+            "isDefault"
+          ],
+          "emptyLabelKey": "storybook.admin.related.empty",
+          "foreignKey": "accountId",
+          "limit": 5,
+          "sort": {
+            "direction": "asc",
+            "field": "name"
+          },
+          "titleKey": "mock.nav.addresses",
+          "viewAll": true
+        }
+      ],
+      "searchLayout": [
+        "name",
+        "city"
+      ],
+      "source": "verified-local-schema",
+      "statusPath": null,
+      "tabs": [
+        {
+          "countSource": "relatedLists",
+          "id": "related",
+          "labelKey": "storybook.admin.tab.related"
+        },
+        {
+          "countSource": null,
+          "id": "details",
+          "labelKey": "storybook.admin.tab.details"
+        },
+        {
+          "countSource": "activity",
+          "id": "activity",
+          "labelKey": "storybook.admin.tab.activity"
+        }
+      ]
+    },
+    "addresses": {
+      "actions": [
+        {
+          "confirmKey": null,
+          "id": "view-record",
+          "labelKey": "storybook.admin.action.view",
+          "mutation": false,
+          "placement": "row"
+        },
+        {
+          "confirmKey": null,
+          "id": "view-all-related",
+          "labelKey": "storybook.admin.action.viewAll",
+          "mutation": false,
+          "placement": "related-list"
+        }
+      ],
+      "compactLayout": [
+        "accountId",
+        "city",
+        "region",
+        "addressType",
+        "isDefault"
+      ],
+      "fieldAdditions": {
+        "accountId": {
+          "readonly": true,
+          "relationship": {
+            "cascade": "none",
+            "reverseLabelKey": "mock.nav.addresses",
+            "target": "accounts",
+            "type": "lookup"
+          },
+          "required": false,
+          "type": "lookup"
+        },
+        "addressType": {
+          "picklistValues": [
+            {
+              "colorToken": "--badge-billing",
+              "labelKey": "storybook.admin.picklist.addresses.addressType.billing",
+              "value": "Billing"
+            },
+            {
+              "colorToken": "--badge-shipping",
+              "labelKey": "storybook.admin.picklist.addresses.addressType.shipping",
+              "value": "Shipping"
+            }
+          ],
+          "readonly": true,
+          "required": false,
+          "type": "picklist"
+        },
+        "city": {
+          "readonly": true,
+          "required": false,
+          "type": "text"
+        },
+        "companyName": {
+          "readonly": true,
+          "required": false,
+          "type": "text"
+        },
+        "country": {
+          "readonly": true,
+          "required": false,
+          "type": "text"
+        },
+        "isDefault": {
+          "default": false,
+          "readonly": true,
+          "required": false,
+          "type": "boolean"
+        },
+        "name": {
+          "readonly": true,
+          "required": true,
+          "type": "text"
+        },
+        "postalCode": {
+          "readonly": true,
+          "required": false,
+          "type": "text"
+        },
+        "region": {
+          "picklistValues": [
+            {
+              "colorToken": "--badge-ga",
+              "labelKey": "storybook.admin.picklist.addresses.region.ga",
+              "value": "GA"
+            },
+            {
+              "colorToken": "--badge-il",
+              "labelKey": "storybook.admin.picklist.addresses.region.il",
+              "value": "IL"
+            },
+            {
+              "colorToken": "--badge-tx",
+              "labelKey": "storybook.admin.picklist.addresses.region.tx",
+              "value": "TX"
+            }
+          ],
+          "readonly": true,
+          "required": false,
+          "type": "picklist"
+        },
+        "street": {
+          "readonly": true,
+          "required": false,
+          "type": "text"
+        }
+      },
+      "highlightFields": [
+        "accountId",
+        "city",
+        "region",
+        "addressType",
+        "isDefault"
+      ],
+      "iconColor": "--obj-address",
+      "listViews": [
+        {
+          "columns": [
+            "name",
+            "accountId",
+            "city",
+            "region",
+            "addressType",
+            "isDefault"
+          ],
+          "filter": [],
+          "id": "all",
+          "nameKey": "storybook.admin.listView.all",
+          "pinned": true,
+          "sort": {
+            "direction": "asc",
+            "field": "name"
+          }
+        }
+      ],
+      "recordTypes": [],
+      "relatedLists": [
+        {
+          "actions": [
+            "view-all-related"
+          ],
+          "childResource": "orders",
+          "columns": [
+            "orderedDate",
+            "status",
+            "grandTotalAmount",
+            "poNumber"
+          ],
+          "emptyLabelKey": "storybook.admin.related.empty",
+          "foreignKey": "shippingAddressId",
+          "limit": 5,
+          "sort": {
+            "direction": "asc",
+            "field": "orderedDate"
+          },
+          "titleKey": "storybook.admin.shippingOrders",
+          "viewAll": true
+        },
+        {
+          "actions": [
+            "view-all-related"
+          ],
+          "childResource": "orders",
+          "columns": [
+            "orderedDate",
+            "status",
+            "grandTotalAmount",
+            "poNumber"
+          ],
+          "emptyLabelKey": "storybook.admin.related.empty",
+          "foreignKey": "billingAddressId",
+          "limit": 5,
+          "sort": {
+            "direction": "asc",
+            "field": "orderedDate"
+          },
+          "titleKey": "storybook.admin.billingOrders",
+          "viewAll": true
+        }
+      ],
+      "searchLayout": [
+        "name",
+        "city",
+        "companyName"
+      ],
+      "source": "verified-local-schema",
+      "statusPath": null,
+      "tabs": [
+        {
+          "countSource": "relatedLists",
+          "id": "related",
+          "labelKey": "storybook.admin.tab.related"
+        },
+        {
+          "countSource": null,
+          "id": "details",
+          "labelKey": "storybook.admin.tab.details"
+        },
+        {
+          "countSource": "activity",
+          "id": "activity",
+          "labelKey": "storybook.admin.tab.activity"
+        }
+      ]
+    },
+    "categories": {
+      "actions": [
+        {
+          "confirmKey": null,
+          "id": "view-record",
+          "labelKey": "storybook.admin.action.view",
+          "mutation": false,
+          "placement": "row"
+        },
+        {
+          "confirmKey": null,
+          "id": "view-all-related",
+          "labelKey": "storybook.admin.action.viewAll",
+          "mutation": false,
+          "placement": "related-list"
+        }
+      ],
+      "compactLayout": [
+        "urlSlug",
+        "productCount"
+      ],
+      "fieldAdditions": {
+        "name": {
+          "readonly": true,
+          "required": true,
+          "type": "text"
+        },
+        "productCount": {
+          "precision": 10,
+          "readonly": true,
+          "required": false,
+          "scale": 0,
+          "type": "number"
+        },
+        "urlSlug": {
+          "readonly": true,
+          "required": false,
+          "type": "text"
+        }
+      },
+      "highlightFields": [
+        "urlSlug",
+        "productCount"
+      ],
+      "iconColor": "--obj-category",
+      "listViews": [
+        {
+          "columns": [
+            "name",
+            "urlSlug",
+            "productCount"
+          ],
+          "filter": [],
+          "id": "all",
+          "nameKey": "storybook.admin.listView.all",
+          "pinned": true,
+          "sort": {
+            "direction": "asc",
+            "field": "name"
+          }
+        }
+      ],
+      "recordTypes": [],
+      "relatedLists": [],
+      "searchLayout": [
+        "name"
+      ],
+      "source": "verified-local-schema",
+      "statusPath": null,
+      "tabs": [
+        {
+          "countSource": "relatedLists",
+          "id": "related",
+          "labelKey": "storybook.admin.tab.related"
+        },
+        {
+          "countSource": null,
+          "id": "details",
+          "labelKey": "storybook.admin.tab.details"
+        },
+        {
+          "countSource": "activity",
+          "id": "activity",
+          "labelKey": "storybook.admin.tab.activity"
+        }
+      ]
+    },
+    "contacts": {
+      "actions": [
+        {
+          "confirmKey": null,
+          "id": "view-record",
+          "labelKey": "storybook.admin.action.view",
+          "mutation": false,
+          "placement": "row"
+        },
+        {
+          "confirmKey": null,
+          "id": "view-all-related",
+          "labelKey": "storybook.admin.action.viewAll",
+          "mutation": false,
+          "placement": "related-list"
+        }
+      ],
+      "compactLayout": [
+        "email",
+        "phoneNumber",
+        "accountId",
+        "contactType"
+      ],
+      "fieldAdditions": {
+        "accountId": {
+          "readonly": true,
+          "relationship": {
+            "cascade": "none",
+            "reverseLabelKey": "storybook.admin.contacts",
+            "target": "accounts",
+            "type": "lookup"
+          },
+          "required": false,
+          "type": "lookup"
+        },
+        "contactType": {
+          "picklistValues": [
+            {
+              "colorToken": "--badge-buyer",
+              "labelKey": "storybook.admin.picklist.contacts.contactType.buyer",
+              "value": "Buyer"
+            },
+            {
+              "colorToken": "--badge-guest",
+              "labelKey": "storybook.admin.picklist.contacts.contactType.guest",
+              "value": "Guest"
+            }
+          ],
+          "readonly": true,
+          "required": false,
+          "type": "picklist"
+        },
+        "email": {
+          "readonly": true,
+          "required": false,
+          "type": "email"
+        },
+        "firstName": {
+          "readonly": true,
+          "required": false,
+          "type": "text"
+        },
+        "lastName": {
+          "readonly": true,
+          "required": false,
+          "type": "text"
+        },
+        "name": {
+          "readonly": true,
+          "required": true,
+          "type": "text"
+        },
+        "phoneNumber": {
+          "readonly": true,
+          "required": false,
+          "type": "phone"
+        }
+      },
+      "highlightFields": [
+        "email",
+        "phoneNumber",
+        "accountId",
+        "contactType"
+      ],
+      "iconColor": "--obj-contact",
+      "listViews": [
+        {
+          "columns": [
+            "name",
+            "email",
+            "phoneNumber",
+            "accountId",
+            "contactType"
+          ],
+          "filter": [],
+          "id": "all",
+          "nameKey": "storybook.admin.listView.all",
+          "pinned": true,
+          "sort": {
+            "direction": "asc",
+            "field": "name"
+          }
+        }
+      ],
+      "recordTypes": [],
+      "relatedLists": [
+        {
+          "actions": [
+            "view-all-related"
+          ],
+          "childResource": "orders",
+          "columns": [
+            "orderedDate",
+            "status",
+            "grandTotalAmount",
+            "poNumber"
+          ],
+          "emptyLabelKey": "storybook.admin.related.empty",
+          "foreignKey": "contactId",
+          "limit": 5,
+          "sort": {
+            "direction": "asc",
+            "field": "orderedDate"
+          },
+          "titleKey": "mock.nav.orders",
+          "viewAll": true
+        }
+      ],
+      "searchLayout": [
+        "name",
+        "email"
+      ],
+      "source": "verified-local-schema",
+      "statusPath": null,
+      "tabs": [
+        {
+          "countSource": "relatedLists",
+          "id": "related",
+          "labelKey": "storybook.admin.tab.related"
+        },
+        {
+          "countSource": null,
+          "id": "details",
+          "labelKey": "storybook.admin.tab.details"
+        },
+        {
+          "countSource": "activity",
+          "id": "activity",
+          "labelKey": "storybook.admin.tab.activity"
+        }
+      ]
+    },
+    "deliveryMethods": {
+      "actions": [
+        {
+          "confirmKey": null,
+          "id": "view-record",
+          "labelKey": "storybook.admin.action.view",
+          "mutation": false,
+          "placement": "row"
+        },
+        {
+          "confirmKey": null,
+          "id": "view-all-related",
+          "labelKey": "storybook.admin.action.viewAll",
+          "mutation": false,
+          "placement": "related-list"
+        }
+      ],
+      "compactLayout": [
+        "shippingFee",
+        "estimatedTransitDays"
+      ],
+      "fieldAdditions": {
+        "estimatedTransitDays": {
+          "precision": 10,
+          "readonly": true,
+          "required": false,
+          "scale": 0,
+          "type": "number"
+        },
+        "name": {
+          "readonly": true,
+          "required": true,
+          "type": "text"
+        },
+        "shippingFee": {
+          "readonly": true,
+          "required": false,
+          "type": "currency"
+        }
+      },
+      "highlightFields": [
+        "shippingFee",
+        "estimatedTransitDays"
+      ],
+      "iconColor": "--obj-delivery-method",
+      "listViews": [
+        {
+          "columns": [
+            "name",
+            "shippingFee",
+            "estimatedTransitDays"
+          ],
+          "filter": [],
+          "id": "all",
+          "nameKey": "storybook.admin.listView.all",
+          "pinned": true,
+          "sort": {
+            "direction": "asc",
+            "field": "name"
+          }
+        }
+      ],
+      "recordTypes": [],
+      "relatedLists": [],
+      "searchLayout": [
+        "name"
+      ],
+      "source": "verified-local-schema",
+      "statusPath": null,
+      "tabs": [
+        {
+          "countSource": "relatedLists",
+          "id": "related",
+          "labelKey": "storybook.admin.tab.related"
+        },
+        {
+          "countSource": null,
+          "id": "details",
+          "labelKey": "storybook.admin.tab.details"
+        },
+        {
+          "countSource": "activity",
+          "id": "activity",
+          "labelKey": "storybook.admin.tab.activity"
+        }
+      ]
+    },
+    "orderItems": {
+      "actions": [
+        {
+          "confirmKey": null,
+          "id": "view-record",
+          "labelKey": "storybook.admin.action.view",
+          "mutation": false,
+          "placement": "row"
+        },
+        {
+          "confirmKey": null,
+          "id": "view-all-related",
+          "labelKey": "storybook.admin.action.viewAll",
+          "mutation": false,
+          "placement": "related-list"
+        }
+      ],
+      "compactLayout": [
+        "orderId",
+        "productId",
+        "quantity",
+        "totalPrice",
+        "status"
+      ],
+      "fieldAdditions": {
+        "orderId": {
+          "readonly": true,
+          "relationship": {
+            "cascade": "none",
+            "reverseLabelKey": "storybook.admin.orderItems",
+            "target": "orders",
+            "type": "lookup"
+          },
+          "required": false,
+          "type": "lookup"
+        },
+        "orderItemNumber": {
+          "readonly": true,
+          "required": true,
+          "type": "text"
+        },
+        "productId": {
+          "readonly": true,
+          "relationship": {
+            "cascade": "none",
+            "reverseLabelKey": "storybook.admin.orderItems",
+            "target": "products",
+            "type": "lookup"
+          },
+          "required": false,
+          "type": "lookup"
+        },
+        "quantity": {
+          "precision": 10,
+          "readonly": true,
+          "required": false,
+          "scale": 2,
+          "type": "number"
+        },
+        "sku": {
+          "readonly": true,
+          "required": false,
+          "type": "text"
+        },
+        "status": {
+          "picklistValues": [
+            {
+              "colorToken": "--badge-processing",
+              "labelKey": "storybook.admin.picklist.orderItems.status.processing",
+              "value": "Processing"
+            },
+            {
+              "colorToken": "--badge-partially-shipped",
+              "labelKey": "storybook.admin.picklist.orderItems.status.partially-shipped",
+              "value": "Partially Shipped"
+            },
+            {
+              "colorToken": "--badge-shipped",
+              "labelKey": "storybook.admin.picklist.orderItems.status.shipped",
+              "value": "Shipped"
+            },
+            {
+              "colorToken": "--badge-cancelled",
+              "labelKey": "storybook.admin.picklist.orderItems.status.cancelled",
+              "value": "Cancelled"
+            }
+          ],
+          "readonly": true,
+          "required": false,
+          "type": "picklist"
+        },
+        "totalPrice": {
+          "readonly": true,
+          "required": false,
+          "type": "currency"
+        },
+        "unitPrice": {
+          "readonly": true,
+          "required": false,
+          "type": "currency"
+        }
+      },
+      "highlightFields": [
+        "orderId",
+        "productId",
+        "quantity",
+        "totalPrice",
+        "status"
+      ],
+      "iconColor": "--obj-order-item",
+      "listViews": [
+        {
+          "columns": [
+            "orderItemNumber",
+            "orderId",
+            "productId",
+            "quantity",
+            "unitPrice",
+            "totalPrice",
+            "status"
+          ],
+          "filter": [],
+          "id": "all",
+          "nameKey": "storybook.admin.listView.all",
+          "pinned": true,
+          "sort": {
+            "direction": "asc",
+            "field": "orderItemNumber"
+          }
+        }
+      ],
+      "recordTypes": [],
+      "relatedLists": [],
+      "searchLayout": [
+        "orderItemNumber",
+        "orderId",
+        "productId",
+        "sku",
+        "status"
+      ],
+      "source": "verified-local-schema",
+      "statusPath": {
+        "field": "status",
+        "steps": [
+          {
+            "guidanceKey": "storybook.admin.path.orderItems.processing.guidance",
+            "keyFields": [
+              "orderId",
+              "productId",
+              "quantity"
+            ],
+            "labelKey": "storybook.admin.picklist.orderItems.status.processing",
+            "terminal": false,
+            "value": "Processing"
+          },
+          {
+            "guidanceKey": "storybook.admin.path.orderItems.partially-shipped.guidance",
+            "keyFields": [
+              "orderId",
+              "productId",
+              "quantity"
+            ],
+            "labelKey": "storybook.admin.picklist.orderItems.status.partially-shipped",
+            "terminal": false,
+            "value": "Partially Shipped"
+          },
+          {
+            "guidanceKey": "storybook.admin.path.orderItems.shipped.guidance",
+            "keyFields": [
+              "orderId",
+              "productId",
+              "quantity"
+            ],
+            "labelKey": "storybook.admin.picklist.orderItems.status.shipped",
+            "terminal": true,
+            "value": "Shipped"
+          },
+          {
+            "guidanceKey": "storybook.admin.path.orderItems.cancelled.guidance",
+            "keyFields": [
+              "orderId",
+              "productId",
+              "quantity"
+            ],
+            "labelKey": "storybook.admin.picklist.orderItems.status.cancelled",
+            "terminal": true,
+            "value": "Cancelled"
+          }
+        ]
+      },
+      "tabs": [
+        {
+          "countSource": "relatedLists",
+          "id": "related",
+          "labelKey": "storybook.admin.tab.related"
+        },
+        {
+          "countSource": null,
+          "id": "details",
+          "labelKey": "storybook.admin.tab.details"
+        },
+        {
+          "countSource": "activity",
+          "id": "activity",
+          "labelKey": "storybook.admin.tab.activity"
+        }
+      ]
+    },
+    "orderTemplates": {
+      "actions": [
+        {
+          "confirmKey": null,
+          "id": "view-record",
+          "labelKey": "storybook.admin.action.view",
+          "mutation": false,
+          "placement": "row"
+        },
+        {
+          "confirmKey": null,
+          "id": "view-all-related",
+          "labelKey": "storybook.admin.action.viewAll",
+          "mutation": false,
+          "placement": "related-list"
+        }
+      ],
+      "compactLayout": [],
+      "fieldAdditions": {},
+      "highlightFields": [],
+      "iconColor": "--obj-order-template",
+      "integratorVerify": [
+        "listColumns",
+        "highlightFields",
+        "statusField",
+        "relatedLists",
+        "fieldAdditions"
+      ],
+      "listViews": [
+        {
+          "columns": [],
+          "filter": [],
+          "id": "all",
+          "nameKey": "storybook.admin.listView.all",
+          "pinned": true,
+          "sort": null
+        }
+      ],
+      "recordTypes": [],
+      "relatedLists": [],
+      "searchLayout": [],
+      "source": "live-main-6f78b80-not-in-local-worktree",
+      "statusPath": null,
+      "tabs": [
+        {
+          "countSource": "relatedLists",
+          "id": "related",
+          "labelKey": "storybook.admin.tab.related"
+        },
+        {
+          "countSource": null,
+          "id": "details",
+          "labelKey": "storybook.admin.tab.details"
+        },
+        {
+          "countSource": "activity",
+          "id": "activity",
+          "labelKey": "storybook.admin.tab.activity"
+        }
+      ]
+    },
+    "orders": {
+      "actions": [
+        {
+          "confirmKey": null,
+          "id": "view-record",
+          "labelKey": "storybook.admin.action.view",
+          "mutation": false,
+          "placement": "row"
+        },
+        {
+          "confirmKey": null,
+          "id": "view-all-related",
+          "labelKey": "storybook.admin.action.viewAll",
+          "mutation": false,
+          "placement": "related-list"
+        }
+      ],
+      "compactLayout": [
+        "accountId",
+        "status",
+        "grandTotalAmount",
+        "orderedDate"
+      ],
+      "fieldAdditions": {
+        "accountId": {
+          "readonly": true,
+          "relationship": {
+            "cascade": "none",
+            "reverseLabelKey": "mock.nav.orders",
+            "target": "accounts",
+            "type": "lookup"
+          },
+          "required": false,
+          "type": "lookup"
+        },
+        "billingAddressId": {
+          "readonly": true,
+          "relationship": {
+            "cascade": "none",
+            "reverseLabelKey": "mock.nav.orders",
+            "target": "addresses",
+            "type": "lookup"
+          },
+          "required": false,
+          "type": "lookup"
+        },
+        "contactId": {
+          "readonly": true,
+          "relationship": {
+            "cascade": "none",
+            "reverseLabelKey": "mock.nav.orders",
+            "target": "contacts",
+            "type": "lookup"
+          },
+          "required": false,
+          "type": "lookup"
+        },
+        "currencyIsoCode": {
+          "readonly": true,
+          "required": false,
+          "type": "text"
+        },
+        "discountTotal": {
+          "readonly": true,
+          "required": false,
+          "type": "currency"
+        },
+        "grandTotalAmount": {
+          "readonly": true,
+          "required": false,
+          "type": "currency"
+        },
+        "orderNumber": {
+          "readonly": true,
+          "required": true,
+          "type": "text"
+        },
+        "orderedDate": {
+          "readonly": true,
+          "required": false,
+          "type": "date"
+        },
+        "paymentMethodLabel": {
+          "readonly": true,
+          "required": false,
+          "type": "text"
+        },
+        "poNumber": {
+          "readonly": true,
+          "required": false,
+          "type": "text"
+        },
+        "shippingAddressId": {
+          "readonly": true,
+          "relationship": {
+            "cascade": "none",
+            "reverseLabelKey": "mock.nav.orders",
+            "target": "addresses",
+            "type": "lookup"
+          },
+          "required": false,
+          "type": "lookup"
+        },
+        "shippingTotal": {
+          "readonly": true,
+          "required": false,
+          "type": "currency"
+        },
+        "status": {
+          "picklistValues": [
+            {
+              "colorToken": "--badge-processing",
+              "labelKey": "storybook.admin.picklist.orders.status.processing",
+              "value": "Processing"
+            },
+            {
+              "colorToken": "--badge-partially-shipped",
+              "labelKey": "storybook.admin.picklist.orders.status.partially-shipped",
+              "value": "Partially Shipped"
+            },
+            {
+              "colorToken": "--badge-shipped",
+              "labelKey": "storybook.admin.picklist.orders.status.shipped",
+              "value": "Shipped"
+            },
+            {
+              "colorToken": "--badge-cancelled",
+              "labelKey": "storybook.admin.picklist.orders.status.cancelled",
+              "value": "Cancelled"
+            }
+          ],
+          "readonly": true,
+          "required": false,
+          "type": "picklist"
+        },
+        "subtotal": {
+          "readonly": true,
+          "required": false,
+          "type": "currency"
+        },
+        "taxTotal": {
+          "readonly": true,
+          "required": false,
+          "type": "currency"
+        }
+      },
+      "highlightFields": [
+        "accountId",
+        "status",
+        "grandTotalAmount",
+        "orderedDate"
+      ],
+      "iconColor": "--obj-order",
+      "listViews": [
+        {
+          "columns": [
+            "orderNumber",
+            "accountId",
+            "orderedDate",
+            "status",
+            "grandTotalAmount",
+            "poNumber"
+          ],
+          "filter": [],
+          "id": "all",
+          "nameKey": "storybook.admin.listView.all",
+          "pinned": true,
+          "sort": {
+            "direction": "asc",
+            "field": "orderNumber"
+          }
+        }
+      ],
+      "recordTypes": [],
+      "relatedLists": [
+        {
+          "actions": [
+            "view-all-related"
+          ],
+          "childResource": "orderItems",
+          "columns": [
+            "productId",
+            "quantity",
+            "unitPrice",
+            "totalPrice"
+          ],
+          "emptyLabelKey": "storybook.admin.related.empty",
+          "foreignKey": "orderId",
+          "limit": 5,
+          "sort": {
+            "direction": "asc",
+            "field": "productId"
+          },
+          "titleKey": "storybook.admin.orderItems",
+          "viewAll": true
+        },
+        {
+          "actions": [
+            "view-all-related"
+          ],
+          "childResource": "shipmentGroups",
+          "columns": [
+            "carrier",
+            "trackingNumber",
+            "status",
+            "shippedDate"
+          ],
+          "emptyLabelKey": "storybook.admin.related.empty",
+          "foreignKey": "orderId",
+          "limit": 5,
+          "sort": {
+            "direction": "asc",
+            "field": "carrier"
+          },
+          "titleKey": "storybook.admin.shipmentGroups",
+          "viewAll": true
+        }
+      ],
+      "searchLayout": [
+        "orderNumber",
+        "status",
+        "poNumber",
+        "accountId",
+        "contactId"
+      ],
+      "source": "verified-local-schema",
+      "statusPath": {
+        "field": "status",
+        "steps": [
+          {
+            "guidanceKey": "storybook.admin.path.orders.processing.guidance",
+            "keyFields": [
+              "accountId",
+              "status",
+              "grandTotalAmount"
+            ],
+            "labelKey": "storybook.admin.picklist.orders.status.processing",
+            "terminal": false,
+            "value": "Processing"
+          },
+          {
+            "guidanceKey": "storybook.admin.path.orders.partially-shipped.guidance",
+            "keyFields": [
+              "accountId",
+              "status",
+              "grandTotalAmount"
+            ],
+            "labelKey": "storybook.admin.picklist.orders.status.partially-shipped",
+            "terminal": false,
+            "value": "Partially Shipped"
+          },
+          {
+            "guidanceKey": "storybook.admin.path.orders.shipped.guidance",
+            "keyFields": [
+              "accountId",
+              "status",
+              "grandTotalAmount"
+            ],
+            "labelKey": "storybook.admin.picklist.orders.status.shipped",
+            "terminal": true,
+            "value": "Shipped"
+          },
+          {
+            "guidanceKey": "storybook.admin.path.orders.cancelled.guidance",
+            "keyFields": [
+              "accountId",
+              "status",
+              "grandTotalAmount"
+            ],
+            "labelKey": "storybook.admin.picklist.orders.status.cancelled",
+            "terminal": true,
+            "value": "Cancelled"
+          }
+        ]
+      },
+      "tabs": [
+        {
+          "countSource": "relatedLists",
+          "id": "related",
+          "labelKey": "storybook.admin.tab.related"
+        },
+        {
+          "countSource": null,
+          "id": "details",
+          "labelKey": "storybook.admin.tab.details"
+        },
+        {
+          "countSource": "activity",
+          "id": "activity",
+          "labelKey": "storybook.admin.tab.activity"
+        }
+      ]
+    },
+    "products": {
+      "actions": [
+        {
+          "confirmKey": null,
+          "id": "view-record",
+          "labelKey": "storybook.admin.action.view",
+          "mutation": false,
+          "placement": "row"
+        },
+        {
+          "confirmKey": null,
+          "id": "view-all-related",
+          "labelKey": "storybook.admin.action.viewAll",
+          "mutation": false,
+          "placement": "related-list"
+        }
+      ],
+      "compactLayout": [
+        "sku",
+        "brand",
+        "category",
+        "price",
+        "stock"
+      ],
+      "fieldAdditions": {
+        "brand": {
+          "readonly": true,
+          "required": false,
+          "type": "text"
+        },
+        "category": {
+          "picklistValues": [
+            {
+              "colorToken": "--badge-injection",
+              "labelKey": "storybook.admin.picklist.products.category.injection",
+              "value": "Injection"
+            },
+            {
+              "colorToken": "--badge-ppe-gloves",
+              "labelKey": "storybook.admin.picklist.products.category.ppe-gloves",
+              "value": "PPE / Gloves"
+            },
+            {
+              "colorToken": "--badge-ppe-gowns",
+              "labelKey": "storybook.admin.picklist.products.category.ppe-gowns",
+              "value": "PPE / Gowns"
+            },
+            {
+              "colorToken": "--badge-ppe-masks",
+              "labelKey": "storybook.admin.picklist.products.category.ppe-masks",
+              "value": "PPE / Masks"
+            },
+            {
+              "colorToken": "--badge-ppe-respiratory",
+              "labelKey": "storybook.admin.picklist.products.category.ppe-respiratory",
+              "value": "PPE / Respiratory"
+            },
+            {
+              "colorToken": "--badge-wound-care",
+              "labelKey": "storybook.admin.picklist.products.category.wound-care",
+              "value": "Wound Care"
+            }
+          ],
+          "readonly": true,
+          "required": false,
+          "type": "picklist"
+        },
+        "currency": {
+          "readonly": true,
+          "required": false,
+          "type": "text"
+        },
+        "listPrice": {
+          "readonly": true,
+          "required": false,
+          "type": "currency"
+        },
+        "name": {
+          "readonly": true,
+          "required": true,
+          "type": "text"
+        },
+        "price": {
+          "readonly": true,
+          "required": false,
+          "type": "currency"
+        },
+        "rating": {
+          "precision": 10,
+          "readonly": true,
+          "required": false,
+          "scale": 2,
+          "type": "number"
+        },
+        "reviews": {
+          "precision": 10,
+          "readonly": true,
+          "required": false,
+          "scale": 0,
+          "type": "number"
+        },
+        "sku": {
+          "readonly": true,
+          "required": false,
+          "type": "text"
+        },
+        "stock": {
+          "precision": 10,
+          "readonly": true,
+          "required": false,
+          "scale": 0,
+          "type": "number"
+        },
+        "uom": {
+          "readonly": true,
+          "required": false,
+          "type": "text"
+        }
+      },
+      "highlightFields": [
+        "sku",
+        "brand",
+        "category",
+        "price",
+        "stock"
+      ],
+      "iconColor": "--obj-product",
+      "listViews": [
+        {
+          "columns": [
+            "name",
+            "sku",
+            "brand",
+            "category",
+            "price",
+            "stock"
+          ],
+          "filter": [],
+          "id": "all",
+          "nameKey": "storybook.admin.listView.all",
+          "pinned": true,
+          "sort": {
+            "direction": "asc",
+            "field": "name"
+          }
+        }
+      ],
+      "recordTypes": [],
+      "relatedLists": [
+        {
+          "actions": [
+            "view-all-related"
+          ],
+          "childResource": "orderItems",
+          "columns": [
+            "orderId",
+            "quantity",
+            "unitPrice",
+            "status"
+          ],
+          "emptyLabelKey": "storybook.admin.related.empty",
+          "foreignKey": "productId",
+          "limit": 5,
+          "sort": {
+            "direction": "asc",
+            "field": "orderId"
+          },
+          "titleKey": "mock.common.orderHistory",
+          "viewAll": true
+        }
+      ],
+      "searchLayout": [
+        "name",
+        "sku",
+        "brand",
+        "category"
+      ],
+      "source": "verified-local-schema",
+      "statusPath": null,
+      "tabs": [
+        {
+          "countSource": "relatedLists",
+          "id": "related",
+          "labelKey": "storybook.admin.tab.related"
+        },
+        {
+          "countSource": null,
+          "id": "details",
+          "labelKey": "storybook.admin.tab.details"
+        },
+        {
+          "countSource": "activity",
+          "id": "activity",
+          "labelKey": "storybook.admin.tab.activity"
+        }
+      ]
+    },
+    "promotions": {
+      "actions": [
+        {
+          "confirmKey": null,
+          "id": "view-record",
+          "labelKey": "storybook.admin.action.view",
+          "mutation": false,
+          "placement": "row"
+        },
+        {
+          "confirmKey": null,
+          "id": "view-all-related",
+          "labelKey": "storybook.admin.action.viewAll",
+          "mutation": false,
+          "placement": "related-list"
+        }
+      ],
+      "compactLayout": [
+        "percentOff",
+        "appliesTo",
+        "taxRatePercent"
+      ],
+      "fieldAdditions": {
+        "appliesTo": {
+          "readonly": true,
+          "required": false,
+          "type": "text"
+        },
+        "name": {
+          "readonly": true,
+          "required": true,
+          "type": "text"
+        },
+        "percentOff": {
+          "precision": 5,
+          "readonly": true,
+          "required": false,
+          "scale": 2,
+          "type": "percent"
+        },
+        "taxRatePercent": {
+          "precision": 5,
+          "readonly": true,
+          "required": false,
+          "scale": 2,
+          "type": "percent"
+        }
+      },
+      "highlightFields": [
+        "percentOff",
+        "appliesTo",
+        "taxRatePercent"
+      ],
+      "iconColor": "--obj-promotion",
+      "listViews": [
+        {
+          "columns": [
+            "name",
+            "percentOff",
+            "appliesTo"
+          ],
+          "filter": [],
+          "id": "all",
+          "nameKey": "storybook.admin.listView.all",
+          "pinned": true,
+          "sort": {
+            "direction": "asc",
+            "field": "name"
+          }
+        }
+      ],
+      "recordTypes": [],
+      "relatedLists": [],
+      "searchLayout": [
+        "name"
+      ],
+      "source": "verified-local-schema",
+      "statusPath": null,
+      "tabs": [
+        {
+          "countSource": "relatedLists",
+          "id": "related",
+          "labelKey": "storybook.admin.tab.related"
+        },
+        {
+          "countSource": null,
+          "id": "details",
+          "labelKey": "storybook.admin.tab.details"
+        },
+        {
+          "countSource": "activity",
+          "id": "activity",
+          "labelKey": "storybook.admin.tab.activity"
+        }
+      ]
+    },
+    "quoteLines": {
+      "actions": [
+        {
+          "confirmKey": null,
+          "id": "view-record",
+          "labelKey": "storybook.admin.action.view",
+          "mutation": false,
+          "placement": "row"
+        },
+        {
+          "confirmKey": null,
+          "id": "view-all-related",
+          "labelKey": "storybook.admin.action.viewAll",
+          "mutation": false,
+          "placement": "related-list"
+        }
+      ],
+      "compactLayout": [],
+      "fieldAdditions": {},
+      "highlightFields": [],
+      "iconColor": "--obj-quote-line",
+      "integratorVerify": [
+        "listColumns",
+        "highlightFields",
+        "statusField",
+        "relatedLists",
+        "fieldAdditions"
+      ],
+      "listViews": [
+        {
+          "columns": [],
+          "filter": [],
+          "id": "all",
+          "nameKey": "storybook.admin.listView.all",
+          "pinned": true,
+          "sort": null
+        }
+      ],
+      "recordTypes": [],
+      "relatedLists": [],
+      "searchLayout": [],
+      "source": "live-main-6f78b80-not-in-local-worktree",
+      "statusPath": null,
+      "tabs": [
+        {
+          "countSource": "relatedLists",
+          "id": "related",
+          "labelKey": "storybook.admin.tab.related"
+        },
+        {
+          "countSource": null,
+          "id": "details",
+          "labelKey": "storybook.admin.tab.details"
+        },
+        {
+          "countSource": "activity",
+          "id": "activity",
+          "labelKey": "storybook.admin.tab.activity"
+        }
+      ]
+    },
+    "quotes": {
+      "actions": [
+        {
+          "confirmKey": null,
+          "id": "view-record",
+          "labelKey": "storybook.admin.action.view",
+          "mutation": false,
+          "placement": "row"
+        },
+        {
+          "confirmKey": null,
+          "id": "view-all-related",
+          "labelKey": "storybook.admin.action.viewAll",
+          "mutation": false,
+          "placement": "related-list"
+        }
+      ],
+      "compactLayout": [],
+      "fieldAdditions": {},
+      "highlightFields": [],
+      "iconColor": "--obj-quote",
+      "integratorVerify": [
+        "listColumns",
+        "highlightFields",
+        "statusField",
+        "relatedLists",
+        "fieldAdditions"
+      ],
+      "listViews": [
+        {
+          "columns": [],
+          "filter": [],
+          "id": "all",
+          "nameKey": "storybook.admin.listView.all",
+          "pinned": true,
+          "sort": null
+        }
+      ],
+      "recordTypes": [],
+      "relatedLists": [],
+      "searchLayout": [],
+      "source": "live-main-6f78b80-not-in-local-worktree",
+      "statusPath": null,
+      "tabs": [
+        {
+          "countSource": "relatedLists",
+          "id": "related",
+          "labelKey": "storybook.admin.tab.related"
+        },
+        {
+          "countSource": null,
+          "id": "details",
+          "labelKey": "storybook.admin.tab.details"
+        },
+        {
+          "countSource": "activity",
+          "id": "activity",
+          "labelKey": "storybook.admin.tab.activity"
+        }
+      ]
+    },
+    "savedCarts": {
+      "actions": [
+        {
+          "confirmKey": null,
+          "id": "view-record",
+          "labelKey": "storybook.admin.action.view",
+          "mutation": false,
+          "placement": "row"
+        },
+        {
+          "confirmKey": null,
+          "id": "view-all-related",
+          "labelKey": "storybook.admin.action.viewAll",
+          "mutation": false,
+          "placement": "related-list"
+        }
+      ],
+      "compactLayout": [],
+      "fieldAdditions": {},
+      "highlightFields": [],
+      "iconColor": "--obj-saved-cart",
+      "integratorVerify": [
+        "listColumns",
+        "highlightFields",
+        "statusField",
+        "relatedLists",
+        "fieldAdditions"
+      ],
+      "listViews": [
+        {
+          "columns": [],
+          "filter": [],
+          "id": "all",
+          "nameKey": "storybook.admin.listView.all",
+          "pinned": true,
+          "sort": null
+        }
+      ],
+      "recordTypes": [],
+      "relatedLists": [],
+      "searchLayout": [],
+      "source": "live-main-6f78b80-not-in-local-worktree",
+      "statusPath": null,
+      "tabs": [
+        {
+          "countSource": "relatedLists",
+          "id": "related",
+          "labelKey": "storybook.admin.tab.related"
+        },
+        {
+          "countSource": null,
+          "id": "details",
+          "labelKey": "storybook.admin.tab.details"
+        },
+        {
+          "countSource": "activity",
+          "id": "activity",
+          "labelKey": "storybook.admin.tab.activity"
+        }
+      ]
+    },
+    "shipmentGroups": {
+      "actions": [
+        {
+          "confirmKey": null,
+          "id": "view-record",
+          "labelKey": "storybook.admin.action.view",
+          "mutation": false,
+          "placement": "row"
+        },
+        {
+          "confirmKey": null,
+          "id": "view-all-related",
+          "labelKey": "storybook.admin.action.viewAll",
+          "mutation": false,
+          "placement": "related-list"
+        }
+      ],
+      "compactLayout": [
+        "orderId",
+        "carrier",
+        "trackingNumber",
+        "status",
+        "shippedDate"
+      ],
+      "fieldAdditions": {
+        "carrier": {
+          "picklistValues": [
+            {
+              "colorToken": "--badge-fedex",
+              "labelKey": "storybook.admin.picklist.shipmentGroups.carrier.fedex",
+              "value": "FedEx"
+            },
+            {
+              "colorToken": "--badge-ups",
+              "labelKey": "storybook.admin.picklist.shipmentGroups.carrier.ups",
+              "value": "UPS"
+            }
+          ],
+          "readonly": true,
+          "required": false,
+          "type": "picklist"
+        },
+        "orderId": {
+          "readonly": true,
+          "relationship": {
+            "cascade": "none",
+            "reverseLabelKey": "storybook.admin.shipmentGroups",
+            "target": "orders",
+            "type": "lookup"
+          },
+          "required": false,
+          "type": "lookup"
+        },
+        "shipmentNumber": {
+          "readonly": true,
+          "required": true,
+          "type": "text"
+        },
+        "shippedDate": {
+          "readonly": true,
+          "required": false,
+          "type": "date"
+        },
+        "status": {
+          "picklistValues": [
+            {
+              "colorToken": "--badge-preparing",
+              "labelKey": "storybook.admin.picklist.shipmentGroups.status.preparing",
+              "value": "Preparing"
+            },
+            {
+              "colorToken": "--badge-partially-shipped",
+              "labelKey": "storybook.admin.picklist.shipmentGroups.status.partially-shipped",
+              "value": "Partially Shipped"
+            },
+            {
+              "colorToken": "--badge-shipped",
+              "labelKey": "storybook.admin.picklist.shipmentGroups.status.shipped",
+              "value": "Shipped"
+            },
+            {
+              "colorToken": "--badge-cancelled",
+              "labelKey": "storybook.admin.picklist.shipmentGroups.status.cancelled",
+              "value": "Cancelled"
+            }
+          ],
+          "readonly": true,
+          "required": false,
+          "type": "picklist"
+        },
+        "trackingNumber": {
+          "readonly": true,
+          "required": false,
+          "type": "text"
+        }
+      },
+      "highlightFields": [
+        "orderId",
+        "carrier",
+        "trackingNumber",
+        "status",
+        "shippedDate"
+      ],
+      "iconColor": "--obj-shipment-group",
+      "listViews": [
+        {
+          "columns": [
+            "shipmentNumber",
+            "orderId",
+            "carrier",
+            "trackingNumber",
+            "status",
+            "shippedDate"
+          ],
+          "filter": [],
+          "id": "all",
+          "nameKey": "storybook.admin.listView.all",
+          "pinned": true,
+          "sort": {
+            "direction": "asc",
+            "field": "shipmentNumber"
+          }
+        }
+      ],
+      "recordTypes": [],
+      "relatedLists": [],
+      "searchLayout": [
+        "shipmentNumber",
+        "orderId",
+        "carrier",
+        "trackingNumber",
+        "status"
+      ],
+      "source": "verified-local-schema",
+      "statusPath": {
+        "field": "status",
+        "steps": [
+          {
+            "guidanceKey": "storybook.admin.path.shipmentGroups.preparing.guidance",
+            "keyFields": [
+              "orderId",
+              "carrier",
+              "trackingNumber"
+            ],
+            "labelKey": "storybook.admin.picklist.shipmentGroups.status.preparing",
+            "terminal": false,
+            "value": "Preparing"
+          },
+          {
+            "guidanceKey": "storybook.admin.path.shipmentGroups.partially-shipped.guidance",
+            "keyFields": [
+              "orderId",
+              "carrier",
+              "trackingNumber"
+            ],
+            "labelKey": "storybook.admin.picklist.shipmentGroups.status.partially-shipped",
+            "terminal": false,
+            "value": "Partially Shipped"
+          },
+          {
+            "guidanceKey": "storybook.admin.path.shipmentGroups.shipped.guidance",
+            "keyFields": [
+              "orderId",
+              "carrier",
+              "trackingNumber"
+            ],
+            "labelKey": "storybook.admin.picklist.shipmentGroups.status.shipped",
+            "terminal": true,
+            "value": "Shipped"
+          },
+          {
+            "guidanceKey": "storybook.admin.path.shipmentGroups.cancelled.guidance",
+            "keyFields": [
+              "orderId",
+              "carrier",
+              "trackingNumber"
+            ],
+            "labelKey": "storybook.admin.picklist.shipmentGroups.status.cancelled",
+            "terminal": true,
+            "value": "Cancelled"
+          }
+        ]
+      },
+      "tabs": [
+        {
+          "countSource": "relatedLists",
+          "id": "related",
+          "labelKey": "storybook.admin.tab.related"
+        },
+        {
+          "countSource": null,
+          "id": "details",
+          "labelKey": "storybook.admin.tab.details"
+        },
+        {
+          "countSource": "activity",
+          "id": "activity",
+          "labelKey": "storybook.admin.tab.activity"
+        }
+      ]
+    },
+    "subscriptions": {
+      "actions": [
+        {
+          "confirmKey": null,
+          "id": "view-record",
+          "labelKey": "storybook.admin.action.view",
+          "mutation": false,
+          "placement": "row"
+        },
+        {
+          "confirmKey": null,
+          "id": "view-all-related",
+          "labelKey": "storybook.admin.action.viewAll",
+          "mutation": false,
+          "placement": "related-list"
+        }
+      ],
+      "compactLayout": [],
+      "fieldAdditions": {},
+      "highlightFields": [],
+      "iconColor": "--obj-subscription",
+      "integratorVerify": [
+        "listColumns",
+        "highlightFields",
+        "statusField",
+        "relatedLists",
+        "fieldAdditions"
+      ],
+      "listViews": [
+        {
+          "columns": [],
+          "filter": [],
+          "id": "all",
+          "nameKey": "storybook.admin.listView.all",
+          "pinned": true,
+          "sort": null
+        }
+      ],
+      "recordTypes": [],
+      "relatedLists": [],
+      "searchLayout": [],
+      "source": "live-main-6f78b80-not-in-local-worktree",
+      "statusPath": null,
+      "tabs": [
+        {
+          "countSource": "relatedLists",
+          "id": "related",
+          "labelKey": "storybook.admin.tab.related"
+        },
+        {
+          "countSource": null,
+          "id": "details",
+          "labelKey": "storybook.admin.tab.details"
+        },
+        {
+          "countSource": "activity",
+          "id": "activity",
+          "labelKey": "storybook.admin.tab.activity"
+        }
+      ]
+    },
+    "wishlists": {
+      "actions": [
+        {
+          "confirmKey": null,
+          "id": "view-record",
+          "labelKey": "storybook.admin.action.view",
+          "mutation": false,
+          "placement": "row"
+        },
+        {
+          "confirmKey": null,
+          "id": "view-all-related",
+          "labelKey": "storybook.admin.action.viewAll",
+          "mutation": false,
+          "placement": "related-list"
+        }
+      ],
+      "compactLayout": [],
+      "fieldAdditions": {},
+      "highlightFields": [],
+      "iconColor": "--obj-wishlist",
+      "integratorVerify": [
+        "listColumns",
+        "highlightFields",
+        "statusField",
+        "relatedLists",
+        "fieldAdditions"
+      ],
+      "listViews": [
+        {
+          "columns": [],
+          "filter": [],
+          "id": "all",
+          "nameKey": "storybook.admin.listView.all",
+          "pinned": true,
+          "sort": null
+        }
+      ],
+      "recordTypes": [],
+      "relatedLists": [],
+      "searchLayout": [],
+      "source": "live-main-6f78b80-not-in-local-worktree",
+      "statusPath": null,
+      "tabs": [
+        {
+          "countSource": "relatedLists",
+          "id": "related",
+          "labelKey": "storybook.admin.tab.related"
+        },
+        {
+          "countSource": null,
+          "id": "details",
+          "labelKey": "storybook.admin.tab.details"
+        },
+        {
+          "countSource": "activity",
+          "id": "activity",
+          "labelKey": "storybook.admin.tab.activity"
+        }
+      ]
+    }
+  }
+}

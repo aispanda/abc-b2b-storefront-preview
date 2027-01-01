@@ -41,7 +41,7 @@ export function checkUiCopy({ csvText, generatedText, sources, askText = '' }) {
     if (!r.key || !r.text || !r.notes) f.push(`REG-COPY-002 blank key/text/notes row ${JSON.stringify(r)}`);
     if (keys.has(r.key)) f.push(`REG-COPY-003 duplicate ui-copy key ${r.key}`);
     keys.add(r.key);
-    if (!/^(mock|storybook)\.[a-zA-Z0-9]+(\.[a-zA-Z0-9]+)+$/.test(r.key || '')) f.push(`REG-COPY-004 key not mock.*/storybook.* dotted: ${r.key}`);
+    if (!/^(mock|storybook)\.[a-zA-Z0-9-]+(\.[a-zA-Z0-9-]+)+$/.test(r.key || '')) f.push(`REG-COPY-004 key not mock.*/storybook.* dotted: ${r.key}`);
     if (!r.screenIds || !r.componentIds) f.push(`REG-COPY-010 blank screenIds/componentIds mapping for ${r.key}`);
     for (const t of (r.screenIds || '').split(';').filter(Boolean))
       if (!/^SCR-\d{3}$/.test(t)) f.push(`REG-COPY-011 invalid screenId "${t}" for ${r.key}`);
@@ -66,7 +66,7 @@ export function checkUiCopy({ csvText, generatedText, sources, askText = '' }) {
   for (const [file, raw0] of Object.entries(sources)) {
     // Generated story meta titles are screen-title register data, not labels.
     const raw = /src\/stories\/(pages|screens)\//.test(file) ? raw0.replace(/^\s*title:.*$/gm, '')
-      : file.endsWith('objects-schema.json') ? raw0.replace(/^\s*"apiName":.*$/gm, '') // API names are data, not labels
+      : (file.endsWith('objects-schema.json') || file.endsWith('paths.json')) ? raw0.replace(/^\s*"apiName":.*$/gm, '').replace(/^\s*"value":\s*".*",?$/gm, '') // API names and picklist values are data, not labels
       : raw0;
     const src = raw.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/[^\n]*/g, '') // strip block+line comments
       .replace(/new Error\((?:`[^`]*`|'[^']*'|"[^"]*")\)/g, ''); // developer errors, not buyer labels
@@ -111,6 +111,10 @@ const files = () => ({
     'src/mock-site.jsx', 'src/mock-site-config.js', 'src/admin.jsx',
     'fixtures/registers/objects-schema.json', 'fixtures/registers/reports.json',
     'fixtures/registers/reports.csv', 'fixtures/registers/dashboards.json',
+    'fixtures/registers/paths.json', 'fixtures/registers/page-layouts.json',
+    'fixtures/registers/navigation.json',
+    // CSV registers' keys are data references, not label literals; scan them as quoted key values.
+    { name: 'fixtures/registers/actions.csv', text: JSON.stringify(parseCsv(read('fixtures/registers/actions.csv'))) },
     // Recursive components + all of src/lib (Grok PR28 M1/M2).
     ...['src/components', 'src/lib'].flatMap((dir) => readdirSync(join(root, dir), { recursive: true })
       .map((x) => `${dir}/${String(x).replaceAll('\\', '/')}`)
@@ -119,7 +123,7 @@ const files = () => ({
     'src/stories/StorefrontComponents.stories.jsx', 'src/stories/StorefrontJourney.stories.jsx',
     ...['pages', 'screens'].flatMap((d) => readdirSync(join(root, 'src/stories', d))
       .filter((x) => x.endsWith('.stories.jsx')).map((x) => `src/stories/${d}/${x}`)),
-  ].map((f) => [f, read(f)])),
+  ].map((f) => typeof f === 'string' ? [f, read(f)] : [f.name, f.text])),
 });
 const isMain = process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).href;
 const findings = isMain ? checkUiCopy(files()) : [];

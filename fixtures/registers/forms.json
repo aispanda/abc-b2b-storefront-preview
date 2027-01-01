@@ -1,0 +1,165 @@
+{
+  "forms": [
+    {
+      "fieldsSource": "objects-schema.fields+fieldAdditions",
+      "id": "form-accounts",
+      "layout": "grouped-view-default",
+      "mutation": false,
+      "object": "accounts",
+      "requiredSource": "fieldAdditions.required",
+      "sectionsSource": "objects-schema.sections",
+      "submitAction": null
+    },
+    {
+      "fieldsSource": "objects-schema.fields+fieldAdditions",
+      "id": "form-addresses",
+      "layout": "grouped-view-default",
+      "mutation": false,
+      "object": "addresses",
+      "requiredSource": "fieldAdditions.required",
+      "sectionsSource": "objects-schema.sections",
+      "submitAction": null
+    },
+    {
+      "fieldsSource": "objects-schema.fields+fieldAdditions",
+      "id": "form-categories",
+      "layout": "grouped-view-default",
+      "mutation": false,
+      "object": "categories",
+      "requiredSource": "fieldAdditions.required",
+      "sectionsSource": "objects-schema.sections",
+      "submitAction": null
+    },
+    {
+      "fieldsSource": "objects-schema.fields+fieldAdditions",
+      "id": "form-contacts",
+      "layout": "grouped-view-default",
+      "mutation": false,
+      "object": "contacts",
+      "requiredSource": "fieldAdditions.required",
+      "sectionsSource": "objects-schema.sections",
+      "submitAction": null
+    },
+    {
+      "fieldsSource": "objects-schema.fields+fieldAdditions",
+      "id": "form-deliveryMethods",
+      "layout": "grouped-view-default",
+      "mutation": false,
+      "object": "deliveryMethods",
+      "requiredSource": "fieldAdditions.required",
+      "sectionsSource": "objects-schema.sections",
+      "submitAction": null
+    },
+    {
+      "fieldsSource": "objects-schema.fields+fieldAdditions",
+      "id": "form-orderItems",
+      "layout": "grouped-view-default",
+      "mutation": false,
+      "object": "orderItems",
+      "requiredSource": "fieldAdditions.required",
+      "sectionsSource": "objects-schema.sections",
+      "submitAction": null
+    },
+    {
+      "fieldsSource": "objects-schema.fields+fieldAdditions",
+      "id": "form-orderTemplates",
+      "layout": "grouped-view-default",
+      "mutation": false,
+      "object": "orderTemplates",
+      "requiredSource": "fieldAdditions.required",
+      "sectionsSource": "objects-schema.sections",
+      "submitAction": null
+    },
+    {
+      "fieldsSource": "objects-schema.fields+fieldAdditions",
+      "id": "form-orders",
+      "layout": "grouped-view-default",
+      "mutation": false,
+      "object": "orders",
+      "requiredSource": "fieldAdditions.required",
+      "sectionsSource": "objects-schema.sections",
+      "submitAction": null
+    },
+    {
+      "fieldsSource": "objects-schema.fields+fieldAdditions",
+      "id": "form-products",
+      "layout": "grouped-view-default",
+      "mutation": false,
+      "object": "products",
+      "requiredSource": "fieldAdditions.required",
+      "sectionsSource": "objects-schema.sections",
+      "submitAction": null
+    },
+    {
+      "fieldsSource": "objects-schema.fields+fieldAdditions",
+      "id": "form-promotions",
+      "layout": "grouped-view-default",
+      "mutation": false,
+      "object": "promotions",
+      "requiredSource": "fieldAdditions.required",
+      "sectionsSource": "objects-schema.sections",
+      "submitAction": null
+    },
+    {
+      "fieldsSource": "objects-schema.fields+fieldAdditions",
+      "id": "form-quoteLines",
+      "layout": "grouped-view-default",
+      "mutation": false,
+      "object": "quoteLines",
+      "requiredSource": "fieldAdditions.required",
+      "sectionsSource": "objects-schema.sections",
+      "submitAction": null
+    },
+    {
+      "fieldsSource": "objects-schema.fields+fieldAdditions",
+      "id": "form-quotes",
+      "layout": "grouped-view-default",
+      "mutation": false,
+      "object": "quotes",
+      "requiredSource": "fieldAdditions.required",
+      "sectionsSource": "objects-schema.sections",
+      "submitAction": null
+    },
+    {
+      "fieldsSource": "objects-schema.fields+fieldAdditions",
+      "id": "form-savedCarts",
+      "layout": "grouped-view-default",
+      "mutation": false,
+      "object": "savedCarts",
+      "requiredSource": "fieldAdditions.required",
+      "sectionsSource": "objects-schema.sections",
+      "submitAction": null
+    },
+    {
+      "fieldsSource": "objects-schema.fields+fieldAdditions",
+      "id": "form-shipmentGroups",
+      "layout": "grouped-view-default",
+      "mutation": false,
+      "object": "shipmentGroups",
+      "requiredSource": "fieldAdditions.required",
+      "sectionsSource": "objects-schema.sections",
+      "submitAction": null
+    },
+    {
+      "fieldsSource": "objects-schema.fields+fieldAdditions",
+      "id": "form-subscriptions",
+      "layout": "grouped-view-default",
+      "mutation": false,
+      "object": "subscriptions",
+      "requiredSource": "fieldAdditions.required",
+      "sectionsSource": "objects-schema.sections",
+      "submitAction": null
+    },
+    {
+      "fieldsSource": "objects-schema.fields+fieldAdditions",
+      "id": "form-wishlists",
+      "layout": "grouped-view-default",
+      "mutation": false,
+      "object": "wishlists",
+      "requiredSource": "fieldAdditions.required",
+      "sectionsSource": "objects-schema.sections",
+      "submitAction": null
+    }
+  ],
+  "mode": "view-only"
+}

@@ -47,3 +47,15 @@ Deferred, not yet registers of record:
   add only when scoped, reusing patterns.csv links, no duplicates.
 
 Revisit after owner approves clickable MVP; do not treat drafts as source of truth.
+
+## Wave 0 recorded legacy gaps (2027-01-01)
+
+- Pre-Wave-0 storefront patterns PAT-QTY-001, PAT-REM-001, PAT-BUY-001, PAT-CARD-001,
+  PAT-FLT-001, PAT-FORM-001, PAT-CHK-001, PAT-NAV-001, PAT-ICO-001, PAT-SEO-001 and
+  PAT-IMG-001 predate the evidence register. They stay recorded as legacy gaps in
+  `scripts/check-evidence.mjs` (`LEGACY_PATTERN_IDS`) instead of being silently waived or
+  given invented evidence IDs. New Lightning shell patterns carry evidenceId/storyId from
+  the Wave 0-E matrix; these 11 await a later evidence backfill.
+- Wave 0-B candidate tokens not yet consumed by a shell are explicitly marked
+  `unused pending Wave 2 shell` in `fixtures/registers/tokens.csv`; `scripts/check-tokens.mjs`
+  reports them as `deferred_wave2` rather than silently dropping them.

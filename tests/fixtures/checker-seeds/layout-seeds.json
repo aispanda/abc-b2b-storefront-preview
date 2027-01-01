@@ -1,0 +1,103 @@
+{
+  "seeds": [
+    {
+      "rule": "REG-OBJ-005",
+      "kind": "badHighlightField",
+      "object": "accounts",
+      "field": "noSuchField"
+    },
+    {
+      "rule": "REG-OBJ-006",
+      "kind": "statusPathWrongField",
+      "object": "accounts",
+      "field": "noSuchField"
+    },
+    {
+      "rule": "REG-OBJ-007",
+      "kind": "duplicateRelatedList",
+      "object": "accounts"
+    },
+    {
+      "rule": "REG-OBJ-008",
+      "kind": "relatedBadColumn",
+      "object": "orders",
+      "column": "noSuchColumn"
+    },
+    {
+      "rule": "REG-FIELD-001",
+      "kind": "unknownFieldType",
+      "object": "accounts",
+      "field": "name",
+      "type": "wat"
+    },
+    {
+      "rule": "REG-FIELD-002",
+      "kind": "picklistBadLabel",
+      "object": "accounts",
+      "field": "region",
+      "labelKey": "missing.seed.label",
+      "colorToken": "--seed-missing"
+    },
+    {
+      "rule": "REG-FIELD-003",
+      "kind": "reverseLabelMissing",
+      "object": "orders",
+      "field": "accountId",
+      "reverseLabelKey": "missing.seed.reverse"
+    },
+    {
+      "rule": "REG-FIELD-004",
+      "kind": "requiredNotBoolean",
+      "object": "orders",
+      "field": "status",
+      "required": "yes"
+    },
+    {
+      "rule": "REG-LAYOUT-001",
+      "kind": "badRegion",
+      "region": "nope"
+    },
+    {
+      "rule": "REG-LAYOUT-002",
+      "kind": "noMobileStacking"
+    },
+    {
+      "rule": "REG-LAYOUT-003",
+      "kind": "badDensity",
+      "density": "roomy"
+    },
+    {
+      "rule": "REG-PATH-001",
+      "kind": "pathStepNotPicklist",
+      "value": "NotAStatus"
+    },
+    {
+      "rule": "REG-PATH-002",
+      "kind": "pathKeyFieldMissing",
+      "field": "noSuchKeyField"
+    },
+    {
+      "rule": "REG-PATH-003",
+      "kind": "pathGuidanceMissing",
+      "guidanceKey": "missing.seed.guidance"
+    },
+    {
+      "rule": "REG-ACTION-001",
+      "kind": "actionBadLabel",
+      "labelKey": "missing.seed.action",
+      "placement": "row"
+    },
+    {
+      "rule": "REG-ACTION-002",
+      "kind": "destructiveNoConfirm",
+      "actionId": "deleteRecord"
+    },
+    {
+      "rule": "REG-ACTION-003",
+      "kind": "mutatingAction",
+      "actionId": "mutateSeed",
+      "placement": "header",
+      "mutation": "true"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+sldsToken,ourToken,value,source,evidenceId,notes
+--slds-g-color-brand-base-50,--color-accent,#0176d3,verified-slds-doc,,Owner lock accent; SLDS2 Cosmos #066AFE rejected explicitly do not adopt
+--slds-g-color-brand-base-50-hover,--spec-accent-hover,#0168bd,candidate,,Owner lock hover; existing slice spec row unchanged
+--slds-g-spacing-1,--space-1,0.25rem,verified-slds-doc,,SLDS spacing-1; already used with fallback in components.css
+--slds-g-spacing-2,--space-2,0.5rem,verified-slds-doc,,Registering existing generated SLDS 2.264.3 preview value; no value change
+--slds-g-spacing-3,--space-3,0.75rem,verified-slds-doc,,Registering existing generated SLDS 2.264.3 preview value; no value change
+--slds-g-spacing-4,--space-4,1rem,verified-slds-doc,,Registering existing generated SLDS 2.264.3 preview value; no value change
+--slds-g-spacing-5,--space-5,1.5rem,verified-slds-doc,,SLDS scale has no 20px base step; 20px is density padding token below
+--slds-g-spacing-6,--space-6,2rem,verified-slds-doc,,Registering existing generated SLDS 2.264.3 preview value; no value change
+--slds-g-spacing-7,--space-7,3rem,candidate,,Extends SLDS scale; verify against org DOM dump EVD-002..009
+--slds-g-spacing-var-4,--density-comfy-pad,20px,candidate,EVD-001,Brief 20px step lives here not base scale; verify EVD-001 Account card
+--slds-g-spacing-var-3,--density-compact-pad,12px,candidate,,Verify org compact density dump
+--slds-g-spacing-var-block-4,--density-comfy-row-height,40px,candidate,,Verify ORG-001 list view dump
+--slds-g-spacing-var-block-2,--density-compact-row-height,32px,candidate,,Earlier Lightning review candidate; verify ORG-001
+--slds-c-page-header-spacing-block,--density-comfy-header-height,56px,candidate,,Verify ORG-001/002 header dump
+--slds-c-page-header-spacing-block,--density-compact-header-height,44px,candidate,,Verify org dump
+--slds-c-input-spacing-block,--density-comfy-control-height,36px,candidate,,Verify ORG-006 form dump
+--slds-c-input-spacing-block,--density-compact-control-height,32px,candidate,,Verify ORG-006 form dump
+--slds-g-spacing-var-inline-1,--density-comfy-label-display,block,candidate,,Labels stacked above fields in comfy
+--slds-g-spacing-var-inline-2,--density-compact-label-display,inline-block,candidate,,Labels inline in compact
+--slds-g-font-scale-neg-3,--font-size-xs,12px,verified-slds-doc,,Registering generated SLDS font-scale-neg-3; no value change
+--slds-g-font-scale-neg-1,--font-size-sm,14px,verified-slds-doc,,Registering generated SLDS font-scale-neg-1; no value change
+--slds-g-font-scale-2,--font-size-md,16px,verified-slds-doc,,Registering generated SLDS font-size-base; no value change
+--slds-g-font-scale-3,--font-size-lg,18px,candidate,EVD-001,Card heading candidate; verify EVD-001
+--slds-g-font-scale-4,--font-size-xl,22px,candidate,,Already used as 1.375rem fallback in components.css; registering
+--slds-g-font-scale-6,--font-size-2xl,28px,candidate,EVD-001,EVD-001 title estimate 24-28px; verify dump
+--slds-g-font-scale-8,--font-size-3xl,32px,candidate,,Top of brief 12-32 scale; verify SLDS doc
+--slds-g-font-weight-regular,--font-weight-regular,400,candidate,,Verify SLDS doc
+--slds-g-font-weight-medium,--font-weight-medium,500,candidate,,Verify SLDS doc
+--slds-g-font-weight-semibold,--font-weight-semibold,600,candidate,,Used in slice headings; verify SLDS doc
+--slds-g-font-weight-bold,--font-weight-bold,700,verified-slds-doc,,Matches dxp strong text weight 700 in generated layer
+--slds-g-font-lineheight-tight,--line-height-tight,1.25,candidate,,Headings; verify SLDS doc
+--slds-g-font-lineheight-base,--line-height-base,1.5,candidate,,Body; verify SLDS doc
+--slds-g-color-surface-1,--surface-1,var(--color-surface),verified-slds-doc,,Alias SLDS neutral-base-100 already generated
+--slds-g-color-surface-2,--surface-2,var(--color-bg),verified-slds-doc,,Alias SLDS neutral-base-95 already generated
+--slds-g-color-surface-container-1,--surface-container-1,var(--color-surface),candidate,,Card on grey page; alias so hex lives once
+--slds-g-color-surface-container-2,--surface-container-2,var(--color-surface-2),candidate,,Alias brand-base-95 generated value
+--slds-g-color-surface-container-3,--surface-container-3,var(--color-surface-3),candidate,,Alias neutral-base-95 generated value
+--slds-g-color-surface-2,--page-bg,var(--color-bg),candidate,EVD-001,EVD-001 grey-blue page; alias pending org dump
+--slds-c-global-header-color-background,--header-bg,var(--color-surface),candidate,EVD-001,EVD-001 white header; alias pending org dump
+--slds-c-page-header-color-background,--header-detail-bg,var(--color-surface-3),candidate,EVD-001,EVD-001 light grey-blue band; verify dump
+--slds-g-shadow-1,--shadow-1,var(--shadow-card),verified-slds-doc,,Alias generated SLDS shadow-1
+--slds-g-shadow-2,--shadow-2,"0 2px 8px 0 rgba(24,24,24,0.16)",candidate,,Verify SLDS doc/org dump
+--slds-g-shadow-3,--shadow-3,"0 8px 24px 0 rgba(24,24,24,0.24)",candidate,,Verify SLDS doc/org dump
+--slds-g-color-brand-base-40,--focus-ring-color,var(--color-focus),verified-slds-doc,,Alias generated SLDS brand-base-40 focus
+--slds-g-shadow-outline-focus-1,--focus-ring-width,2px,candidate,,Verify org keyboard focus dump
+--slds-g-shadow-outline-focus-1,--focus-ring-offset,2px,candidate,,Verify org keyboard focus dump
+--slds-g-color-surface-container-2,--state-hover-bg,var(--color-surface-2),candidate,,Alias brand-base-95; verify org dump
+--slds-g-color-surface-container-2,--state-selected-bg,var(--color-surface-2),candidate,,Same value as hover today; role split kept
+--slds-g-color-on-surface-3,--state-selected-ink,var(--color-ink),candidate,,Alias SLDS brand-base-20 ink
+--slds-g-color-disabled-base-95,--state-disabled-bg,var(--color-disabled-bg),verified-slds-doc,,Alias generated neutral-base-95 disabled
+--slds-g-color-disabled-base-40,--state-disabled-ink,var(--color-disabled-ink),verified-slds-doc,,Alias generated neutral-base-40 disabled
+--slds-g-color-border-base-1,--state-disabled-border,var(--color-disabled-line),verified-slds-doc,,Alias generated neutral-base-80 disabled line
+standard:account,--obj-account,#7f8de1,candidate,EVD-001,EVD-001 purple tile observed; exact hex only from org DOM dump
+standard:contact,--obj-contact,#a094ed,candidate,,Exact hex only from org DOM dump
+standard:opportunity,--obj-opportunity,#fcb95b,candidate,,Exact hex only from org DOM dump
+standard:orders,--obj-order,#8b9dc3,candidate,,Exact hex only from org DOM dump
+standard:product,--obj-product,#b8c76a,candidate,,Exact hex only from org DOM dump
+standard:quote,--obj-quote,#5ebb8a,candidate,,Exact hex only from org DOM dump
+standard:report,--obj-report,#e67e9b,candidate,,Exact hex only from org DOM dump
+standard:dashboard,--obj-dashboard,#f88962,candidate,,Exact hex only from org DOM dump
+standard:case,--obj-case,#f2cf5b,candidate,,Exact hex only from org DOM dump
+--slds-g-color-brand-base-20,--chart-5,var(--color-ink),candidate,,Extends chart 1-4 on live main; alias SLDS ink
+standard:account,--chart-6,var(--obj-account),candidate,,Alias object violet so hex lives once
+standard:opportunity,--chart-7,var(--obj-opportunity),candidate,,Alias object amber so hex lives once
+--slds-g-color-border-base-4,--chart-8,var(--color-line),candidate,,Alias generated border grey
+--slds-g-breakpoint-small,--bp-sm,640px,candidate,,Matches PR37 stacked-card threshold
+--slds-g-breakpoint-medium,--bp-md,768px,candidate,,Verify SLDS doc
+--slds-g-breakpoint-large,--bp-lg,1024px,candidate,,Verify SLDS doc
+--slds-g-breakpoint-x-large,--bp-xl,1280px,candidate,,Evidence capture width 1280
+--slds-g-z-index-dropdown,--z-dropdown,100,candidate,,Shell layering contract
+--slds-g-z-index-sticky,--z-sticky,200,candidate,,Shell layering contract
+--slds-g-z-index-modal,--z-modal,900,candidate,,Shell layering contract
+--slds-g-z-index-toast,--z-toast,1000,candidate,,Shell layering contract
+--slds-g-motion-duration-fast,--motion-fast,120ms,candidate,,Respect prefers-reduced-motion in shells
+--slds-g-motion-duration-base,--motion-base,200ms,candidate,,Respect prefers-reduced-motion in shells
+--slds-g-motion-duration-slow,--motion-slow,320ms,candidate,,Respect prefers-reduced-motion in shells
+--slds-g-motion-easing,--motion-easing,"cubic-bezier(0.4, 0, 0.2, 1)",candidate,,Verify SLDS doc
+--slds-g-radius-border-pill,--radius-pill,999px,candidate,EVD-001,EVD-001 pill buttons/search observed
+--slds-g-sizing-border-1,--border-width,1px,candidate,EVD-001,EVD-001 hairline borders observed

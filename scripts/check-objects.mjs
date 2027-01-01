@@ -16,7 +16,9 @@ import { parseCsv } from './lib/seo-register.mjs';
 import { adminRecords } from '../src/lib/admin-records.js';
 
 const root = new URL('..', import.meta.url).pathname;
-const TYPES = new Set(['text', 'currency', 'date', 'badge', 'lookup']);
+const TYPES = new Set(['text', 'number', 'percent', 'currency', 'boolean', 'picklist',
+  'multipicklist', 'date', 'datetime', 'email', 'phone', 'url', 'address', 'textarea',
+  'richtext', 'formula', 'rollup', 'lookup', 'badge']);
 const API_NAME = /^[A-Za-z][A-Za-z0-9_]*$/;
 const idFieldOf = (obj) => obj.idField || 'id';
 const roundTo = (value, digits = 2) => {
