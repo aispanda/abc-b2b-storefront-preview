@@ -3,6 +3,7 @@ import fixtures from '../../fixtures/storefront-screens.fixtures.json';
 import slice from '../../fixtures/slice-products.json';
 import { DEFERRED_POINT_IDS, isActionComponent } from '../lib/page-applicability.js';
 import { ProductImage } from './ProductImage.jsx';
+import { Icon } from './Icon.jsx';
 
 function visibleDataPoints(screen, componentId, stateId) {
   return Object.values(screen.dataPoints).filter(
@@ -106,12 +107,12 @@ function SlicePanel({ screenId, componentId, stateId }) {
           <div className="slice-product-media">
             <ProductImage product={prod} />
             <span className={`slice-product-badge slice-product-badge--${state}`}>
-              {state === 'available' ? 'In Stock' : state === 'out-of-stock' ? 'Out of Stock' : 'Price on Request'}
+              {state === 'available' ? <><Icon name="check" /> In Stock</> : state === 'out-of-stock' ? 'Out of Stock' : 'Price on Request'}
             </span>
           </div>
           <p className="slice-product-sku">{prod.id}</p>
           <h2 className="slice-product-title">{prod.name}</h2>
-          <p className="slice-product-meta">{prod.brand} · {prod.rating ? `${prod.rating} (${prod.reviews} reviews)` : 'No reviews yet'}</p>
+          <p className="slice-product-meta">{prod.brand} · {prod.rating ? <><Icon name="star" /> {prod.rating} ({prod.reviews} reviews)</> : 'No reviews yet'}</p>
           <p className="slice-product-price"><strong>{money(prod.price)}</strong>{prod.listPrice ? <> <s>{money(prod.listPrice)}</s></> : null} <span>/ {prod.uom}</span></p>
           <p className="slice-product-stock">{prod.stock > 0 ? `In stock: ${prod.stock.toLocaleString()}` : 'Out of stock'}</p>
           <div className="slice-product-footer">
@@ -239,7 +240,7 @@ function ScreenNode({
           onClick={actionHandler?.onClick}
         >
           {component.id === 'CMP-119' && (
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m1 0-1 14H8L7 6m4 4v6m4-6v6" /></svg>
+            <Icon name="trash" />
           )}
           {buyerActionLabel}
         </button>

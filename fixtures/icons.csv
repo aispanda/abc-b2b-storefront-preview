@@ -1,0 +1,13 @@
+id,name,sldsUtility,usage,sizePx,aria
+ICO-001,star,utility:favorite,rating value on cards and PDP,16,decorative text label present
+ICO-002,trash,utility:delete,cart Remove button,16,decorative text label present
+ICO-003,search,utility:search,header search submit,16,decorative text label present
+ICO-004,cart,utility:cart,header cart nav link,16,decorative text label present
+ICO-005,user,utility:user,sign in and profile nav link,16,decorative text label present
+ICO-006,filter,utility:filter_list,filters heading,16,decorative text label present
+ICO-007,sort,utility:sort,sort by control label,16,decorative text label present
+ICO-008,check,utility:check,in-stock badge and success notice,16,decorative text label present
+ICO-009,alert,utility:warning,error alert,16,decorative text label present
+ICO-010,chevron,utility:chevronright,breadcrumb separator,16,decorative
+ICO-011,box,utility:package,missing product image placeholder,48,role img with label
+ICO-012,close,utility:close,dismiss notice button,16,button aria-label Dismiss

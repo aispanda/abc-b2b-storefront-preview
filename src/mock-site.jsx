@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { ProductImage } from './components/ProductImage.jsx';
+import { Icon } from './components/Icon.jsx';
 import { normalizeHashPath, routeHref } from './lib/mock-store-router.js';
 import { resolveMockSiteRoute, buildMockSiteNavItems } from './mock-site-config.js';
 import slice from '../fixtures/slice-products.json';
@@ -26,14 +27,14 @@ const money = (v) => v == null ? 'Price on request' : `$${Number(v).toFixed(2)}`
 const bySku = (sku) => PRODUCTS.find((p) => p.id === sku);
 const badge = (p) => p.price == null ? <span className="ms-badge req">Price on request</span>
   : p.stock === 0 ? <span className="ms-badge out">Out of stock</span>
-  : <span className="ms-badge">In stock</span>;
+  : <span className="ms-badge"><Icon name="check" /> In stock</span>;
 
 function Card({ p, add, go }) {
   return (<article className="ms-card">{badge(p)}
     <a href={routeHref(`/product/${p.id}`)} aria-label={p.name}><ProductImage product={p} className="ms-img" /></a>
     <div className="ms-sku">{p.id}</div>
     <a className="ms-title" href={routeHref(`/product/${p.id}`)}>{p.name}</a>
-    <div>{p.brand} · {p.rating ? `${p.rating} (${p.reviews} reviews)` : 'No ratings yet'}</div>
+    <div>{p.brand} · {p.rating ? <><Icon name="star" /> {p.rating} ({p.reviews} reviews)</> : 'No ratings yet'}</div>
     <div><span className="ms-price">{money(p.price)}</span> <span className="ms-uom">/ {p.uom}</span></div>
     <div className="ms-foot">
       {p.price == null ? <button className="btn2" onClick={() => go('/checkout')}>Request quote</button>
@@ -49,7 +50,7 @@ function Filters({ cats, brands, sel, setSel }) {
           setSel({ ...sel, [key]: e.target.checked ? [...sel[key], v] : sel[key].filter((x) => x !== v) })} />{v}
       </label><span>{n}</span></div>))}</fieldset>);
   const count = (k, v) => PRODUCTS.filter((p) => p[k] === v).length;
-  return (<aside className="ms-panel ms-filters" aria-label="Filters"><h2>Filters</h2>
+  return (<aside className="ms-panel ms-filters" aria-label="Filters"><h2><Icon name="filter" /> Filters</h2>
     {group('Category', cats.map((c) => [c, count('category', c)]), 'category')}
     {group('Brand', brands.map((b) => [b, count('brand', b)]), 'brand')}
     <button className="btn2" onClick={() => setSel({ category: [], brand: [] })}>Clear all</button></aside>);
@@ -67,7 +68,7 @@ function Listing({ title, items, add, go, sort, setSort }) {
     <div className="ms-layout"><Filters cats={cats} brands={brands} sel={sel} setSel={setSel} />
       <section><div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 12 }}>
         <span>{list.length} products</span>
-        <label>Sort by <select aria-label="Sort by" value={sort} onChange={(e) => setSort(e.target.value)}>
+        <label><Icon name="sort" /> Sort by <select aria-label="Sort by" value={sort} onChange={(e) => setSort(e.target.value)}>
           {searchFx.sortOptions.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
         </select></label></div>
         {list.length ? <div className="ms-grid2">{list.map((p) => <Card key={p.id} p={p} add={add} go={go} />)}</div>
@@ -164,7 +165,7 @@ function App() {
                     ? { ...x, quantity: Math.max(1, Number(e.target.value) || 1) } : x))} />
                 <button aria-label={`Increase quantity for ${p.name}`} onClick={() =>
                   setCart(cart.map((x) => x.sku === l.sku ? { ...x, quantity: x.quantity + 1 } : x))}>+</button>
-                <button className="btn2 ms-remove" aria-label={`Remove ${p.name} from cart`} onClick={() => setCart(cart.filter((x) => x.sku !== l.sku))}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m1 0-1 14H8L7 6m4 4v6m4-6v6"/></svg>Remove</button>
+                <button className="btn2 ms-remove" aria-label={`Remove ${p.name} from cart`} onClick={() => setCart(cart.filter((x) => x.sku !== l.sku))}><Icon name="trash" />Remove</button>
               </div></div>
             <strong>{money(p.price * l.quantity)}</strong></div>); })}
       </section>
@@ -242,17 +243,17 @@ function App() {
         window.location.hash = `#/search?q=${encodeURIComponent(query)}`; setPath('/search'); }}>
         <input aria-label="Search products" placeholder="Search by product, SKU or brand" value={query}
           onChange={(e) => setQuery(e.target.value)} />
-        <button type="submit">Search</button></form>
+        <button type="submit"><Icon name="search" /> Search</button></form>
       <nav className="ms-nav" aria-label="Main">
         {buildMockSiteNavItems(route.path, count).map((n) => (
-          <a key={n.path} href={n.href} aria-current={n.active ? 'page' : undefined}>{n.label}</a>))}
-        {user ? <a href={routeHref('/profile')}>{user.name}</a>
-              : <a href={routeHref('/login')}>Sign in</a>}
+          <a key={n.path} href={n.href} aria-current={n.active ? 'page' : undefined}>{n.path === '/cart' && <Icon name="cart" />}{n.label}</a>))}
+        {user ? <a href={routeHref('/profile')}><Icon name="user" /> {user.name}</a>
+              : <a href={routeHref('/login')}><Icon name="user" /> Sign in</a>}
       </nav></div></header>
     <main className="ms-wrap ms-main">
-      {notice && <div className="ms-ok" role="status">{notice}
+      {notice && <div className="ms-ok" role="status"><Icon name="check" /> {notice}
         <button aria-label="Dismiss" style={{ float: 'right', border: 0, background: 'none', cursor: 'pointer' }}
-          onClick={() => setNotice('')}>×</button></div>}
+          onClick={() => setNotice('')}><Icon name="close" /></button></div>}
       {body}
     </main>
     <footer className="ms-footer"><div className="ms-wrap">
@@ -268,7 +269,7 @@ function ProductPage({ sku, add, go }) {
   const valid = qty >= rule.min && qty <= rule.max && (qty - rule.min) % rule.step === 0;
   const images = p.id === 'SKU-NIT-100'
     ? [p, { ...p, imageUrl: 'assets/products/sku-nit-100-detail.png', imageAlt: 'Nitrile gloves detail view' }] : [p];
-  return (<><p><a href={routeHref('/')}>Home</a> / <a href={routeHref('/category')}>{p.category}</a> / {p.name}</p>
+  return (<><p><a href={routeHref('/')}>Home</a> <Icon name="chevron" /> <a href={routeHref('/category')}>{p.category}</a> <Icon name="chevron" /> {p.name}</p>
     <div className="ms-pdp"><section>
       <ProductImage product={images[img]} className="ms-img" />
       {images.length > 1 && <div className="ms-thumbs">{images.map((im, i) => (
@@ -278,7 +279,7 @@ function ProductPage({ sku, add, go }) {
     <section className="ms-buy">{badge(p)}
       <h1 id="mock-site-page-title" tabIndex={-1}>{p.name}</h1>
       <div className="ms-sku">SKU: {p.id}</div>
-      <p>{p.brand} · {p.rating ? `${p.rating} (${p.reviews} reviews)` : 'No ratings yet'}</p>
+      <p>{p.brand} · {p.rating ? <><Icon name="star" /> {p.rating} ({p.reviews} reviews)</> : 'No ratings yet'}</p>
       <p><span className="ms-price">{money(p.price)}</span> <span className="ms-uom">/ {p.uom}</span>
         {p.listPrice && <span> · List {money(p.listPrice)}</span>}</p>
       <p>{p.stock > 0 ? `${p.stock} in stock` : 'Out of stock'} · {p.pack || p.uom}</p>
@@ -377,7 +378,7 @@ function AuthPage({ kind, go, setUser, setNotice }) {
     go('/');
   };
   return (<section className="ms-panel ms-form"><h1 id="mock-site-page-title" tabIndex={-1}>{titles[kind]}</h1>
-    {err && <div className="ms-alert" role="alert">{err}</div>}
+    {err && <div className="ms-alert" role="alert"><Icon name="alert" /> {err}</div>}
     <form onSubmit={submit}>
       {kind === 'register' && <Field label="Full name" value={name} onChange={(e) => setName(e.target.value)} />}
       {kind !== 'change-password' && <Field label="Email Address" type="email" value={email} onChange={(e) => setEmail(e.target.value)} />}
@@ -436,7 +437,7 @@ function AddressForm({ go, onSave }) {
   const [err, setErr] = useState('');
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
   return (<section className="ms-panel ms-form"><h1 id="mock-site-page-title" tabIndex={-1}>Add Address</h1>
-    {err && <div className="ms-alert" role="alert">{err}</div>}
+    {err && <div className="ms-alert" role="alert"><Icon name="alert" /> {err}</div>}
     <form onSubmit={(e) => { e.preventDefault();
       if (!f.name || !f.street || !f.city || !f.postalCode) return setErr('Complete the required address fields.');
       onSave({ ...f, addressId: `ADR-${Date.now()}`, isDefault: false }); }}>

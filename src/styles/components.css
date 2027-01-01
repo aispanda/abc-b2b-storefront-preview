@@ -269,7 +269,7 @@
 @media (max-width:900px){.slice-products{grid-template-columns:1fr}}
 .slice-product{display:flex;flex-direction:column;gap:8px;box-sizing:border-box;height:100%;border:1px solid var(--spec-border-card,#c9c9c9);border-radius:var(--spec-radius-card,8px);padding:16px;background:var(--color-surface);color:var(--spec-text,#2e2e2e)}
 .slice-product-media{position:relative}
-.slice-product-badge{position:absolute;top:8px;left:8px;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;line-height:16px}
+.slice-product-badge{display:inline-flex;align-items:center;gap:4px;position:absolute;top:8px;left:8px;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;line-height:16px}
 .slice-product-badge--available{background:var(--spec-badge-in-bg,#ebf7ee);color:var(--spec-badge-in-ink,#194e31)}
 .slice-product-badge--out-of-stock{background:var(--spec-badge-out-bg,#fde8e8);color:var(--spec-badge-out-ink,#ba0517)}
 .slice-product-badge--price-on-request{background:var(--spec-surface-panel,#f3f3f3);color:var(--spec-text-muted,#5c5c5c)}
