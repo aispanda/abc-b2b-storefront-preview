@@ -97,7 +97,7 @@ export function checkEvidence(input, { strict = false } = {}) {
     if (!tokenNames.has(`--chart-${i}`)) f.push(`REG-TOK-003 --chart-${i} missing`);
   for (let i = 5; i <= 8; i++)
     if (!tokenNames.has(`--chart-${i}`)) gap('REG-TOK-003', `--chart-${i} not landed yet (W0-B)`);
-  // Strip per file: a stray /* in one source must not swallow others.
+  // Strip per file: an unmatched /* in one source must not swallow others.
   const allSources = [...Object.values(input.shellSources), input.tokensCss || '',
     input.tokens.map((t) => t.value).join(' ')]
     .map(stripComments).join('\n');

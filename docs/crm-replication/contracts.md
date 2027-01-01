@@ -41,4 +41,4 @@ AppShell=launcher/search/nav/profile/density; PageHeader=header/highlights; Path
 EVD-001 Account Burlington, SHOT-001/002; ORG-001..008 W1 pages; EVD-002..009 reserved W1-01..08, EVD-010 metadata; SHOT-003..018 W1 1280/390 pairs; PAT additions W0-E PAT-HDR/PATH/TAB/REL/ACT/LCH/SRCH/TOAST/MODAL/POP/ACC/PROG/MET/DASH/CHART/RPT/EMPTY/SKEL/EDIT/BULK-001. Integrator allocates beyond.
 
 ## 8 Return envelope
-{"agent":"W0-00","status":"done|blocked|partial","filesWritten":[],"hashes":{},"counts":{"unit":"","n":0},"gaps":[],"exceptions":[],"gate":"none|rajeev|integrator"}
+{"agent":"W0-00","status":"done|blocked|partial","filesWritten":[],"hashes":{},"counts":{"unit":"","n":0},"gaps":[],"exceptions":[],"gate":"none|owner|integrator"}

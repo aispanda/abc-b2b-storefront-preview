@@ -22,7 +22,7 @@ Existing machinery retained: SchemaViews list/detail/related, admin-kit DataTabl
 `w0-e-story-matrix.csv`: 160 generated story-state-viewport-density rows = 40 shell-states x 2 viewports (1280x800,390x844) x 2 densities (comfy,compact). Titles `CRM/<Shell>`, deterministic storyIds. States cover default/filtered/empty/loading/error, launcher/search, Path complete/current/future/guidance/no-path, tabs/related/activity, form validation/lookup/picklist, analytics filtered/drill-down. Generator expands from registers; hand-written stories only sample shells. Every story: evidenceId or gap, axe, keyboard, no clipped 390, visual diff threshold.
 
 ## Ownership / sequence
-Wave2 one agent per primitive, disjoint files, fragment proposals only; integrator owns registers. Sample gate Account+Orders PageHeader/Highlights first, Rajeev approves, then Path/Tabs/Related/Activity, Launcher/Search/List, Feedback/Form, Analytics/HXL. Proof new object config-only zero JSX.
+Wave2 one agent per primitive, disjoint files, fragment proposals only; integrator owns registers. Sample gate Account+Orders PageHeader/Highlights first, owner approves, then Path/Tabs/Related/Activity, Launcher/Search/List, Feedback/Form, Analytics/HXL. Proof new object config-only zero JSX.
 
 ## Gaps
 Evidence ORG-001..008 capture pending; exact tokens DevTools/SLDS source-tagged; chart shells 9/10 pending; HXL renderer subset; edit/bulk placeholders view-only; B2B storefront org not set up.
