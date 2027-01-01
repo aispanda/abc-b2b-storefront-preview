@@ -1,5 +1,6 @@
 {
   "seeds": [
+    { "rule": "REG-EVID-004", "kind": "evidenceUnknownStory", "patternId": "PAT-SEED-904", "storyId": "pathbar--nowhere" },
     {"rule": "REG-EVID-001", "kind": "patternWithoutEvidence", "patternId": "PAT-HDR-999"},
     {"rule": "REG-EVID-002", "kind": "evidenceBadHash", "evidenceId": "EVD-999", "sha256": "bad"},
     {"rule": "REG-EVID-003", "kind": "evidenceDishonestGap", "evidenceId": "EVD-998", "gapStatus": "captured"},

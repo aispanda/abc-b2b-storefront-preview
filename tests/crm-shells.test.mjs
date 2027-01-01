@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { crmStoryId, stateSlug } from '../scripts/generate-crm-shells.mjs';
+import { assertRenderable, crmStoryId, stateSlug } from '../scripts/generate-crm-shells.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -14,6 +14,11 @@ test('CRM story IDs follow the verified Storybook contract', () => {
   assert.equal(stateSlug('EmptyRelated'), 'empty-related');
   assert.equal(crmStoryId('orders-list', 'Default'), 'crm-orders-list--default');
   assert.equal(crmStoryId('order-detail', 'Details'), 'crm-order-detail--details');
+});
+
+test('generator refuses a state the component cannot render', () => {
+  assert.doesNotThrow(() => assertRenderable('SchemaListView', 'Default', 'orders-list'));
+  assert.throws(() => assertRenderable('SchemaListView', 'Empty', 'orders-list'), /cannot render state "Empty"/);
 });
 
 test('generated CRM catalog and stories cover pages.csv with the required contract', () => {

@@ -124,15 +124,15 @@ function HighlightsPanel({ objectName }) {
   const record = useRecordContext();
   if (!record) return null;
   return (
-    <div className="flex flex-row flex-wrap items-center gap-4 rounded-lg border bg-card p-4 my-2">
-      <Icon name={obj.iconName} size={32} />
+    <div data-part="PageHeader" className="flex flex-row flex-wrap items-center gap-4 rounded-lg border bg-card p-4 my-2">
+      <span data-part="PageHeader.icon"><Icon name={obj.iconName} size={32} /></span>
       <div>
         <p className="text-sm text-muted-foreground">{copy(obj.labelKey)}</p>
-        <p className="text-xl font-bold">{String(record[obj.titleField] ?? record.id)}</p>
+        <p data-part="PageHeader.title" className="text-xl font-bold">{String(record[obj.titleField] ?? record.id)}</p>
       </div>
       {(obj.highlightFields?.length ? obj.highlightFields : obj.listColumns.slice(1, 4)).map((fieldName) => (
         <div key={fieldName}>
-          <p className="text-sm text-muted-foreground">{copy(obj.fields[fieldName].labelKey)}</p>
+          <p data-part="PageHeader.label" className="text-sm text-muted-foreground">{copy(obj.fields[fieldName].labelKey)}</p>
           <FieldCell objectName={objectName} fieldName={fieldName} />
         </div>
       ))}
@@ -142,7 +142,7 @@ function HighlightsPanel({ objectName }) {
 
 function Section({ objectName, section }) {
   return (
-    <details open={section.defaultOpen} className="rounded-lg border bg-card p-4 my-2">
+    <details data-part="SchemaRecordDetail.card" open={section.defaultOpen} className="rounded-lg border bg-card p-4 my-2">
       <summary className="cursor-pointer font-semibold">{copy(section.titleKey)}</summary>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
         {section.fields.map((fieldName) => (

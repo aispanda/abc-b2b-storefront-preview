@@ -14,6 +14,22 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const checkMode = process.argv.includes('--check');
 const read = (relativePath) => fs.readFileSync(path.join(root, relativePath), 'utf8');
 
+// States the components can really show today. A page row for any other state
+// would publish a story whose name says Empty or Path while it shows Default.
+// Add a state here in the same change that makes the component render it.
+export const RENDERABLE_STATES = Object.freeze({
+  SchemaListView: ['Default'],
+  SchemaRecordDetail: ['Details'],
+  SchemaRecordModal: [],
+  AnalyticsCanvas: [],
+});
+
+export function assertRenderable(shell, state, pageId) {
+  if (!(RENDERABLE_STATES[shell] || []).includes(state)) {
+    throw new Error(`${pageId}: ${shell} cannot render state "${state}" yet; build it before adding the page row`);
+  }
+}
+
 export function stateSlug(state) {
   return String(state ?? '')
     .replace(/([a-z0-9])([A-Z])/g, '$1-$2')
@@ -113,6 +129,7 @@ function load() {
     if (!allowed || !allowed.has(row.state)) {
       throw new Error(`state "${row.state}" is not a ${shell} story-matrix state on ${row.pageId}`);
     }
+    assertRenderable(shell, row.state, row.pageId);
     const patternIds = String(row.patternIds || '').split(';').filter(Boolean);
     if (!patternIds.length) throw new Error(`no patternIds on ${row.pageId}/${row.state}`);
     for (const patternId of patternIds) {

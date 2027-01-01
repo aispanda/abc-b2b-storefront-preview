@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><title>Synthetic page with Lightning-like shadow roots</title>
+<style>:root{--slds-g-spacing-4:1rem}body{margin:0;font:14px sans-serif}</style>
+<div class="slds-spinner" style="width:20px;height:20px">busy</div>
+<mock-record></mock-record>
+<script>
+class MockPath extends HTMLElement { connectedCallback() {
+  this.attachShadow({ mode: 'open' }).innerHTML = `<style>
+  .slds-path{height:40px;background:#fff}.slds-path__item{position:relative;height:32px;color:#fff}
+  .slds-path__item::before{content:"";position:absolute;inset:0;height:16px;background:rgb(1,68,134);transform:skew(28deg)}</style>
+  <div class="slds-path"><div class="slds-path__item slds-is-current" hidden>hidden copy</div>
+  <div class="slds-path__item slds-is-current">Synthetic stage</div></div>`; } }
+class MockRecord extends HTMLElement { connectedCallback() {
+  this.attachShadow({ mode: 'open' }).innerHTML = `<style>
+  .slds-page-header{padding:var(--slds-g-spacing-4);background:#f3f3f3}td:hover{background:#eee}</style>
+  <div class="slds-page-header">Synthetic record</div><mock-path></mock-path>
+  <table class="slds-table"><tbody><tr><td>cell</td></tr></tbody></table>`; } }
+customElements.define('mock-path', MockPath); customElements.define('mock-record', MockRecord);
+setTimeout(() => document.querySelector('.slds-spinner').remove(), 900);
+</script>

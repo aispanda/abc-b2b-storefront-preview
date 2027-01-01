@@ -1,0 +1,9 @@
+orgPageId,stateId,storyId,orgPath,frame,activate,density,notes
+ORG-001,Record,crm-account-detail--details,/lightning/r/Account/{Account}/view,,"role=tab[name=""Details""]",comfy,Account record page
+ORG-001,Activity,,/lightning/r/Account/{Account}/view,,"role=tab[name=""Activity""]",comfy,Activity timeline; no replica story yet
+ORG-001,Feed,,/lightning/r/Account/{Account}/view,,"role=tab[name=""Chatter""]",comfy,Chatter feed; no replica story yet
+ORG-002,Record,,/lightning/r/Opportunity/{Opportunity}/view,,,comfy,Path is measured here; needs an active Opportunity path in the org
+ORG-003,List,crm-orders-list--default,/lightning/o/Order/list,,,comfy,Order list view
+ORG-003,Record,crm-order-detail--details,/lightning/r/Order/{Order}/view,,,comfy,Needs one Order record in the org
+ORG-004,Report,,/lightning/r/Report/{Report}/view,iframe#waveApexPage,,comfy,Light tier; frame selector is a candidate
+ORG-005,Dashboard,,/lightning/r/Dashboard/{Dashboard}/view,iframe#waveApexPage,,comfy,Light tier; needs one dashboard in the org; frame selector is a candidate

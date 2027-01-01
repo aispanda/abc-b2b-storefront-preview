@@ -9,8 +9,9 @@
 //  006 domDump JSON parses, tokenCount>0, nodes.length>0;
 //      #066afe flagged on storybook/mock-site shots (brand lock #0176d3)
 // Screenshots are private demo-org evidence: filePath may be repo-relative,
-// evidence-root-relative (../evidence), or absolute. Never public repo copies
-// of org shots. Empty-but-valid registers pass (Wave 1 fills rows).
+// evidence-root-relative (../evidence), or library:<path> inside the private
+// SCREENSHOT_LIBRARY folder. Never absolute, never public repo copies of org
+// shots. Without the library (CI) those rows are counted as library_unchecked. Empty-but-valid registers pass (Wave 1 fills rows).
 // --seeded proves each rule can fail, one isolated seed per rule, in memory.
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
@@ -62,7 +63,7 @@ export function imageDims(buf) {
 // rows/evidenceRows: parsed CSV objects. files: Map path -> Buffer for every
 // referenced file that exists (key = row filePath/domDumpPath as written).
 // orphans: image paths on disk with no register row.
-export function checkScreenshots({ header, rows, evidenceHeader, evidenceRows = [], screenIds, files, orphans = [] }) {
+export function checkScreenshots({ header, rows, evidenceHeader, evidenceRows = [], screenIds, files, orphans = [], hasLibrary = true }) {
   const f = [];
   if (header !== SHOT_HEADER) f.push(`REG-SHOT-001 screenshots.csv header drift: ${header}`);
   if (evidenceHeader !== undefined && evidenceHeader !== EVIDENCE_HEADER)
@@ -83,7 +84,12 @@ export function checkScreenshots({ header, rows, evidenceHeader, evidenceRows = 
     if (r.screenId && !screenIds.has(r.screenId) && !/^ORG-00[1-8]$/.test(r.screenId))
       f.push(`REG-SHOT-003 ${r.shotId} screenId ${r.screenId} unresolved`);
     const buf = files.get(r.filePath);
-    if (r.filePath && !buf) f.push(`REG-SHOT-002 ${r.shotId} filePath missing ${r.filePath}`);
+    const inLibrary = /^library:/.test(r.filePath || '');
+    if (r.filePath && (isAbsolute(r.filePath) || /^library:(\/|.*\.\.)/.test(r.filePath)))
+      f.push(`REG-SHOT-002 ${r.shotId} filePath must be relative (library:<path>), not ${r.filePath}`);
+    if (r.sourceType === 'org-reference' && r.filePath && !inLibrary)
+      f.push(`REG-SHOT-002 ${r.shotId} org image must stay in the private library (library:<path>)`);
+    if (r.filePath && !buf && (hasLibrary || !inLibrary)) f.push(`REG-SHOT-002 ${r.shotId} filePath missing ${r.filePath}`);
     if (buf) {
       if (sha256(buf) !== r.sha256) f.push(`REG-SHOT-002 ${r.shotId} sha256 mismatch ${r.filePath}`);
       if (buf.length !== Number(r.bytes)) f.push(`REG-SHOT-002 ${r.shotId} bytes ${r.bytes} != actual ${buf.length}`);
@@ -150,7 +156,12 @@ function main() {
   const evidenceRows = parseCsv(evText);
   const screens = JSON.parse(readFileSync(join(root, 'fixtures/storefront-screens.fixtures.json'), 'utf8'));
   const screenIds = new Set(Object.keys(screens.screens || {}));
-  const resolve = (p) => [p, join(root, p), join(evidenceRoot, p), join(root, '..', p)]
+  const library = process.env.SCREENSHOT_LIBRARY || '';
+  const pages = parseCsv(readFileSync(join(root, 'fixtures/registers/pages.csv'), 'utf8'));
+  for (const page of pages) screenIds.add(page.pageId);
+  const resolve = (p) => p.startsWith('library:')
+    ? [library && join(library, p.slice(8))].find((c) => c && existsSync(c))
+    : [p, join(root, p), join(evidenceRoot, p), join(root, '..', p)]
     .find((c) => isAbsolute(c) && existsSync(c) && statSync(c).isFile());
   const files = new Map();
   for (const r of rows) for (const p of [r.filePath, r.domDumpPath]) {
@@ -168,8 +179,9 @@ function main() {
   const findings = checkScreenshots({
     header: shotText.split('\n')[0].trim(), rows,
     evidenceHeader: evText.split('\n')[0].trim(), evidenceRows,
-    screenIds, files, orphans,
+    screenIds, files, orphans, hasLibrary: Boolean(library),
   });
+  const unchecked = library ? 0 : rows.filter((r) => r.filePath.startsWith('library:')).length;
 
   if (process.argv.includes('--seeded')) {
     // One isolated seed per rule; synthetic PNG header (dims only) + dump.
@@ -185,7 +197,7 @@ function main() {
     const good = {
       shotId: 'SHOT-001', screenId: 'ORG-001', stateId: 'default', viewport: '1280x800',
       density: 'comfy', sourceType: 'org-reference', sourceUrl: 'org:account-list',
-      filePath: 'evidence/ORG-001/shot-1280.png', sha256: sha256(img),
+      filePath: 'library:ORG-001/shot-1280.png', sha256: sha256(img),
       widthPx: '1280', heightPx: '800', bytes: String(img.length),
       domDumpPath: 'evidence/ORG-001/dom-dump.json',
       capturedAt: '2027-01-01T00:00:00Z', notes: '',
@@ -199,7 +211,9 @@ function main() {
       ['REG-SHOT-001', run({}, { header: 'shotId,screenId' })],
       ['REG-SHOT-002', run({ sha256: '0'.repeat(64) })],
       ['REG-SHOT-002', run({ widthPx: '390' })],
-      ['REG-SHOT-002', run({ filePath: 'evidence/ORG-001/missing.png' })],
+      ['REG-SHOT-002', run({ filePath: 'library:ORG-001/missing.png' })],
+      ['REG-SHOT-002', run({ filePath: '/srv/shot.png' })],
+      ['REG-SHOT-002', run({ filePath: 'docs/screenshots/org.png' })],
       ['REG-SHOT-003', run({ screenId: 'ORG-099' })],
       ['REG-SHOT-004', run({}, { orphans: ['evidence/ORG-002/shot-1280.png'] })],
       ['REG-SHOT-005', run({ bytes: String(MAX_BYTES + 1) })],
@@ -217,7 +231,7 @@ function main() {
     process.exit(ok ? 0 : 1);
   }
   if (findings.length) { console.error(`FAIL REG-SHOT\n${findings.join('\n')}`); process.exit(1); }
-  console.log(`PASS REG-SHOT shots=${rows.length} evidence=${evidenceRows.length} screens=${screenIds.size} orphans=0`);
+  console.log(`PASS REG-SHOT shots=${rows.length} evidence=${evidenceRows.length} screens=${screenIds.size} orphans=0 library_unchecked=${unchecked}`);
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) main();

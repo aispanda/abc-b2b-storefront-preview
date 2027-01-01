@@ -45,6 +45,14 @@ export function checkEvidence(input, { strict = false } = {}) {
   const f = []; const gaps = []; const recordedGaps = [];
   const gap = (code, msg) => (strict ? f : gaps).push(`${code} GAP ${msg}`);
 
+  // REG-EVID-004 (proposed) a storyId is a real generated story or is marked
+  // pending:<planned id>. Before this rule no CRM evidence or pattern row resolved.
+  const checkStory = (owner, storyId) => {
+    if (storyId && !storyId.startsWith('pending:') && !input.storyIds.has(storyId))
+      f.push(`REG-EVID-004 ${owner} storyId ${storyId} is not a generated story; fix it or mark pending:`);
+  };
+  for (const p of input.patterns) checkStory(p.patternId, p.storyId);
+
   // REG-EVID-001 shell/pattern evidenceId+storyId (new Lightning
   // patterns PAT-HDR/PATH/TAB/... must carry both; legacy patterns
   // are a named gap until W0-E/integrator backfills).
@@ -75,6 +83,7 @@ export function checkEvidence(input, { strict = false } = {}) {
     else if (r.gapStatus !== 'captured' && !r.notes)
       f.push(`REG-EVID-003 ${r.evidenceId} ${r.gapStatus} without named gap in notes`);
     if (!r.storyId) f.push(`REG-EVID-001 ${r.evidenceId} lacks storyId`);
+    checkStory(r.evidenceId, r.storyId);
   }
 
   // REG-TOK-001 no raw hex/px in shell sources (comments stripped;
@@ -189,6 +198,7 @@ function load() {
     chartTypes: parseCsv(read('fixtures/registers/chart-types.csv')),
     widgets: JSON.parse(read('fixtures/registers/widgets.json')).widgets,
     evidenceRows, fileHashes, shellSources,
+    storyIds: new Set(JSON.parse(read('src/generated/crm-pages.json')).pages.map((p) => p.storyId)),
   };
 }
 
@@ -200,6 +210,7 @@ function applySeeds(input, seeds) {
       { evidenceId: s.evidenceId, sha256: s.sha256, gapStatus: 'partial', notes: 'seed', storyId: 'x', screenshotId: 'SHOT-900' });
     if (s.kind === 'evidenceDishonestGap') (x.evidenceRows ??= []).push(
       { evidenceId: s.evidenceId, gapStatus: s.gapStatus, storyId: 'x' });
+    if (s.kind === 'evidenceUnknownStory') x.patterns.push({ patternId: s.patternId, evidenceId: 'EVD-900', storyId: s.storyId });
     if (s.kind === 'shellRawHex') x.shellSources['seed.jsx'] = s.source;
     if (s.kind === 'tokenUntaggedSource') x.tokens.push({ name: s.name, value: '1px', source: s.source });
     if (s.kind === 'chartColourMissing') x.tokens = x.tokens.filter((t) => t.name !== s.remove);
