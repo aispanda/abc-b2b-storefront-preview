@@ -136,3 +136,14 @@ test('no button label overflow on any screen; cart Remove icon+label auto width'
   const box = await remove.boundingBox();
   expect(box.width).toBeGreaterThan(80); // auto width, not 32px stepper box
 });
+
+test('no top banner or mock disclaimer; single footer note only', async ({ page }) => {
+  for (const [hash] of ROUTES) {
+    await page.goto(`/mock-site.html${hash}`);
+    await expect(page.locator('.ms-top')).toHaveCount(0);
+    const text = await page.locator('body').innerText();
+    expect(text).not.toContain('Mock storefront');
+    expect(text).not.toContain('no live backend');
+    await expect(page.locator('footer')).toHaveText('Prices and availability are sample data.');
+  }
+});

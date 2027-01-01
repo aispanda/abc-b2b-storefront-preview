@@ -236,7 +236,6 @@ function App() {
   }
 
   return (<div data-mock-site data-mock-route={route.key} data-screen={route.screenId} data-cart-count={count}>
-    <div className="ms-top" role="region" aria-label="Store notice"><div className="ms-wrap">Contract pricing · Same-day shipping on in-stock orders by 4 p.m. ET</div></div>
     <header className="ms-header"><div className="ms-wrap ms-header-in">
       <a className="ms-logo" href={routeHref('/')}>Med<span>Supply</span> Storefront</a>
       <form className="ms-search" role="search" onSubmit={(e) => { e.preventDefault();
@@ -257,7 +256,7 @@ function App() {
       {body}
     </main>
     <footer className="ms-footer"><div className="ms-wrap">
-      Mock storefront — JSON data, no live backend. Prices and availability are sample data.</div></footer>
+      Prices and availability are sample data.</div></footer>
   </div>);
 }
 

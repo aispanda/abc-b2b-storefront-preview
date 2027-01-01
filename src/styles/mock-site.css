@@ -4,7 +4,6 @@
 *{box-sizing:border-box}body{margin:0;font-family:'Salesforce Sans',-apple-system,'Segoe UI',Roboto,sans-serif;background:#f3f3f3;color:#2e2e2e}
 a{color:#0176d3;text-decoration:none}a:hover{text-decoration:underline}
 .ms-wrap{max-width:1180px;margin:0 auto;padding:0 24px}
-.ms-top{background:#032d60;color:#fff;font-size:13px;padding:6px 0}
 .ms-header{background:#fff;border-bottom:1px solid #c9c9c9;position:sticky;top:0;z-index:20}
 .ms-header-in{display:flex;align-items:center;gap:20px;padding:12px 0;flex-wrap:wrap}
 .ms-logo{font-size:20px;font-weight:700;color:#032d60}.ms-logo span{color:#0176d3}
