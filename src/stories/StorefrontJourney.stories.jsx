@@ -5,6 +5,7 @@ import {
   journeyProducts, journeyFixtures,
 } from '../components/StorefrontJourney.jsx';
 import { copy } from '../lib/ui-copy.js';
+import { OrderSummary } from '../components/OrderSummary.jsx';
 import '../styles/mock-site.css';
 
 // Canonical interactive components: the clickable mock renders these
@@ -44,3 +45,16 @@ export const Profile = {
 };
 export const Addresses = { render: () => <AddressesPage addresses={[]} setAddresses={noop} go={noop} setNotice={noop} /> };
 export const Address = { render: () => <AddressForm go={noop} onSave={noop} /> };
+
+export const OrderSummaryRows = { render: () => (
+  <OrderSummary rows={[
+    { label: copy('mock.common.subtotal'), value: subtotal },
+    { label: copy('mock.common.shipping'), value: copy('mock.common.free') },
+    { label: copy('mock.common.tax'), value: totals.tax },
+    { label: copy('mock.common.total'), value: totals.total, grand: true },
+  ]} />) };
+export const OrderSummarySlice = { render: () => (
+  <OrderSummary variant="slice" rows={[
+    { label: copy('mock.common.subtotal'), value: subtotal },
+    { label: copy('mock.common.total'), value: totals.total, grand: true },
+  ]} />) };

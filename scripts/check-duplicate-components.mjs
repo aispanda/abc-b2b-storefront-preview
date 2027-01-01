@@ -54,6 +54,20 @@ export function checkDuplicateComponents({ mock, components, journeyStories = ''
       f.push(`REG-DUP-003 duplicate ${gone} reappeared (use ProductCard/Filters variant="slice")`);
   if ((journey.match(/variant === 'slice'/g) || []).length < 2)
     f.push('REG-DUP-003 ProductCard/Filters slice variant missing');
+  // 006 no private variant bodies / duplicated helpers (Gemini P1):
+  // Slice*/*SliceVariant helper components, local money()/toFixed(2)
+  // outside src/lib/format.js, ms-tot summary markup outside OrderSummary.
+  for (const [file, src] of Object.entries(components)) {
+    for (const name of defs(src))
+      if (/^Slice[A-Z]/.test(name) || /SliceVariant$/.test(name))
+        f.push(`REG-DUP-006 private variant-body helper ${name} in ${file}; collapse into one prop-driven JSX tree`);
+    if (/(?:const|function) money\b/.test(src) || /\.toFixed\(2\)/.test(src))
+      f.push(`REG-DUP-006 local money formatter in ${file}; import formatMoney from src/lib/format.js`);
+    if (!file.endsWith('OrderSummary.jsx') && /className=\{?["'`]ms-tot/.test(src))
+      f.push(`REG-DUP-006 order-summary ms-tot markup duplicated in ${file}; use <OrderSummary>`);
+  }
+  if (!/from '.\/OrderSummary\.jsx'/.test(journey) || (journey.match(/<OrderSummary/g) || []).length < 3)
+    f.push('REG-DUP-006 StorefrontJourney must reuse <OrderSummary> in cart/checkout/order-detail');
   // 004 shared primitive re-implemented in mock (markup signatures)
   if (/slice-product-badge|ms-badge[^>]*>\s*(<Icon[^>]*>\s*)?\{copy\('mock\.common\.(inStock|outOfStock|priceOnRequest)'/.test(mock))
     f.push('REG-DUP-004 mock re-implements stock badge markup (use <StockBadge>)');
@@ -99,7 +113,7 @@ if (isMain) {
       journeyStories: 'nothing',
       exemptions: { Ghost: 'seeded exemption must fail' },
     });
-    const codes = ['REG-DUP-001', 'REG-DUP-002', 'REG-DUP-003', 'REG-DUP-004', 'REG-DUP-005'];
+    const codes = ['REG-DUP-001', 'REG-DUP-002', 'REG-DUP-003', 'REG-DUP-004', 'REG-DUP-005', 'REG-DUP-006'];
     const ok = codes.every((c) => seeded.some((x) => x.startsWith(c)));
     console.log(ok ? `PASS seeded REG-DUP findings=${seeded.length}` : `FAIL seeded ${seeded.join('; ')}`);
     process.exit(ok && !findings.length ? 0 : 1);

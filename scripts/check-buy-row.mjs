@@ -24,7 +24,7 @@ export function checkBuyRow({ mockJsx, mockCss, screensJsx, componentsCss, quant
     findings.push('VQA-BUY-006 mock must have exactly one Remove (cart line)');
   if (!/slice-stepper/.test(mockJsx) || !/\.slice-stepper\{[^}]*height:40px[^}]*border:1px solid/.test(componentsCss))
     findings.push('VQA-BUY-007 Storybook PLP card lacks segmented 40px stepper');
-  if (/name="trash"/.test(mockJsx.slice(mockJsx.indexOf('function SliceCard'), mockJsx.indexOf('function Filters'))))
+  if (/name="trash"/.test(mockJsx.slice(mockJsx.indexOf('function Card'), mockJsx.indexOf('function Filters'))))
     findings.push('VQA-BUY-008 Storybook PLP card shows trash/Remove');
   if (!/quantity-stepper/.test(quantityJsx) || !/<QtyStepper/.test(quantityJsx)
       || !/\.quantity-stepper \{[^}]*height: 40px/.test(previewCss))

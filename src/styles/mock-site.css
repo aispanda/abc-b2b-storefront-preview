@@ -133,3 +133,14 @@ table.ms-table{width:100%;border-collapse:collapse;background:var(--color-surfac
 }
 
 .ms-guest-note{margin:0 0 12px;color:var(--spec-text)}
+
+/* Gemini final-check P1: no inline style={{}} in components
+   (REG-HARD-006); layout lives in classes + tokens. */
+.ms-listing-head{display:flex;justify-content:space-between;margin-bottom:12px}
+.ms-coupon-input{flex:1;padding:9px;border:1px solid var(--color-line);border-radius:var(--spec-radius-control)}
+.ms-btn-block{width:100%}
+.ms-btn-block--mt8{margin-top:8px}
+.ms-btn-block--mt12{margin-top:12px}
+.ms-panel--flush-scroll{padding:0;overflow-x:auto}
+.ms-btn--mt16{margin-top:16px}
+.ms-notice-dismiss{float:right;border:0;background:none;cursor:pointer}

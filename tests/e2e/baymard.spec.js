@@ -92,3 +92,12 @@ test('PLP mobile 390: sticky Filters drawer toggle', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Remove filter PPE / Gloves' })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(false);
 });
+
+test('checkout: billing same as shipping checked by default', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/mock-site.html#/checkout');
+  const billing = page.getByLabel(/Billing address same as shipping/);
+  await expect(billing).toBeChecked();
+  await billing.uncheck();
+  await expect(page.getByLabel(/Billing Street/)).toBeVisible();
+});

@@ -115,6 +115,14 @@ export function checkIconUsage({ assets, sources }) {
   }
   for (const name of used) if (!registered.has(name)) findings.push(`VQA-ICO-005 unregistered icon used: ${name}`);
   for (const name of registered) if (!used.has(name)) findings.push(`VQA-ICO-006 registered icon never used: ${name}`);
+  // VQA-ICO-008 sprite PATHS keys in Icon.jsx == registered icons 1:1
+  const iconSrc = sources['src/components/Icon.jsx'] || '';
+  const pathsBlock = iconSrc.match(/const PATHS = \{([\s\S]*?)\n\};/)?.[1] || '';
+  const pathNames = new Set([...pathsBlock.matchAll(/^\s{2}([a-z]+):/gm)].map((m) => m[1]));
+  for (const name of registered) if (!pathNames.has(name))
+    findings.push(`VQA-ICO-008 registered icon ${name} has no PATHS sprite path in Icon.jsx (renders null)`);
+  for (const name of pathNames) if (!registered.has(name))
+    findings.push(`VQA-ICO-008 PATHS sprite path ${name} has no assets.csv type=icon row`);
   return findings;
 }
 export function checkImagesAndBlue({ css }) {
@@ -164,8 +172,11 @@ for (const needle of ['PAT-IMG-001', 'WebP', 'quality 82', '1344x1008', '153600'
   if (!patternsText.includes(needle)) findings.push(`REG-AST-015 PAT-IMG-001 image spec/prompt template missing: ${needle}`);
 for (const needle of ['--spec-image-aspect,4 / 3', '--spec-image-max-width,800px', '--spec-image-fit,contain'])
   if (!tokensText.includes(needle)) findings.push(`REG-AST-013 image token missing: ${needle}`);
-if (existsSync(join(root, 'fixtures/icons.csv'))) findings.push('REG-AST-011 duplicate register fixtures/icons.csv exists; icons belong in assets.csv type=icon');
-if (!/seo-metadata\.csv/.test(deferred) || !/personas-permissions/.test(deferred) || !/fixtures-manifest\.json/.test(deferred) || !/patterns\.csv/.test(deferred))
+for (const dup of ['fixtures/icons.csv', 'fixtures/registers/icons.csv',
+  'fixtures/fixtures-manifest.csv', 'fixtures/registers/fixtures-manifest.csv'])
+  if (existsSync(join(root, dup)))
+    findings.push(`REG-AST-011 duplicate register ${dup} exists; icons belong in assets.csv type=icon, fixtures manifest is JSON only`);
+if (!/seo-metadata\.csv/.test(deferred) || !/personas-permissions/.test(deferred) || !/fixtures-manifest\.json/.test(deferred) || !/patterns\.csv/.test(deferred) || !/PAT-IMG-001/.test(deferred) || !/SRC-WCAG-001/.test(deferred) || !/screenIds,componentIds/.test(deferred))
   findings.push('REG-DEF-001 deferred tracker incomplete');
 if (process.argv.includes('--seeded')) {
   const bad = structuredClone(assets);
@@ -179,11 +190,12 @@ if (process.argv.includes('--seeded')) {
   bad.push({ ...bad.find((a) => a.type === 'icon'), assetId: 'ICO-099', name: 'ghost', path: '#ico-ghost', sldsIcon: 'utility:ghost', usage: 'nowhere' });
   const seeded = [
     ...checkAssets({ assets: bad, fileExists, fileSha, fileSize, fileBytes }),
-    ...checkIconUsage({ assets: bad, sources: { ...sources, 'src/mock-site.jsx': sources['src/mock-site.jsx'] + '\n<Icon name="rocket" /> ★\n<svg></svg>' } }),
+    ...checkIconUsage({ assets: bad, sources: { ...sources, 'src/mock-site.jsx': sources['src/mock-site.jsx'] + '\n<Icon name="rocket" /> ★\n<svg></svg>',
+      'src/components/Icon.jsx': (sources['src/components/Icon.jsx'] || '').replace('const PATHS = {', "const PATHS = {\n  rocket: 'M0 0',") } }),
     ...checkImagesAndBlue({ css: { x: '.ms-img{padding:12px;background:#f3f3f3;border:1px solid #c9c9c9;aspect-ratio:1/1} a{color:#066AFE}' } }),
   ];
   const ok = ['REG-AST-002','REG-AST-004','REG-AST-005','REG-AST-003','REG-AST-008',
-    'VQA-ICO-006','VQA-ICO-005','VQA-ICO-004','VQA-ICO-003','VQA-ICO-007','VQA-IMG-001','REG-AST-012','REG-AST-013','REG-AST-014','REG-AST-015']
+    'VQA-ICO-006','VQA-ICO-005','VQA-ICO-004','VQA-ICO-003','VQA-ICO-007','VQA-ICO-008','VQA-IMG-001','REG-AST-012','REG-AST-013','REG-AST-014','REG-AST-015']
     .every((c) => seeded.some((x) => x.startsWith(c)));
   console.log(ok ? `PASS seeded REG-AST/VQA-ICO/IMG findings=${seeded.length}` : `FAIL seeded ${seeded.join('; ')}`);
   process.exit(ok && !findings.length ? 0 : 1);

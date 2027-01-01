@@ -6,6 +6,8 @@ import { ProductImage } from './ProductImage.jsx';
 import { ProductCard, Filters } from './StorefrontJourney.jsx';
 import { Icon, IconSprite } from './Icon.jsx';
 import { copy } from '../lib/ui-copy.js';
+import { formatMoney as money } from '../lib/format.js';
+import { OrderSummary } from './OrderSummary.jsx';
 
 function visibleDataPoints(screen, componentId, stateId) {
   return Object.values(screen.dataPoints).filter(
@@ -32,9 +34,7 @@ function FieldValue({ point }) {
   return <span className="screen-value">{point.value}</span>;
 }
 
-const money = (v) => v == null ? copy('mock.common.priceOnRequest') : `$${v.toFixed(2)}`;
-
-function SlicePanel({ screenId, componentId, stateId }) {
+function ScreenStatePanel({ screenId, componentId, stateId }) {
   if (stateId !== 'populated') return null;
   if (screenId === 'SCR-013' && componentId === 'CMP-138') return <Filters variant="slice" facets={slice.facets} products={slice.products} />;
   if (screenId === 'SCR-013' && componentId === 'CMP-137') return (
@@ -47,13 +47,13 @@ function SlicePanel({ screenId, componentId, stateId }) {
     return prod ? <ProductImage product={prod} className="slice-cart-image" /> : null;
   }
   if (screenId === 'SCR-001' && componentId === 'CMP-120') return (
-    <dl className="slice-panel" data-testid="slice-cart-summary">
-      <div><dt>{copy('mock.common.subtotal')}</dt><dd>{money(slice.cart.subtotal)}</dd></div>
-      <div><dt>{copy('mock.common.promotionCoupon', { code: slice.cart.coupon })}</dt><dd>{money(slice.cart.promotion)}</dd></div>
-      <div><dt>{copy('mock.common.shipping')}</dt><dd>{money(slice.cart.shipping)}</dd></div>
-      <div><dt>{copy('mock.common.tax')}</dt><dd>{money(slice.cart.tax)}</dd></div>
-      <div><dt>{copy('mock.common.total')}</dt><dd><strong>{money(slice.cart.total)}</strong></dd></div>
-    </dl>);
+    <OrderSummary variant="slice" rows={[
+      { label: copy('mock.common.subtotal'), value: slice.cart.subtotal },
+      { label: copy('mock.common.promotionCoupon', { code: slice.cart.coupon }), value: slice.cart.promotion },
+      { label: copy('mock.common.shipping'), value: slice.cart.shipping },
+      { label: copy('mock.common.tax'), value: slice.cart.tax },
+      { label: copy('mock.common.total'), value: slice.cart.total, grand: true },
+    ]} />);
   return null;
 }
 
@@ -129,7 +129,7 @@ function ScreenNode({
           {point.value}
         </p>
       ))}
-      <SlicePanel screenId={screen.id} componentId={component.id} stateId={stateId} />
+      <ScreenStatePanel screenId={screen.id} componentId={component.id} stateId={stateId} />
       {fields.length > 0 && !(stateId === 'populated' && ((screen.id === 'SCR-013' && component.id === 'CMP-137') || (screen.id === 'SCR-001' && component.id === 'CMP-120'))) && (
         <dl className="screen-fields">
           {fields.map((point) => (

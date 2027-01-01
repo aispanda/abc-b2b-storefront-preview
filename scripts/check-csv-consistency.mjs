@@ -46,7 +46,7 @@ export function checkCsv({ assets, seo, sources, patterns, products, deferred, i
     for (const scr of p.usedInScreens.split(';').filter(Boolean))
       if (!/^SCR-\d{3}$/.test(scr)) f.push(`REG-CSV-008 pattern ${p.patternId} bad screen ${scr}`);
   }
-  for (const name of ['quantity-stepper', 'remove-line', 'buy-row', 'product-card', 'filters', 'form', 'checkout', 'icon'])
+  for (const name of ['quantity-stepper', 'remove-line', 'buy-row', 'product-card', 'filters', 'form', 'checkout', 'navigation-search', 'icon', 'seo', 'product-image'])
     if (!patterns.some((p) => p.name === name)) f.push(`REG-CSV-009 missing consistency pattern ${name}`);
   if (iconsCsv) f.push('REG-CSV-010 duplicate register fixtures/icons.csv exists');
   if (fixturesCsv) f.push('REG-CSV-010 duplicate register fixtures-manifest.csv exists; JSON manifest only');

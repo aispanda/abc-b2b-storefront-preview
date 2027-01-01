@@ -7,6 +7,8 @@ import { normalizeHashPath, routeHref } from '../lib/mock-store-router.js';
 import { resolveMockSiteRoute, buildMockSiteNavItems } from '../mock-site-config.js';
 import { buildSeo, applySeoHead } from '../lib/seo.js';
 import { copy } from '../lib/ui-copy.js';
+import { formatMoney as money } from '../lib/format.js';
+import { OrderSummary } from './OrderSummary.jsx';
 import slice from '../../fixtures/slice-products.json';
 import homeBff from '../data/mock-bff/home.json';
 import searchBff from '../data/mock-bff/search.json';
@@ -27,128 +29,149 @@ const PRODUCTS = slice.products;
 const home = homeBff.fixtures[0];
 const searchFx = searchBff.fixtures[0];
 const checkoutFx = checkoutBff.fixtures[0];
-const money = (v) => v == null ? copy('mock.common.priceOnRequest') : `$${Number(v).toFixed(2)}`;
 const bySku = (sku) => PRODUCTS.find((p) => p.id === sku);
+// ONE ProductCard (CMP-137), one JSX tree. variant='slice' is the
+// Storybook slice presentation (slice classes/data-testid/list price/
+// stock count); default is the journey presentation (links, ms classes).
+// Prop-driven class/element mapping only — no private SliceCard body
+// (REG-DUP-006, Gemini final-check P1).
 function Card({ p, add, go, variant = 'journey', priority = false }) {
-  const rule = p.quantityRule || { min: 1, max: 100, step: 1 };
-  const [qty, setQty] = useState(rule.min);
-  if (variant === 'slice') return <SliceCard p={p} add={add} />;
-  const available = p.price != null && p.stock > 0;
-  return (<article className="ms-card"><StockBadge product={p} />
-    <a href={routeHref(`/product/${p.id}`)} aria-label={p.name}><ProductImage product={p} className="ms-img" priority={priority} /></a>
-    <div className="ms-sku">{p.id}</div>
-    <a className="ms-title" href={routeHref(`/product/${p.id}`)}>{p.name}</a>
-    <div>{p.brand} · {p.rating ? <><Icon name="star" /> {p.rating} {copy('mock.common.reviews', { count: p.reviews })}</> : copy('mock.common.noRatings')}</div>
-    <div><span className="ms-price">{money(p.price)}</span> <span className="ms-uom">/ {p.uom}</span></div>
-    <div className="ms-foot ms-buy-row">
-      {p.price == null ? <button className="btn2 ms-add" onClick={() => go('/checkout')}>{copy('mock.common.requestQuote')}</button>
-        : !available ? <button className="btn ms-add" disabled>{copy('mock.common.outOfStock')}</button>
-        : <><QtyStepper p={p} qty={qty} setQty={setQty} rule={rule} size="ms-stepper--buy" />
-            <button className="btn ms-add" disabled={!qtyValid(qty, rule)} onClick={() => add(p, qty)}><Icon name="cart" /> {copy('mock.common.addToCart')}</button></>}
-    </div></article>);
-}
-
-
-// Slice presentation of the SAME ProductCard (CMP-137): Storybook slice
-// preview classes/data-testid, shared badge/stepper/labels, no second card.
-function SliceCard({ p, add }) {
+  const slice = variant === 'slice';
   const state = stockState(p);
   const rule = p.quantityRule || { min: 1, max: 100, step: 1 };
   const [qty, setQty] = useState(rule.min);
+  const available = p.price != null && p.stock > 0;
+  const cls = slice
+    ? { card: 'slice-product', sku: 'slice-product-sku', title: 'slice-product-title',
+        meta: 'slice-product-meta', price: 'slice-product-price', foot: 'slice-product-footer' }
+    : { card: 'ms-card', sku: 'ms-sku', title: 'ms-title', meta: undefined,
+        price: undefined, foot: 'ms-foot ms-buy-row' };
+  const Title = slice ? 'h2' : 'a';
+  const titleProps = slice ? {} : { href: routeHref(`/product/${p.id}`) };
+  const media = (<>
+    <ProductImage product={p} className={slice ? undefined : 'ms-img'} priority={priority} />
+    {slice && <StockBadge product={p} className="slice-product-badge" />}
+  </>);
   return (
-    <article className="slice-product" data-testid="slice-product-card" data-state={state}>
-      <div className="slice-product-media">
-        <ProductImage product={p} />
-        <StockBadge product={p} className="slice-product-badge" />
-      </div>
-      <p className="slice-product-sku">{p.id}</p>
-      <h2 className="slice-product-title">{p.name}</h2>
-      <p className="slice-product-meta">{p.brand} · {p.rating ? <><Icon name="star" /> {p.rating} {copy('mock.common.reviews', { count: p.reviews })}</> : copy('storybook.card.noReviews')}</p>
-      <p className="slice-product-price"><strong>{money(p.price)}</strong>{p.listPrice ? <> <s>{money(p.listPrice)}</s></> : null} <span>/ {p.uom}</span></p>
-      <p className="slice-product-stock">{p.stock > 0 ? copy('storybook.card.inStockCount', { count: p.stock.toLocaleString() }) : copy('mock.common.outOfStock')}</p>
-      <div className="slice-product-footer">
-        {state === 'available' && <QtyStepper p={p} qty={qty} setQty={setQty} rule={rule} className="slice-stepper" />}
-        <button type="button" disabled={state === 'out-of-stock' || (state === 'available' && !qtyValid(qty, rule))}
-          onClick={() => add && add(p, qty)}
-          className={`btn slice-product-action${state === 'available' ? ' btn-primary' : ' btn-secondary'}`}>
-          {state === 'price-on-request' ? copy('mock.common.requestQuote') : state === 'out-of-stock' ? copy('mock.common.outOfStock') : <><Icon name="cart" /> {copy('mock.common.addToCart')}</>}
-        </button>
+    <article className={cls.card} data-testid={slice ? 'slice-product-card' : undefined}
+      data-state={slice ? state : undefined}>
+      {!slice && <StockBadge product={p} />}
+      {slice ? <div className="slice-product-media">{media}</div>
+        : <a href={routeHref(`/product/${p.id}`)} aria-label={p.name}>{media}</a>}
+      {slice ? <p className={cls.sku}>{p.id}</p> : <div className={cls.sku}>{p.id}</div>}
+      <Title className={cls.title} {...titleProps}>{p.name}</Title>
+      {slice
+        ? <p className={cls.meta}>{p.brand} · {p.rating ? <><Icon name="star" /> {p.rating} {copy('mock.common.reviews', { count: p.reviews })}</> : copy('storybook.card.noReviews')}</p>
+        : <div>{p.brand} · {p.rating ? <><Icon name="star" /> {p.rating} {copy('mock.common.reviews', { count: p.reviews })}</> : copy('mock.common.noRatings')}</div>}
+      {slice
+        ? <p className={cls.price}><strong>{money(p.price)}</strong>{p.listPrice ? <> <s>{money(p.listPrice)}</s></> : null} <span>/ {p.uom}</span></p>
+        : <div><span className="ms-price">{money(p.price)}</span> <span className="ms-uom">/ {p.uom}</span></div>}
+      {slice && <p className="slice-product-stock">{p.stock > 0 ? copy('storybook.card.inStockCount', { count: p.stock.toLocaleString() }) : copy('mock.common.outOfStock')}</p>}
+      <div className={cls.foot}>
+        {available && <QtyStepper p={p} qty={qty} setQty={setQty} rule={rule}
+          {...(slice ? { className: 'slice-stepper' } : { size: 'ms-stepper--buy' })} />}
+        {slice
+          ? <button type="button" disabled={state === 'out-of-stock' || (state === 'available' && !qtyValid(qty, rule))}
+              onClick={() => add && add(p, qty)}
+              className={`btn slice-product-action${state === 'available' ? ' btn-primary' : ' btn-secondary'}`}>
+              {state === 'price-on-request' ? copy('mock.common.requestQuote') : state === 'out-of-stock' ? copy('mock.common.outOfStock') : <><Icon name="cart" /> {copy('mock.common.addToCart')}</>}
+            </button>
+          : p.price == null
+            ? <button className="btn2 ms-add" onClick={() => go('/checkout')}>{copy('mock.common.requestQuote')}</button>
+            : !available
+              ? <button className="btn ms-add" disabled>{copy('mock.common.outOfStock')}</button>
+              : <button className="btn ms-add" disabled={!qtyValid(qty, rule)} onClick={() => add(p, qty)}><Icon name="cart" /> {copy('mock.common.addToCart')}</button>}
       </div>
     </article>);
 }
 
+// ONE Filters (CMP-138), one JSX tree. Journey: controlled sel/setSel,
+// category+brand, mobile drawer toggle. Slice: internal selection,
+// category+brand+price radio facet, applied chips. Prop-driven only —
+// no private FiltersSliceVariant body (REG-DUP-006).
 function Filters({ cats, brands, sel, setSel, variant = 'journey', facets = null, products = PRODUCTS, initialSel = null }) {
+  const slice = variant === 'slice';
   const [open, setOpen] = useState(false);
-  if (variant === 'slice') return <FiltersSliceVariant facets={facets} products={products} initialSel={initialSel} />;
-  const group = (title, vals, key) => (
-    <fieldset><legend>{title}</legend>{vals.map(([v, n]) => (
-      <div className="ms-check" key={v}><label>
-        <input type="checkbox" checked={sel[key].includes(v)} onChange={(e) =>
-          setSel({ ...sel, [key]: e.target.checked ? [...sel[key], v] : sel[key].filter((x) => x !== v) })} />{v}
-      </label><span>{n}</span></div>))}</fieldset>);
-  const count = (k, v) => products.filter((p) => p[k] === v).length;
-  const applied = sel.category.length + sel.brand.length;
-  return (<><button type="button" className="btn2 ms-filters-toggle" aria-expanded={open}
-      onClick={() => setOpen(!open)}><Icon name="filter" /> {copy('mock.common.filters')}{applied ? ` (${applied})` : ''}</button>
-    <aside className={`ms-panel ms-filters${open ? ' ms-filters--open' : ''}`} aria-label={copy('mock.common.filters')}><h2><Icon name="filter" /> {copy('mock.common.filters')}</h2>
-    {group(copy('mock.common.category'), cats.map((c) => [c, count('category', c)]), 'category')}
-    {group(copy('mock.common.brand'), brands.map((b) => [b, count('brand', b)]), 'brand')}
-    <button className="btn2" onClick={() => setSel({ category: [], brand: [] })}>{copy('mock.common.clearAll')}</button></aside></>);
-}
-
-
-// Slice presentation of the SAME Filters (CMP-138) with price facet.
-function FiltersSliceVariant({ facets, products, initialSel }) {
-  const [selected, setSelected] = useState(initialSel || { category: [facets.category[0]], brand: [], price: facets.price[1] });
+  const [internal, setInternal] = useState(() => initialSel
+    || (facets ? { category: [facets.category[0]], brand: [], price: facets.price[1] } : { category: [], brand: [], price: '' }));
+  const selected = slice ? internal : sel;
+  const setSelected = slice ? setInternal : setSel;
   const countBy = (fn) => products.reduce((acc, prod) => { const k = fn(prod); if (k) acc[k] = (acc[k] || 0) + 1; return acc; }, {});
-  const counts = {
+  const counts = slice ? {
     category: countBy((prod) => prod.category.split(' /')[0]),
     brand: countBy((prod) => prod.brand),
     price: countBy((prod) => prod.price == null ? null : prod.price < 10 ? facets.price[0] : prod.price <= 25 ? facets.price[1] : facets.price[2]),
+  } : {
+    category: countBy((prod) => prod.category),
+    brand: countBy((prod) => prod.brand),
   };
-  const toggle = (group, value) => setSelected((current) => ({
-    ...current,
-    [group]: current[group].includes(value) ? current[group].filter((item) => item !== value) : [...current[group], value],
-  }));
-  const clearAll = () => setSelected({ category: [], brand: [], price: '' });
-  const hasSelection = selected.category.length > 0 || selected.brand.length > 0 || selected.price !== '';
-  return (
-    <form className="slice-filters" data-testid="slice-filters" aria-label={copy('storybook.filters.productFilters')} onSubmit={(event) => event.preventDefault()}>
-      {['category', 'brand'].map((group) => (
-        <fieldset key={group} className="slice-filter-group">
-          <legend>{copy(group === 'category' ? 'mock.common.category' : 'mock.common.brand')}</legend>
-          {facets[group].map((value) => (
-            <label key={value} className="slice-filter-option">
-              <span><input type="checkbox" name={group} value={value} checked={selected[group].includes(value)} onChange={() => toggle(group, value)} />{' '}{value}</span>
-              <span className="slice-filter-count" aria-label={copy('mock.common.productsCount', { count: counts[group][value] || 0 })}>{counts[group][value] || 0}</span>
-            </label>
-          ))}
+  const groups = slice
+    ? [{ key: 'category', type: 'checkbox', values: facets.category },
+       { key: 'brand', type: 'checkbox', values: facets.brand },
+       { key: 'price', type: 'radio', values: facets.price }]
+    : [{ key: 'category', type: 'checkbox', values: cats },
+       { key: 'brand', type: 'checkbox', values: brands }];
+  const legend = (key) => copy(key === 'price' ? 'storybook.filters.price'
+    : key === 'category' ? 'mock.common.category' : 'mock.common.brand');
+  const toggle = (group, value, checked) => setSelected({
+    ...selected,
+    [group]: group === 'price' ? value
+      : checked ? [...selected[group], value] : selected[group].filter((x) => x !== value),
+  });
+  const appliedValues = slice
+    ? [...selected.category, ...selected.brand, ...(selected.price ? [selected.price] : [])] : [];
+  const applied = selected.category.length + selected.brand.length;
+  const hasSelection = applied > 0 || (slice && selected.price !== '');
+  const clearAll = () => setSelected(slice ? { category: [], brand: [], price: '' } : { category: [], brand: [] });
+  const Wrap = slice ? 'form' : 'aside';
+  const wrapProps = slice
+    ? { className: 'slice-filters', 'data-testid': 'slice-filters',
+        'aria-label': copy('storybook.filters.productFilters'),
+        onSubmit: (event) => event.preventDefault() }
+    : { className: `ms-panel ms-filters${open ? ' ms-filters--open' : ''}`,
+        'aria-label': copy('mock.common.filters') };
+  return (<>
+    {!slice && <button type="button" className="btn2 ms-filters-toggle" aria-expanded={open}
+      onClick={() => setOpen(!open)}><Icon name="filter" /> {copy('mock.common.filters')}{applied ? ` (${applied})` : ''}</button>}
+    <Wrap {...wrapProps}>
+      {!slice && <h2><Icon name="filter" /> {copy('mock.common.filters')}</h2>}
+      {groups.map(({ key, type, values }) => (
+        <fieldset key={key} className={slice ? 'slice-filter-group' : undefined}>
+          <legend>{legend(key)}</legend>
+          {values.map((value) => {
+            const n = counts[key][value] || 0;
+            const input = <input type={type} name={slice ? key : undefined} value={slice ? value : undefined}
+              checked={type === 'radio' ? selected[key] === value : selected[key].includes(value)}
+              onChange={(e) => toggle(key, value, e.target.checked)} />;
+            return slice ? (
+              <label key={value} className="slice-filter-option">
+                <span>{input}{' '}{value}</span>
+                <span className="slice-filter-count" aria-label={copy('mock.common.productsCount', { count: n })}>{n}</span>
+              </label>
+            ) : (
+              <div className="ms-check" key={value}><label>{input}{value}</label><span>{n}</span></div>
+            );
+          })}
         </fieldset>
       ))}
-      <fieldset className="slice-filter-group">
-        <legend>{copy('storybook.filters.price')}</legend>
-        {facets.price.map((value) => (
-          <label key={value} className="slice-filter-option">
-            <span><input type="radio" name="price" value={value} checked={selected.price === value} onChange={() => setSelected((current) => ({ ...current, price: value }))} />{' '}{value}</span>
-            <span className="slice-filter-count" aria-label={copy('mock.common.productsCount', { count: counts.price[value] || 0 })}>{counts.price[value] || 0}</span>
-          </label>
-        ))}
-      </fieldset>
-      {hasSelection && (
+      {slice && hasSelection && (
         <div className="slice-filter-chips" aria-label={copy('mock.common.appliedFilters')}>
-          {[...selected.category, ...selected.brand, ...(selected.price ? [selected.price] : [])].map((value) => (
-            <button type="button" key={value} className="slice-filter-chip" aria-label={copy('mock.common.removeFilter', { value })}
-              onClick={() => setSelected((current) => ({
-                category: current.category.filter((item) => item !== value),
-                brand: current.brand.filter((item) => item !== value),
-                price: current.price === value ? '' : current.price,
-              }))}>{value} <Icon name="close" /></button>
+          {appliedValues.map((value) => (
+            <button type="button" key={value} className="slice-filter-chip"
+              aria-label={copy('mock.common.removeFilter', { value })}
+              onClick={() => setSelected({
+                category: selected.category.filter((item) => item !== value),
+                brand: selected.brand.filter((item) => item !== value),
+                price: selected.price === value ? '' : selected.price,
+              })}>{value} <Icon name="close" /></button>
           ))}
         </div>
       )}
-      <button type="button" className="slice-filter-clear" onClick={clearAll} disabled={!hasSelection}>{copy('mock.common.clearAllFilters')}</button>
-    </form>
-  );
+      <button type="button" className={slice ? 'slice-filter-clear' : 'btn2'}
+        onClick={clearAll} disabled={slice ? !hasSelection : undefined}>
+        {copy(slice ? 'mock.common.clearAllFilters' : 'mock.common.clearAll')}</button>
+    </Wrap>
+  </>);
 }
 
 function Listing({ title, items, add, go, sort, setSort }) {
@@ -161,7 +184,7 @@ function Listing({ title, items, add, go, sort, setSort }) {
   if (sort === 'priceDesc') list = [...list].sort((a, b) => (b.price ?? -1) - (a.price ?? -1));
   return (<><h1 id="mock-site-page-title" tabIndex={-1}>{title}</h1>
     <div className="ms-layout"><Filters cats={cats} brands={brands} sel={sel} setSel={setSel} />
-      <section><div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 12 }}>
+      <section><div className="ms-listing-head">
         <span>{copy('mock.common.productsCount', { count: list.length })}</span>
         <label><Icon name="sort" /> {copy('mock.common.sortBy')} <select aria-label={copy('mock.common.sortBy')} value={sort} onChange={(e) => setSort(e.target.value)}>
           {searchFx.sortOptions.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
@@ -299,21 +322,23 @@ function App() {
             </div></div>); })}
       </section>
       <aside className="ms-rail"><section className="ms-panel"><h2>{copy('mock.common.orderSummary')}</h2>
-        <div className="ms-tot"><span>{copy('mock.common.subtotalCount', { count, unit: copy(count === 1 ? 'mock.common.item' : 'mock.common.items') })}</span><span>{money(totals.subtotal)}</span></div>
-        {totals.disc > 0 && <div className="ms-tot"><span>{copy('mock.common.promotionCoupon', { code: 'WELCOME10' })}</span><span>−{money(totals.disc)}</span></div>}
-        <div className="ms-tot"><span>{copy('mock.common.shipping')}</span><span>{copy('mock.common.free')}</span></div>
-        <div className="ms-tot"><span>{copy('mock.common.tax')}</span><span>{money(totals.tax)}</span></div>
-        <div className="ms-tot grand"><span>{copy('mock.common.total')}</span><span>{money(totals.total)}</span></div>
+        <OrderSummary rows={[
+          { label: copy('mock.common.subtotalCount', { count, unit: copy(count === 1 ? 'mock.common.item' : 'mock.common.items') }), value: totals.subtotal },
+          ...(totals.disc > 0 ? [{ label: copy('mock.common.promotionCoupon', { code: 'WELCOME10' }), value: totals.disc, negative: true }] : []),
+          { label: copy('mock.common.shipping'), value: copy('mock.common.free') },
+          { label: copy('mock.common.tax'), value: totals.tax },
+          { label: copy('mock.common.total'), value: totals.total, grand: true },
+        ]} />
         {!couponOpen && !discount
           ? <button type="button" className="ms-coupon-toggle" aria-expanded="false"
               onClick={() => setCouponOpen(true)}>{copy('mock.common.couponToggle')}</button>
           : <div className="ms-coupon-row">
           <input aria-label={copy('mock.common.couponCode')} placeholder={copy('mock.common.couponCode')} value={coupon}
-            onChange={(e) => setCoupon(e.target.value)} style={{ flex: 1, padding: 9, border: '1px solid var(--color-line)', borderRadius: 4 }} />
+            onChange={(e) => setCoupon(e.target.value)} className="ms-coupon-input" />
           <button className="btn2" onClick={() => { setDiscount(coupon.trim().toUpperCase() === 'WELCOME10' ? 1 : 0);
             setNotice(coupon.trim().toUpperCase() === 'WELCOME10' ? copy('mock.common.couponApplied') : copy('mock.common.couponNotRecognized')); }}>{copy('mock.common.apply')}</button></div>}
         <button className="btn ms-checkout-btn" onClick={() => go('/checkout')}>{copy('mock.common.checkout')}</button>
-        <button className="btn2" style={{ width: '100%', marginTop: 8 }} onClick={() => go('/checkout')}>{copy('mock.common.requestQuote')}</button>
+        <button className="btn2 ms-btn-block ms-btn-block--mt8" onClick={() => go('/checkout')}>{copy('mock.common.requestQuote')}</button>
       </section></aside></div>}</>);
 
   else if (route.key === 'checkout') body =
@@ -339,7 +364,7 @@ function App() {
     <AddressForm go={go} onSave={(a) => { setAddresses([...addresses, a]); setNotice(copy('mock.address.saved')); go('/addresses'); }} />;
   else if (route.key === 'orders') body = (<>
     <h1 id="mock-site-page-title" tabIndex={-1}>{copy('mock.common.orderHistory')}</h1>
-    <section className="ms-panel" style={{ padding: 0, overflowX: 'auto' }}>
+    <section className="ms-panel ms-panel--flush-scroll">
       <table className="ms-table"><thead><tr><th>{copy('mock.common.orderHash')}</th><th>{copy('mock.common.orderDate')}</th><th>{copy('mock.common.status')}</th><th>{copy('mock.common.total')}</th><th></th></tr></thead>
       <tbody>{orders.map((o) => (<tr key={o.orderSummaryId}>
         <td><a href={routeHref(`/order/${o.orderSummaryId}`)}>{o.orderNumber}</a></td>
@@ -356,15 +381,17 @@ function App() {
         <table className="ms-table"><thead><tr><th>{copy('mock.common.product')}</th><th>{copy('mock.common.qty')}</th><th>{copy('mock.common.unitPrice')}</th><th>{copy('mock.common.total')}</th></tr></thead>
         <tbody>{d.items.map((i) => (<tr key={i.sku}><td>{i.productName}<div className="ms-sku">{i.sku}</div></td>
           <td>{i.quantity}</td><td>{money(i.unitPrice)}</td><td>{money(i.totalPrice)}</td></tr>))}</tbody></table>
-        <button className="btn" style={{ marginTop: 16 }} onClick={() => {
+        <button className="btn ms-btn--mt16" onClick={() => {
           d.items.forEach((i) => { const p = bySku(i.sku); if (p && p.price != null) add(p, i.quantity); });
           go('/cart'); }}>{copy('mock.common.reorder')}</button></section>
         <aside className="ms-panel"><h2>{copy('mock.common.orderSummary')}</h2>
-          <div className="ms-tot"><span>{copy('mock.common.subtotal')}</span><span>{money(d.subtotal)}</span></div>
-          <div className="ms-tot"><span>{copy('mock.common.discount')}</span><span>−{money(d.discountTotal)}</span></div>
-          <div className="ms-tot"><span>{copy('mock.common.shipping')}</span><span>{money(d.shippingTotal)}</span></div>
-          <div className="ms-tot"><span>{copy('mock.common.tax')}</span><span>{money(d.taxTotal)}</span></div>
-          <div className="ms-tot grand"><span>{copy('mock.common.total')}</span><span>{money(d.grandTotalAmount)}</span></div>
+          <OrderSummary rows={[
+            { label: copy('mock.common.subtotal'), value: d.subtotal },
+            { label: copy('mock.common.discount'), value: d.discountTotal, negative: true },
+            { label: copy('mock.common.shipping'), value: d.shippingTotal },
+            { label: copy('mock.common.tax'), value: d.taxTotal },
+            { label: copy('mock.common.total'), value: d.grandTotalAmount, grand: true },
+          ]} />
         </aside></div></>);
   }
 
@@ -384,7 +411,7 @@ function App() {
       </nav></div></header>
     <main className="ms-wrap ms-main">
       {notice && <div className="ms-ok" role="status"><Icon name="check" /> {notice}
-        <button aria-label={copy('mock.common.dismiss')} style={{ float: 'right', border: 0, background: 'none', cursor: 'pointer' }}
+        <button aria-label={copy('mock.common.dismiss')} className="ms-notice-dismiss"
           onClick={() => setNotice('')}><Icon name="close" /></button></div>}
       {body}
     </main>
@@ -499,14 +526,15 @@ function Checkout({ cart, totals, go, user, onPlace }) {
       <Field label={copy('mock.checkout.poOptional')} value={form.po} maxLength={80} onChange={set('po')} />
     </section>
     <aside className="ms-panel"><h2>{copy('mock.checkout.stepReview')}</h2>
-      {cart.map((l) => { const p = bySku(l.sku); return (
-        <div className="ms-tot" key={l.sku}><span>{p.name} × {l.quantity}</span><span>{money(p.price * l.quantity)}</span></div>); })}
-      <div className="ms-tot"><span>{copy('mock.common.subtotalCount', { count: cart.reduce((n, l) => n + l.quantity, 0), unit: copy(cart.reduce((n, l) => n + l.quantity, 0) === 1 ? 'mock.common.item' : 'mock.common.items') })}</span><span>{money(totals.subtotal)}</span></div>
-      {totals.disc > 0 && <div className="ms-tot"><span>{copy('mock.common.promotion')}</span><span>−{money(totals.disc)}</span></div>}
-      <div className="ms-tot"><span>{copy('mock.common.shipping')}</span><span>{shipFee ? money(shipFee) : copy('mock.common.free')}</span></div>
-      <div className="ms-tot"><span>{copy('mock.common.tax')}</span><span>{money(totals.tax)}</span></div>
-      <div className="ms-tot grand"><span>{copy('mock.common.total')}</span><span>{money(totals.total + shipFee)}</span></div>
-      <button className="btn" style={{ width: '100%', marginTop: 12 }} disabled={placing}>
+      <OrderSummary rows={[
+        ...cart.map((l) => { const p = bySku(l.sku); return { label: `${p.name} × ${l.quantity}`, value: p.price * l.quantity }; }),
+        { label: copy('mock.common.subtotalCount', { count: cart.reduce((n, l) => n + l.quantity, 0), unit: copy(cart.reduce((n, l) => n + l.quantity, 0) === 1 ? 'mock.common.item' : 'mock.common.items') }), value: totals.subtotal },
+        ...(totals.disc > 0 ? [{ label: copy('mock.common.promotion'), value: totals.disc, negative: true }] : []),
+        { label: copy('mock.common.shipping'), value: shipFee || copy('mock.common.free') },
+        { label: copy('mock.common.tax'), value: totals.tax },
+        { label: copy('mock.common.total'), value: totals.total + shipFee, grand: true },
+      ]} />
+      <button className="btn ms-btn-block ms-btn-block--mt12" disabled={placing}>
         {placing ? checkoutFx.pendingMessage : copy('mock.checkout.placeOrder')}</button>
     </aside></div></form></>);
 }
@@ -534,7 +562,7 @@ function AuthPage({ kind, go, setUser, setNotice }) {
       {kind !== 'change-password' && <Field label={copy('mock.common.emailAddress')} type="email" value={email} onChange={(e) => setEmail(e.target.value)} />}
       {kind !== 'forgot' && <Field label={kind === 'change-password' ? copy('mock.auth.newPassword') : copy('mock.common.password')}
         type="password" value={pw} onChange={(e) => setPw(e.target.value)} />}
-      <button className="btn" style={{ width: '100%' }}>
+      <button className="btn ms-btn-block">
         {{ login: copy('mock.common.signIn'), register: copy('mock.auth.createAccount'), forgot: copy('mock.auth.sendResetLink'), 'change-password': copy('mock.auth.changePassword') }[kind]}</button>
     </form>
     <p>{kind === 'login' && <><a href={routeHref('/forgot-password')}>{copy('mock.auth.forgotPasswordLink')}</a> · <a href={routeHref('/register')}>{copy('mock.auth.createAccount')}</a></>}

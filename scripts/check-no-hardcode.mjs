@@ -7,6 +7,8 @@
 //  REG-HARD-003 hardcoded price literal in components or mock
 //  REG-HARD-004 hardcoded label (delegates to REG-COPY ui-copy checker)
 //  REG-HARD-005 generated story drift guard missing from generate:check
+//  REG-HARD-006 inline style={{}} in components (layout in classes/tokens;
+//               Icon.jsx sprite/icon sizing allowlisted only)
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { checkUiCopy } from './check-ui-copy.mjs';
@@ -33,6 +35,11 @@ export function checkNoHardcode({ css, code, uiCopyFindings, packageJson }) {
       for (const m of src.matchAll(/\$\d+\.\d{2}\b/g))
         f.push(`REG-HARD-003 hardcoded price "${m[0]}" in ${file} (move to fixture data)`);
     }
+  }
+  for (const [file, raw] of Object.entries(code)) {
+    if (!file.startsWith('src/components/') || file.endsWith('/Icon.jsx')) continue;
+    if (/style=\{\{/.test(stripComments(raw)))
+      f.push(`REG-HARD-006 inline style={{}} in ${file} (use a semantic class in mock-site.css/components.css with var(--token))`);
   }
   for (const finding of uiCopyFindings)
     f.push(`REG-HARD-004 hardcoded label: ${finding}`);
@@ -73,11 +80,11 @@ const findings = checkNoHardcode(load());
 if (process.argv.includes('--seeded')) {
   const seeded = checkNoHardcode({
     css: { 'src/styles/components.css': '.x{color:#0176d3}', 'src/styles/spec-tokens.css': ':root{--a:#0176d3}' },
-    code: { 'src/components/X.jsx': 'const a="SKU-NIT-100"; const b=\'$18.49\'; const c=\'#fff\'; const d="rgba(1,2,3,.5)";' },
+    code: { 'src/components/X.jsx': 'const a="SKU-NIT-100"; const b=\'$18.49\'; const c=\'#fff\'; const d="rgba(1,2,3,.5)"; const e=<div style={{width:1}}/>;' },
     uiCopyFindings: ['REG-COPY-007 hardcoded JSX label in X: "Order Summary"'],
     packageJson: { scripts: { 'generate:check': 'node scripts/generate.mjs --check' } },
   });
-  const codes = ['REG-HARD-001', 'REG-HARD-002', 'REG-HARD-003', 'REG-HARD-004', 'REG-HARD-005'];
+  const codes = ['REG-HARD-001', 'REG-HARD-002', 'REG-HARD-003', 'REG-HARD-004', 'REG-HARD-005', 'REG-HARD-006'];
   const ok = codes.every((c) => seeded.some((x) => x.startsWith(c)))
     && seeded.filter((x) => x.startsWith('REG-HARD-001')).length === 4;
   console.log(ok ? `PASS seeded REG-HARD findings=${seeded.length}` : `FAIL seeded ${seeded.join('; ')}`);

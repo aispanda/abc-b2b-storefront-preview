@@ -25,8 +25,8 @@ export function checkBaymard({ mockJsx, mockCss, screensJsx, componentsCss, quan
       || !mockCss.includes('.ms-line-side .ms-remove{width:44px;height:44px}')
       || !/\.ms-qty\{[^}]*gap:8px/.test(mockCss))
     f.push('VQA-BAY-006 mobile quantity tap targets <44px or spacing <8px');
-  if (!/count\('category', c\)/.test(mockJsx) || !/type="checkbox" checked=\{sel\[key\]\.includes\(v\)\}/.test(mockJsx)
-      || !/slice-filter-count/.test(mockJsx))
+  if (!/countBy/.test(mockJsx) || !/selected\[key\]\.includes\(value\)/.test(mockJsx)
+      || !/slice-filter-count/.test(mockJsx) || !/ms-check/.test(mockJsx))
     f.push('VQA-BAY-007 facet counts / multi-select missing');
   if (!/ms-chips/.test(mockJsx) || !/mock\.common\.removeFilter/.test(mockJsx) || !/mock\.common\.clearAll/.test(mockJsx)
       || !/slice-filter-chip/.test(mockJsx))
@@ -34,7 +34,7 @@ export function checkBaymard({ mockJsx, mockCss, screensJsx, componentsCss, quan
   // Uniform card attributes: every mock card renders badge/sku/title/
   // brand-rating/price-uom/foot from the one Card component.
   const card = mockJsx.slice(mockJsx.indexOf('function Card'), mockJsx.indexOf('function Filters'));
-  if (!['ms-badge', 'ms-sku', 'ms-title', 'ms-price', 'ms-foot'].every((c) => card.includes(c) || c === 'ms-badge' && /<StockBadge/.test(card)))
+  if (!['ms-sku', 'ms-title', 'ms-price', 'ms-foot'].every((c) => card.includes(c)) || !/<StockBadge/.test(card))
     f.push('VQA-BAY-009 product card attributes are not uniform (single Card anatomy)');
   if (!/ms-filters-toggle/.test(mockJsx) || !/aria-expanded=\{open\}/.test(mockJsx)
       || !mockCss.includes('@media(max-width:1023px)') || !mockCss.includes('.ms-filters{display:none')
@@ -43,7 +43,8 @@ export function checkBaymard({ mockJsx, mockCss, screensJsx, componentsCss, quan
     f.push('VQA-BAY-010 mobile (<1024px) filters are not a sticky drawer toggle');
   if (/#066afe/i.test(mockCss + componentsCss))
     f.push('VQA-BAY-011 brand blue drift #066AFE, owner lock #0176d3');
-  if (!/useState\(true\); \/\/ Baymard: billing same/.test(mockJsx)
+  if (!/const \[billingSame, setBillingSame\] = useState\(true\)/.test(mockJsx)
+      || !/checked=\{billingSame\}/.test(mockJsx)
       || !/mock\.checkout\.billingSame/.test(mockJsx))
     f.push('VQA-BAY-012 billing-same-as-shipping not default checked at checkout');
   if (!/blurCheck/.test(mockJsx) || !/onBlur=\{blurCheck/.test(mockJsx)
