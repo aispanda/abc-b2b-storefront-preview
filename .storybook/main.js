@@ -6,6 +6,7 @@ const root = path.dirname(fileURLToPath(import.meta.url));
 const config = {
   viteFinal: async (cfg) => {
     cfg.plugins = [...(cfg.plugins || []), tailwindcss()];
+    cfg.esbuild = { ...(cfg.esbuild || {}), jsx: 'automatic' };
     cfg.resolve = cfg.resolve || {};
     cfg.resolve.alias = { ...(cfg.resolve.alias || {}), '@': path.resolve(root, '../src') };
     cfg.define = { ...(cfg.define || {}), 'process.env.NODE_ENV': JSON.stringify('production') };
