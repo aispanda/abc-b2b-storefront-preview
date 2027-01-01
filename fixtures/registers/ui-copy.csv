@@ -300,3 +300,6 @@ storybook.admin.trackingNumber,Tracking Number,SCR-027;SCR-028,SchemaListView;Sc
 storybook.admin.shippedDate,Shipped Date,SCR-027;SCR-028,SchemaListView;SchemaRecordDetail,admin field
 storybook.admin.shipmentInfo,Shipment Information,SCR-027;SCR-028,SchemaRecordDetail,admin section
 storybook.admin.searchPlaceholder,Search {fields},SCR-027;SCR-028,SchemaListView,admin search placeholder naming schema fields
+storybook.admin.shippingOrders,Shipping Orders,SCR-027;SCR-028,SchemaRecordDetail,address related list orders shipped to this address
+storybook.admin.billingOrders,Billing Orders,SCR-027;SCR-028,SchemaRecordDetail,address related list orders billed to this address
+storybook.admin.ordersSearchPlaceholder,"Search order, PO, customer or contact",SCR-027;SCR-028,SchemaListView,orders search placeholder naming searchable order PO account contact

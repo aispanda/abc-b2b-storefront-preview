@@ -96,7 +96,9 @@ export function SchemaListView({ objectName }) {
   const obj = objectOf(objectName);
   const fields = (obj.searchFields || []).slice(0, 2)
     .map((fieldName) => copy(obj.fields[fieldName].labelKey));
-  const searchPlaceholder = copy('storybook.admin.searchPlaceholder', { fields: fields.join(', ') });
+  const searchPlaceholder = obj.searchPlaceholderKey
+    ? copy(obj.searchPlaceholderKey)
+    : copy('storybook.admin.searchPlaceholder', { fields: fields.join(', ') });
   return (
     <List resource={objectName} title={copy(obj.pluralLabelKey)}
       filters={[<SearchInput key="q" source="q" alwaysOn className="schema-search" placeholder={searchPlaceholder} />]}
@@ -123,7 +125,7 @@ function HighlightsPanel({ objectName }) {
         <p className="text-sm text-muted-foreground">{copy(obj.labelKey)}</p>
         <p className="text-xl font-bold">{String(record[obj.titleField] ?? record.id)}</p>
       </div>
-      {obj.listColumns.slice(1, 4).map((fieldName) => (
+      {(obj.highlightFields?.length ? obj.highlightFields : obj.listColumns.slice(1, 4)).map((fieldName) => (
         <div key={fieldName}>
           <p className="text-sm text-muted-foreground">{copy(obj.fields[fieldName].labelKey)}</p>
           <FieldCell objectName={objectName} fieldName={fieldName} />
@@ -176,7 +178,7 @@ export function SchemaRecordDetail({ objectName }) {
           <Section key={section.titleKey} objectName={objectName} section={section} />
         ))}
         {obj.relatedLists.map((related) => (
-          <RelatedList key={related.titleKey} objectName={objectName} related={related} />
+          <RelatedList key={`${related.childResource}-${related.foreignKey}`} objectName={objectName} related={related} />
         ))}
       </div>
     </Show>
