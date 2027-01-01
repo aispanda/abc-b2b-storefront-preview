@@ -293,16 +293,39 @@
 .slice-filter-clear:disabled{border-color:var(--color-disabled-line);color:var(--color-disabled-ink);cursor:not-allowed}
 .slice-panel dl>div,[data-testid="slice-cart-summary"]>div{display:flex;justify-content:space-between;gap:var(--space-3)}
 
-/* Buyer-facing slice pages: complete card borders, no technical component boxes. */
+/* Border/whitespace audit vs SLDS card + adopted spec: ONE bordered
+   grouping level only. Kept (standard): product cards, filter panel,
+   cart line/summary/promotion cards, PDP image stage + thumbs, dividers.
+   Removed (non-standard nesting): page wrapper around PLP cards, PDP
+   preview panels around gallery/buy-box/bundle, cart boxes inside boxes,
+   action-only panels. Nested padding compounded whitespace at each level. */
 .screen-component--buyer{border:1px solid var(--spec-border-card,#c9c9c9)}
-.screen-component--buyer .screen-component--buyer{border:1px solid var(--spec-border-card,#c9c9c9);box-shadow:none}
-[data-screen="SCR-013"].screen-component--buyer>.screen-children{grid-template-columns:minmax(220px,300px) minmax(0,1fr);align-items:start}
-[data-screen="SCR-013"] .screen-component--buyer[data-component="CMP-138"],
-[data-screen="SCR-013"] .screen-component--buyer[data-component="CMP-137"]{border:0;box-shadow:none;padding:0}
+[data-screen="SCR-013"].screen-component--buyer,
+[data-screen="SCR-013"] .screen-component--buyer,
+[data-screen="SCR-001"] .screen-component--buyer .screen-component--buyer,
+[data-screen="SCR-001"][data-component="CMP-116"],
+[data-screen="SCR-001"][data-component="CMP-122"],
+[data-screen="SCR-001"][data-component="CMP-123"],
+[data-screen="SCR-001"].screen-component--buyer[data-component="CMP-124"],
+[data-screen="SCR-001"].screen-component--buyer[data-component="CMP-125"]{border:0;box-shadow:none;padding:0;background:transparent}
+[data-screen="SCR-013"].screen-component--buyer>.screen-children{grid-template-columns:minmax(220px,300px) minmax(0,1fr);align-items:start;gap:24px}
+/* First data row needs no top divider; single-field rows are not tables. */
+.screen-component--buyer .screen-field:first-child{border-top:0}
+[data-screen="SCR-001"] [data-component="CMP-118"] .screen-field,
+[data-screen="SCR-001"] [data-component="CMP-122"] .screen-field,
+[data-screen="SCR-001"] [data-component="CMP-123"] .screen-field,
+[data-screen="SCR-001"] [data-component="CMP-125"] .screen-field{border-top:0;padding-top:0}
+/* PDP: gallery/buy-box are columns, not cards (spec); bundle is a
+   border-top section. Price panel surface and stage border stay. */
+[data-page-screen="SCR-015"] .product-page-grid .component-preview,
+[data-page-screen="SCR-015"] .product-page-bundle .component-preview{padding:0;background:transparent;box-shadow:none;border-radius:0}
+[data-page-screen="SCR-015"] .product-page-bundle{border-top:1px solid var(--spec-border-card,#c9c9c9);padding-top:24px}
 @media (max-width:700px){[data-screen="SCR-013"].screen-component--buyer>.screen-children{grid-template-columns:1fr}}
 /* Product photos: 1/1 contain on panel surface (spec) — never cover,
    which cropped packaging/labels in the previous 4/3 cover treatment. */
-.slice-product-image{display:block;box-sizing:border-box;width:100%;aspect-ratio:var(--spec-image-aspect,1/1);object-fit:var(--spec-image-fit,contain);padding:12px;border:1px solid var(--spec-border-card,#c9c9c9);border-radius:var(--spec-radius-image,6px);background:var(--spec-surface-panel,#f3f3f3)}
+/* Image surface inside a card needs no second border (spec: surface,
+   radius, padding only); PDP stage below keeps its spec border. */
+.slice-product-image{display:block;box-sizing:border-box;width:100%;aspect-ratio:var(--spec-image-aspect,1/1);object-fit:var(--spec-image-fit,contain);padding:12px;border:0;border-radius:var(--spec-radius-image,6px);background:var(--spec-surface-panel,#f3f3f3)}
 .slice-pdp-gallery{display:grid;gap:12px;width:100%;max-width:560px;min-width:0}
 .slice-pdp-image{display:block;box-sizing:border-box;width:100%;max-width:560px;aspect-ratio:var(--spec-image-aspect,1/1);max-height:520px;object-fit:var(--spec-image-fit,contain);padding:24px;border:1px solid var(--spec-border-card,#c9c9c9);border-radius:var(--spec-radius-card,8px);background:var(--spec-surface-panel,#f3f3f3)}
 .slice-pdp-thumbs{display:flex;gap:8px;flex-wrap:wrap;overflow-x:auto}
@@ -310,13 +333,36 @@
 .slice-pdp-thumb-btn[aria-pressed="true"]{border:2px solid var(--color-accent)}
 .slice-pdp-thumb-btn:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px}
 .slice-pdp-thumb{display:block;width:100%;height:100%;object-fit:contain}
-.slice-cart-image{display:block;box-sizing:border-box;width:120px;aspect-ratio:var(--spec-image-aspect,1/1);object-fit:var(--spec-image-fit,contain);padding:6px;border:1px solid var(--spec-border-card,#c9c9c9);border-radius:var(--spec-radius-image,6px);background:var(--spec-surface-panel,#f3f3f3)}
+.slice-cart-image{display:block;box-sizing:border-box;width:120px;aspect-ratio:var(--spec-image-aspect,1/1);object-fit:var(--spec-image-fit,contain);padding:6px;border:0;border-radius:var(--spec-radius-image,6px);background:var(--spec-surface-panel,#f3f3f3)}
+/* Cart line: thumbnail beside product fields, quantity/remove on one row
+   instead of full-width stacked boxes with empty right side. */
+[data-screen="SCR-001"] [data-component="CMP-117"]{grid-template-columns:120px minmax(0,1fr);align-items:start}
+[data-screen="SCR-001"] [data-component="CMP-116"]>.screen-children{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+[data-screen="SCR-001"] [data-component="CMP-117"]{grid-column:1/-1}
+@media (max-width:520px){[data-screen="SCR-001"] [data-component="CMP-117"]{grid-template-columns:96px minmax(0,1fr)}[data-screen="SCR-001"] .slice-cart-image{width:96px}}
+/* Cart layout: dense items left, sticky summary rail right on desktop;
+   single column (items, promotions, summary, checkout, quote) on mobile. */
+.slice-cart-layout{display:grid;gap:16px;align-items:start;min-width:0}
+.slice-cart-main,.slice-cart-aside{min-width:0}
+.slice-cart-aside .screen-page-body{gap:16px}
+.slice-cart-aside [data-component="CMP-124"] .btn{width:100%;min-height:44px}
+.slice-cart-aside [data-component="CMP-125"] .btn{width:100%;min-height:40px}
+[data-screen="SCR-001"][data-component="CMP-115"],
+[data-screen="SCR-001"][data-component="CMP-120"],
+[data-screen="SCR-001"][data-component="CMP-121"]{padding:16px}
+[data-testid="slice-cart-summary"]{gap:8px;margin:0}
+@media (min-width:1024px){
+  .slice-cart-layout{grid-template-columns:minmax(0,1fr) 360px;gap:24px}
+  .slice-cart-aside{position:sticky;top:16px}
+}
 .slice-product-image--placeholder{display:grid;place-items:center;gap:8px;color:var(--spec-text-muted,#5c5c5c);font-family:ui-monospace,monospace;font-size:12px}
 
 /* PDP buy box (spec proportions, current component structure kept):
    H1 24/32, price panel, description 14/22, CTA min-height 44. */
 .product-page-details .product-title{font-size:24px;line-height:32px;font-weight:700;letter-spacing:-0.01em;color:var(--spec-text,#2e2e2e)}
-.product-page-details .price-block{background:var(--spec-surface-panel,#f3f3f3);border-radius:var(--spec-radius-image,6px);padding:16px}
+.product-page-details .price-block{background:transparent;border-radius:0;padding:0}
 .product-page-details .price-block strong{font-size:28px;line-height:34px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--spec-text,#2e2e2e)}
 .product-page-details .product-description{font-size:14px;line-height:22px;color:var(--spec-text,#2e2e2e);max-width:68ch}
 .product-page-details .btn{min-height:44px;border-radius:var(--spec-radius-control,4px)}
+
+[data-page-screen="SCR-015"] .bundle-list li{background:var(--color-surface)}

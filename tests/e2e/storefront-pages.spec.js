@@ -170,11 +170,10 @@ test('region order puts notice first, filters before results, and hides the empt
   await expect(cartImg).toHaveCount(1);
   await expect(cartImg).toHaveAttribute('alt', 'Box of powder-free nitrile exam gloves, medium');
   expect(await cartImg.evaluate((n) => n.complete && n.naturalWidth > 0)).toBe(true);
-  const cartOrder = await page.locator('.storefront-page .screen-page-body > .screen-component').evaluateAll(
+  const cartOrder = await page.locator('.slice-cart-layout .screen-page-body > .screen-component').evaluateAll(
     (nodes) => nodes.map((node) => node.getAttribute('data-component')),
   );
-  expect(cartOrder[0]).toBe('CMP-115');
-  expect(cartOrder.indexOf('CMP-115')).toBeLessThan(cartOrder.indexOf('CMP-124'));
+  expect(cartOrder).toEqual(['CMP-115', 'CMP-121', 'CMP-120', 'CMP-124', 'CMP-125']);
 
   const plp = pagesCatalog.pages.find((screen) => screen.id === 'SCR-013');
   await openPage(page, plp, 'populated');
@@ -300,7 +299,7 @@ test('review details disclosure holds technical metadata and defers DP-129', asy
   await expect(root.locator('.story-meta')).toHaveCount(0);
 });
 
-test('buyer slice: professional filters, Remove label, complete borders, axe 0', async ({ page }) => {
+test('buyer slice: professional filters, Remove label, one border level, axe 0', async ({ page }) => {
   const plp = pagesCatalog.pages.find((screen) => screen.id === 'SCR-013');
   await openPage(page, plp, 'populated');
   const filters = page.getByTestId('slice-filters');
@@ -365,11 +364,54 @@ test('buyer slice: professional filters, Remove label, complete borders, axe 0',
   await expect(page.getByRole('button', { name: 'Remove', exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Checkout', exact: true })).toBeVisible();
   await expect(page.getByText('Remove cart line', { exact: true })).toHaveCount(0);
-  const borders = await page.locator('.screen-component--buyer, .screen-action-example, .screen-action-placeholder').evaluateAll((nodes) => nodes.map((node) => {
+  // Border audit: one SLDS grouping level. Top-level cart/summary/promotion
+  // cards keep complete 1px borders; nested/action-only boxes have none.
+  const borderOf = async (selector) => page.locator(selector).first().evaluate((node) => {
     const style = getComputedStyle(node);
     return [style.borderTopWidth, style.borderRightWidth, style.borderBottomWidth, style.borderLeftWidth];
-  }));
-  expect(borders.length).toBeGreaterThan(0);
-  for (const border of borders) expect(border).toEqual(['1px', '1px', '1px', '1px']);
+  });
+  for (const id of ['CMP-115', 'CMP-120', 'CMP-121']) {
+    expect(await borderOf(`[data-screen="SCR-001"][data-component="${id}"]`)).toEqual(['1px', '1px', '1px', '1px']);
+  }
+  for (const id of ['CMP-116', 'CMP-117', 'CMP-118', 'CMP-119', 'CMP-122', 'CMP-123', 'CMP-124', 'CMP-125']) {
+    expect(await borderOf(`[data-screen="SCR-001"][data-component="${id}"]`)).toEqual(['0px', '0px', '0px', '0px']);
+  }
+  expect(await borderOf('.slice-cart-image')).toEqual(['0px', '0px', '0px', '0px']);
+  // Desktop cart: items left, sticky summary rail right, same top edge.
+  const cartMain = await page.locator('.slice-cart-main').boundingBox();
+  const cartAside = await page.locator('.slice-cart-aside').boundingBox();
+  expect(cartAside.x).toBeGreaterThan(cartMain.x + cartMain.width - 1);
+  expect(Math.abs(cartAside.y - cartMain.y)).toBeLessThan(2);
+  expect(Math.round(cartAside.width)).toBe(360);
+  expect(await page.locator('.slice-cart-aside').evaluate((n) => getComputedStyle(n).position)).toBe('sticky');
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  // Mobile cart: single column, summary below items, no sticky rail/overflow.
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openPage(page, cart, 'populated');
+  const mobileMain = await page.locator('.slice-cart-main').boundingBox();
+  const mobileAside = await page.locator('.slice-cart-aside').boundingBox();
+  expect(mobileAside.y).toBeGreaterThanOrEqual(mobileMain.y + mobileMain.height - 1);
+  expect(await page.locator('.slice-cart-aside').evaluate((n) => getComputedStyle(n).position)).toBe('static');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  await page.setViewportSize({ width: 1280, height: 900 });
+
+  // PLP: no wrapper border around filter+cards; card/filter borders kept,
+  // image surface inside the card has no second border.
+  await openPage(page, plp, 'populated');
+  expect(await borderOf('[data-screen="SCR-013"][data-component="CMP-136"]')).toEqual(['0px', '0px', '0px', '0px']);
+  expect(await borderOf('[data-testid="slice-filters"]')).toEqual(['1px', '1px', '1px', '1px']);
+  expect(await borderOf('[data-testid="slice-product-card"]')).toEqual(['1px', '1px', '1px', '1px']);
+  expect(await borderOf('[data-testid="slice-product-card"] img[data-testid="product-image"]')).toEqual(['0px', '0px', '0px', '0px']);
+
+  // PDP: gallery/buy-box columns are not preview panels; stage border kept.
+  const pdp = pagesCatalog.pages.find((screen) => screen.id === 'SCR-015');
+  await openPage(page, pdp, 'available');
+  const panel = await page.locator('.product-page-details .component-preview').first().evaluate((node) => {
+    const style = getComputedStyle(node);
+    return { padding: style.paddingTop, shadow: style.boxShadow, background: style.backgroundColor };
+  });
+  expect(panel).toEqual({ padding: '0px', shadow: 'none', background: 'rgba(0, 0, 0, 0)' });
+  expect(await borderOf('.slice-pdp-image')).toEqual(['1px', '1px', '1px', '1px']);
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 });

@@ -152,15 +152,44 @@ export function StorefrontPage({
                     {state.message}
                   </p>
                 </section>
-                <ScreenPageBody
-                  screenId={page.id}
-                  stateId={stateId}
-                  topLevelComponentIds={stateTopLevel}
-                  componentOrder={page.componentOrder}
-                  visibleComponentIds={visibleComponentIds}
-                  actionHandlers={actionHandlers}
-                  valueOverrides={valueOverrides}
-                />
+                {page.id === 'SCR-001' && stateId === 'populated' ? (
+                  /* Dense cart: items/promotions left, summary/checkout/quote
+                     in a sticky right rail on desktop, stacked on mobile. */
+                  <div className="slice-cart-layout">
+                    <div className="slice-cart-main">
+                      <ScreenPageBody
+                        screenId={page.id}
+                        stateId={stateId}
+                        topLevelComponentIds={['CMP-115', 'CMP-121']}
+                        componentOrder={page.componentOrder}
+                        visibleComponentIds={visibleComponentIds}
+                        actionHandlers={actionHandlers}
+                        valueOverrides={valueOverrides}
+                      />
+                    </div>
+                    <aside className="slice-cart-aside" aria-label="Cart summary and checkout">
+                      <ScreenPageBody
+                        screenId={page.id}
+                        stateId={stateId}
+                        topLevelComponentIds={['CMP-120', 'CMP-124', 'CMP-125']}
+                        componentOrder={page.componentOrder}
+                        visibleComponentIds={visibleComponentIds}
+                        actionHandlers={actionHandlers}
+                        valueOverrides={valueOverrides}
+                      />
+                    </aside>
+                  </div>
+                ) : (
+                  <ScreenPageBody
+                    screenId={page.id}
+                    stateId={stateId}
+                    topLevelComponentIds={stateTopLevel}
+                    componentOrder={page.componentOrder}
+                    visibleComponentIds={visibleComponentIds}
+                    actionHandlers={actionHandlers}
+                    valueOverrides={valueOverrides}
+                  />
+                )}
               </>
             )}
             {!mockMode ? (
