@@ -46,17 +46,9 @@
   --color-surface: #ffffff; /* SLDS 2.264.3 — color-neutral-base-100 */
   --color-surface-2: #eef4ff; /* SLDS 2.264.3 — color-brand-base-95 */
   --color-surface-3: #f3f3f3; /* SLDS 2.264.3 — color-neutral-base-95 */
-  --font-size-md: 16px; /* SLDS 2.264.3 — font-size-base */
-  --font-size-sm: 14px; /* SLDS 2.264.3 — font-scale-neg-1 */
-  --font-size-xs: 12px; /* SLDS 2.264.3 — font-scale-neg-3 */
   --radius-md: 0.25rem; /* SLDS 2.264.3 — radius-border-2 */
   --radius-sm: 0.25rem; /* SLDS 2.264.3 — radius-border-2 */
   --shadow-card: 0 0 2px 0 #18181814, 0 2px 4px 1px #18181828; /* SLDS 2.264.3 — shadow-1 */
-  --space-2: 0.5rem; /* SLDS 2.264.3 — spacing-2 */
-  --space-3: 0.75rem; /* SLDS 2.264.3 — spacing-3 */
-  --space-4: 1rem; /* SLDS 2.264.3 — spacing-4 */
-  --space-5: 1.5rem; /* SLDS 2.264.3 — spacing-5 */
-  --space-6: 2rem; /* SLDS 2.264.3 — spacing-6 */
 
   /* slice spec tokens (fixtures/registers/tokens.csv) */
   --font-family-sans: 'Salesforce Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; /* font stack for all storefront text */
@@ -79,8 +71,116 @@
   --spec-image-fit: contain; /* product photo fit */
   --spec-container: 1180px; /* desktop page container max width */
   --spec-image-max-width: 800px; /* product photo max display width (intrinsic 800x600) */
+  --space-1: 0.25rem; /* spacing step 1 (4px) */
+  --space-2: 0.5rem; /* spacing step 2 (8px) */
+  --space-3: 0.75rem; /* spacing step 3 (12px) */
+  --space-4: 1rem; /* spacing step 4 (16px) */
+  --space-5: 1.5rem; /* spacing step 5 (24px) */
+  --space-6: 2rem; /* spacing step 6 (32px) */
+  --space-7: 3rem; /* spacing step 7 (48px) */
+  --density-comfy-pad: 20px; /* comfy density card padding */
+  --density-compact-pad: 12px; /* compact density card padding */
+  --density-comfy-row-height: 40px; /* comfy table row height */
+  --density-compact-row-height: 32px; /* compact table row height */
+  --density-comfy-header-height: 56px; /* comfy page header height */
+  --density-compact-header-height: 44px; /* compact page header height */
+  --density-comfy-control-height: 36px; /* comfy input/button height */
+  --density-compact-control-height: 32px; /* compact input/button height */
+  --density-comfy-label-display: block; /* comfy field label placement */
+  --density-compact-label-display: inline-block; /* compact field label placement */
+  --font-size-xs: 12px; /* font scale extra small */
+  --font-size-sm: 14px; /* font scale small */
+  --font-size-md: 16px; /* font scale base */
+  --font-size-lg: 18px; /* font scale large */
+  --font-size-xl: 22px; /* font scale extra large */
+  --font-size-2xl: 28px; /* font scale record title */
+  --font-size-3xl: 32px; /* font scale display */
+  --font-weight-regular: 400; /* font weight regular */
+  --font-weight-medium: 500; /* font weight medium */
+  --font-weight-semibold: 600; /* font weight semibold */
+  --font-weight-bold: 700; /* font weight bold */
+  --line-height-tight: 1.25; /* line height tight */
+  --line-height-base: 1.5; /* line height base */
+  --surface-1: var(--color-surface); /* surface level 1 white */
+  --surface-2: var(--color-bg); /* surface level 2 grey */
+  --surface-container-1: var(--color-surface); /* container surface level 1 */
+  --surface-container-2: var(--color-surface-2); /* container surface level 2 tinted */
+  --surface-container-3: var(--color-surface-3); /* container surface level 3 grey */
+  --page-bg: var(--color-bg); /* CRM page background */
+  --header-bg: var(--color-surface); /* CRM global header background */
+  --header-detail-bg: var(--color-surface-3); /* record highlights band background */
+  --shadow-1: var(--shadow-card); /* elevation level 1 card */
+  --shadow-2: 0 2px 8px 0 rgba(24,24,24,0.16); /* elevation level 2 popover */
+  --shadow-3: 0 8px 24px 0 rgba(24,24,24,0.24); /* elevation level 3 modal */
+  --focus-ring-color: var(--color-focus); /* focus ring colour */
+  --focus-ring-width: 2px; /* focus ring width */
+  --focus-ring-offset: 2px; /* focus ring offset */
+  --state-hover-bg: var(--color-surface-2); /* hover state background */
+  --state-selected-bg: var(--color-surface-2); /* selected state background */
+  --state-selected-ink: var(--color-ink); /* selected state text */
+  --state-disabled-bg: var(--color-disabled-bg); /* disabled state background */
+  --state-disabled-ink: var(--color-disabled-ink); /* disabled state text */
+  --state-disabled-border: var(--color-disabled-line); /* disabled state border */
+  --obj-account: #7f8de1; /* object icon tile account */
+  --obj-contact: #a094ed; /* object icon tile contact */
+  --obj-opportunity: #fcb95b; /* object icon tile opportunity */
+  --obj-order: #8b9dc3; /* object icon tile order */
+  --obj-product: #b8c76a; /* object icon tile product */
+  --obj-quote: #5ebb8a; /* object icon tile quote */
+  --obj-report: #e67e9b; /* object icon tile report */
+  --obj-dashboard: #f88962; /* object icon tile dashboard */
+  --obj-case: #f2cf5b; /* object icon tile case */
+  --chart-5: var(--color-ink); /* chart series 5 navy */
+  --chart-6: var(--obj-account); /* chart series 6 violet */
+  --chart-7: var(--obj-opportunity); /* chart series 7 amber */
+  --chart-8: var(--color-line); /* chart series 8 grey */
+  --bp-sm: 640px; /* breakpoint small mobile stack */
+  --bp-md: 768px; /* breakpoint medium tablet */
+  --bp-lg: 1024px; /* breakpoint large desktop */
+  --bp-xl: 1280px; /* breakpoint extra large evidence viewport */
+  --z-dropdown: 100; /* z-index dropdown */
+  --z-sticky: 200; /* z-index sticky header */
+  --z-modal: 900; /* z-index modal */
+  --z-toast: 1000; /* z-index toast */
+  --motion-fast: 120ms; /* motion duration fast */
+  --motion-base: 200ms; /* motion duration base */
+  --motion-slow: 320ms; /* motion duration slow */
+  --motion-easing: cubic-bezier(0.4, 0, 0.2, 1); /* motion easing standard */
+  --radius-pill: 999px; /* pill corner radius */
+  --border-width: 1px; /* hairline border width */
+  --obj-address: var(--obj-account); /* object icon tile address */
+  --obj-category: var(--obj-product); /* object icon tile category */
+  --obj-delivery-method: var(--obj-order); /* object icon tile delivery method */
+  --obj-order-item: var(--obj-order); /* object icon tile order item */
+  --obj-order-template: var(--obj-order); /* object icon tile order template */
+  --obj-promotion: var(--obj-product); /* object icon tile promotion */
+  --obj-quote-line: var(--obj-quote); /* object icon tile quote line */
+  --obj-saved-cart: var(--obj-order); /* object icon tile saved cart */
+  --obj-shipment-group: var(--obj-order); /* object icon tile shipment group */
+  --obj-subscription: var(--obj-order); /* object icon tile subscription */
+  --obj-wishlist: var(--obj-product); /* object icon tile wishlist */
   --chart-1: var(--color-accent); /* chart series 1 (Salesforce blue) */
   --chart-2: var(--color-positive-ink); /* chart series 2 */
   --chart-3: var(--color-amber-line); /* chart series 3 */
   --chart-4: var(--color-negative-ink); /* chart series 4 */
+  --badge-processing: var(--spec-warning-bg); /* picklist badge processing */
+  --badge-partially-shipped: var(--spec-badge-in-bg); /* picklist badge partially-shipped */
+  --badge-shipped: var(--spec-badge-in-bg); /* picklist badge shipped */
+  --badge-cancelled: var(--spec-error); /* picklist badge cancelled */
+  --badge-preparing: var(--spec-warning-bg); /* picklist badge preparing */
+  --badge-billing: var(--spec-badge-out-bg); /* picklist badge billing */
+  --badge-shipping: var(--spec-badge-in-bg); /* picklist badge shipping */
+  --badge-ga: var(--spec-badge-out-bg); /* picklist badge ga */
+  --badge-il: var(--spec-badge-out-bg); /* picklist badge il */
+  --badge-tx: var(--spec-badge-out-bg); /* picklist badge tx */
+  --badge-buyer: var(--spec-badge-in-bg); /* picklist badge buyer */
+  --badge-guest: var(--spec-badge-out-bg); /* picklist badge guest */
+  --badge-injection: var(--spec-badge-out-bg); /* picklist badge injection */
+  --badge-ppe-gloves: var(--spec-badge-out-bg); /* picklist badge ppe-gloves */
+  --badge-ppe-gowns: var(--spec-badge-out-bg); /* picklist badge ppe-gowns */
+  --badge-ppe-masks: var(--spec-badge-out-bg); /* picklist badge ppe-masks */
+  --badge-ppe-respiratory: var(--spec-badge-out-bg); /* picklist badge ppe-respiratory */
+  --badge-wound-care: var(--spec-badge-out-bg); /* picklist badge wound-care */
+  --badge-fedex: var(--spec-surface-panel); /* picklist badge fedex */
+  --badge-ups: var(--spec-surface-panel); /* picklist badge ups */
 }

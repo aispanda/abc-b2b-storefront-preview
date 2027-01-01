@@ -1,0 +1,199 @@
+{
+  "paths": [
+    {
+      "active": true,
+      "celebrations": false,
+      "guidanceLabelKeys": [
+        "storybook.admin.path.orders.processing.guidance",
+        "storybook.admin.path.orders.partially-shipped.guidance",
+        "storybook.admin.path.orders.shipped.guidance",
+        "storybook.admin.path.orders.cancelled.guidance"
+      ],
+      "id": "path-orders",
+      "keyFields": [
+        "accountId",
+        "status",
+        "grandTotalAmount"
+      ],
+      "object": "orders",
+      "picklist": "status",
+      "recordType": null,
+      "steps": [
+        {
+          "guidanceKey": "storybook.admin.path.orders.processing.guidance",
+          "keyFields": [
+            "accountId",
+            "status",
+            "grandTotalAmount"
+          ],
+          "labelKey": "mock.order.statusProcessing",
+          "terminal": false,
+          "value": "Processing"
+        },
+        {
+          "guidanceKey": "storybook.admin.path.orders.partially-shipped.guidance",
+          "keyFields": [
+            "accountId",
+            "status",
+            "grandTotalAmount"
+          ],
+          "labelKey": "storybook.admin.picklist.orders.status.partially-shipped",
+          "terminal": false,
+          "value": "Partially Shipped"
+        },
+        {
+          "guidanceKey": "storybook.admin.path.orders.shipped.guidance",
+          "keyFields": [
+            "accountId",
+            "status",
+            "grandTotalAmount"
+          ],
+          "labelKey": "storybook.admin.picklist.orders.status.shipped",
+          "terminal": true,
+          "value": "Shipped"
+        },
+        {
+          "guidanceKey": "storybook.admin.path.orders.cancelled.guidance",
+          "keyFields": [
+            "accountId",
+            "status",
+            "grandTotalAmount"
+          ],
+          "labelKey": "storybook.admin.picklist.orders.status.cancelled",
+          "terminal": true,
+          "value": "Cancelled"
+        }
+      ]
+    },
+    {
+      "active": true,
+      "celebrations": false,
+      "guidanceLabelKeys": [
+        "storybook.admin.path.orderItems.processing.guidance",
+        "storybook.admin.path.orderItems.partially-shipped.guidance",
+        "storybook.admin.path.orderItems.shipped.guidance",
+        "storybook.admin.path.orderItems.cancelled.guidance"
+      ],
+      "id": "path-orderItems",
+      "keyFields": [
+        "orderId",
+        "productId",
+        "quantity"
+      ],
+      "object": "orderItems",
+      "picklist": "status",
+      "recordType": null,
+      "steps": [
+        {
+          "guidanceKey": "storybook.admin.path.orders.processing.guidance",
+          "keyFields": [
+            "orderId",
+            "productId",
+            "quantity"
+          ],
+          "labelKey": "mock.order.statusProcessing",
+          "terminal": false,
+          "value": "Processing"
+        },
+        {
+          "guidanceKey": "storybook.admin.path.orders.partially-shipped.guidance",
+          "keyFields": [
+            "orderId",
+            "productId",
+            "quantity"
+          ],
+          "labelKey": "storybook.admin.picklist.orders.status.partially-shipped",
+          "terminal": false,
+          "value": "Partially Shipped"
+        },
+        {
+          "guidanceKey": "storybook.admin.path.orders.shipped.guidance",
+          "keyFields": [
+            "orderId",
+            "productId",
+            "quantity"
+          ],
+          "labelKey": "storybook.admin.picklist.orders.status.shipped",
+          "terminal": true,
+          "value": "Shipped"
+        },
+        {
+          "guidanceKey": "storybook.admin.path.orders.cancelled.guidance",
+          "keyFields": [
+            "orderId",
+            "productId",
+            "quantity"
+          ],
+          "labelKey": "storybook.admin.picklist.orders.status.cancelled",
+          "terminal": true,
+          "value": "Cancelled"
+        }
+      ]
+    },
+    {
+      "active": true,
+      "celebrations": false,
+      "guidanceLabelKeys": [
+        "storybook.admin.path.shipmentGroups.preparing.guidance",
+        "storybook.admin.path.shipmentGroups.partially-shipped.guidance",
+        "storybook.admin.path.shipmentGroups.shipped.guidance",
+        "storybook.admin.path.shipmentGroups.cancelled.guidance"
+      ],
+      "id": "path-shipmentGroups",
+      "keyFields": [
+        "orderId",
+        "carrier",
+        "trackingNumber"
+      ],
+      "object": "shipmentGroups",
+      "picklist": "status",
+      "recordType": null,
+      "steps": [
+        {
+          "guidanceKey": "storybook.admin.path.shipmentGroups.preparing.guidance",
+          "keyFields": [
+            "orderId",
+            "carrier",
+            "trackingNumber"
+          ],
+          "labelKey": "storybook.admin.picklist.shipmentGroups.status.preparing",
+          "terminal": false,
+          "value": "Preparing"
+        },
+        {
+          "guidanceKey": "storybook.admin.path.orders.partially-shipped.guidance",
+          "keyFields": [
+            "orderId",
+            "carrier",
+            "trackingNumber"
+          ],
+          "labelKey": "storybook.admin.picklist.orders.status.partially-shipped",
+          "terminal": false,
+          "value": "Partially Shipped"
+        },
+        {
+          "guidanceKey": "storybook.admin.path.orders.shipped.guidance",
+          "keyFields": [
+            "orderId",
+            "carrier",
+            "trackingNumber"
+          ],
+          "labelKey": "storybook.admin.picklist.orders.status.shipped",
+          "terminal": true,
+          "value": "Shipped"
+        },
+        {
+          "guidanceKey": "storybook.admin.path.orders.cancelled.guidance",
+          "keyFields": [
+            "orderId",
+            "carrier",
+            "trackingNumber"
+          ],
+          "labelKey": "storybook.admin.picklist.orders.status.cancelled",
+          "terminal": true,
+          "value": "Cancelled"
+        }
+      ]
+    }
+  ]
+}

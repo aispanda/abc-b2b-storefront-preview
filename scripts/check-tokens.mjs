@@ -56,9 +56,12 @@ function check({ csvText, cssText, specFileExists, importTexts, usageText }) {
     }
     // REG-TOK-006 register <-> generated CSS drift
     if (!cssText.includes(`${t.name}: ${t.value};`)) f.push(`REG-TOK-006 ${t.name} missing/drifted in tokens.generated.css (run node scripts/generate.mjs)`);
-    // REG-TOK-007 unused token = junk, prune it
-    if (!usageText.includes(`var(${t.name}`) && !tokens.some((o) => o.value === `var(${t.name})`)) {
-      f.push(`REG-TOK-007 unused token ${t.name} (prune or use it)`);
+    // REG-TOK-007 unused token = junk, prune it. Tokens explicitly marked
+    // as reserved for the Wave 2 shell build stay registered and are counted
+    // as deferred, not silently dropped.
+    const deferred = /unused pending wave 2 shell/i.test(t.notes || '');
+    if (!usageText.includes(`var(${t.name}`) && !tokens.some((o) => o.value === `var(${t.name})`) && !deferred) {
+      f.push(`REG-TOK-007 unused token ${t.name} (prune it or record 'unused pending Wave 2 shell' in notes)`);
     }
   }
   // REG-TOK-008 font defined once; owner blue lock
@@ -87,8 +90,14 @@ function walk(dir, exts) {
 const cssFiles = walk('src/styles', ['.css']).filter((p) => !p.endsWith('tokens.generated.css'));
 const importTexts = {};
 for (const p of [...cssFiles, 'src/mock-site.jsx', 'src/embed.jsx', '.storybook/preview.js']) importTexts[p] = read(p);
+const registerText = ['fixtures/registers/objects-schema.json', 'fixtures/registers/paths.json',
+  'fixtures/registers/page-layouts.json', 'fixtures/registers/actions.csv', 'fixtures/registers/field-types.csv']
+  .map((p) => read(p)).join('\n');
+// Registers reference tokens by name (iconColor, colorToken); treat those bare names as use.
+const registerUsage = registerText + '\n' + [...new Set(registerText.match(/--[a-z0-9-]+/g) || [])]
+  .map((name) => `var(${name})`).join(' ');
 const usageText = [...walk('src', ['.css', '.jsx', '.js']), '.storybook/preview.js']
-  .filter((p) => !p.endsWith('tokens.generated.css')).map(read).join('\n');
+  .filter((p) => !p.endsWith('tokens.generated.css')).map(read).join('\n') + '\n' + registerUsage;
 
 const real = {
   csvText: read('fixtures/registers/tokens.csv'),
@@ -100,7 +109,8 @@ const real = {
 if (!seeded) {
   const findings = check(real);
   if (findings.length) { findings.forEach((x) => console.error(`ERROR ${x}`)); process.exit(1); }
-  console.log(`PASS check-tokens tokens=${parseCsv(real.csvText).length - 1} findings=0`);
+  const deferred = real.csvText.split('\n').slice(1).filter((line) => /unused pending wave 2 shell/i.test(line)).length;
+  console.log(`PASS check-tokens tokens=${parseCsv(real.csvText).length - 1} findings=0 deferred_wave2=${deferred}`);
 } else {
   // Self-contained fixture: seeded mutations must not depend on the live
   // register contents, and each asserts its exact finding message.

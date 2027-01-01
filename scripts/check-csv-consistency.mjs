@@ -38,13 +38,16 @@ export function checkCsv({ assets, seo, sources, patterns, products, deferred, i
   for (const s of sources) for (const id of (s.supportsAssets || '').split(';').filter(Boolean))
     if (!assetIds.has(id)) f.push(`REG-CSV-006 source ${s.sourceId} supportsAssets unknown ${id}`);
   for (const p of patterns) {
-    if (!p.rule || !p.checkerRule || !p.usedInScreens) f.push(`REG-CSV-007 pattern ${p.patternId} missing rule/checkerRule/screens`);
+    if (!p.rule || !p.checkerRule || (!p.usedInScreens && !p.evidencePageIds))
+      f.push(`REG-CSV-007 pattern ${p.patternId} missing rule/checkerRule/screens`);
     for (const id of (p.assetIds || '').split(';').filter(Boolean))
       if (!assetIds.has(id)) f.push(`REG-CSV-008 pattern ${p.patternId} unknown asset ${id}`);
     for (const id of (p.sourceIds || '').split(';').filter(Boolean))
       if (!sourceIds.has(id)) f.push(`REG-CSV-008 pattern ${p.patternId} unknown source ${id}`);
-    for (const scr of p.usedInScreens.split(';').filter(Boolean))
+    for (const scr of (p.usedInScreens || '').split(';').filter(Boolean))
       if (!/^SCR-\d{3}$/.test(scr)) f.push(`REG-CSV-008 pattern ${p.patternId} bad screen ${scr}`);
+    for (const org of (p.evidencePageIds || '').split(';').filter(Boolean))
+      if (!/^ORG-00[1-8]$/.test(org)) f.push(`REG-CSV-008 pattern ${p.patternId} bad evidence page ${org}`);
   }
   for (const name of ['quantity-stepper', 'remove-line', 'buy-row', 'product-card', 'filters', 'form', 'checkout', 'navigation-search', 'icon', 'seo', 'product-image'])
     if (!patterns.some((p) => p.name === name)) f.push(`REG-CSV-009 missing consistency pattern ${name}`);

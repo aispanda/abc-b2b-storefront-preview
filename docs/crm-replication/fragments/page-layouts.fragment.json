@@ -1,0 +1,58 @@
+{
+  "layouts": [
+    {
+      "id": "grouped-view-default",
+      "labelKey": "storybook.admin.layout.groupedView",
+      "regions": {
+        "header": [
+          "PageHeader"
+        ],
+        "main": [
+          "SchemaRecordDetail.tabs.related",
+          "SchemaRecordDetail.tabs.details"
+        ],
+        "sidebar": [
+          "ActivityTimeline",
+          "ChatterFeed"
+        ],
+        "subheader": [
+          "PathBar"
+        ]
+      },
+      "responsive": {
+        "390x844": [
+          "header",
+          "subheader",
+          "main",
+          "sidebar"
+        ],
+        "relatedTables": "stacked-labelled-cards",
+        "stacking": "single-column"
+      }
+    },
+    {
+      "id": "full-view-default",
+      "labelKey": "storybook.admin.layout.fullView",
+      "regions": {
+        "header": [
+          "PageHeader"
+        ],
+        "main": [
+          "SchemaRecordDetail"
+        ],
+        "sidebar": [],
+        "subheader": [
+          "PathBar"
+        ]
+      },
+      "responsive": {
+        "390x844": [
+          "header",
+          "subheader",
+          "main"
+        ],
+        "stacking": "single-column"
+      }
+    }
+  ]
+}

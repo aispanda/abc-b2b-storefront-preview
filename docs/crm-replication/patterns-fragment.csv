@@ -1,0 +1,22 @@
+patternId,name,shell,evidencePageIds,checkerRule,rule
+PAT-HDR-001,page-header,AppShell/PageHeader,ORG-001;ORG-002;ORG-003,REG-EVID-001;REG-TOK-001,"Icon square+color,title,list-view selector,count,search,actions; config only"
+PAT-HDR-002,highlights-panel,PageHeader,ORG-002;ORG-003,REG-OBJ-005,highlightFields all objects; compact layout
+PAT-PATH-001,status-path,PathBar,ORG-002;ORG-007,REG-PATH-001;REG-PATH-002;REG-PATH-003,"Chevrons complete/current/future,key fields,guidance"
+PAT-TAB-001,tabs-counts,SchemaRecordDetail,ORG-002;ORG-003,REG-LAYOUT-001,Details/Related/Activity counts keyboard
+PAT-REL-001,related-list,SchemaRecordDetail,ORG-002;ORG-003,REG-OBJ-007;REG-OBJ-008,Count sort limit view-all empty actions
+PAT-ACT-001,activity-timeline,SchemaRecordDetail,ORG-002;ORG-003,REG-ACTION-003,Task/event/call/email/note/file upcoming/past view-only
+PAT-LCH-001,app-launcher,AppShell,ORG-008,REG-EVID-001,Apps/items navigation.json
+PAT-SRCH-001,global-search,AppShell,ORG-008,REG-EVID-001,Scopes searchFields grouped results
+PAT-TOAST-001,toast,AppShell,ORG-001,REG-TOK-001,Feedback states labelKeys
+PAT-MODAL-001,modal-form,SchemaRecordModal,ORG-006,REG-FIELD-004;REG-ACTION-003,Sections required lookup picklist validation view-only submit blocked
+PAT-POP-001,popover,AppShell,ORG-001;ORG-008,REG-TOK-001,Confirm/menu focus return
+PAT-ACC-001,accordion,SchemaRecordDetail,ORG-003;ORG-006,REG-LAYOUT-002,Collapsible sections
+PAT-PROG-001,progress,AnalyticsCanvas,ORG-005,REG-WIDGET-001,Progress/checklist HXL
+PAT-MET-001,metric-card,AnalyticsCanvas,ORG-004;ORG-005,REG-RPT-008,Metric KPI link/gap
+PAT-DASH-001,dashboard-grid,AnalyticsCanvas,ORG-005,REG-RPT-003;REG-RPT-005,12-col components<=20 filters<=5 mobile order
+PAT-CHART-001,chart-card,AnalyticsCanvas,ORG-004;ORG-005,REG-RPT-004,ChartType dispatch axis legend tooltip a11y
+PAT-RPT-001,report-table,AnalyticsCanvas,ORG-004,REG-RPT-001;REG-RPT-009,Grouped table drill-down
+PAT-EMPTY-001,empty-state,All shells,ORG-001;ORG-003,REG-EVID-003,Empty copy labelKey recovery action
+PAT-SKEL-001,skeleton-loading,All shells,ORG-001,REG-TOK-001,Loading aria-busy
+PAT-EDIT-001,inline-edit-placeholder,SchemaListView,ORG-001,REG-ACTION-003,Structure only view-only disabled
+PAT-BULK-001,bulk-actions-placeholder,SchemaListView,ORG-001,REG-ACTION-003,Selection structure mutations blocked

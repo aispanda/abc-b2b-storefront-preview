@@ -1,0 +1,58 @@
+key,text,screenIds,componentIds,notes
+storybook.admin.action.appLauncher,App Launcher,,SchemaListView;SchemaRecordDetail,W0-C proposal; integrator merges; source Lightning vocabulary/evidence pending
+storybook.admin.action.filter,Filter,,SchemaListView;SchemaRecordDetail,W0-C proposal; integrator merges; source Lightning vocabulary/evidence pending
+storybook.admin.action.globalSearch,Search,,SchemaListView;SchemaRecordDetail,W0-C proposal; integrator merges; source Lightning vocabulary/evidence pending
+storybook.admin.action.search,Search,,SchemaListView;SchemaRecordDetail,W0-C proposal; integrator merges; source Lightning vocabulary/evidence pending
+storybook.admin.action.sort,Sort,,SchemaListView;SchemaRecordDetail,W0-C proposal; integrator merges; source Lightning vocabulary/evidence pending
+storybook.admin.action.switchListView,List View,,SchemaListView;SchemaRecordDetail,W0-C proposal; integrator merges; source Lightning vocabulary/evidence pending
+storybook.admin.action.view,View,,SchemaListView;SchemaRecordDetail,W0-C proposal; integrator merges; source Lightning vocabulary/evidence pending
+storybook.admin.action.viewAll,View All,,SchemaListView;SchemaRecordDetail,W0-C proposal; integrator merges; source Lightning vocabulary/evidence pending
+storybook.admin.layout.fullView,Full View,,SchemaListView;SchemaRecordDetail,W0-C proposal; integrator merges; source Lightning vocabulary/evidence pending
+storybook.admin.layout.groupedView,Grouped View,,SchemaListView;SchemaRecordDetail,W0-C proposal; integrator merges; source Lightning vocabulary/evidence pending
+storybook.admin.listView.all,All,,SchemaListView;SchemaRecordDetail,W0-C proposal; integrator merges; source Lightning vocabulary/evidence pending
+storybook.admin.path.orderItems.cancelled.guidance,Guidance for Cancelled,,SchemaListView;SchemaRecordDetail,W0-C proposal; integrator merges; source Lightning vocabulary/evidence pending
+storybook.admin.path.orderItems.partially-shipped.guidance,Guidance for Partially Shipped,,SchemaListView;SchemaRecordDetail,W0-C proposal; integrator merges; source Lightning vocabulary/evidence pending
+storybook.admin.path.orderItems.processing.guidance,Guidance for Processing,,SchemaListView;SchemaRecordDetail,W0-C proposal; integrator merges; source Lightning vocabulary/evidence pending
+storybook.admin.path.orderItems.shipped.guidance,Guidance for Shipped,,SchemaListView;SchemaRecordDetail,W0-C proposal; integrator merges; source Lightning vocabulary/evidence pending
+storybook.admin.path.orders.cancelled.guidance,Guidance for Cancelled,,SchemaListView;SchemaRecordDetail,W0-C proposal; integrator merges; source Lightning vocabulary/evidence pending
+storybook.admin.path.orders.partially-shipped.guidance,Guidance for Partially Shipped,,SchemaListView;SchemaRecordDetail,W0-C proposal; integrator merges; source Lightning vocabulary/evidence pending
+storybook.admin.path.orders.processing.guidance,Guidance for Processing,,SchemaListView;SchemaRecordDetail,W0-C proposal; integrator merges; source Lightning vocabulary/evidence pending
+storybook.admin.path.orders.shipped.guidance,Guidance for Shipped,,SchemaListView;SchemaRecordDetail,W0-C proposal; integrator merges; source Lightning vocabulary/evidence pending
+storybook.admin.path.shipmentGroups.cancelled.guidance,Guidance for Cancelled,,SchemaListView;SchemaRecordDetail,W0-C proposal; integrator merges; source Lightning vocabulary/evidence pending
+storybook.admin.path.shipmentGroups.partially-shipped.guidance,Guidance for Partially Shipped,,SchemaListView;SchemaRecordDetail,W0-C proposal; integrator merges; source Lightning vocabulary/evidence pending
+storybook.admin.path.shipmentGroups.preparing.guidance,Guidance for Preparing,,SchemaListView;SchemaRecordDetail,W0-C proposal; integrator merges; source Lightning vocabulary/evidence pending
+storybook.admin.path.shipmentGroups.shipped.guidance,Guidance for Shipped,,SchemaListView;SchemaRecordDetail,W0-C proposal; integrator merges; source Lightning vocabulary/evidence pending
+storybook.admin.picklist.accounts.region.ga,GA,,SchemaListView;SchemaRecordDetail,W0-C proposal; integrator merges; source Lightning vocabulary/evidence pending
+storybook.admin.picklist.accounts.region.il,IL,,SchemaListView;SchemaRecordDetail,W0-C proposal; integrator merges; source Lightning vocabulary/evidence pending
+storybook.admin.picklist.accounts.region.tx,TX,,SchemaListView;SchemaRecordDetail,W0-C proposal; integrator merges; source Lightning vocabulary/evidence pending
+storybook.admin.picklist.addresses.addressType.billing,Billing,,SchemaListView;SchemaRecordDetail,W0-C proposal; integrator merges; source Lightning vocabulary/evidence pending
+storybook.admin.picklist.addresses.addressType.shipping,Shipping,,SchemaListView;SchemaRecordDetail,W0-C proposal; integrator merges; source Lightning vocabulary/evidence pending
+storybook.admin.picklist.addresses.region.ga,GA,,SchemaListView;SchemaRecordDetail,W0-C proposal; integrator merges; source Lightning vocabulary/evidence pending
+storybook.admin.picklist.addresses.region.il,IL,,SchemaListView;SchemaRecordDetail,W0-C proposal; integrator merges; source Lightning vocabulary/evidence pending
+storybook.admin.picklist.addresses.region.tx,TX,,SchemaListView;SchemaRecordDetail,W0-C proposal; integrator merges; source Lightning vocabulary/evidence pending
+storybook.admin.picklist.contacts.contactType.buyer,Buyer,,SchemaListView;SchemaRecordDetail,W0-C proposal; integrator merges; source Lightning vocabulary/evidence pending
+storybook.admin.picklist.contacts.contactType.guest,Guest,,SchemaListView;SchemaRecordDetail,W0-C proposal; integrator merges; source Lightning vocabulary/evidence pending
+storybook.admin.picklist.orderItems.status.cancelled,Cancelled,,SchemaListView;SchemaRecordDetail,W0-C proposal; integrator merges; source Lightning vocabulary/evidence pending
+storybook.admin.picklist.orderItems.status.partially-shipped,Partially Shipped,,SchemaListView;SchemaRecordDetail,W0-C proposal; integrator merges; source Lightning vocabulary/evidence pending
+storybook.admin.picklist.orderItems.status.processing,Processing,,SchemaListView;SchemaRecordDetail,W0-C proposal; integrator merges; source Lightning vocabulary/evidence pending
+storybook.admin.picklist.orderItems.status.shipped,Shipped,,SchemaListView;SchemaRecordDetail,W0-C proposal; integrator merges; source Lightning vocabulary/evidence pending
+storybook.admin.picklist.orders.status.cancelled,Cancelled,,SchemaListView;SchemaRecordDetail,W0-C proposal; integrator merges; source Lightning vocabulary/evidence pending
+storybook.admin.picklist.orders.status.partially-shipped,Partially Shipped,,SchemaListView;SchemaRecordDetail,W0-C proposal; integrator merges; source Lightning vocabulary/evidence pending
+storybook.admin.picklist.orders.status.processing,Processing,,SchemaListView;SchemaRecordDetail,W0-C proposal; integrator merges; source Lightning vocabulary/evidence pending
+storybook.admin.picklist.orders.status.shipped,Shipped,,SchemaListView;SchemaRecordDetail,W0-C proposal; integrator merges; source Lightning vocabulary/evidence pending
+storybook.admin.picklist.products.category.injection,Injection,,SchemaListView;SchemaRecordDetail,W0-C proposal; integrator merges; source Lightning vocabulary/evidence pending
+storybook.admin.picklist.products.category.ppe-gloves,PPE / Gloves,,SchemaListView;SchemaRecordDetail,W0-C proposal; integrator merges; source Lightning vocabulary/evidence pending
+storybook.admin.picklist.products.category.ppe-gowns,PPE / Gowns,,SchemaListView;SchemaRecordDetail,W0-C proposal; integrator merges; source Lightning vocabulary/evidence pending
+storybook.admin.picklist.products.category.ppe-masks,PPE / Masks,,SchemaListView;SchemaRecordDetail,W0-C proposal; integrator merges; source Lightning vocabulary/evidence pending
+storybook.admin.picklist.products.category.ppe-respiratory,PPE / Respiratory,,SchemaListView;SchemaRecordDetail,W0-C proposal; integrator merges; source Lightning vocabulary/evidence pending
+storybook.admin.picklist.products.category.wound-care,Wound Care,,SchemaListView;SchemaRecordDetail,W0-C proposal; integrator merges; source Lightning vocabulary/evidence pending
+storybook.admin.picklist.shipmentGroups.carrier.fedex,FedEx,,SchemaListView;SchemaRecordDetail,W0-C proposal; integrator merges; source Lightning vocabulary/evidence pending
+storybook.admin.picklist.shipmentGroups.carrier.ups,UPS,,SchemaListView;SchemaRecordDetail,W0-C proposal; integrator merges; source Lightning vocabulary/evidence pending
+storybook.admin.picklist.shipmentGroups.status.cancelled,Cancelled,,SchemaListView;SchemaRecordDetail,W0-C proposal; integrator merges; source Lightning vocabulary/evidence pending
+storybook.admin.picklist.shipmentGroups.status.partially-shipped,Partially Shipped,,SchemaListView;SchemaRecordDetail,W0-C proposal; integrator merges; source Lightning vocabulary/evidence pending
+storybook.admin.picklist.shipmentGroups.status.preparing,Preparing,,SchemaListView;SchemaRecordDetail,W0-C proposal; integrator merges; source Lightning vocabulary/evidence pending
+storybook.admin.picklist.shipmentGroups.status.shipped,Shipped,,SchemaListView;SchemaRecordDetail,W0-C proposal; integrator merges; source Lightning vocabulary/evidence pending
+storybook.admin.related.empty,No related records,,SchemaListView;SchemaRecordDetail,W0-C proposal; integrator merges; source Lightning vocabulary/evidence pending
+storybook.admin.tab.activity,Activity,,SchemaListView;SchemaRecordDetail,W0-C proposal; integrator merges; source Lightning vocabulary/evidence pending
+storybook.admin.tab.details,Details,,SchemaListView;SchemaRecordDetail,W0-C proposal; integrator merges; source Lightning vocabulary/evidence pending
+storybook.admin.tab.related,Related,,SchemaListView;SchemaRecordDetail,W0-C proposal; integrator merges; source Lightning vocabulary/evidence pending

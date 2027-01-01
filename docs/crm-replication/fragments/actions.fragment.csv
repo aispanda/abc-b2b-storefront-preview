@@ -1,0 +1,9 @@
+actionId,labelKey,placement,confirmKey,mutation,checkerRule
+view-record,storybook.admin.action.view,row,,false,REG-ACTION-003
+view-all-related,storybook.admin.action.viewAll,related-list,,false,REG-ACTION-001
+search-records,storybook.admin.action.search,list-header,,false,REG-ACTION-003
+filter-records,storybook.admin.action.filter,list-header,,false,REG-ACTION-003
+sort-records,storybook.admin.action.sort,list-header,,false,REG-ACTION-003
+switch-list-view,storybook.admin.action.switchListView,list-header,,false,REG-ACTION-001
+open-app-launcher,storybook.admin.action.appLauncher,app-shell,,false,REG-ACTION-001
+global-search,storybook.admin.action.globalSearch,app-shell,,false,REG-ACTION-001

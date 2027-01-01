@@ -50,8 +50,8 @@ mock.common.couponApplied,Coupon applied: {percent}% off.,SCR-001,CartLine;CMP-1
 mock.common.couponNotRecognized,Coupon not recognized.,SCR-001,CartLine;CMP-116;CMP-119,notice
 mock.common.checkout,Checkout,SCR-001;SCR-002,OrderSummary;CMP-120,nav / title / action
 mock.common.addedToCart,{name} added to cart.,SCR-012;SCR-013;SCR-014;SCR-015,ProductCard;CMP-137,notice
-mock.common.addedToCartMax,"{name} added to cart up to the maximum of {max}.",SCR-012;SCR-013;SCR-014;SCR-015,ProductCard;CMP-137,notice when cumulative add clamps at quantity rule maximum
-mock.common.cartAtMax,"{name} is already in your cart at the maximum of {max}.",SCR-012;SCR-013;SCR-014;SCR-015,ProductCard;CMP-137,notice when add cannot increase a line already at quantity rule maximum
+mock.common.addedToCartMax,{name} added to cart up to the maximum of {max}.,SCR-012;SCR-013;SCR-014;SCR-015,ProductCard;CMP-137,notice when cumulative add clamps at quantity rule maximum
+mock.common.cartAtMax,{name} is already in your cart at the maximum of {max}.,SCR-012;SCR-013;SCR-014;SCR-015,ProductCard;CMP-137,notice when add cannot increase a line already at quantity rule maximum
 mock.common.orderConfirmed,Order Confirmed,SCR-003,Confirmation,confirmation title
 mock.common.orderConfirmedBody,Thank you. Your order is confirmed.,SCR-003,Confirmation,confirmation body
 mock.common.orderNumberLabel,Order Number:,SCR-003,Confirmation,confirmation
@@ -221,7 +221,7 @@ storybook.story.componentsSubtitle,Synthetic preview from frozen CSV contracts. 
 storybook.story.componentMeta,Synthetic fixture: {name} | state {state} | {trigger},SCR-012;SCR-013;SCR-014;SCR-015;SCR-001;SCR-002;SCR-003;SCR-004;SCR-005;SCR-006;SCR-007;SCR-009;SCR-010;SCR-011;SCR-027;SCR-028,StorybookChrome,components story meta
 storybook.chrome.syntheticFixture,Synthetic fixture: {title} | {component} | state {state} | {trigger},SCR-013,StorybookChrome,generated story frame meta
 mock.quote.title,Request a quote,SCR-001;SCR-013;SCR-014;SCR-015,QuoteRequest;CMP-110;CMP-125,quote panel title
-mock.quote.intro,"Tell us where to send pricing for the items below. This is a quote request only — it does not place an order or start checkout.",SCR-001;SCR-013;SCR-014;SCR-015,QuoteRequest;CMP-110;CMP-125,quote panel intro honest scope
+mock.quote.intro,Tell us where to send pricing for the items below. This is a quote request only — it does not place an order or start checkout.,SCR-001;SCR-013;SCR-014;SCR-015,QuoteRequest;CMP-110;CMP-125,quote panel intro honest scope
 mock.quote.itemsLabel,Items for this quote,SCR-001;SCR-013;SCR-014;SCR-015,QuoteRequest;CMP-110;CMP-125,quote items heading
 mock.quote.itemLine,{name} ({sku}) × {quantity},SCR-001;SCR-013;SCR-014;SCR-015,QuoteRequest;CMP-110;CMP-125,quote item line with product context
 mock.quote.notes,Notes (optional),SCR-001;SCR-013;SCR-014;SCR-015,QuoteRequest;CMP-110;CMP-125,quote notes label
@@ -230,7 +230,7 @@ mock.quote.forProduct,Request quote for {name},SCR-013;SCR-014;SCR-015,QuoteRequ
 mock.quote.forCart,Request quote for your cart,SCR-001,QuoteRequest;CMP-125,quote button aria label cart context
 mock.quote.empty,There are no items to quote yet. Open a product or add items to your cart first.,SCR-001;SCR-013;SCR-014;SCR-015,QuoteRequest;CMP-110;CMP-125,quote empty state
 mock.quote.sentTitle,Quote request sent,SCR-001;SCR-013;SCR-014;SCR-015,QuoteRequest;CMP-110;CMP-125,quote confirmation title
-mock.quote.sentBody,"Your quote request was recorded in this sample storefront. No order was placed and no checkout was started; a sales representative would follow up at {email}.",SCR-001;SCR-013;SCR-014;SCR-015,QuoteRequest;CMP-110;CMP-125,quote confirmation body honest scope
+mock.quote.sentBody,Your quote request was recorded in this sample storefront. No order was placed and no checkout was started; a sales representative would follow up at {email}.,SCR-001;SCR-013;SCR-014;SCR-015,QuoteRequest;CMP-110;CMP-125,quote confirmation body honest scope
 mock.quote.back,Back to shopping,SCR-001;SCR-013;SCR-014;SCR-015,QuoteRequest;CMP-110;CMP-125,quote close action
 mock.order.notFoundTitle,Order not found,SCR-028,OrderDetail,unknown order title
 mock.order.notFoundBody,"We could not find an order with ID {id}. Check the ID, or choose an order from your order history.",SCR-028,OrderDetail,unknown order body
@@ -339,3 +339,36 @@ storybook.analytics.orderCount,Order Count,SCR-027,AnalyticsDashboard,summary co
 storybook.analytics.allAccounts,All Accounts,SCR-027,AnalyticsDashboard,account filter empty value
 storybook.analytics.kpiLabel,KPI-011 Order status transparency,SCR-027,AnalyticsDashboard,KPI badge on dashboard component
 storybook.analytics.noData,No orders match this filter.,SCR-027,AnalyticsDashboard,empty report state
+storybook.admin.action.appLauncher,App Launcher,SCR-027;SCR-028,SchemaListView;SchemaRecordDetail,W0-C proposal; merged; source Lightning vocabulary/evidence pending
+storybook.admin.action.filter,Filter,SCR-027;SCR-028,SchemaListView;SchemaRecordDetail,W0-C proposal; merged; source Lightning vocabulary/evidence pending
+storybook.admin.action.sort,Sort,SCR-027;SCR-028,SchemaListView;SchemaRecordDetail,W0-C proposal; merged; source Lightning vocabulary/evidence pending
+storybook.admin.action.switchListView,List View,SCR-027;SCR-028,SchemaListView;SchemaRecordDetail,W0-C proposal; merged; source Lightning vocabulary/evidence pending
+storybook.admin.action.view,View,SCR-027;SCR-028,SchemaListView;SchemaRecordDetail,W0-C proposal; merged; source Lightning vocabulary/evidence pending
+storybook.admin.action.viewAll,View All,SCR-027;SCR-028,SchemaListView;SchemaRecordDetail,W0-C proposal; merged; source Lightning vocabulary/evidence pending
+storybook.admin.layout.fullView,Full View,SCR-027;SCR-028,SchemaListView;SchemaRecordDetail,W0-C proposal; merged; source Lightning vocabulary/evidence pending
+storybook.admin.layout.groupedView,Grouped View,SCR-027;SCR-028,SchemaListView;SchemaRecordDetail,W0-C proposal; merged; source Lightning vocabulary/evidence pending
+storybook.admin.listView.all,All,SCR-027;SCR-028,SchemaListView;SchemaRecordDetail,W0-C proposal; merged; source Lightning vocabulary/evidence pending
+storybook.admin.path.orders.cancelled.guidance,Guidance for Cancelled,SCR-027;SCR-028,SchemaListView;SchemaRecordDetail,W0-C proposal; merged; source Lightning vocabulary/evidence pending
+storybook.admin.path.orders.partially-shipped.guidance,Guidance for Partially Shipped,SCR-027;SCR-028,SchemaListView;SchemaRecordDetail,W0-C proposal; merged; source Lightning vocabulary/evidence pending
+storybook.admin.path.orders.processing.guidance,Guidance for Processing,SCR-027;SCR-028,SchemaListView;SchemaRecordDetail,W0-C proposal; merged; source Lightning vocabulary/evidence pending
+storybook.admin.path.orders.shipped.guidance,Guidance for Shipped,SCR-027;SCR-028,SchemaListView;SchemaRecordDetail,W0-C proposal; merged; source Lightning vocabulary/evidence pending
+storybook.admin.path.shipmentGroups.preparing.guidance,Guidance for Preparing,SCR-020,SchemaListView;SchemaRecordDetail,W0-C proposal; merged; source Lightning vocabulary/evidence pending
+storybook.admin.picklist.accounts.region.ga,GA,SCR-010;SCR-013,SchemaListView;SchemaRecordDetail,W0-C proposal; merged; source Lightning vocabulary/evidence pending
+storybook.admin.picklist.accounts.region.il,IL,SCR-010;SCR-013,SchemaListView;SchemaRecordDetail,W0-C proposal; merged; source Lightning vocabulary/evidence pending
+storybook.admin.picklist.accounts.region.tx,TX,SCR-010;SCR-013,SchemaListView;SchemaRecordDetail,W0-C proposal; merged; source Lightning vocabulary/evidence pending
+storybook.admin.picklist.orders.status.cancelled,Cancelled,SCR-027;SCR-028,SchemaListView;SchemaRecordDetail,W0-C proposal; merged; source Lightning vocabulary/evidence pending
+storybook.admin.picklist.orders.status.partially-shipped,Partially Shipped,SCR-027;SCR-028,SchemaListView;SchemaRecordDetail,W0-C proposal; merged; source Lightning vocabulary/evidence pending
+storybook.admin.picklist.orders.status.shipped,Shipped,SCR-027;SCR-028,SchemaListView;SchemaRecordDetail,W0-C proposal; merged; source Lightning vocabulary/evidence pending
+storybook.admin.picklist.products.category.injection,Injection,SCR-010;SCR-013,SchemaListView;SchemaRecordDetail,W0-C proposal; merged; source Lightning vocabulary/evidence pending
+storybook.admin.picklist.products.category.ppe-gloves,PPE / Gloves,SCR-010;SCR-013,SchemaListView;SchemaRecordDetail,W0-C proposal; merged; source Lightning vocabulary/evidence pending
+storybook.admin.picklist.products.category.ppe-gowns,PPE / Gowns,SCR-010;SCR-013,SchemaListView;SchemaRecordDetail,W0-C proposal; merged; source Lightning vocabulary/evidence pending
+storybook.admin.picklist.products.category.ppe-masks,PPE / Masks,SCR-010;SCR-013,SchemaListView;SchemaRecordDetail,W0-C proposal; merged; source Lightning vocabulary/evidence pending
+storybook.admin.picklist.products.category.ppe-respiratory,PPE / Respiratory,SCR-010;SCR-013,SchemaListView;SchemaRecordDetail,W0-C proposal; merged; source Lightning vocabulary/evidence pending
+storybook.admin.picklist.products.category.wound-care,Wound Care,SCR-010;SCR-013,SchemaListView;SchemaRecordDetail,W0-C proposal; merged; source Lightning vocabulary/evidence pending
+storybook.admin.picklist.shipmentGroups.carrier.fedex,FedEx,SCR-020,SchemaListView;SchemaRecordDetail,W0-C proposal; merged; source Lightning vocabulary/evidence pending
+storybook.admin.picklist.shipmentGroups.carrier.ups,UPS,SCR-020,SchemaListView;SchemaRecordDetail,W0-C proposal; merged; source Lightning vocabulary/evidence pending
+storybook.admin.picklist.shipmentGroups.status.preparing,Preparing,SCR-020,SchemaListView;SchemaRecordDetail,W0-C proposal; merged; source Lightning vocabulary/evidence pending
+storybook.admin.related.empty,No related records,SCR-027;SCR-028,SchemaListView;SchemaRecordDetail,W0-C proposal; merged; source Lightning vocabulary/evidence pending
+storybook.admin.tab.activity,Activity,SCR-027;SCR-028,SchemaListView;SchemaRecordDetail,W0-C proposal; merged; source Lightning vocabulary/evidence pending
+storybook.admin.tab.details,Details,SCR-027;SCR-028,SchemaListView;SchemaRecordDetail,W0-C proposal; merged; source Lightning vocabulary/evidence pending
+storybook.admin.tab.related,Related,SCR-027;SCR-028,SchemaListView;SchemaRecordDetail,W0-C proposal; merged; source Lightning vocabulary/evidence pending
