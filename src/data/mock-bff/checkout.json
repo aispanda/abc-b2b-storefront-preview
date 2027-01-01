@@ -1,0 +1,1754 @@
+{
+ "mockBff": true,
+ "backend": "github-json (swap: Salesforce Commerce Connect)",
+ "route": "POST /services/data/v67.0/commerce/webstores/0ZE000000000001AAA/checkouts",
+ "count": 16,
+ "fixtures": [
+  {
+   "fixtureId": "checkout-populated-01",
+   "screenId": "SCR-002",
+   "state": "populated",
+   "contractState": "populated",
+   "persona": "PER-BUYER",
+   "currencyIsoCode": "USD",
+   "guestContact": null,
+   "deliveryAddress": {
+    "name": "Riverside Family Clinic",
+    "companyName": "Riverside Family Clinic",
+    "street": "4820 Peachtree Industrial Blvd Suite 210",
+    "city": "Norcross",
+    "region": "GA",
+    "postalCode": "30071",
+    "country": "US"
+   },
+   "availableDeliveryMethods": [
+    {
+     "id": "DM-STANDARD",
+     "name": "Standard",
+     "shippingFee": 0.0,
+     "estimatedTransitDays": 4
+    },
+    {
+     "id": "DM-EXPEDITED",
+     "name": "Expedited",
+     "shippingFee": 24.95,
+     "estimatedTransitDays": 2
+    }
+   ],
+   "deliveryMethodId": "DM-STANDARD",
+   "poNumber": null,
+   "billingAddress": {
+    "name": "Riverside Family Clinic",
+    "street": "4820 Peachtree Industrial Blvd Suite 210",
+    "city": "Norcross",
+    "region": "GA",
+    "postalCode": "30071",
+    "country": "US"
+   },
+   "activeStep": "review",
+   "fieldErrors": [],
+   "recalculatingMessage": "Recalculating totals...",
+   "asyncWaitMs": 800,
+   "deliveryGroups": [
+    {
+     "deliveryMethodId": "DM-STANDARD",
+     "items": [
+      {
+       "sku": "SKU-NIT-100",
+       "quantity": 4
+      },
+      {
+       "sku": "SKU-MSK-50",
+       "quantity": 2
+      }
+     ]
+    }
+   ],
+   "pendingMessage": "Finalizing your order...",
+   "errorMessage": "Unable to complete checkout.",
+   "paymentMethodLabel": "Net 30 terms",
+   "subtotal": 99.46,
+   "discountTotal": 0.0,
+   "shippingTotal": 0.0,
+   "taxTotal": 7.96,
+   "grandTotalAmount": 107.42,
+   "orderReferenceNumber": null,
+   "orderNumber": null,
+   "receiptEmail": "maya.patel at riversideclinic.example",
+   "items": [
+    {
+     "sku": "SKU-NIT-100",
+     "productName": "Nitrile Exam Gloves, Powder-Free, Medium",
+     "quantity": 4,
+     "unitPrice": 18.49,
+     "totalPrice": 73.96
+    },
+    {
+     "sku": "SKU-MSK-50",
+     "productName": "Surgical Face Mask, Earloop",
+     "quantity": 2,
+     "unitPrice": 12.75,
+     "totalPrice": 25.5
+    }
+   ],
+   "labels": {
+    "shippingAddress": "Shipping Address",
+    "shippingMethod": "Shipping Method",
+    "payment": "Payment",
+    "reviewPlaceOrder": "Review & Place Order",
+    "poNumber": "Purchase Order Number",
+    "placeOrder": "Place Order",
+    "recalculating": "Recalculating totals...",
+    "orderConfirmed": "Order Confirmed",
+    "orderNumber": "Order Number"
+   },
+   "seo": {
+    "title": "Checkout | Storefront",
+    "description": "Checkout.",
+    "canonical": "https://storefront.example.com/checkout",
+    "robots": "noindex, nofollow",
+    "jsonLd": [],
+    "ogType": "website",
+    "ogTitle": "Checkout | Storefront",
+    "ogDescription": "Checkout.",
+    "ogImage": "https://storefront.example.com/assets/products/sku-nit-100.png",
+    "ogUrl": "https://storefront.example.com/checkout"
+   }
+  },
+  {
+   "fixtureId": "checkout-populated-02",
+   "screenId": "SCR-002",
+   "state": "populated",
+   "contractState": "populated",
+   "persona": "PER-BUYER",
+   "currencyIsoCode": "USD",
+   "guestContact": null,
+   "deliveryAddress": {
+    "name": "Northgate Dental Group",
+    "companyName": "Northgate Dental Group",
+    "street": "1180 Northgate Center Dr Building B",
+    "city": "Atlanta",
+    "region": "GA",
+    "postalCode": "30328",
+    "country": "US"
+   },
+   "availableDeliveryMethods": [
+    {
+     "id": "DM-STANDARD",
+     "name": "Standard",
+     "shippingFee": 0.0,
+     "estimatedTransitDays": 4
+    },
+    {
+     "id": "DM-EXPEDITED",
+     "name": "Expedited",
+     "shippingFee": 24.95,
+     "estimatedTransitDays": 2
+    }
+   ],
+   "deliveryMethodId": "DM-EXPEDITED",
+   "poNumber": null,
+   "billingAddress": {
+    "name": "Northgate Dental Group",
+    "street": "1180 Northgate Center Dr Building B",
+    "city": "Atlanta",
+    "region": "GA",
+    "postalCode": "30328",
+    "country": "US"
+   },
+   "activeStep": "review",
+   "fieldErrors": [],
+   "recalculatingMessage": "Recalculating totals...",
+   "asyncWaitMs": 800,
+   "deliveryGroups": [
+    {
+     "deliveryMethodId": "DM-EXPEDITED",
+     "items": [
+      {
+       "sku": "SKU-NIT-100",
+       "quantity": 10
+      },
+      {
+       "sku": "SKU-MSK-50",
+       "quantity": 4
+      }
+     ]
+    }
+   ],
+   "pendingMessage": "Finalizing your order...",
+   "errorMessage": "Unable to complete checkout.",
+   "paymentMethodLabel": "Card on file",
+   "subtotal": 235.9,
+   "discountTotal": 11.8,
+   "shippingTotal": 24.95,
+   "taxTotal": 17.93,
+   "grandTotalAmount": 266.98,
+   "orderReferenceNumber": null,
+   "orderNumber": null,
+   "receiptEmail": "daniel.cho at northgatedental.example",
+   "items": [
+    {
+     "sku": "SKU-NIT-100",
+     "productName": "Nitrile Exam Gloves, Powder-Free, Medium",
+     "quantity": 10,
+     "unitPrice": 18.49,
+     "totalPrice": 184.9
+    },
+    {
+     "sku": "SKU-MSK-50",
+     "productName": "Surgical Face Mask, Earloop",
+     "quantity": 4,
+     "unitPrice": 12.75,
+     "totalPrice": 51.0
+    }
+   ],
+   "labels": {
+    "shippingAddress": "Shipping Address",
+    "shippingMethod": "Shipping Method",
+    "payment": "Payment",
+    "reviewPlaceOrder": "Review & Place Order",
+    "poNumber": "Purchase Order Number",
+    "placeOrder": "Place Order",
+    "recalculating": "Recalculating totals...",
+    "orderConfirmed": "Order Confirmed",
+    "orderNumber": "Order Number"
+   },
+   "seo": {
+    "title": "Checkout | Storefront",
+    "description": "Checkout.",
+    "canonical": "https://storefront.example.com/checkout",
+    "robots": "noindex, nofollow",
+    "jsonLd": [],
+    "ogType": "website",
+    "ogTitle": "Checkout | Storefront",
+    "ogDescription": "Checkout.",
+    "ogImage": "https://storefront.example.com/assets/products/sku-nit-100.png",
+    "ogUrl": "https://storefront.example.com/checkout"
+   }
+  },
+  {
+   "fixtureId": "checkout-guest-01",
+   "screenId": "SCR-002",
+   "state": "guest",
+   "contractState": "guest",
+   "persona": "PER-GUEST",
+   "currencyIsoCode": "USD",
+   "guestContact": {
+    "email": "sarah.nguyen at example.com",
+    "name": "Sarah Nguyen"
+   },
+   "deliveryAddress": {
+    "name": "Sarah Nguyen",
+    "companyName": null,
+    "street": "742 Elmwood Ave Apt 4B",
+    "city": "Decatur",
+    "region": "GA",
+    "postalCode": "30030",
+    "country": "US"
+   },
+   "availableDeliveryMethods": [
+    {
+     "id": "DM-STANDARD",
+     "name": "Standard",
+     "shippingFee": 0.0,
+     "estimatedTransitDays": 4
+    },
+    {
+     "id": "DM-EXPEDITED",
+     "name": "Expedited",
+     "shippingFee": 24.95,
+     "estimatedTransitDays": 2
+    }
+   ],
+   "deliveryMethodId": "DM-STANDARD",
+   "poNumber": null,
+   "billingAddress": {
+    "name": null,
+    "street": "742 Elmwood Ave Apt 4B",
+    "city": "Decatur",
+    "region": "GA",
+    "postalCode": "30030",
+    "country": "US"
+   },
+   "activeStep": "review",
+   "fieldErrors": [],
+   "recalculatingMessage": "Recalculating totals...",
+   "asyncWaitMs": 800,
+   "deliveryGroups": [
+    {
+     "deliveryMethodId": "DM-STANDARD",
+     "items": [
+      {
+       "sku": "SKU-NIT-100",
+       "quantity": 2
+      },
+      {
+       "sku": "SKU-MSK-50",
+       "quantity": 1
+      }
+     ]
+    }
+   ],
+   "pendingMessage": "Finalizing your order...",
+   "errorMessage": "Unable to complete checkout.",
+   "paymentMethodLabel": "Card",
+   "subtotal": 49.73,
+   "discountTotal": 0.0,
+   "shippingTotal": 9.95,
+   "taxTotal": 3.98,
+   "grandTotalAmount": 63.66,
+   "orderReferenceNumber": null,
+   "orderNumber": null,
+   "receiptEmail": "sarah.nguyen at example.com",
+   "items": [
+    {
+     "sku": "SKU-NIT-100",
+     "productName": "Nitrile Exam Gloves, Powder-Free, Medium",
+     "quantity": 2,
+     "unitPrice": 18.49,
+     "totalPrice": 36.98
+    },
+    {
+     "sku": "SKU-MSK-50",
+     "productName": "Surgical Face Mask, Earloop",
+     "quantity": 1,
+     "unitPrice": 12.75,
+     "totalPrice": 12.75
+    }
+   ],
+   "labels": {
+    "shippingAddress": "Shipping Address",
+    "shippingMethod": "Shipping Method",
+    "payment": "Payment",
+    "reviewPlaceOrder": "Review & Place Order",
+    "poNumber": "Purchase Order Number",
+    "placeOrder": "Place Order",
+    "recalculating": "Recalculating totals...",
+    "orderConfirmed": "Order Confirmed",
+    "orderNumber": "Order Number"
+   },
+   "seo": {
+    "title": "Checkout | Storefront",
+    "description": "Checkout.",
+    "canonical": "https://storefront.example.com/checkout",
+    "robots": "noindex, nofollow",
+    "jsonLd": [],
+    "ogType": "website",
+    "ogTitle": "Checkout | Storefront",
+    "ogDescription": "Checkout.",
+    "ogImage": "https://storefront.example.com/assets/products/sku-nit-100.png",
+    "ogUrl": "https://storefront.example.com/checkout"
+   }
+  },
+  {
+   "fixtureId": "checkout-guest-02",
+   "screenId": "SCR-002",
+   "state": "guest",
+   "contractState": "guest",
+   "persona": "PER-GUEST",
+   "currencyIsoCode": "USD",
+   "guestContact": {
+    "email": "james.carter at example.com",
+    "name": "James Carter"
+   },
+   "deliveryAddress": {
+    "name": "James Carter",
+    "companyName": null,
+    "street": "2150 Roswell Rd",
+    "city": "Marietta",
+    "region": "GA",
+    "postalCode": "30062",
+    "country": "US"
+   },
+   "availableDeliveryMethods": [
+    {
+     "id": "DM-STANDARD",
+     "name": "Standard",
+     "shippingFee": 0.0,
+     "estimatedTransitDays": 4
+    },
+    {
+     "id": "DM-EXPEDITED",
+     "name": "Expedited",
+     "shippingFee": 24.95,
+     "estimatedTransitDays": 2
+    }
+   ],
+   "deliveryMethodId": "DM-STANDARD",
+   "poNumber": null,
+   "billingAddress": {
+    "name": null,
+    "street": "2150 Roswell Rd",
+    "city": "Marietta",
+    "region": "GA",
+    "postalCode": "30062",
+    "country": "US"
+   },
+   "activeStep": "review",
+   "fieldErrors": [],
+   "recalculatingMessage": "Recalculating totals...",
+   "asyncWaitMs": 800,
+   "deliveryGroups": [
+    {
+     "deliveryMethodId": "DM-STANDARD",
+     "items": [
+      {
+       "sku": "SKU-NIT-100",
+       "quantity": 1
+      }
+     ]
+    }
+   ],
+   "pendingMessage": "Finalizing your order...",
+   "errorMessage": "Unable to complete checkout.",
+   "paymentMethodLabel": "Card",
+   "subtotal": 18.49,
+   "discountTotal": 1.85,
+   "shippingTotal": 9.95,
+   "taxTotal": 1.33,
+   "grandTotalAmount": 27.92,
+   "orderReferenceNumber": null,
+   "orderNumber": null,
+   "receiptEmail": "james.carter at example.com",
+   "items": [
+    {
+     "sku": "SKU-NIT-100",
+     "productName": "Nitrile Exam Gloves, Powder-Free, Medium",
+     "quantity": 1,
+     "unitPrice": 18.49,
+     "totalPrice": 18.49
+    }
+   ],
+   "labels": {
+    "shippingAddress": "Shipping Address",
+    "shippingMethod": "Shipping Method",
+    "payment": "Payment",
+    "reviewPlaceOrder": "Review & Place Order",
+    "poNumber": "Purchase Order Number",
+    "placeOrder": "Place Order",
+    "recalculating": "Recalculating totals...",
+    "orderConfirmed": "Order Confirmed",
+    "orderNumber": "Order Number"
+   },
+   "seo": {
+    "title": "Checkout | Storefront",
+    "description": "Checkout.",
+    "canonical": "https://storefront.example.com/checkout",
+    "robots": "noindex, nofollow",
+    "jsonLd": [],
+    "ogType": "website",
+    "ogTitle": "Checkout | Storefront",
+    "ogDescription": "Checkout.",
+    "ogImage": "https://storefront.example.com/assets/products/sku-nit-100.png",
+    "ogUrl": "https://storefront.example.com/checkout"
+   }
+  },
+  {
+   "fixtureId": "checkout-po-only-01",
+   "screenId": "SCR-002",
+   "state": "po-only",
+   "contractState": "po-only",
+   "persona": "PER-BUYER",
+   "currencyIsoCode": "USD",
+   "guestContact": null,
+   "deliveryAddress": {
+    "name": "Harborview Medical Center",
+    "companyName": "Harborview Medical Center",
+    "street": "900 Harborview Pkwy Receiving Dock 3",
+    "city": "Savannah",
+    "region": "GA",
+    "postalCode": "31406",
+    "country": "US"
+   },
+   "availableDeliveryMethods": [
+    {
+     "id": "DM-STANDARD",
+     "name": "Standard",
+     "shippingFee": 0.0,
+     "estimatedTransitDays": 4
+    },
+    {
+     "id": "DM-EXPEDITED",
+     "name": "Expedited",
+     "shippingFee": 24.95,
+     "estimatedTransitDays": 2
+    }
+   ],
+   "deliveryMethodId": "DM-STANDARD",
+   "poNumber": "PO-2026-1842",
+   "billingAddress": {
+    "name": "Harborview Medical Center",
+    "street": "900 Harborview Pkwy Receiving Dock 3",
+    "city": "Savannah",
+    "region": "GA",
+    "postalCode": "31406",
+    "country": "US"
+   },
+   "activeStep": "review",
+   "fieldErrors": [],
+   "recalculatingMessage": "Recalculating totals...",
+   "asyncWaitMs": 800,
+   "deliveryGroups": [
+    {
+     "deliveryMethodId": "DM-STANDARD",
+     "items": [
+      {
+       "sku": "SKU-NIT-100",
+       "quantity": 20
+      },
+      {
+       "sku": "SKU-MSK-50",
+       "quantity": 10
+      }
+     ]
+    }
+   ],
+   "pendingMessage": "Finalizing your order...",
+   "errorMessage": "Unable to complete checkout.",
+   "paymentMethodLabel": "Purchase order",
+   "subtotal": 497.3,
+   "discountTotal": 0.0,
+   "shippingTotal": 0.0,
+   "taxTotal": 0.0,
+   "grandTotalAmount": 497.3,
+   "orderReferenceNumber": null,
+   "orderNumber": null,
+   "receiptEmail": "priya.shah at harborview.example",
+   "items": [
+    {
+     "sku": "SKU-NIT-100",
+     "productName": "Nitrile Exam Gloves, Powder-Free, Medium",
+     "quantity": 20,
+     "unitPrice": 18.49,
+     "totalPrice": 369.8
+    },
+    {
+     "sku": "SKU-MSK-50",
+     "productName": "Surgical Face Mask, Earloop",
+     "quantity": 10,
+     "unitPrice": 12.75,
+     "totalPrice": 127.5
+    }
+   ],
+   "labels": {
+    "shippingAddress": "Shipping Address",
+    "shippingMethod": "Shipping Method",
+    "payment": "Payment",
+    "reviewPlaceOrder": "Review & Place Order",
+    "poNumber": "Purchase Order Number",
+    "placeOrder": "Place Order",
+    "recalculating": "Recalculating totals...",
+    "orderConfirmed": "Order Confirmed",
+    "orderNumber": "Order Number"
+   },
+   "seo": {
+    "title": "Checkout | Storefront",
+    "description": "Checkout.",
+    "canonical": "https://storefront.example.com/checkout",
+    "robots": "noindex, nofollow",
+    "jsonLd": [],
+    "ogType": "website",
+    "ogTitle": "Checkout | Storefront",
+    "ogDescription": "Checkout.",
+    "ogImage": "https://storefront.example.com/assets/products/sku-nit-100.png",
+    "ogUrl": "https://storefront.example.com/checkout"
+   }
+  },
+  {
+   "fixtureId": "checkout-po-only-02",
+   "screenId": "SCR-002",
+   "state": "po-only",
+   "contractState": "po-only",
+   "persona": "PER-BUYER",
+   "currencyIsoCode": "USD",
+   "guestContact": null,
+   "deliveryAddress": {
+    "name": "Lakeside Urgent Care",
+    "companyName": "Lakeside Urgent Care",
+    "street": "3300 Lakeside Village Ct Suite 120",
+    "city": "Alpharetta",
+    "region": "GA",
+    "postalCode": "30005",
+    "country": "US"
+   },
+   "availableDeliveryMethods": [
+    {
+     "id": "DM-STANDARD",
+     "name": "Standard",
+     "shippingFee": 0.0,
+     "estimatedTransitDays": 4
+    },
+    {
+     "id": "DM-EXPEDITED",
+     "name": "Expedited",
+     "shippingFee": 24.95,
+     "estimatedTransitDays": 2
+    }
+   ],
+   "deliveryMethodId": "DM-STANDARD",
+   "poNumber": null,
+   "billingAddress": {
+    "name": "Lakeside Urgent Care",
+    "street": "3300 Lakeside Village Ct Suite 120",
+    "city": "Alpharetta",
+    "region": "GA",
+    "postalCode": "30005",
+    "country": "US"
+   },
+   "activeStep": "review",
+   "fieldErrors": [
+    {
+     "field": "poNumber",
+     "message": "Purchase order number is required"
+    }
+   ],
+   "recalculatingMessage": "Recalculating totals...",
+   "asyncWaitMs": 800,
+   "deliveryGroups": [
+    {
+     "deliveryMethodId": "DM-STANDARD",
+     "items": [
+      {
+       "sku": "SKU-NIT-100",
+       "quantity": 6
+      },
+      {
+       "sku": "SKU-MSK-50",
+       "quantity": 4
+      }
+     ]
+    }
+   ],
+   "pendingMessage": "Finalizing your order...",
+   "errorMessage": "Unable to complete checkout.",
+   "paymentMethodLabel": "Purchase order",
+   "subtotal": 161.94,
+   "discountTotal": 0.0,
+   "shippingTotal": 0.0,
+   "taxTotal": 12.96,
+   "grandTotalAmount": 174.9,
+   "orderReferenceNumber": null,
+   "orderNumber": null,
+   "receiptEmail": "tom.alvarez at lakesideurgent.example",
+   "items": [
+    {
+     "sku": "SKU-NIT-100",
+     "productName": "Nitrile Exam Gloves, Powder-Free, Medium",
+     "quantity": 6,
+     "unitPrice": 18.49,
+     "totalPrice": 110.94
+    },
+    {
+     "sku": "SKU-MSK-50",
+     "productName": "Surgical Face Mask, Earloop",
+     "quantity": 4,
+     "unitPrice": 12.75,
+     "totalPrice": 51.0
+    }
+   ],
+   "labels": {
+    "shippingAddress": "Shipping Address",
+    "shippingMethod": "Shipping Method",
+    "payment": "Payment",
+    "reviewPlaceOrder": "Review & Place Order",
+    "poNumber": "Purchase Order Number",
+    "placeOrder": "Place Order",
+    "recalculating": "Recalculating totals...",
+    "orderConfirmed": "Order Confirmed",
+    "orderNumber": "Order Number"
+   },
+   "seo": {
+    "title": "Checkout | Storefront",
+    "description": "Checkout.",
+    "canonical": "https://storefront.example.com/checkout",
+    "robots": "noindex, nofollow",
+    "jsonLd": [],
+    "ogType": "website",
+    "ogTitle": "Checkout | Storefront",
+    "ogDescription": "Checkout.",
+    "ogImage": "https://storefront.example.com/assets/products/sku-nit-100.png",
+    "ogUrl": "https://storefront.example.com/checkout"
+   }
+  },
+  {
+   "fixtureId": "checkout-invalid-address-01",
+   "screenId": "SCR-002",
+   "state": "invalid-address",
+   "contractState": "invalid-address",
+   "persona": "PER-BUYER",
+   "currencyIsoCode": "USD",
+   "guestContact": null,
+   "deliveryAddress": {
+    "name": "Riverside Family Clinic",
+    "companyName": "Riverside Family Clinic",
+    "street": "4820 Peachtree Industrial Blvd Suite 210",
+    "city": "Atlanta",
+    "region": "GA",
+    "postalCode": "30071",
+    "country": "US"
+   },
+   "availableDeliveryMethods": [
+    {
+     "id": "DM-STANDARD",
+     "name": "Standard",
+     "shippingFee": 0.0,
+     "estimatedTransitDays": 4
+    },
+    {
+     "id": "DM-EXPEDITED",
+     "name": "Expedited",
+     "shippingFee": 24.95,
+     "estimatedTransitDays": 2
+    }
+   ],
+   "deliveryMethodId": "DM-STANDARD",
+   "poNumber": null,
+   "billingAddress": {
+    "name": "Riverside Family Clinic",
+    "street": "4820 Peachtree Industrial Blvd Suite 210",
+    "city": "Atlanta",
+    "region": "GA",
+    "postalCode": "30071",
+    "country": "US"
+   },
+   "activeStep": "review",
+   "fieldErrors": [
+    {
+     "field": "shipToPostalCode",
+     "message": "ZIP code 30071 is in Norcross not Atlanta"
+    }
+   ],
+   "recalculatingMessage": "Recalculating totals...",
+   "asyncWaitMs": 800,
+   "deliveryGroups": [
+    {
+     "deliveryMethodId": "DM-STANDARD",
+     "items": [
+      {
+       "sku": "SKU-NIT-100",
+       "quantity": 3
+      },
+      {
+       "sku": "SKU-MSK-50",
+       "quantity": 2
+      }
+     ]
+    }
+   ],
+   "pendingMessage": "Finalizing your order...",
+   "errorMessage": "Unable to complete checkout.",
+   "paymentMethodLabel": "Net 30 terms",
+   "subtotal": 80.97,
+   "discountTotal": 0.0,
+   "shippingTotal": 0.0,
+   "taxTotal": 6.48,
+   "grandTotalAmount": 87.45,
+   "orderReferenceNumber": null,
+   "orderNumber": null,
+   "receiptEmail": "maya.patel at riversideclinic.example",
+   "items": [
+    {
+     "sku": "SKU-NIT-100",
+     "productName": "Nitrile Exam Gloves, Powder-Free, Medium",
+     "quantity": 3,
+     "unitPrice": 18.49,
+     "totalPrice": 55.47
+    },
+    {
+     "sku": "SKU-MSK-50",
+     "productName": "Surgical Face Mask, Earloop",
+     "quantity": 2,
+     "unitPrice": 12.75,
+     "totalPrice": 25.5
+    }
+   ],
+   "labels": {
+    "shippingAddress": "Shipping Address",
+    "shippingMethod": "Shipping Method",
+    "payment": "Payment",
+    "reviewPlaceOrder": "Review & Place Order",
+    "poNumber": "Purchase Order Number",
+    "placeOrder": "Place Order",
+    "recalculating": "Recalculating totals...",
+    "orderConfirmed": "Order Confirmed",
+    "orderNumber": "Order Number"
+   },
+   "seo": {
+    "title": "Checkout | Storefront",
+    "description": "Checkout.",
+    "canonical": "https://storefront.example.com/checkout",
+    "robots": "noindex, nofollow",
+    "jsonLd": [],
+    "ogType": "website",
+    "ogTitle": "Checkout | Storefront",
+    "ogDescription": "Checkout.",
+    "ogImage": "https://storefront.example.com/assets/products/sku-nit-100.png",
+    "ogUrl": "https://storefront.example.com/checkout"
+   }
+  },
+  {
+   "fixtureId": "checkout-invalid-address-02",
+   "screenId": "SCR-002",
+   "state": "invalid-address",
+   "contractState": "invalid-address",
+   "persona": "PER-GUEST",
+   "currencyIsoCode": "USD",
+   "guestContact": {
+    "email": "emily.brooks at example.com",
+    "name": "Emily Brooks"
+   },
+   "deliveryAddress": {
+    "name": "Emily Brooks",
+    "companyName": null,
+    "street": "1200 Medical Center Dr",
+    "city": "Duluth",
+    "region": "GA",
+    "postalCode": "30096",
+    "country": "US"
+   },
+   "availableDeliveryMethods": [
+    {
+     "id": "DM-STANDARD",
+     "name": "Standard",
+     "shippingFee": 0.0,
+     "estimatedTransitDays": 4
+    },
+    {
+     "id": "DM-EXPEDITED",
+     "name": "Expedited",
+     "shippingFee": 24.95,
+     "estimatedTransitDays": 2
+    }
+   ],
+   "deliveryMethodId": "DM-STANDARD",
+   "poNumber": null,
+   "billingAddress": {
+    "name": null,
+    "street": "1200 Medical Center Dr",
+    "city": "Duluth",
+    "region": "GA",
+    "postalCode": "30096",
+    "country": "US"
+   },
+   "activeStep": "review",
+   "fieldErrors": [
+    {
+     "field": "shipToLine2",
+     "message": "Suite or unit number is required for this building"
+    }
+   ],
+   "recalculatingMessage": "Recalculating totals...",
+   "asyncWaitMs": 800,
+   "deliveryGroups": [
+    {
+     "deliveryMethodId": "DM-STANDARD",
+     "items": [
+      {
+       "sku": "SKU-NIT-100",
+       "quantity": 2
+      }
+     ]
+    }
+   ],
+   "pendingMessage": "Finalizing your order...",
+   "errorMessage": "Unable to complete checkout.",
+   "paymentMethodLabel": "Card",
+   "subtotal": 36.98,
+   "discountTotal": 0.0,
+   "shippingTotal": 9.95,
+   "taxTotal": 2.96,
+   "grandTotalAmount": 49.89,
+   "orderReferenceNumber": null,
+   "orderNumber": null,
+   "receiptEmail": "emily.brooks at example.com",
+   "items": [
+    {
+     "sku": "SKU-NIT-100",
+     "productName": "Nitrile Exam Gloves, Powder-Free, Medium",
+     "quantity": 2,
+     "unitPrice": 18.49,
+     "totalPrice": 36.98
+    }
+   ],
+   "labels": {
+    "shippingAddress": "Shipping Address",
+    "shippingMethod": "Shipping Method",
+    "payment": "Payment",
+    "reviewPlaceOrder": "Review & Place Order",
+    "poNumber": "Purchase Order Number",
+    "placeOrder": "Place Order",
+    "recalculating": "Recalculating totals...",
+    "orderConfirmed": "Order Confirmed",
+    "orderNumber": "Order Number"
+   },
+   "seo": {
+    "title": "Checkout | Storefront",
+    "description": "Checkout.",
+    "canonical": "https://storefront.example.com/checkout",
+    "robots": "noindex, nofollow",
+    "jsonLd": [],
+    "ogType": "website",
+    "ogTitle": "Checkout | Storefront",
+    "ogDescription": "Checkout.",
+    "ogImage": "https://storefront.example.com/assets/products/sku-nit-100.png",
+    "ogUrl": "https://storefront.example.com/checkout"
+   }
+  },
+  {
+   "fixtureId": "checkout-payment-error-01",
+   "screenId": "SCR-002",
+   "state": "payment-error",
+   "contractState": "payment-error",
+   "persona": "PER-BUYER",
+   "currencyIsoCode": "USD",
+   "guestContact": null,
+   "deliveryAddress": {
+    "name": "Northgate Dental Group",
+    "companyName": "Northgate Dental Group",
+    "street": "1180 Northgate Center Dr Building B",
+    "city": "Atlanta",
+    "region": "GA",
+    "postalCode": "30328",
+    "country": "US"
+   },
+   "availableDeliveryMethods": [
+    {
+     "id": "DM-STANDARD",
+     "name": "Standard",
+     "shippingFee": 0.0,
+     "estimatedTransitDays": 4
+    },
+    {
+     "id": "DM-EXPEDITED",
+     "name": "Expedited",
+     "shippingFee": 24.95,
+     "estimatedTransitDays": 2
+    }
+   ],
+   "deliveryMethodId": "DM-STANDARD",
+   "poNumber": null,
+   "billingAddress": {
+    "name": "Northgate Dental Group",
+    "street": "1180 Northgate Center Dr Building B",
+    "city": "Atlanta",
+    "region": "GA",
+    "postalCode": "30328",
+    "country": "US"
+   },
+   "activeStep": "review",
+   "fieldErrors": [
+    {
+     "field": "paymentMethod",
+     "message": "Card ending in 3187 was declined"
+    }
+   ],
+   "recalculatingMessage": "Recalculating totals...",
+   "asyncWaitMs": 800,
+   "deliveryGroups": [
+    {
+     "deliveryMethodId": "DM-STANDARD",
+     "items": [
+      {
+       "sku": "SKU-NIT-100",
+       "quantity": 5
+      },
+      {
+       "sku": "SKU-MSK-50",
+       "quantity": 1
+      }
+     ]
+    }
+   ],
+   "pendingMessage": "Finalizing your order...",
+   "errorMessage": "Unable to complete checkout.",
+   "paymentMethodLabel": "Card",
+   "subtotal": 105.2,
+   "discountTotal": 0.0,
+   "shippingTotal": 0.0,
+   "taxTotal": 8.42,
+   "grandTotalAmount": 113.62,
+   "orderReferenceNumber": null,
+   "orderNumber": null,
+   "receiptEmail": "daniel.cho at northgatedental.example",
+   "items": [
+    {
+     "sku": "SKU-NIT-100",
+     "productName": "Nitrile Exam Gloves, Powder-Free, Medium",
+     "quantity": 5,
+     "unitPrice": 18.49,
+     "totalPrice": 92.45
+    },
+    {
+     "sku": "SKU-MSK-50",
+     "productName": "Surgical Face Mask, Earloop",
+     "quantity": 1,
+     "unitPrice": 12.75,
+     "totalPrice": 12.75
+    }
+   ],
+   "labels": {
+    "shippingAddress": "Shipping Address",
+    "shippingMethod": "Shipping Method",
+    "payment": "Payment",
+    "reviewPlaceOrder": "Review & Place Order",
+    "poNumber": "Purchase Order Number",
+    "placeOrder": "Place Order",
+    "recalculating": "Recalculating totals...",
+    "orderConfirmed": "Order Confirmed",
+    "orderNumber": "Order Number"
+   },
+   "seo": {
+    "title": "Checkout | Storefront",
+    "description": "Checkout.",
+    "canonical": "https://storefront.example.com/checkout",
+    "robots": "noindex, nofollow",
+    "jsonLd": [],
+    "ogType": "website",
+    "ogTitle": "Checkout | Storefront",
+    "ogDescription": "Checkout.",
+    "ogImage": "https://storefront.example.com/assets/products/sku-nit-100.png",
+    "ogUrl": "https://storefront.example.com/checkout"
+   }
+  },
+  {
+   "fixtureId": "checkout-payment-error-02",
+   "screenId": "SCR-002",
+   "state": "payment-error",
+   "contractState": "payment-error",
+   "persona": "PER-GUEST",
+   "currencyIsoCode": "USD",
+   "guestContact": {
+    "email": "michael.reed at example.com",
+    "name": "Michael Reed"
+   },
+   "deliveryAddress": {
+    "name": "Michael Reed",
+    "companyName": null,
+    "street": "88 Church St",
+    "city": "Smyrna",
+    "region": "GA",
+    "postalCode": "30080",
+    "country": "US"
+   },
+   "availableDeliveryMethods": [
+    {
+     "id": "DM-STANDARD",
+     "name": "Standard",
+     "shippingFee": 0.0,
+     "estimatedTransitDays": 4
+    },
+    {
+     "id": "DM-EXPEDITED",
+     "name": "Expedited",
+     "shippingFee": 24.95,
+     "estimatedTransitDays": 2
+    }
+   ],
+   "deliveryMethodId": "DM-STANDARD",
+   "poNumber": null,
+   "billingAddress": {
+    "name": null,
+    "street": "88 Church St",
+    "city": "Smyrna",
+    "region": "GA",
+    "postalCode": "30080",
+    "country": "US"
+   },
+   "activeStep": "review",
+   "fieldErrors": [
+    {
+     "field": "paymentMethod",
+     "message": "Card ending in 6102 has expired"
+    }
+   ],
+   "recalculatingMessage": "Recalculating totals...",
+   "asyncWaitMs": 800,
+   "deliveryGroups": [
+    {
+     "deliveryMethodId": "DM-STANDARD",
+     "items": [
+      {
+       "sku": "SKU-NIT-100",
+       "quantity": 2
+      },
+      {
+       "sku": "SKU-MSK-50",
+       "quantity": 2
+      }
+     ]
+    }
+   ],
+   "pendingMessage": "Finalizing your order...",
+   "errorMessage": "Unable to complete checkout.",
+   "paymentMethodLabel": "Card",
+   "subtotal": 62.48,
+   "discountTotal": 0.0,
+   "shippingTotal": 9.95,
+   "taxTotal": 5.0,
+   "grandTotalAmount": 77.43,
+   "orderReferenceNumber": null,
+   "orderNumber": null,
+   "receiptEmail": "michael.reed at example.com",
+   "items": [
+    {
+     "sku": "SKU-NIT-100",
+     "productName": "Nitrile Exam Gloves, Powder-Free, Medium",
+     "quantity": 2,
+     "unitPrice": 18.49,
+     "totalPrice": 36.98
+    },
+    {
+     "sku": "SKU-MSK-50",
+     "productName": "Surgical Face Mask, Earloop",
+     "quantity": 2,
+     "unitPrice": 12.75,
+     "totalPrice": 25.5
+    }
+   ],
+   "labels": {
+    "shippingAddress": "Shipping Address",
+    "shippingMethod": "Shipping Method",
+    "payment": "Payment",
+    "reviewPlaceOrder": "Review & Place Order",
+    "poNumber": "Purchase Order Number",
+    "placeOrder": "Place Order",
+    "recalculating": "Recalculating totals...",
+    "orderConfirmed": "Order Confirmed",
+    "orderNumber": "Order Number"
+   },
+   "seo": {
+    "title": "Checkout | Storefront",
+    "description": "Checkout.",
+    "canonical": "https://storefront.example.com/checkout",
+    "robots": "noindex, nofollow",
+    "jsonLd": [],
+    "ogType": "website",
+    "ogTitle": "Checkout | Storefront",
+    "ogDescription": "Checkout.",
+    "ogImage": "https://storefront.example.com/assets/products/sku-nit-100.png",
+    "ogUrl": "https://storefront.example.com/checkout"
+   }
+  },
+  {
+   "fixtureId": "checkout-empty-01",
+   "screenId": "SCR-002",
+   "state": "empty",
+   "contractState": "empty",
+   "persona": "PER-BUYER",
+   "currencyIsoCode": "USD",
+   "guestContact": null,
+   "deliveryAddress": {
+    "name": "Riverside Family Clinic",
+    "companyName": "Riverside Family Clinic",
+    "street": "4820 Peachtree Industrial Blvd Suite 210",
+    "city": "Norcross",
+    "region": "GA",
+    "postalCode": "30071",
+    "country": "US"
+   },
+   "availableDeliveryMethods": [
+    {
+     "id": "DM-STANDARD",
+     "name": "Standard",
+     "shippingFee": 0.0,
+     "estimatedTransitDays": 4
+    },
+    {
+     "id": "DM-EXPEDITED",
+     "name": "Expedited",
+     "shippingFee": 24.95,
+     "estimatedTransitDays": 2
+    }
+   ],
+   "deliveryMethodId": "DM-STANDARD",
+   "poNumber": null,
+   "billingAddress": {
+    "name": "Riverside Family Clinic",
+    "street": "4820 Peachtree Industrial Blvd Suite 210",
+    "city": "Norcross",
+    "region": "GA",
+    "postalCode": "30071",
+    "country": "US"
+   },
+   "activeStep": "review",
+   "fieldErrors": [],
+   "recalculatingMessage": "Recalculating totals...",
+   "asyncWaitMs": 800,
+   "deliveryGroups": [
+    {
+     "deliveryMethodId": "DM-STANDARD",
+     "items": []
+    }
+   ],
+   "pendingMessage": "Finalizing your order...",
+   "errorMessage": "Unable to complete checkout.",
+   "paymentMethodLabel": "Net 30 terms",
+   "subtotal": 0.0,
+   "discountTotal": 0.0,
+   "shippingTotal": 0.0,
+   "taxTotal": 0.0,
+   "grandTotalAmount": 0.0,
+   "orderReferenceNumber": null,
+   "orderNumber": null,
+   "receiptEmail": "maya.patel at riversideclinic.example",
+   "items": [],
+   "labels": {
+    "shippingAddress": "Shipping Address",
+    "shippingMethod": "Shipping Method",
+    "payment": "Payment",
+    "reviewPlaceOrder": "Review & Place Order",
+    "poNumber": "Purchase Order Number",
+    "placeOrder": "Place Order",
+    "recalculating": "Recalculating totals...",
+    "orderConfirmed": "Order Confirmed",
+    "orderNumber": "Order Number"
+   },
+   "seo": {
+    "title": "Checkout | Storefront",
+    "description": "Checkout.",
+    "canonical": "https://storefront.example.com/checkout",
+    "robots": "noindex, nofollow",
+    "jsonLd": [],
+    "ogType": "website",
+    "ogTitle": "Checkout | Storefront",
+    "ogDescription": "Checkout.",
+    "ogImage": "https://storefront.example.com/assets/products/sku-nit-100.png",
+    "ogUrl": "https://storefront.example.com/checkout"
+   }
+  },
+  {
+   "fixtureId": "checkout-empty-02",
+   "screenId": "SCR-002",
+   "state": "empty",
+   "contractState": "empty",
+   "persona": "PER-GUEST",
+   "currencyIsoCode": "USD",
+   "guestContact": {
+    "email": null,
+    "name": "Guest shopper"
+   },
+   "deliveryAddress": {
+    "name": null,
+    "companyName": null,
+    "street": null,
+    "city": null,
+    "region": null,
+    "postalCode": null,
+    "country": "US"
+   },
+   "availableDeliveryMethods": [
+    {
+     "id": "DM-STANDARD",
+     "name": "Standard",
+     "shippingFee": 0.0,
+     "estimatedTransitDays": 4
+    },
+    {
+     "id": "DM-EXPEDITED",
+     "name": "Expedited",
+     "shippingFee": 24.95,
+     "estimatedTransitDays": 2
+    }
+   ],
+   "deliveryMethodId": "DM-STANDARD",
+   "poNumber": null,
+   "billingAddress": {
+    "name": null,
+    "street": null,
+    "city": null,
+    "region": null,
+    "postalCode": null,
+    "country": "US"
+   },
+   "activeStep": "review",
+   "fieldErrors": [],
+   "recalculatingMessage": "Recalculating totals...",
+   "asyncWaitMs": 800,
+   "deliveryGroups": [
+    {
+     "deliveryMethodId": "DM-STANDARD",
+     "items": []
+    }
+   ],
+   "pendingMessage": "Finalizing your order...",
+   "errorMessage": "Unable to complete checkout.",
+   "paymentMethodLabel": "Card",
+   "subtotal": 0.0,
+   "discountTotal": 0.0,
+   "shippingTotal": 0.0,
+   "taxTotal": 0.0,
+   "grandTotalAmount": 0.0,
+   "orderReferenceNumber": null,
+   "orderNumber": null,
+   "receiptEmail": null,
+   "items": [],
+   "labels": {
+    "shippingAddress": "Shipping Address",
+    "shippingMethod": "Shipping Method",
+    "payment": "Payment",
+    "reviewPlaceOrder": "Review & Place Order",
+    "poNumber": "Purchase Order Number",
+    "placeOrder": "Place Order",
+    "recalculating": "Recalculating totals...",
+    "orderConfirmed": "Order Confirmed",
+    "orderNumber": "Order Number"
+   },
+   "seo": {
+    "title": "Checkout | Storefront",
+    "description": "Checkout.",
+    "canonical": "https://storefront.example.com/checkout",
+    "robots": "noindex, nofollow",
+    "jsonLd": [],
+    "ogType": "website",
+    "ogTitle": "Checkout | Storefront",
+    "ogDescription": "Checkout.",
+    "ogImage": "https://storefront.example.com/assets/products/sku-nit-100.png",
+    "ogUrl": "https://storefront.example.com/checkout"
+   }
+  },
+  {
+   "fixtureId": "checkout-loading-01",
+   "screenId": "SCR-002",
+   "state": "loading",
+   "contractState": "recalculating",
+   "persona": "PER-BUYER",
+   "currencyIsoCode": "USD",
+   "guestContact": null,
+   "deliveryAddress": {
+    "name": "Lakeside Urgent Care",
+    "companyName": "Lakeside Urgent Care",
+    "street": "3300 Lakeside Village Ct Suite 120",
+    "city": "Alpharetta",
+    "region": "GA",
+    "postalCode": "30005",
+    "country": "US"
+   },
+   "availableDeliveryMethods": [
+    {
+     "id": "DM-STANDARD",
+     "name": "Standard",
+     "shippingFee": 0.0,
+     "estimatedTransitDays": 4
+    },
+    {
+     "id": "DM-EXPEDITED",
+     "name": "Expedited",
+     "shippingFee": 24.95,
+     "estimatedTransitDays": 2
+    }
+   ],
+   "deliveryMethodId": "DM-STANDARD",
+   "poNumber": null,
+   "billingAddress": {
+    "name": "Lakeside Urgent Care",
+    "street": "3300 Lakeside Village Ct Suite 120",
+    "city": "Alpharetta",
+    "region": "GA",
+    "postalCode": "30005",
+    "country": "US"
+   },
+   "activeStep": "review",
+   "fieldErrors": [],
+   "recalculatingMessage": "Recalculating totals...",
+   "asyncWaitMs": 800,
+   "deliveryGroups": [
+    {
+     "deliveryMethodId": "DM-STANDARD",
+     "items": [
+      {
+       "sku": "SKU-NIT-100",
+       "quantity": 4
+      },
+      {
+       "sku": "SKU-MSK-50",
+       "quantity": 2
+      }
+     ]
+    }
+   ],
+   "pendingMessage": "Finalizing your order...",
+   "errorMessage": "Unable to complete checkout.",
+   "paymentMethodLabel": "Card",
+   "subtotal": 99.46,
+   "discountTotal": 0.0,
+   "shippingTotal": null,
+   "taxTotal": null,
+   "grandTotalAmount": null,
+   "orderReferenceNumber": null,
+   "orderNumber": null,
+   "receiptEmail": "tom.alvarez at lakesideurgent.example",
+   "items": [
+    {
+     "sku": "SKU-NIT-100",
+     "productName": "Nitrile Exam Gloves, Powder-Free, Medium",
+     "quantity": 4,
+     "unitPrice": 18.49,
+     "totalPrice": 73.96
+    },
+    {
+     "sku": "SKU-MSK-50",
+     "productName": "Surgical Face Mask, Earloop",
+     "quantity": 2,
+     "unitPrice": 12.75,
+     "totalPrice": 25.5
+    }
+   ],
+   "labels": {
+    "shippingAddress": "Shipping Address",
+    "shippingMethod": "Shipping Method",
+    "payment": "Payment",
+    "reviewPlaceOrder": "Review & Place Order",
+    "poNumber": "Purchase Order Number",
+    "placeOrder": "Place Order",
+    "recalculating": "Recalculating totals...",
+    "orderConfirmed": "Order Confirmed",
+    "orderNumber": "Order Number"
+   },
+   "seo": {
+    "title": "Checkout | Storefront",
+    "description": "Checkout.",
+    "canonical": "https://storefront.example.com/checkout",
+    "robots": "noindex, nofollow",
+    "jsonLd": [],
+    "ogType": "website",
+    "ogTitle": "Checkout | Storefront",
+    "ogDescription": "Checkout.",
+    "ogImage": "https://storefront.example.com/assets/products/sku-nit-100.png",
+    "ogUrl": "https://storefront.example.com/checkout"
+   }
+  },
+  {
+   "fixtureId": "checkout-loading-02",
+   "screenId": "SCR-002",
+   "state": "loading",
+   "contractState": "loading",
+   "persona": "PER-BUYER",
+   "currencyIsoCode": "USD",
+   "guestContact": null,
+   "deliveryAddress": {
+    "name": "Harborview Medical Center",
+    "companyName": "Harborview Medical Center",
+    "street": "900 Harborview Pkwy Receiving Dock 3",
+    "city": "Savannah",
+    "region": "GA",
+    "postalCode": "31406",
+    "country": "US"
+   },
+   "availableDeliveryMethods": [
+    {
+     "id": "DM-STANDARD",
+     "name": "Standard",
+     "shippingFee": 0.0,
+     "estimatedTransitDays": 4
+    },
+    {
+     "id": "DM-EXPEDITED",
+     "name": "Expedited",
+     "shippingFee": 24.95,
+     "estimatedTransitDays": 2
+    }
+   ],
+   "deliveryMethodId": "DM-STANDARD",
+   "poNumber": null,
+   "billingAddress": {
+    "name": "Harborview Medical Center",
+    "street": "900 Harborview Pkwy Receiving Dock 3",
+    "city": "Savannah",
+    "region": "GA",
+    "postalCode": "31406",
+    "country": "US"
+   },
+   "activeStep": "review",
+   "fieldErrors": [],
+   "recalculatingMessage": "Recalculating totals...",
+   "asyncWaitMs": 800,
+   "deliveryGroups": [
+    {
+     "deliveryMethodId": "DM-STANDARD",
+     "items": [
+      {
+       "sku": "SKU-NIT-100",
+       "quantity": 8
+      },
+      {
+       "sku": "SKU-MSK-50",
+       "quantity": 4
+      }
+     ]
+    }
+   ],
+   "pendingMessage": "Finalizing your order...",
+   "errorMessage": "Unable to complete checkout.",
+   "paymentMethodLabel": "Card",
+   "subtotal": 198.92,
+   "discountTotal": 0.0,
+   "shippingTotal": 0.0,
+   "taxTotal": 15.91,
+   "grandTotalAmount": 214.83,
+   "orderReferenceNumber": null,
+   "orderNumber": null,
+   "receiptEmail": "priya.shah at harborview.example",
+   "items": [
+    {
+     "sku": "SKU-NIT-100",
+     "productName": "Nitrile Exam Gloves, Powder-Free, Medium",
+     "quantity": 8,
+     "unitPrice": 18.49,
+     "totalPrice": 147.92
+    },
+    {
+     "sku": "SKU-MSK-50",
+     "productName": "Surgical Face Mask, Earloop",
+     "quantity": 4,
+     "unitPrice": 12.75,
+     "totalPrice": 51.0
+    }
+   ],
+   "labels": {
+    "shippingAddress": "Shipping Address",
+    "shippingMethod": "Shipping Method",
+    "payment": "Payment",
+    "reviewPlaceOrder": "Review & Place Order",
+    "poNumber": "Purchase Order Number",
+    "placeOrder": "Place Order",
+    "recalculating": "Recalculating totals...",
+    "orderConfirmed": "Order Confirmed",
+    "orderNumber": "Order Number"
+   },
+   "seo": {
+    "title": "Checkout | Storefront",
+    "description": "Checkout.",
+    "canonical": "https://storefront.example.com/checkout",
+    "robots": "noindex, nofollow",
+    "jsonLd": [],
+    "ogType": "website",
+    "ogTitle": "Checkout | Storefront",
+    "ogDescription": "Checkout.",
+    "ogImage": "https://storefront.example.com/assets/products/sku-nit-100.png",
+    "ogUrl": "https://storefront.example.com/checkout"
+   }
+  },
+  {
+   "fixtureId": "checkout-confirmed-01",
+   "screenId": "SCR-003",
+   "state": "confirmed",
+   "contractState": "confirmed",
+   "persona": "PER-BUYER",
+   "currencyIsoCode": "USD",
+   "guestContact": null,
+   "deliveryAddress": {
+    "name": "Northgate Dental Group",
+    "companyName": "Northgate Dental Group",
+    "street": "1180 Northgate Center Dr Building B",
+    "city": "Atlanta",
+    "region": "GA",
+    "postalCode": "30328",
+    "country": "US"
+   },
+   "availableDeliveryMethods": [
+    {
+     "id": "DM-STANDARD",
+     "name": "Standard",
+     "shippingFee": 0.0,
+     "estimatedTransitDays": 4
+    },
+    {
+     "id": "DM-EXPEDITED",
+     "name": "Expedited",
+     "shippingFee": 24.95,
+     "estimatedTransitDays": 2
+    }
+   ],
+   "deliveryMethodId": "DM-STANDARD",
+   "poNumber": null,
+   "billingAddress": {
+    "name": "Northgate Dental Group",
+    "street": "1180 Northgate Center Dr Building B",
+    "city": "Atlanta",
+    "region": "GA",
+    "postalCode": "30328",
+    "country": "US"
+   },
+   "activeStep": "review",
+   "fieldErrors": [],
+   "recalculatingMessage": "Recalculating totals...",
+   "asyncWaitMs": 800,
+   "deliveryGroups": [
+    {
+     "deliveryMethodId": "DM-STANDARD",
+     "items": [
+      {
+       "sku": "SKU-NIT-100",
+       "quantity": 10
+      },
+      {
+       "sku": "SKU-MSK-50",
+       "quantity": 2
+      }
+     ]
+    }
+   ],
+   "pendingMessage": "Finalizing your order...",
+   "errorMessage": "Unable to complete checkout.",
+   "paymentMethodLabel": "Card",
+   "subtotal": 210.4,
+   "discountTotal": 0.0,
+   "shippingTotal": 0.0,
+   "taxTotal": 16.83,
+   "grandTotalAmount": 227.23,
+   "orderReferenceNumber": "ORD-2026-10482",
+   "orderNumber": "ORD-2026-10482",
+   "receiptEmail": "daniel.cho at northgatedental.example",
+   "items": [
+    {
+     "sku": "SKU-NIT-100",
+     "productName": "Nitrile Exam Gloves, Powder-Free, Medium",
+     "quantity": 10,
+     "unitPrice": 18.49,
+     "totalPrice": 184.9
+    },
+    {
+     "sku": "SKU-MSK-50",
+     "productName": "Surgical Face Mask, Earloop",
+     "quantity": 2,
+     "unitPrice": 12.75,
+     "totalPrice": 25.5
+    }
+   ],
+   "labels": {
+    "shippingAddress": "Shipping Address",
+    "shippingMethod": "Shipping Method",
+    "payment": "Payment",
+    "reviewPlaceOrder": "Review & Place Order",
+    "poNumber": "Purchase Order Number",
+    "placeOrder": "Place Order",
+    "recalculating": "Recalculating totals...",
+    "orderConfirmed": "Order Confirmed",
+    "orderNumber": "Order Number"
+   },
+   "seo": {
+    "title": "Checkout | Storefront",
+    "description": "Checkout.",
+    "canonical": "https://storefront.example.com/checkout",
+    "robots": "noindex, nofollow",
+    "jsonLd": [],
+    "ogType": "website",
+    "ogTitle": "Checkout | Storefront",
+    "ogDescription": "Checkout.",
+    "ogImage": "https://storefront.example.com/assets/products/sku-nit-100.png",
+    "ogUrl": "https://storefront.example.com/checkout"
+   }
+  },
+  {
+   "fixtureId": "checkout-confirmed-02",
+   "screenId": "SCR-003",
+   "state": "confirmed",
+   "contractState": "confirmed",
+   "persona": "PER-BUYER",
+   "currencyIsoCode": "USD",
+   "guestContact": null,
+   "deliveryAddress": {
+    "name": "Harborview Medical Center",
+    "companyName": "Harborview Medical Center",
+    "street": "900 Harborview Pkwy Receiving Dock 3",
+    "city": "Savannah",
+    "region": "GA",
+    "postalCode": "31406",
+    "country": "US"
+   },
+   "availableDeliveryMethods": [
+    {
+     "id": "DM-STANDARD",
+     "name": "Standard",
+     "shippingFee": 0.0,
+     "estimatedTransitDays": 4
+    },
+    {
+     "id": "DM-EXPEDITED",
+     "name": "Expedited",
+     "shippingFee": 24.95,
+     "estimatedTransitDays": 2
+    }
+   ],
+   "deliveryMethodId": "DM-STANDARD",
+   "poNumber": "PO-2026-1907",
+   "billingAddress": {
+    "name": "Harborview Medical Center",
+    "street": "900 Harborview Pkwy Receiving Dock 3",
+    "city": "Savannah",
+    "region": "GA",
+    "postalCode": "31406",
+    "country": "US"
+   },
+   "activeStep": "review",
+   "fieldErrors": [],
+   "recalculatingMessage": "Recalculating totals...",
+   "asyncWaitMs": 800,
+   "deliveryGroups": [
+    {
+     "deliveryMethodId": "DM-STANDARD",
+     "items": [
+      {
+       "sku": "SKU-NIT-100",
+       "quantity": 12
+      },
+      {
+       "sku": "SKU-MSK-50",
+       "quantity": 6
+      }
+     ]
+    }
+   ],
+   "pendingMessage": "Finalizing your order...",
+   "errorMessage": "Unable to complete checkout.",
+   "paymentMethodLabel": "Purchase order",
+   "subtotal": 298.38,
+   "discountTotal": 0.0,
+   "shippingTotal": 0.0,
+   "taxTotal": 0.0,
+   "grandTotalAmount": 298.38,
+   "orderReferenceNumber": "ORD-2026-10491",
+   "orderNumber": "ORD-2026-10491",
+   "receiptEmail": "priya.shah at harborview.example",
+   "items": [
+    {
+     "sku": "SKU-NIT-100",
+     "productName": "Nitrile Exam Gloves, Powder-Free, Medium",
+     "quantity": 12,
+     "unitPrice": 18.49,
+     "totalPrice": 221.88
+    },
+    {
+     "sku": "SKU-MSK-50",
+     "productName": "Surgical Face Mask, Earloop",
+     "quantity": 6,
+     "unitPrice": 12.75,
+     "totalPrice": 76.5
+    }
+   ],
+   "labels": {
+    "shippingAddress": "Shipping Address",
+    "shippingMethod": "Shipping Method",
+    "payment": "Payment",
+    "reviewPlaceOrder": "Review & Place Order",
+    "poNumber": "Purchase Order Number",
+    "placeOrder": "Place Order",
+    "recalculating": "Recalculating totals...",
+    "orderConfirmed": "Order Confirmed",
+    "orderNumber": "Order Number"
+   },
+   "seo": {
+    "title": "Checkout | Storefront",
+    "description": "Checkout.",
+    "canonical": "https://storefront.example.com/checkout",
+    "robots": "noindex, nofollow",
+    "jsonLd": [],
+    "ogType": "website",
+    "ogTitle": "Checkout | Storefront",
+    "ogDescription": "Checkout.",
+    "ogImage": "https://storefront.example.com/assets/products/sku-nit-100.png",
+    "ogUrl": "https://storefront.example.com/checkout"
+   }
+  }
+ ]
+}

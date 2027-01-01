@@ -1,0 +1,558 @@
+{
+ "count": 69,
+ "rows": [
+  {
+   "fixturePath": "mock-bff/endpoints/home.json",
+   "fixtureId": "home-populated-1",
+   "screenId": "SCR-012",
+   "stateId": "ready",
+   "persona": "PER-BUYER",
+   "derived": false
+  },
+  {
+   "fixturePath": "mock-bff/endpoints/home.json",
+   "fixtureId": "home-populated-2",
+   "screenId": "SCR-012",
+   "stateId": "ready",
+   "persona": "PER-BUYER",
+   "derived": false
+  },
+  {
+   "fixturePath": "mock-bff/endpoints/home.json",
+   "fixtureId": "home-empty-promo-1",
+   "screenId": "SCR-012",
+   "stateId": "ready",
+   "persona": "PER-BUYER",
+   "derived": false
+  },
+  {
+   "fixturePath": "mock-bff/endpoints/home.json",
+   "fixtureId": "home-empty-promo-2",
+   "screenId": "SCR-012",
+   "stateId": "ready",
+   "persona": "PER-BUYER",
+   "derived": false
+  },
+  {
+   "fixturePath": "mock-bff/endpoints/home.json",
+   "fixtureId": "home-error-1",
+   "screenId": "SCR-012",
+   "stateId": "error",
+   "persona": "PER-BUYER",
+   "derived": false
+  },
+  {
+   "fixturePath": "mock-bff/endpoints/home.json",
+   "fixtureId": "home-error-2",
+   "screenId": "SCR-012",
+   "stateId": "error",
+   "persona": "PER-BUYER",
+   "derived": false
+  },
+  {
+   "fixturePath": "mock-bff/endpoints/home.json",
+   "fixtureId": "home-loading-1",
+   "screenId": "SCR-012",
+   "stateId": "loading",
+   "persona": "PER-BUYER",
+   "derived": false
+  },
+  {
+   "fixturePath": "mock-bff/endpoints/home.json",
+   "fixtureId": "home-loading-2",
+   "screenId": "SCR-012",
+   "stateId": "loading",
+   "persona": "PER-BUYER",
+   "derived": false
+  },
+  {
+   "fixturePath": "mock-bff/endpoints/search.json",
+   "fixtureId": "search-populated-1",
+   "screenId": "SCR-014",
+   "stateId": "results",
+   "persona": "PER-GUEST",
+   "derived": false
+  },
+  {
+   "fixturePath": "mock-bff/endpoints/search.json",
+   "fixtureId": "search-populated-2",
+   "screenId": "SCR-014",
+   "stateId": "results",
+   "persona": "PER-GUEST",
+   "derived": false
+  },
+  {
+   "fixturePath": "mock-bff/endpoints/search.json",
+   "fixtureId": "search-filtered-1",
+   "screenId": "SCR-014",
+   "stateId": "results",
+   "persona": "PER-GUEST",
+   "derived": false
+  },
+  {
+   "fixturePath": "mock-bff/endpoints/search.json",
+   "fixtureId": "search-filtered-2",
+   "screenId": "SCR-014",
+   "stateId": "results",
+   "persona": "PER-GUEST",
+   "derived": false
+  },
+  {
+   "fixturePath": "mock-bff/endpoints/search.json",
+   "fixtureId": "search-empty-1",
+   "screenId": "SCR-014",
+   "stateId": "no-results",
+   "persona": "PER-GUEST",
+   "derived": false
+  },
+  {
+   "fixturePath": "mock-bff/endpoints/search.json",
+   "fixtureId": "search-empty-2",
+   "screenId": "SCR-014",
+   "stateId": "no-results",
+   "persona": "PER-GUEST",
+   "derived": false
+  },
+  {
+   "fixturePath": "mock-bff/endpoints/search.json",
+   "fixtureId": "search-error-1",
+   "screenId": "SCR-014",
+   "stateId": "error",
+   "persona": "PER-GUEST",
+   "derived": false
+  },
+  {
+   "fixturePath": "mock-bff/endpoints/search.json",
+   "fixtureId": "search-error-2",
+   "screenId": "SCR-014",
+   "stateId": "error",
+   "persona": "PER-GUEST",
+   "derived": false
+  },
+  {
+   "fixturePath": "mock-bff/endpoints/search.json",
+   "fixtureId": "search-loading-1",
+   "screenId": "SCR-014",
+   "stateId": "loading",
+   "persona": "PER-GUEST",
+   "derived": false
+  },
+  {
+   "fixturePath": "mock-bff/endpoints/search.json",
+   "fixtureId": "search-loading-2",
+   "screenId": "SCR-014",
+   "stateId": "loading",
+   "persona": "PER-GUEST",
+   "derived": false
+  },
+  {
+   "fixturePath": "mock-bff/endpoints/checkout.json",
+   "fixtureId": "checkout-populated-01",
+   "screenId": "SCR-002",
+   "stateId": "populated",
+   "persona": "PER-BUYER",
+   "derived": false
+  },
+  {
+   "fixturePath": "mock-bff/endpoints/checkout.json",
+   "fixtureId": "checkout-populated-02",
+   "screenId": "SCR-002",
+   "stateId": "populated",
+   "persona": "PER-BUYER",
+   "derived": false
+  },
+  {
+   "fixturePath": "mock-bff/endpoints/checkout.json",
+   "fixtureId": "checkout-guest-01",
+   "screenId": "SCR-002",
+   "stateId": "guest",
+   "persona": "PER-GUEST",
+   "derived": false
+  },
+  {
+   "fixturePath": "mock-bff/endpoints/checkout.json",
+   "fixtureId": "checkout-guest-02",
+   "screenId": "SCR-002",
+   "stateId": "guest",
+   "persona": "PER-GUEST",
+   "derived": false
+  },
+  {
+   "fixturePath": "mock-bff/endpoints/checkout.json",
+   "fixtureId": "checkout-po-only-01",
+   "screenId": "SCR-002",
+   "stateId": "po-only",
+   "persona": "PER-BUYER",
+   "derived": false
+  },
+  {
+   "fixturePath": "mock-bff/endpoints/checkout.json",
+   "fixtureId": "checkout-po-only-02",
+   "screenId": "SCR-002",
+   "stateId": "po-only",
+   "persona": "PER-BUYER",
+   "derived": false
+  },
+  {
+   "fixturePath": "mock-bff/endpoints/checkout.json",
+   "fixtureId": "checkout-invalid-address-01",
+   "screenId": "SCR-002",
+   "stateId": "invalid-address",
+   "persona": "PER-BUYER",
+   "derived": false
+  },
+  {
+   "fixturePath": "mock-bff/endpoints/checkout.json",
+   "fixtureId": "checkout-invalid-address-02",
+   "screenId": "SCR-002",
+   "stateId": "invalid-address",
+   "persona": "PER-GUEST",
+   "derived": false
+  },
+  {
+   "fixturePath": "mock-bff/endpoints/checkout.json",
+   "fixtureId": "checkout-payment-error-01",
+   "screenId": "SCR-002",
+   "stateId": "payment-error",
+   "persona": "PER-BUYER",
+   "derived": false
+  },
+  {
+   "fixturePath": "mock-bff/endpoints/checkout.json",
+   "fixtureId": "checkout-payment-error-02",
+   "screenId": "SCR-002",
+   "stateId": "payment-error",
+   "persona": "PER-GUEST",
+   "derived": false
+  },
+  {
+   "fixturePath": "mock-bff/endpoints/checkout.json",
+   "fixtureId": "checkout-empty-01",
+   "screenId": "SCR-002",
+   "stateId": "empty",
+   "persona": "PER-BUYER",
+   "derived": false
+  },
+  {
+   "fixturePath": "mock-bff/endpoints/checkout.json",
+   "fixtureId": "checkout-empty-02",
+   "screenId": "SCR-002",
+   "stateId": "empty",
+   "persona": "PER-GUEST",
+   "derived": false
+  },
+  {
+   "fixturePath": "mock-bff/endpoints/checkout.json",
+   "fixtureId": "checkout-loading-01",
+   "screenId": "SCR-002",
+   "stateId": "recalculating",
+   "persona": "PER-BUYER",
+   "derived": false
+  },
+  {
+   "fixturePath": "mock-bff/endpoints/checkout.json",
+   "fixtureId": "checkout-loading-02",
+   "screenId": "SCR-002",
+   "stateId": "loading",
+   "persona": "PER-BUYER",
+   "derived": false
+  },
+  {
+   "fixturePath": "mock-bff/endpoints/checkout.json",
+   "fixtureId": "checkout-confirmed-01",
+   "screenId": "SCR-003",
+   "stateId": "confirmed",
+   "persona": "PER-BUYER",
+   "derived": false
+  },
+  {
+   "fixturePath": "mock-bff/endpoints/checkout.json",
+   "fixtureId": "checkout-confirmed-02",
+   "screenId": "SCR-003",
+   "stateId": "confirmed",
+   "persona": "PER-BUYER",
+   "derived": false
+  },
+  {
+   "fixturePath": "mock-bff/endpoints/order-summaries.json",
+   "fixtureId": "ORD-LIST-POP-01",
+   "screenId": "SCR-027",
+   "stateId": "populated",
+   "persona": "PER-BUYER",
+   "derived": false
+  },
+  {
+   "fixturePath": "mock-bff/endpoints/order-summaries.json",
+   "fixtureId": "ORD-LIST-POP-02",
+   "screenId": "SCR-027",
+   "stateId": "populated",
+   "persona": "PER-BUYER",
+   "derived": false
+  },
+  {
+   "fixturePath": "mock-bff/endpoints/order-summaries.json",
+   "fixtureId": "ORD-LIST-EMP-01",
+   "screenId": "SCR-027",
+   "stateId": "empty",
+   "persona": "PER-BUYER",
+   "derived": false
+  },
+  {
+   "fixturePath": "mock-bff/endpoints/order-summaries.json",
+   "fixtureId": "ORD-LIST-EMP-02",
+   "screenId": "SCR-027",
+   "stateId": "empty",
+   "persona": "PER-BUYER",
+   "derived": false
+  },
+  {
+   "fixturePath": "mock-bff/endpoints/order-summaries.json",
+   "fixtureId": "ORD-LIST-ERR-01",
+   "screenId": "SCR-027",
+   "stateId": "error",
+   "persona": "PER-BUYER",
+   "derived": false
+  },
+  {
+   "fixturePath": "mock-bff/endpoints/order-summaries.json",
+   "fixtureId": "ORD-LIST-ERR-02",
+   "screenId": "SCR-027",
+   "stateId": "error",
+   "persona": "PER-BUYER",
+   "derived": false
+  },
+  {
+   "fixturePath": "mock-bff/endpoints/order-summaries.json",
+   "fixtureId": "ORD-LIST-LOD-01",
+   "screenId": "SCR-027",
+   "stateId": "loading",
+   "persona": "PER-BUYER",
+   "derived": false
+  },
+  {
+   "fixturePath": "mock-bff/endpoints/order-summaries.json",
+   "fixtureId": "ORD-LIST-LOD-02",
+   "screenId": "SCR-027",
+   "stateId": "loading",
+   "persona": "PER-BUYER",
+   "derived": false
+  },
+  {
+   "fixturePath": "mock-bff/endpoints/order-summaries.json",
+   "fixtureId": "ORD-LIST-DENIED-DERIVED",
+   "screenId": "SCR-027",
+   "stateId": "denied",
+   "persona": "PER-GUEST",
+   "derived": true
+  },
+  {
+   "fixturePath": "mock-bff/endpoints/order-detail.json",
+   "fixtureId": "ORD-DET-SHP-01",
+   "screenId": "SCR-028",
+   "stateId": "ready",
+   "persona": "PER-BUYER",
+   "derived": false
+  },
+  {
+   "fixturePath": "mock-bff/endpoints/order-detail.json",
+   "fixtureId": "ORD-DET-PRC-01",
+   "screenId": "SCR-028",
+   "stateId": "ready",
+   "persona": "PER-BUYER",
+   "derived": false
+  },
+  {
+   "fixturePath": "mock-bff/endpoints/order-detail.json",
+   "fixtureId": "ORD-DET-CAN-01",
+   "screenId": "SCR-028",
+   "stateId": "ready",
+   "persona": "PER-BUYER",
+   "derived": false
+  },
+  {
+   "fixturePath": "mock-bff/endpoints/order-detail.json",
+   "fixtureId": "ORD-DET-PAR-01",
+   "screenId": "SCR-028",
+   "stateId": "ready",
+   "persona": "PER-BUYER",
+   "derived": false
+  },
+  {
+   "fixturePath": "mock-bff/endpoints/order-detail.json",
+   "fixtureId": "ORD-DET-SHP-02",
+   "screenId": "SCR-028",
+   "stateId": "ready",
+   "persona": "PER-BUYER",
+   "derived": false
+  },
+  {
+   "fixturePath": "mock-bff/endpoints/order-detail.json",
+   "fixtureId": "ORD-DET-PRC-02",
+   "screenId": "SCR-028",
+   "stateId": "ready",
+   "persona": "PER-BUYER",
+   "derived": false
+  },
+  {
+   "fixturePath": "mock-bff/endpoints/order-detail.json",
+   "fixtureId": "ORD-DET-CAN-02",
+   "screenId": "SCR-028",
+   "stateId": "ready",
+   "persona": "PER-BUYER",
+   "derived": false
+  },
+  {
+   "fixturePath": "mock-bff/endpoints/order-detail.json",
+   "fixtureId": "ORD-DET-PAR-02",
+   "screenId": "SCR-028",
+   "stateId": "ready",
+   "persona": "PER-BUYER",
+   "derived": false
+  },
+  {
+   "fixturePath": "mock-bff/endpoints/profile.json",
+   "fixtureId": "PROF-POP-01",
+   "screenId": "SCR-009",
+   "stateId": "view",
+   "persona": "PER-BUYER",
+   "derived": false
+  },
+  {
+   "fixturePath": "mock-bff/endpoints/profile.json",
+   "fixtureId": "PROF-POP-02",
+   "screenId": "SCR-009",
+   "stateId": "view",
+   "persona": "PER-BUYER",
+   "derived": false
+  },
+  {
+   "fixturePath": "mock-bff/endpoints/profile.json",
+   "fixtureId": "PROF-EDIT-01",
+   "screenId": "SCR-009",
+   "stateId": "edit",
+   "persona": "PER-BUYER",
+   "derived": false
+  },
+  {
+   "fixturePath": "mock-bff/endpoints/profile.json",
+   "fixtureId": "PROF-EDIT-02",
+   "screenId": "SCR-009",
+   "stateId": "edit",
+   "persona": "PER-BUYER",
+   "derived": false
+  },
+  {
+   "fixturePath": "mock-bff/endpoints/profile.json",
+   "fixtureId": "PROF-ERR-01",
+   "screenId": "SCR-009",
+   "stateId": "validation-error",
+   "persona": "PER-BUYER",
+   "derived": false
+  },
+  {
+   "fixturePath": "mock-bff/endpoints/profile.json",
+   "fixtureId": "PROF-ERR-02",
+   "screenId": "SCR-009",
+   "stateId": "validation-error",
+   "persona": "PER-BUYER",
+   "derived": false
+  },
+  {
+   "fixturePath": "mock-bff/endpoints/profile.json",
+   "fixtureId": "PROF-LOAD-01",
+   "screenId": "SCR-009",
+   "stateId": "loading",
+   "persona": "PER-BUYER",
+   "derived": false
+  },
+  {
+   "fixturePath": "mock-bff/endpoints/profile.json",
+   "fixtureId": "PROF-LOAD-02",
+   "screenId": "SCR-009",
+   "stateId": "loading",
+   "persona": "PER-BUYER",
+   "derived": false
+  },
+  {
+   "fixturePath": "mock-bff/endpoints/addresses.json",
+   "fixtureId": "ADDR-POP-01",
+   "screenId": "SCR-010",
+   "stateId": "populated",
+   "persona": "PER-BUYER",
+   "derived": false
+  },
+  {
+   "fixturePath": "mock-bff/endpoints/addresses.json",
+   "fixtureId": "ADDR-POP-02",
+   "screenId": "SCR-010",
+   "stateId": "populated",
+   "persona": "PER-BUYER",
+   "derived": false
+  },
+  {
+   "fixturePath": "mock-bff/endpoints/addresses.json",
+   "fixtureId": "ADDR-EMPTY-01",
+   "screenId": "SCR-010",
+   "stateId": "empty",
+   "persona": "PER-BUYER",
+   "derived": false
+  },
+  {
+   "fixturePath": "mock-bff/endpoints/addresses.json",
+   "fixtureId": "ADDR-EMPTY-02",
+   "screenId": "SCR-010",
+   "stateId": "empty",
+   "persona": "PER-BUYER",
+   "derived": false
+  },
+  {
+   "fixturePath": "mock-bff/endpoints/addresses.json",
+   "fixtureId": "ADDR-INV-01",
+   "screenId": "SCR-010",
+   "stateId": "form-invalid",
+   "persona": "PER-BUYER",
+   "derived": false
+  },
+  {
+   "fixturePath": "mock-bff/endpoints/addresses.json",
+   "fixtureId": "ADDR-INV-02",
+   "screenId": "SCR-010",
+   "stateId": "form-invalid",
+   "persona": "PER-BUYER",
+   "derived": false
+  },
+  {
+   "fixturePath": "mock-bff/endpoints/addresses.json",
+   "fixtureId": "ADDR-DEF-01",
+   "screenId": "SCR-010",
+   "stateId": "default",
+   "persona": "PER-BUYER",
+   "derived": false
+  },
+  {
+   "fixturePath": "mock-bff/endpoints/addresses.json",
+   "fixtureId": "ADDR-DEF-02",
+   "screenId": "SCR-010",
+   "stateId": "default",
+   "persona": "PER-BUYER",
+   "derived": false
+  },
+  {
+   "fixturePath": "mock-bff/endpoints/addresses.json",
+   "fixtureId": "ADDR-ERR-01",
+   "screenId": "SCR-010",
+   "stateId": "error",
+   "persona": "PER-BUYER",
+   "derived": false
+  },
+  {
+   "fixturePath": "mock-bff/endpoints/addresses.json",
+   "fixtureId": "ADDR-ERR-02",
+   "screenId": "SCR-010",
+   "stateId": "error",
+   "persona": "PER-BUYER",
+   "derived": false
+  }
+ ],
+ "scopeNote": "PLP SCR-013/PDP SCR-015/Cart SCR-001 in slice fixtures; Auth SCR-004..007 not yet in phase1-data."
+}

@@ -1,0 +1,1196 @@
+{
+ "mockBff": true,
+ "backend": "github-json (swap: Salesforce Commerce Connect)",
+ "route": "GET /services/data/v67.0/commerce/webstores/0ZE000000000001AAA/search/products",
+ "count": 10,
+ "fixtures": [
+  {
+   "fixtureId": "search-populated-1",
+   "screenId": "SCR-014",
+   "state": "populated",
+   "contractState": "results",
+   "persona": "PER-GUEST",
+   "searchTerm": "nitrile gloves",
+   "maxTerms": 32,
+   "totalCount": 6,
+   "page": 1,
+   "pageSize": 24,
+   "sortRuleId": "relevance",
+   "productsPage": {
+    "products": [
+     {
+      "id": "SKU-NIT-100",
+      "name": "Nitrile Exam Gloves, Powder-Free, Medium",
+      "sku": "SKU-NIT-100",
+      "urlSlug": "nitrile-exam-gloves-powder-free-medium",
+      "productUrl": "/product/SKU-NIT-100",
+      "brand": "MedSupply Pro",
+      "unitPrice": 18.49,
+      "priceMissing": false,
+      "currencyIsoCode": "USD",
+      "unitOfMeasure": "box of 100",
+      "availabilityStatus": "InStock",
+      "image": {
+       "url": "assets/products/sku-nit-100.png",
+       "altText": "Box of powder-free nitrile exam gloves, medium",
+       "altTextKey": "alt.sku-nit-100",
+       "aspectRatio": "1:1",
+       "objectFit": "contain"
+      }
+     },
+     {
+      "id": "SKU-NIT-100-L",
+      "name": "Nitrile Exam Gloves, Powder-Free, Large",
+      "sku": "SKU-NIT-100-L",
+      "urlSlug": "nitrile-exam-gloves-powder-free-large",
+      "productUrl": "/product/SKU-NIT-100-L",
+      "brand": "MedSupply Pro",
+      "unitPrice": 18.49,
+      "priceMissing": false,
+      "currencyIsoCode": "USD",
+      "unitOfMeasure": "box of 100",
+      "availabilityStatus": "InStock",
+      "image": {
+       "url": "assets/products/sku-nit-100-l.png",
+       "altText": "Box of powder-free nitrile exam gloves, large",
+       "altTextKey": "alt.sku-nit-100-l",
+       "aspectRatio": "1:1",
+       "objectFit": "contain"
+      }
+     },
+     {
+      "id": "SKU-NIT-100-S",
+      "name": "Nitrile Exam Gloves, Powder-Free, Small",
+      "sku": "SKU-NIT-100-S",
+      "urlSlug": "nitrile-exam-gloves-powder-free-small",
+      "productUrl": "/product/SKU-NIT-100-S",
+      "brand": "MedSupply Pro",
+      "unitPrice": 18.49,
+      "priceMissing": false,
+      "currencyIsoCode": "USD",
+      "unitOfMeasure": "box of 100",
+      "availabilityStatus": "InStock",
+      "image": {
+       "url": "assets/products/sku-nit-100-s.png",
+       "altText": "Box of powder-free nitrile exam gloves, small",
+       "altTextKey": "alt.sku-nit-100-s",
+       "aspectRatio": "1:1",
+       "objectFit": "contain"
+      }
+     },
+     {
+      "id": "SKU-NIT-CHEMO-M",
+      "name": "Nitrile Chemo-Rated Exam Gloves, Medium",
+      "sku": "SKU-NIT-CHEMO-M",
+      "urlSlug": "nitrile-chemo-rated-exam-gloves-medium",
+      "productUrl": "/product/SKU-NIT-CHEMO-M",
+      "brand": "SafeAir",
+      "unitPrice": 24.95,
+      "priceMissing": false,
+      "currencyIsoCode": "USD",
+      "unitOfMeasure": "box of 50",
+      "availabilityStatus": "InStock",
+      "image": {
+       "url": "assets/products/sku-nit-chemo-m.png",
+       "altText": "Box of chemo-rated nitrile exam gloves, medium",
+       "altTextKey": "alt.sku-nit-chemo-m",
+       "aspectRatio": "1:1",
+       "objectFit": "contain"
+      }
+     },
+     {
+      "id": "SKU-VIN-100-M",
+      "name": "Vinyl Exam Gloves, Powder-Free, Medium",
+      "sku": "SKU-VIN-100-M",
+      "urlSlug": "vinyl-exam-gloves-powder-free-medium",
+      "productUrl": "/product/SKU-VIN-100-M",
+      "brand": "ClinicalWorks",
+      "unitPrice": 11.25,
+      "priceMissing": false,
+      "currencyIsoCode": "USD",
+      "unitOfMeasure": "box of 100",
+      "availabilityStatus": "InStock",
+      "image": {
+       "url": "assets/products/sku-vin-100-m.png",
+       "altText": "Box of powder-free vinyl exam gloves, medium",
+       "altTextKey": "alt.sku-vin-100-m",
+       "aspectRatio": "1:1",
+       "objectFit": "contain"
+      }
+     },
+     {
+      "id": "SKU-LTX-100-M",
+      "name": "Latex Exam Gloves, Powder-Free, Medium",
+      "sku": "SKU-LTX-100-M",
+      "urlSlug": "latex-exam-gloves-powder-free-medium",
+      "productUrl": "/product/SKU-LTX-100-M",
+      "brand": "MedSupply Pro",
+      "unitPrice": 16.75,
+      "priceMissing": false,
+      "currencyIsoCode": "USD",
+      "unitOfMeasure": "box of 100",
+      "availabilityStatus": "OutOfStock",
+      "image": {
+       "url": "assets/products/sku-ltx-100-m.png",
+       "altText": "Box of powder-free latex exam gloves, medium",
+       "altTextKey": "alt.sku-ltx-100-m",
+       "aspectRatio": "1:1",
+       "objectFit": "contain"
+      }
+     }
+    ]
+   },
+   "facets": [
+    {
+     "facetId": "category",
+     "displayName": "Category",
+     "values": [
+      {
+       "id": "ppe-gloves",
+       "label": "PPE / Gloves",
+       "productCount": 6,
+       "selected": false
+      }
+     ]
+    },
+    {
+     "facetId": "brand",
+     "displayName": "Brand",
+     "values": [
+      {
+       "id": "clinicalworks",
+       "label": "ClinicalWorks",
+       "productCount": 1,
+       "selected": false
+      },
+      {
+       "id": "medsupply-pro",
+       "label": "MedSupply Pro",
+       "productCount": 4,
+       "selected": false
+      },
+      {
+       "id": "safeair",
+       "label": "SafeAir",
+       "productCount": 1,
+       "selected": false
+      }
+     ]
+    }
+   ],
+   "title": "Search Results for \"nitrile gloves\"",
+   "sortOptions": [
+    {
+     "value": "relevance",
+     "label": "Relevance"
+    },
+    {
+     "value": "priceAsc",
+     "label": "Price: Low to High"
+    },
+    {
+     "value": "priceDesc",
+     "label": "Price: High to Low"
+    }
+   ],
+   "noResultsMessage": "No products found",
+   "showClearFilters": true,
+   "errorMessage": "Unable to load search results.",
+   "appliedFilters": {},
+   "labels": {
+    "resultsFor": "Search Results for \"{query}\"",
+    "productCount": "{N} products",
+    "sortBy": "Sort by",
+    "relevance": "Relevance",
+    "priceAsc": "Price: Low to High",
+    "priceDesc": "Price: High to Low",
+    "filters": "Filters",
+    "clearAll": "Clear all",
+    "noResults": "No products found",
+    "clearFilters": "Clear filters"
+   },
+   "seo": {
+    "title": "Search | Storefront",
+    "description": "Search medical supplies.",
+    "canonical": "https://storefront.example.com/search",
+    "robots": "noindex, follow",
+    "jsonLd": [],
+    "ogType": "website",
+    "ogTitle": "Search | Storefront",
+    "ogDescription": "Search medical supplies.",
+    "ogImage": "https://storefront.example.com/assets/products/sku-nit-100.png",
+    "ogUrl": "https://storefront.example.com/search"
+   }
+  },
+  {
+   "fixtureId": "search-populated-2",
+   "screenId": "SCR-014",
+   "state": "populated",
+   "contractState": "results",
+   "persona": "PER-GUEST",
+   "searchTerm": "mask",
+   "maxTerms": 32,
+   "totalCount": 6,
+   "page": 1,
+   "pageSize": 24,
+   "sortRuleId": "relevance",
+   "productsPage": {
+    "products": [
+     {
+      "id": "SKU-MSK-50",
+      "name": "Surgical Face Mask, Earloop",
+      "sku": "SKU-MSK-50",
+      "urlSlug": "surgical-face-mask-earloop",
+      "productUrl": "/product/SKU-MSK-50",
+      "brand": "SafeAir",
+      "unitPrice": 12.75,
+      "priceMissing": false,
+      "currencyIsoCode": "USD",
+      "unitOfMeasure": "box of 50",
+      "availabilityStatus": "InStock",
+      "image": {
+       "url": "assets/products/sku-msk-50.png",
+       "altText": "Surgical face mask with earloops",
+       "altTextKey": "alt.sku-msk-50",
+       "aspectRatio": "1:1",
+       "objectFit": "contain"
+      }
+     },
+     {
+      "id": "SKU-MSK-N95",
+      "name": "N95 Respirator, Fit-Tested",
+      "sku": "SKU-MSK-N95",
+      "urlSlug": "n95-respirator-fit-tested",
+      "productUrl": "/product/SKU-MSK-N95",
+      "brand": "SafeAir",
+      "unitPrice": null,
+      "priceMissing": true,
+      "currencyIsoCode": "USD",
+      "unitOfMeasure": "box of 20",
+      "availabilityStatus": "InStock",
+      "image": {
+       "url": "assets/products/sku-msk-n95.png",
+       "altText": "Fit-tested N95 respirator mask",
+       "altTextKey": "alt.sku-msk-n95",
+       "aspectRatio": "1:1",
+       "objectFit": "contain"
+      }
+     },
+     {
+      "id": "SKU-MSK-KN95-20",
+      "name": "KN95 Respirator Mask, Earloop",
+      "sku": "SKU-MSK-KN95-20",
+      "urlSlug": "kn95-respirator-mask-earloop",
+      "productUrl": "/product/SKU-MSK-KN95-20",
+      "brand": "SafeAir",
+      "unitPrice": 14.6,
+      "priceMissing": false,
+      "currencyIsoCode": "USD",
+      "unitOfMeasure": "box of 20",
+      "availabilityStatus": "InStock",
+      "image": {
+       "url": "assets/products/sku-msk-kn95-20.png",
+       "altText": "KN95 respirator mask with earloops",
+       "altTextKey": "alt.sku-msk-kn95-20",
+       "aspectRatio": "1:1",
+       "objectFit": "contain"
+      }
+     },
+     {
+      "id": "SKU-MSK-PED-50",
+      "name": "Pediatric Surgical Face Mask, Earloop",
+      "sku": "SKU-MSK-PED-50",
+      "urlSlug": "pediatric-surgical-face-mask-earloop",
+      "productUrl": "/product/SKU-MSK-PED-50",
+      "brand": "ClinicalWorks",
+      "unitPrice": 13.4,
+      "priceMissing": false,
+      "currencyIsoCode": "USD",
+      "unitOfMeasure": "box of 50",
+      "availabilityStatus": "InStock",
+      "image": {
+       "url": "assets/products/sku-msk-ped-50.png",
+       "altText": "Pediatric surgical face mask with earloops",
+       "altTextKey": "alt.sku-msk-ped-50",
+       "aspectRatio": "1:1",
+       "objectFit": "contain"
+      }
+     },
+     {
+      "id": "SKU-MSK-ASTM3-50",
+      "name": "ASTM Level 3 Surgical Mask, Tie-On",
+      "sku": "SKU-MSK-ASTM3-50",
+      "urlSlug": "astm-level-3-surgical-mask-tie-on",
+      "productUrl": "/product/SKU-MSK-ASTM3-50",
+      "brand": "MedSupply Pro",
+      "unitPrice": 16.2,
+      "priceMissing": false,
+      "currencyIsoCode": "USD",
+      "unitOfMeasure": "box of 50",
+      "availabilityStatus": "InStock",
+      "image": {
+       "url": "assets/products/sku-msk-astm3-50.png",
+       "altText": "ASTM Level 3 tie-on surgical mask",
+       "altTextKey": "alt.sku-msk-astm3-50",
+       "aspectRatio": "1:1",
+       "objectFit": "contain"
+      }
+     },
+     {
+      "id": "SKU-MSK-SHLD-25",
+      "name": "Surgical Mask with Anti-Fog Face Shield",
+      "sku": "SKU-MSK-SHLD-25",
+      "urlSlug": "surgical-mask-with-anti-fog-face-shield",
+      "productUrl": "/product/SKU-MSK-SHLD-25",
+      "brand": "SafeAir",
+      "unitPrice": 21.4,
+      "priceMissing": false,
+      "currencyIsoCode": "USD",
+      "unitOfMeasure": "box of 25",
+      "availabilityStatus": "InStock",
+      "image": {
+       "url": "assets/products/sku-msk-shld-25.png",
+       "altText": "Surgical mask with anti-fog face shield",
+       "altTextKey": "alt.sku-msk-shld-25",
+       "aspectRatio": "1:1",
+       "objectFit": "contain"
+      }
+     }
+    ]
+   },
+   "facets": [
+    {
+     "facetId": "category",
+     "displayName": "Category",
+     "values": [
+      {
+       "id": "ppe-masks",
+       "label": "PPE / Masks",
+       "productCount": 4,
+       "selected": false
+      },
+      {
+       "id": "ppe-respiratory",
+       "label": "PPE / Respiratory",
+       "productCount": 2,
+       "selected": false
+      }
+     ]
+    },
+    {
+     "facetId": "brand",
+     "displayName": "Brand",
+     "values": [
+      {
+       "id": "clinicalworks",
+       "label": "ClinicalWorks",
+       "productCount": 1,
+       "selected": false
+      },
+      {
+       "id": "medsupply-pro",
+       "label": "MedSupply Pro",
+       "productCount": 1,
+       "selected": false
+      },
+      {
+       "id": "safeair",
+       "label": "SafeAir",
+       "productCount": 4,
+       "selected": false
+      }
+     ]
+    }
+   ],
+   "title": "Search Results for \"mask\"",
+   "sortOptions": [
+    {
+     "value": "relevance",
+     "label": "Relevance"
+    },
+    {
+     "value": "priceAsc",
+     "label": "Price: Low to High"
+    },
+    {
+     "value": "priceDesc",
+     "label": "Price: High to Low"
+    }
+   ],
+   "noResultsMessage": "No products found",
+   "showClearFilters": true,
+   "errorMessage": "Unable to load search results.",
+   "appliedFilters": {},
+   "labels": {
+    "resultsFor": "Search Results for \"{query}\"",
+    "productCount": "{N} products",
+    "sortBy": "Sort by",
+    "relevance": "Relevance",
+    "priceAsc": "Price: Low to High",
+    "priceDesc": "Price: High to Low",
+    "filters": "Filters",
+    "clearAll": "Clear all",
+    "noResults": "No products found",
+    "clearFilters": "Clear filters"
+   },
+   "seo": {
+    "title": "Search | Storefront",
+    "description": "Search medical supplies.",
+    "canonical": "https://storefront.example.com/search",
+    "robots": "noindex, follow",
+    "jsonLd": [],
+    "ogType": "website",
+    "ogTitle": "Search | Storefront",
+    "ogDescription": "Search medical supplies.",
+    "ogImage": "https://storefront.example.com/assets/products/sku-nit-100.png",
+    "ogUrl": "https://storefront.example.com/search"
+   }
+  },
+  {
+   "fixtureId": "search-filtered-1",
+   "screenId": "SCR-014",
+   "state": "filtered",
+   "contractState": "results",
+   "persona": "PER-GUEST",
+   "searchTerm": "gloves",
+   "maxTerms": 32,
+   "totalCount": 3,
+   "page": 1,
+   "pageSize": 24,
+   "sortRuleId": "priceAsc",
+   "productsPage": {
+    "products": [
+     {
+      "id": "SKU-VIN-100-M",
+      "name": "Vinyl Exam Gloves, Powder-Free, Medium",
+      "sku": "SKU-VIN-100-M",
+      "urlSlug": "vinyl-exam-gloves-powder-free-medium",
+      "productUrl": "/product/SKU-VIN-100-M",
+      "brand": "ClinicalWorks",
+      "unitPrice": 11.25,
+      "priceMissing": false,
+      "currencyIsoCode": "USD",
+      "unitOfMeasure": "box of 100",
+      "availabilityStatus": "InStock",
+      "image": {
+       "url": "assets/products/sku-vin-100-m.png",
+       "altText": "Box of powder-free vinyl exam gloves, medium",
+       "altTextKey": "alt.sku-vin-100-m",
+       "aspectRatio": "1:1",
+       "objectFit": "contain"
+      }
+     },
+     {
+      "id": "SKU-NIT-100",
+      "name": "Nitrile Exam Gloves, Powder-Free, Medium",
+      "sku": "SKU-NIT-100",
+      "urlSlug": "nitrile-exam-gloves-powder-free-medium",
+      "productUrl": "/product/SKU-NIT-100",
+      "brand": "MedSupply Pro",
+      "unitPrice": 18.49,
+      "priceMissing": false,
+      "currencyIsoCode": "USD",
+      "unitOfMeasure": "box of 100",
+      "availabilityStatus": "InStock",
+      "image": {
+       "url": "assets/products/sku-nit-100.png",
+       "altText": "Box of powder-free nitrile exam gloves, medium",
+       "altTextKey": "alt.sku-nit-100",
+       "aspectRatio": "1:1",
+       "objectFit": "contain"
+      }
+     },
+     {
+      "id": "SKU-NIT-CHEMO-M",
+      "name": "Nitrile Chemo-Rated Exam Gloves, Medium",
+      "sku": "SKU-NIT-CHEMO-M",
+      "urlSlug": "nitrile-chemo-rated-exam-gloves-medium",
+      "productUrl": "/product/SKU-NIT-CHEMO-M",
+      "brand": "SafeAir",
+      "unitPrice": 24.95,
+      "priceMissing": false,
+      "currencyIsoCode": "USD",
+      "unitOfMeasure": "box of 50",
+      "availabilityStatus": "InStock",
+      "image": {
+       "url": "assets/products/sku-nit-chemo-m.png",
+       "altText": "Box of chemo-rated nitrile exam gloves, medium",
+       "altTextKey": "alt.sku-nit-chemo-m",
+       "aspectRatio": "1:1",
+       "objectFit": "contain"
+      }
+     }
+    ]
+   },
+   "facets": [
+    {
+     "facetId": "category",
+     "displayName": "Category",
+     "values": [
+      {
+       "id": "ppe-gloves",
+       "label": "PPE / Gloves",
+       "productCount": 3,
+       "selected": false
+      }
+     ]
+    },
+    {
+     "facetId": "brand",
+     "displayName": "Brand",
+     "values": [
+      {
+       "id": "clinicalworks",
+       "label": "ClinicalWorks",
+       "productCount": 1,
+       "selected": false
+      },
+      {
+       "id": "medsupply-pro",
+       "label": "MedSupply Pro",
+       "productCount": 1,
+       "selected": false
+      },
+      {
+       "id": "safeair",
+       "label": "SafeAir",
+       "productCount": 1,
+       "selected": false
+      }
+     ]
+    }
+   ],
+   "title": "Search Results for \"gloves\"",
+   "sortOptions": [
+    {
+     "value": "relevance",
+     "label": "Relevance"
+    },
+    {
+     "value": "priceAsc",
+     "label": "Price: Low to High"
+    },
+    {
+     "value": "priceDesc",
+     "label": "Price: High to Low"
+    }
+   ],
+   "noResultsMessage": "No products found",
+   "showClearFilters": true,
+   "errorMessage": "Unable to load search results.",
+   "appliedFilters": {
+    "size": "Medium",
+    "inStock": true
+   },
+   "labels": {
+    "resultsFor": "Search Results for \"{query}\"",
+    "productCount": "{N} products",
+    "sortBy": "Sort by",
+    "relevance": "Relevance",
+    "priceAsc": "Price: Low to High",
+    "priceDesc": "Price: High to Low",
+    "filters": "Filters",
+    "clearAll": "Clear all",
+    "noResults": "No products found",
+    "clearFilters": "Clear filters"
+   },
+   "seo": {
+    "title": "Search | Storefront",
+    "description": "Search medical supplies.",
+    "canonical": "https://storefront.example.com/search",
+    "robots": "noindex, follow",
+    "jsonLd": [],
+    "ogType": "website",
+    "ogTitle": "Search | Storefront",
+    "ogDescription": "Search medical supplies.",
+    "ogImage": "https://storefront.example.com/assets/products/sku-nit-100.png",
+    "ogUrl": "https://storefront.example.com/search"
+   }
+  },
+  {
+   "fixtureId": "search-filtered-2",
+   "screenId": "SCR-014",
+   "state": "filtered",
+   "contractState": "results",
+   "persona": "PER-GUEST",
+   "searchTerm": "wound care",
+   "maxTerms": 32,
+   "totalCount": 3,
+   "page": 1,
+   "pageSize": 24,
+   "sortRuleId": "priceAsc",
+   "productsPage": {
+    "products": [
+     {
+      "id": "SKU-BND-ADH-100",
+      "name": "Adhesive Bandages, Fabric, 1 x 3 in",
+      "sku": "SKU-BND-ADH-100",
+      "urlSlug": "adhesive-bandages-fabric-1-x-3-in",
+      "productUrl": "/product/SKU-BND-ADH-100",
+      "brand": "MedSupply Pro",
+      "unitPrice": 7.25,
+      "priceMissing": false,
+      "currencyIsoCode": "USD",
+      "unitOfMeasure": "box of 100",
+      "availabilityStatus": "InStock",
+      "image": {
+       "url": "assets/products/sku-bnd-adh-100.png",
+       "altText": "Box of fabric adhesive bandages",
+       "altTextKey": "alt.sku-bnd-adh-100",
+       "aspectRatio": "1:1",
+       "objectFit": "contain"
+      }
+     },
+     {
+      "id": "SKU-GZE-4X4-25",
+      "name": "Sterile Gauze Pads 4 x 4 in, 12-Ply",
+      "sku": "SKU-GZE-4X4-25",
+      "urlSlug": "sterile-gauze-pads-4-x-4-in-12-ply",
+      "productUrl": "/product/SKU-GZE-4X4-25",
+      "brand": "ClinicalWorks",
+      "unitPrice": 8.95,
+      "priceMissing": false,
+      "currencyIsoCode": "USD",
+      "unitOfMeasure": "box of 25",
+      "availabilityStatus": "InStock",
+      "image": {
+       "url": "assets/products/sku-gze-4x4-25.png",
+       "altText": "Box of sterile 4 by 4 inch gauze pads",
+       "altTextKey": "alt.sku-gze-4x4-25",
+       "aspectRatio": "1:1",
+       "objectFit": "contain"
+      }
+     },
+     {
+      "id": "SKU-TPE-PPR-12",
+      "name": "Paper Medical Tape, 1 in x 10 yd",
+      "sku": "SKU-TPE-PPR-12",
+      "urlSlug": "paper-medical-tape-1-in-x-10-yd",
+      "productUrl": "/product/SKU-TPE-PPR-12",
+      "brand": "ClinicalWorks",
+      "unitPrice": 9.6,
+      "priceMissing": false,
+      "currencyIsoCode": "USD",
+      "unitOfMeasure": "pack of 12 rolls",
+      "availabilityStatus": "InStock",
+      "image": {
+       "url": "assets/products/sku-tpe-ppr-12.png",
+       "altText": "Rolls of paper medical tape",
+       "altTextKey": "alt.sku-tpe-ppr-12",
+       "aspectRatio": "1:1",
+       "objectFit": "contain"
+      }
+     }
+    ]
+   },
+   "facets": [
+    {
+     "facetId": "category",
+     "displayName": "Category",
+     "values": [
+      {
+       "id": "wound-care",
+       "label": "Wound Care",
+       "productCount": 3,
+       "selected": false
+      }
+     ]
+    },
+    {
+     "facetId": "brand",
+     "displayName": "Brand",
+     "values": [
+      {
+       "id": "clinicalworks",
+       "label": "ClinicalWorks",
+       "productCount": 2,
+       "selected": false
+      },
+      {
+       "id": "medsupply-pro",
+       "label": "MedSupply Pro",
+       "productCount": 1,
+       "selected": false
+      }
+     ]
+    }
+   ],
+   "title": "Search Results for \"wound care\"",
+   "sortOptions": [
+    {
+     "value": "relevance",
+     "label": "Relevance"
+    },
+    {
+     "value": "priceAsc",
+     "label": "Price: Low to High"
+    },
+    {
+     "value": "priceDesc",
+     "label": "Price: High to Low"
+    }
+   ],
+   "noResultsMessage": "No products found",
+   "showClearFilters": true,
+   "errorMessage": "Unable to load search results.",
+   "appliedFilters": {
+    "category": "Wound Care",
+    "priceMax": 10.0,
+    "inStock": true
+   },
+   "labels": {
+    "resultsFor": "Search Results for \"{query}\"",
+    "productCount": "{N} products",
+    "sortBy": "Sort by",
+    "relevance": "Relevance",
+    "priceAsc": "Price: Low to High",
+    "priceDesc": "Price: High to Low",
+    "filters": "Filters",
+    "clearAll": "Clear all",
+    "noResults": "No products found",
+    "clearFilters": "Clear filters"
+   },
+   "seo": {
+    "title": "Search | Storefront",
+    "description": "Search medical supplies.",
+    "canonical": "https://storefront.example.com/search",
+    "robots": "noindex, follow",
+    "jsonLd": [],
+    "ogType": "website",
+    "ogTitle": "Search | Storefront",
+    "ogDescription": "Search medical supplies.",
+    "ogImage": "https://storefront.example.com/assets/products/sku-nit-100.png",
+    "ogUrl": "https://storefront.example.com/search"
+   }
+  },
+  {
+   "fixtureId": "search-empty-1",
+   "screenId": "SCR-014",
+   "state": "empty",
+   "contractState": "no-results",
+   "persona": "PER-GUEST",
+   "searchTerm": "purple nitrile gloves XXL",
+   "maxTerms": 32,
+   "totalCount": 0,
+   "page": 1,
+   "pageSize": 24,
+   "sortRuleId": "relevance",
+   "productsPage": {
+    "products": []
+   },
+   "facets": [
+    {
+     "facetId": "category",
+     "displayName": "Category",
+     "values": []
+    },
+    {
+     "facetId": "brand",
+     "displayName": "Brand",
+     "values": []
+    }
+   ],
+   "title": "Search Results for \"purple nitrile gloves XXL\"",
+   "sortOptions": [
+    {
+     "value": "relevance",
+     "label": "Relevance"
+    },
+    {
+     "value": "priceAsc",
+     "label": "Price: Low to High"
+    },
+    {
+     "value": "priceDesc",
+     "label": "Price: High to Low"
+    }
+   ],
+   "noResultsMessage": "No products found",
+   "showClearFilters": true,
+   "errorMessage": "Unable to load search results.",
+   "appliedFilters": {},
+   "labels": {
+    "resultsFor": "Search Results for \"{query}\"",
+    "productCount": "{N} products",
+    "sortBy": "Sort by",
+    "relevance": "Relevance",
+    "priceAsc": "Price: Low to High",
+    "priceDesc": "Price: High to Low",
+    "filters": "Filters",
+    "clearAll": "Clear all",
+    "noResults": "No products found",
+    "clearFilters": "Clear filters"
+   },
+   "seo": {
+    "title": "Search | Storefront",
+    "description": "Search medical supplies.",
+    "canonical": "https://storefront.example.com/search",
+    "robots": "noindex, follow",
+    "jsonLd": [],
+    "ogType": "website",
+    "ogTitle": "Search | Storefront",
+    "ogDescription": "Search medical supplies.",
+    "ogImage": "https://storefront.example.com/assets/products/sku-nit-100.png",
+    "ogUrl": "https://storefront.example.com/search"
+   }
+  },
+  {
+   "fixtureId": "search-empty-2",
+   "screenId": "SCR-014",
+   "state": "empty",
+   "contractState": "no-results",
+   "persona": "PER-GUEST",
+   "searchTerm": "MRI contrast injector",
+   "maxTerms": 32,
+   "totalCount": 0,
+   "page": 1,
+   "pageSize": 24,
+   "sortRuleId": "relevance",
+   "productsPage": {
+    "products": []
+   },
+   "facets": [
+    {
+     "facetId": "category",
+     "displayName": "Category",
+     "values": []
+    },
+    {
+     "facetId": "brand",
+     "displayName": "Brand",
+     "values": []
+    }
+   ],
+   "title": "Search Results for \"MRI contrast injector\"",
+   "sortOptions": [
+    {
+     "value": "relevance",
+     "label": "Relevance"
+    },
+    {
+     "value": "priceAsc",
+     "label": "Price: Low to High"
+    },
+    {
+     "value": "priceDesc",
+     "label": "Price: High to Low"
+    }
+   ],
+   "noResultsMessage": "No products found",
+   "showClearFilters": true,
+   "errorMessage": "Unable to load search results.",
+   "appliedFilters": {},
+   "labels": {
+    "resultsFor": "Search Results for \"{query}\"",
+    "productCount": "{N} products",
+    "sortBy": "Sort by",
+    "relevance": "Relevance",
+    "priceAsc": "Price: Low to High",
+    "priceDesc": "Price: High to Low",
+    "filters": "Filters",
+    "clearAll": "Clear all",
+    "noResults": "No products found",
+    "clearFilters": "Clear filters"
+   },
+   "seo": {
+    "title": "Search | Storefront",
+    "description": "Search medical supplies.",
+    "canonical": "https://storefront.example.com/search",
+    "robots": "noindex, follow",
+    "jsonLd": [],
+    "ogType": "website",
+    "ogTitle": "Search | Storefront",
+    "ogDescription": "Search medical supplies.",
+    "ogImage": "https://storefront.example.com/assets/products/sku-nit-100.png",
+    "ogUrl": "https://storefront.example.com/search"
+   }
+  },
+  {
+   "fixtureId": "search-error-1",
+   "screenId": "SCR-014",
+   "state": "error",
+   "contractState": "error",
+   "persona": "PER-GUEST",
+   "searchTerm": "syringe",
+   "maxTerms": 32,
+   "totalCount": 0,
+   "page": 1,
+   "pageSize": 24,
+   "sortRuleId": "relevance",
+   "productsPage": {
+    "products": []
+   },
+   "facets": [
+    {
+     "facetId": "category",
+     "displayName": "Category",
+     "values": []
+    },
+    {
+     "facetId": "brand",
+     "displayName": "Brand",
+     "values": []
+    }
+   ],
+   "title": "Search Results for \"syringe\"",
+   "sortOptions": [
+    {
+     "value": "relevance",
+     "label": "Relevance"
+    },
+    {
+     "value": "priceAsc",
+     "label": "Price: Low to High"
+    },
+    {
+     "value": "priceDesc",
+     "label": "Price: High to Low"
+    }
+   ],
+   "noResultsMessage": "No products found",
+   "showClearFilters": true,
+   "errorMessage": "Unable to load search results.",
+   "appliedFilters": {},
+   "labels": {
+    "resultsFor": "Search Results for \"{query}\"",
+    "productCount": "{N} products",
+    "sortBy": "Sort by",
+    "relevance": "Relevance",
+    "priceAsc": "Price: Low to High",
+    "priceDesc": "Price: High to Low",
+    "filters": "Filters",
+    "clearAll": "Clear all",
+    "noResults": "No products found",
+    "clearFilters": "Clear filters"
+   },
+   "seo": {
+    "title": "Search | Storefront",
+    "description": "Search medical supplies.",
+    "canonical": "https://storefront.example.com/search",
+    "robots": "noindex, follow",
+    "jsonLd": [],
+    "ogType": "website",
+    "ogTitle": "Search | Storefront",
+    "ogDescription": "Search medical supplies.",
+    "ogImage": "https://storefront.example.com/assets/products/sku-nit-100.png",
+    "ogUrl": "https://storefront.example.com/search"
+   }
+  },
+  {
+   "fixtureId": "search-error-2",
+   "screenId": "SCR-014",
+   "state": "error",
+   "contractState": "error",
+   "persona": "PER-GUEST",
+   "searchTerm": "thermometer",
+   "maxTerms": 32,
+   "totalCount": 0,
+   "page": 1,
+   "pageSize": 24,
+   "sortRuleId": "priceAsc",
+   "productsPage": {
+    "products": []
+   },
+   "facets": [
+    {
+     "facetId": "category",
+     "displayName": "Category",
+     "values": []
+    },
+    {
+     "facetId": "brand",
+     "displayName": "Brand",
+     "values": []
+    }
+   ],
+   "title": "Search Results for \"thermometer\"",
+   "sortOptions": [
+    {
+     "value": "relevance",
+     "label": "Relevance"
+    },
+    {
+     "value": "priceAsc",
+     "label": "Price: Low to High"
+    },
+    {
+     "value": "priceDesc",
+     "label": "Price: High to Low"
+    }
+   ],
+   "noResultsMessage": "No products found",
+   "showClearFilters": true,
+   "errorMessage": "Unable to load search results.",
+   "appliedFilters": {},
+   "labels": {
+    "resultsFor": "Search Results for \"{query}\"",
+    "productCount": "{N} products",
+    "sortBy": "Sort by",
+    "relevance": "Relevance",
+    "priceAsc": "Price: Low to High",
+    "priceDesc": "Price: High to Low",
+    "filters": "Filters",
+    "clearAll": "Clear all",
+    "noResults": "No products found",
+    "clearFilters": "Clear filters"
+   },
+   "seo": {
+    "title": "Search | Storefront",
+    "description": "Search medical supplies.",
+    "canonical": "https://storefront.example.com/search",
+    "robots": "noindex, follow",
+    "jsonLd": [],
+    "ogType": "website",
+    "ogTitle": "Search | Storefront",
+    "ogDescription": "Search medical supplies.",
+    "ogImage": "https://storefront.example.com/assets/products/sku-nit-100.png",
+    "ogUrl": "https://storefront.example.com/search"
+   }
+  },
+  {
+   "fixtureId": "search-loading-1",
+   "screenId": "SCR-014",
+   "state": "loading",
+   "contractState": "loading",
+   "persona": "PER-GUEST",
+   "searchTerm": "gloves",
+   "maxTerms": 32,
+   "totalCount": 0,
+   "page": 1,
+   "pageSize": 24,
+   "sortRuleId": "relevance",
+   "productsPage": {
+    "products": []
+   },
+   "facets": [
+    {
+     "facetId": "category",
+     "displayName": "Category",
+     "values": []
+    },
+    {
+     "facetId": "brand",
+     "displayName": "Brand",
+     "values": []
+    }
+   ],
+   "title": "Search Results for \"gloves\"",
+   "sortOptions": [
+    {
+     "value": "relevance",
+     "label": "Relevance"
+    },
+    {
+     "value": "priceAsc",
+     "label": "Price: Low to High"
+    },
+    {
+     "value": "priceDesc",
+     "label": "Price: High to Low"
+    }
+   ],
+   "noResultsMessage": "No products found",
+   "showClearFilters": true,
+   "errorMessage": "Unable to load search results.",
+   "appliedFilters": {},
+   "labels": {
+    "resultsFor": "Search Results for \"{query}\"",
+    "productCount": "{N} products",
+    "sortBy": "Sort by",
+    "relevance": "Relevance",
+    "priceAsc": "Price: Low to High",
+    "priceDesc": "Price: High to Low",
+    "filters": "Filters",
+    "clearAll": "Clear all",
+    "noResults": "No products found",
+    "clearFilters": "Clear filters"
+   },
+   "seo": {
+    "title": "Search | Storefront",
+    "description": "Search medical supplies.",
+    "canonical": "https://storefront.example.com/search",
+    "robots": "noindex, follow",
+    "jsonLd": [],
+    "ogType": "website",
+    "ogTitle": "Search | Storefront",
+    "ogDescription": "Search medical supplies.",
+    "ogImage": "https://storefront.example.com/assets/products/sku-nit-100.png",
+    "ogUrl": "https://storefront.example.com/search"
+   }
+  },
+  {
+   "fixtureId": "search-loading-2",
+   "screenId": "SCR-014",
+   "state": "loading",
+   "contractState": "loading",
+   "persona": "PER-GUEST",
+   "searchTerm": "disinfectant wipes",
+   "maxTerms": 32,
+   "totalCount": 0,
+   "page": 1,
+   "pageSize": 24,
+   "sortRuleId": "priceAsc",
+   "productsPage": {
+    "products": []
+   },
+   "facets": [
+    {
+     "facetId": "category",
+     "displayName": "Category",
+     "values": []
+    },
+    {
+     "facetId": "brand",
+     "displayName": "Brand",
+     "values": []
+    }
+   ],
+   "title": "Search Results for \"disinfectant wipes\"",
+   "sortOptions": [
+    {
+     "value": "relevance",
+     "label": "Relevance"
+    },
+    {
+     "value": "priceAsc",
+     "label": "Price: Low to High"
+    },
+    {
+     "value": "priceDesc",
+     "label": "Price: High to Low"
+    }
+   ],
+   "noResultsMessage": "No products found",
+   "showClearFilters": true,
+   "errorMessage": "Unable to load search results.",
+   "appliedFilters": {
+    "brand": "SafeAir",
+    "inStock": true
+   },
+   "labels": {
+    "resultsFor": "Search Results for \"{query}\"",
+    "productCount": "{N} products",
+    "sortBy": "Sort by",
+    "relevance": "Relevance",
+    "priceAsc": "Price: Low to High",
+    "priceDesc": "Price: High to Low",
+    "filters": "Filters",
+    "clearAll": "Clear all",
+    "noResults": "No products found",
+    "clearFilters": "Clear filters"
+   },
+   "seo": {
+    "title": "Search | Storefront",
+    "description": "Search medical supplies.",
+    "canonical": "https://storefront.example.com/search",
+    "robots": "noindex, follow",
+    "jsonLd": [],
+    "ogType": "website",
+    "ogTitle": "Search | Storefront",
+    "ogDescription": "Search medical supplies.",
+    "ogImage": "https://storefront.example.com/assets/products/sku-nit-100.png",
+    "ogUrl": "https://storefront.example.com/search"
+   }
+  }
+ ]
+}

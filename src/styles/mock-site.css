@@ -1,0 +1,57 @@
+/* Clickable mock storefront: Salesforce look, one separation rule.
+   Cards/panels flush = 1px border only, no shadow. Primary = fill only.
+   Secondary/inputs = border only. Nested = spacing/soft fill. */
+*{box-sizing:border-box}body{margin:0;font-family:'Salesforce Sans',-apple-system,'Segoe UI',Roboto,sans-serif;background:#f3f3f3;color:#2e2e2e}
+a{color:#0176d3;text-decoration:none}a:hover{text-decoration:underline}
+.ms-wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.ms-top{background:#032d60;color:#fff;font-size:13px;padding:6px 0}
+.ms-header{background:#fff;border-bottom:1px solid #c9c9c9;position:sticky;top:0;z-index:20}
+.ms-header-in{display:flex;align-items:center;gap:20px;padding:12px 0;flex-wrap:wrap}
+.ms-logo{font-size:20px;font-weight:700;color:#032d60}.ms-logo span{color:#0176d3}
+.ms-search{flex:1;display:flex;min-width:220px}.ms-search input{flex:1;padding:9px 12px;border:1px solid #747474;border-radius:4px 0 0 4px;font:inherit}
+.ms-search button{border:0;background:#0176d3;color:#fff;padding:0 18px;border-radius:0 4px 4px 0;cursor:pointer;font:inherit;font-weight:600}
+.ms-nav{display:flex;gap:18px;font-weight:600}.ms-nav a{color:#032d60;padding:4px 0}.ms-nav a[aria-current]{color:#0176d3;border-bottom:2px solid #0176d3}
+.ms-main{padding:24px 0 48px}h1{font-size:24px;line-height:32px;color:#032d60;margin:0 0 16px}h2{font-size:18px;color:#032d60}
+.ms-hero{background:#fff;border:1px solid #c9c9c9;border-radius:8px;padding:28px;margin-bottom:20px}
+.ms-hero h1{font-size:28px;line-height:36px;max-width:640px}.ms-hero p{max-width:640px;line-height:22px}
+.btn{display:inline-block;background:#0176d3;color:#fff;border:0;border-radius:4px;padding:10px 20px;font:inherit;font-weight:600;cursor:pointer;min-height:40px}
+.btn:hover{background:#014486}.btn:disabled{background:#c9c9c9;cursor:not-allowed}
+.btn2{display:inline-block;background:#fff;color:#0176d3;border:1px solid #0176d3;border-radius:4px;padding:9px 18px;font:inherit;font-weight:600;cursor:pointer;min-height:40px}
+.ms-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.ms-grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.ms-card{background:#fff;border:1px solid #c9c9c9;border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:8px;height:100%}
+.ms-card img,.ms-img{width:100%;aspect-ratio:1/1;object-fit:contain;background:#f3f3f3;border-radius:6px;padding:12px}
+.ms-sku{font-family:ui-monospace,monospace;font-size:12px;color:#5c5c5c}
+.ms-title{font-size:14px;line-height:20px;font-weight:600;min-height:40px;color:#032d60}
+.ms-price{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}.ms-uom{font-size:12px;color:#5c5c5c}
+.ms-badge{align-self:flex-start;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:#ebf7ee;color:#194e31}
+.ms-badge.out{background:#fde8e8;color:#ba0517}.ms-badge.req{background:#fef3e2;color:#7a4a00}
+.ms-foot{margin-top:auto;border-top:1px solid #e5e5e5;padding-top:12px;display:flex;gap:8px;align-items:center}
+.ms-layout{display:grid;grid-template-columns:260px 1fr;gap:20px;align-items:start}
+.ms-panel{background:#fff;border:1px solid #c9c9c9;border-radius:8px;padding:16px}
+.ms-filters{position:sticky;top:84px}.ms-filters fieldset{border:0;border-bottom:1px solid #e5e5e5;margin:0 0 12px;padding:0 0 12px}
+.ms-filters legend{font-weight:700;color:#032d60;margin-bottom:8px}
+.ms-check{display:flex;justify-content:space-between;gap:8px;padding:5px 0}.ms-check label{display:flex;gap:8px;align-items:center}
+.ms-pdp{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.ms-thumbs{display:flex;gap:8px;margin-top:8px}.ms-thumbs button{width:64px;height:64px;padding:4px;background:#f3f3f3;border:1px solid #c9c9c9;border-radius:6px;cursor:pointer}
+.ms-thumbs button[aria-pressed=true]{border:2px solid #0176d3}.ms-thumbs img{width:100%;height:100%;object-fit:contain}
+.ms-buy .ms-price{font-size:28px;line-height:34px}
+.ms-field{margin-bottom:14px}.ms-field label{display:block;font-weight:600;margin-bottom:5px}
+.ms-field input,.ms-field select,.ms-field textarea{width:100%;padding:9px 12px;border:1px solid #747474;border-radius:4px;font:inherit;background:#fff}
+.ms-err{color:#ba0517;font-size:13px;margin-top:4px}.ms-ok{background:#ebf7ee;color:#194e31;border-radius:6px;padding:12px;margin-bottom:16px}
+.ms-alert{background:#fde8e8;color:#ba0517;border-radius:6px;padding:12px;margin-bottom:16px}
+.ms-cart{display:grid;grid-template-columns:1fr 360px;gap:20px;align-items:start}
+.ms-rail{position:sticky;top:84px;display:grid;gap:12px}
+.ms-line{display:grid;grid-template-columns:96px 1fr auto;gap:16px;padding:14px 0;border-bottom:1px solid #e5e5e5}
+.ms-line:last-child{border-bottom:0}.ms-line img{width:96px;aspect-ratio:1/1;object-fit:contain;background:#f3f3f3;border-radius:6px;padding:6px}
+.ms-qty{display:inline-flex;align-items:center;gap:6px}.ms-qty button{width:32px;height:32px;border:1px solid #747474;background:#fff;border-radius:4px;cursor:pointer;font-size:16px}
+.ms-qty input{width:56px;padding:7px;border:1px solid #747474;border-radius:4px;text-align:center;font:inherit}
+.ms-tot{display:flex;justify-content:space-between;padding:6px 0;font-variant-numeric:tabular-nums}.ms-tot.grand{font-weight:700;font-size:18px;border-top:1px solid #e5e5e5;margin-top:6px;padding-top:12px}
+table.ms-table{width:100%;border-collapse:collapse;background:#fff}table.ms-table th,table.ms-table td{text-align:left;padding:12px;border-bottom:1px solid #e5e5e5}
+.ms-form{max-width:560px}.ms-cols{display:grid;grid-template-columns:1fr 360px;gap:20px;align-items:start}
+.ms-steps{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.ms-steps span{padding:6px 12px;border-radius:999px;background:#e5e5e5;font-size:13px;font-weight:600}
+.ms-steps span.on{background:#0176d3;color:#fff}
+.ms-footer{background:#032d60;color:#fff;padding:24px 0;margin-top:24px;font-size:13px}
+:focus-visible{outline:2px solid #0b5cab;outline-offset:2px}
+@media(max-width:900px){.ms-grid{grid-template-columns:repeat(2,1fr)}.ms-layout,.ms-pdp,.ms-cart,.ms-cols{grid-template-columns:1fr}.ms-filters,.ms-rail{position:static}}
+@media(max-width:560px){.ms-wrap{padding:0 16px}.ms-grid,.ms-grid2{grid-template-columns:1fr}.ms-line{grid-template-columns:72px 1fr}.ms-line img{width:72px}}

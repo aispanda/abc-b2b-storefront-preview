@@ -1,0 +1,640 @@
+{
+ "mockBff": true,
+ "backend": "github-json (swap: Salesforce Commerce Connect)",
+ "route": "GET /services/data/v67.0/commerce/webstores/0ZE000000000001AAA/order-summaries/{orderSummaryId}",
+ "count": 8,
+ "fixtures": [
+  {
+   "fixtureId": "ORD-DET-SHP-01",
+   "screenId": "SCR-028",
+   "state": "shipped",
+   "contractState": "ready",
+   "persona": "PER-BUYER",
+   "orderSummaryId": "ORD-10471",
+   "orderNumber": "ORD-2026-10471",
+   "orderedDate": "2026-12-18",
+   "status": "Shipped",
+   "paymentMethodLabel": "Paid - Net 30",
+   "poNumber": "PO-NS-88412",
+   "items": [
+    {
+     "sku": "SKU-NIT-100",
+     "productName": "Nitrile Exam Gloves, Powder-Free, Medium",
+     "quantity": 12,
+     "unitPrice": 18.49,
+     "totalPrice": 221.88,
+     "altText": "Nitrile Exam Gloves, Powder-Free, Medium"
+    },
+    {
+     "sku": "SKU-MSK-50",
+     "productName": "Surgical Face Mask, Earloop",
+     "quantity": 8,
+     "unitPrice": 12.75,
+     "totalPrice": 102.0,
+     "altText": "Surgical Face Mask, Earloop"
+    },
+    {
+     "sku": "SKU-PAD-100",
+     "productName": "Alcohol Prep Pads, Medium",
+     "quantity": 10,
+     "unitPrice": 6.4,
+     "totalPrice": 64.0,
+     "altText": "Alcohol Prep Pads, Medium"
+    }
+   ],
+   "canReorder": true,
+   "reorderOrderSummaryId": "ORD-10471",
+   "deniedMessage": "Sign in to view this order.",
+   "errorMessage": "Unable to load this order.",
+   "shipments": [
+    {
+     "trackingNumber": "1Z884W120391746205",
+     "carrier": "UPS",
+     "status": "Shipped",
+     "shippedDate": "2026-12-19"
+    }
+   ],
+   "subtotal": 387.88,
+   "discountTotal": 19.39,
+   "shippingTotal": 0.0,
+   "taxTotal": 29.48,
+   "grandTotalAmount": 397.97,
+   "currencyIsoCode": "USD",
+   "labels": {
+    "orderHistory": "Order History",
+    "order": "Order #",
+    "orderDate": "Order Date",
+    "status": "Status",
+    "total": "Total",
+    "viewDetails": "View Details",
+    "reorder": "Reorder",
+    "trackingNumber": "Tracking Number",
+    "empty": "No orders yet",
+    "denied": "Sign in to view your orders"
+   },
+   "seo": {
+    "title": "Order | Storefront",
+    "description": "Order detail.",
+    "canonical": "https://storefront.example.com/account/orders",
+    "robots": "noindex, nofollow",
+    "jsonLd": [],
+    "ogType": "website",
+    "ogTitle": "Order | Storefront",
+    "ogDescription": "Order detail.",
+    "ogImage": "https://storefront.example.com/assets/products/sku-nit-100.png",
+    "ogUrl": "https://storefront.example.com/account/orders"
+   }
+  },
+  {
+   "fixtureId": "ORD-DET-PRC-01",
+   "screenId": "SCR-028",
+   "state": "processing",
+   "contractState": "ready",
+   "persona": "PER-BUYER",
+   "orderSummaryId": "ORD-10496",
+   "orderNumber": "ORD-2026-10496",
+   "orderedDate": "2026-12-29",
+   "status": "Processing",
+   "paymentMethodLabel": "Authorized - Net 30",
+   "poNumber": "PO-NS-88501",
+   "items": [
+    {
+     "sku": "SKU-SYR-10",
+     "productName": "Luer-Lock Syringe 10 mL, Sterile",
+     "quantity": 6,
+     "unitPrice": 9.85,
+     "totalPrice": 59.1,
+     "altText": "Luer-Lock Syringe 10 mL, Sterile"
+    },
+    {
+     "sku": "SKU-IVC-22G",
+     "productName": "IV Catheter 22G x 1 in, Safety",
+     "quantity": 4,
+     "unitPrice": 42.6,
+     "totalPrice": 170.4,
+     "altText": "IV Catheter 22G x 1 in, Safety"
+    },
+    {
+     "sku": "SKU-TPE-1IN",
+     "productName": "Medical Paper Tape 1 in x 10 yd",
+     "quantity": 5,
+     "unitPrice": 16.85,
+     "totalPrice": 84.25,
+     "altText": "Medical Paper Tape 1 in x 10 yd"
+    }
+   ],
+   "canReorder": true,
+   "reorderOrderSummaryId": "ORD-10496",
+   "deniedMessage": "Sign in to view this order.",
+   "errorMessage": "Unable to load this order.",
+   "shipments": [
+    {
+     "trackingNumber": null,
+     "carrier": null,
+     "status": "Preparing",
+     "shippedDate": null
+    }
+   ],
+   "subtotal": 313.75,
+   "discountTotal": 0.0,
+   "shippingTotal": 0.0,
+   "taxTotal": 25.1,
+   "grandTotalAmount": 338.85,
+   "currencyIsoCode": "USD",
+   "labels": {
+    "orderHistory": "Order History",
+    "order": "Order #",
+    "orderDate": "Order Date",
+    "status": "Status",
+    "total": "Total",
+    "viewDetails": "View Details",
+    "reorder": "Reorder",
+    "trackingNumber": "Tracking Number",
+    "empty": "No orders yet",
+    "denied": "Sign in to view your orders"
+   },
+   "seo": {
+    "title": "Order | Storefront",
+    "description": "Order detail.",
+    "canonical": "https://storefront.example.com/account/orders",
+    "robots": "noindex, nofollow",
+    "jsonLd": [],
+    "ogType": "website",
+    "ogTitle": "Order | Storefront",
+    "ogDescription": "Order detail.",
+    "ogImage": "https://storefront.example.com/assets/products/sku-nit-100.png",
+    "ogUrl": "https://storefront.example.com/account/orders"
+   }
+  },
+  {
+   "fixtureId": "ORD-DET-CAN-01",
+   "screenId": "SCR-028",
+   "state": "cancelled",
+   "contractState": "ready",
+   "persona": "PER-BUYER",
+   "orderSummaryId": "ORD-10455",
+   "orderNumber": "ORD-2026-10455",
+   "orderedDate": "2026-12-10",
+   "status": "Cancelled",
+   "paymentMethodLabel": "Refunded",
+   "poNumber": "PO-NS-88377",
+   "items": [
+    {
+     "sku": "SKU-SAN-500",
+     "productName": "Hand Sanitizer Gel 500 mL, 70% Ethanol",
+     "quantity": 6,
+     "unitPrice": 38.4,
+     "totalPrice": 230.4,
+     "altText": "Hand Sanitizer Gel 500 mL, 70% Ethanol"
+    },
+    {
+     "sku": "SKU-WIP-160",
+     "productName": "Disinfectant Surface Wipes, Lemon",
+     "quantity": 12,
+     "unitPrice": 11.6,
+     "totalPrice": 139.2,
+     "altText": "Disinfectant Surface Wipes, Lemon"
+    }
+   ],
+   "canReorder": true,
+   "reorderOrderSummaryId": "ORD-10455",
+   "deniedMessage": "Sign in to view this order.",
+   "errorMessage": "Unable to load this order.",
+   "shipments": [
+    {
+     "trackingNumber": null,
+     "carrier": null,
+     "status": "Cancelled",
+     "shippedDate": null
+    }
+   ],
+   "subtotal": 369.6,
+   "discountTotal": 0.0,
+   "shippingTotal": 0.0,
+   "taxTotal": 29.57,
+   "grandTotalAmount": 399.17,
+   "currencyIsoCode": "USD",
+   "labels": {
+    "orderHistory": "Order History",
+    "order": "Order #",
+    "orderDate": "Order Date",
+    "status": "Status",
+    "total": "Total",
+    "viewDetails": "View Details",
+    "reorder": "Reorder",
+    "trackingNumber": "Tracking Number",
+    "empty": "No orders yet",
+    "denied": "Sign in to view your orders"
+   },
+   "seo": {
+    "title": "Order | Storefront",
+    "description": "Order detail.",
+    "canonical": "https://storefront.example.com/account/orders",
+    "robots": "noindex, nofollow",
+    "jsonLd": [],
+    "ogType": "website",
+    "ogTitle": "Order | Storefront",
+    "ogDescription": "Order detail.",
+    "ogImage": "https://storefront.example.com/assets/products/sku-nit-100.png",
+    "ogUrl": "https://storefront.example.com/account/orders"
+   }
+  },
+  {
+   "fixtureId": "ORD-DET-PAR-01",
+   "screenId": "SCR-028",
+   "state": "partial",
+   "contractState": "ready",
+   "persona": "PER-BUYER",
+   "orderSummaryId": "ORD-10488",
+   "orderNumber": "ORD-2026-10488",
+   "orderedDate": "2026-12-22",
+   "status": "Partially Shipped",
+   "paymentMethodLabel": "Paid - Net 30",
+   "poNumber": "PO-NS-88486",
+   "items": [
+    {
+     "sku": "SKU-NIT-100L",
+     "productName": "Nitrile Exam Gloves, Powder-Free, Large",
+     "quantity": 20,
+     "unitPrice": 18.49,
+     "totalPrice": 369.8,
+     "altText": "Nitrile Exam Gloves, Powder-Free, Large"
+    },
+    {
+     "sku": "SKU-GZE-425",
+     "productName": "Sterile Gauze Pads 4 x 4 in, 12-Ply",
+     "quantity": 10,
+     "unitPrice": 14.2,
+     "totalPrice": 142.0,
+     "altText": "Sterile Gauze Pads 4 x 4 in, 12-Ply"
+    },
+    {
+     "sku": "SKU-GLU-50",
+     "productName": "Glucose Test Strips",
+     "quantity": 8,
+     "unitPrice": 28.75,
+     "totalPrice": 230.0,
+     "altText": "Glucose Test Strips"
+    }
+   ],
+   "canReorder": true,
+   "reorderOrderSummaryId": "ORD-10488",
+   "deniedMessage": "Sign in to view this order.",
+   "errorMessage": "Unable to load this order.",
+   "shipments": [
+    {
+     "trackingNumber": "784512096633",
+     "carrier": "FedEx",
+     "status": "Partially Shipped",
+     "shippedDate": "2026-12-23"
+    }
+   ],
+   "subtotal": 741.8,
+   "discountTotal": 37.09,
+   "shippingTotal": 0.0,
+   "taxTotal": 56.38,
+   "grandTotalAmount": 761.09,
+   "currencyIsoCode": "USD",
+   "labels": {
+    "orderHistory": "Order History",
+    "order": "Order #",
+    "orderDate": "Order Date",
+    "status": "Status",
+    "total": "Total",
+    "viewDetails": "View Details",
+    "reorder": "Reorder",
+    "trackingNumber": "Tracking Number",
+    "empty": "No orders yet",
+    "denied": "Sign in to view your orders"
+   },
+   "seo": {
+    "title": "Order | Storefront",
+    "description": "Order detail.",
+    "canonical": "https://storefront.example.com/account/orders",
+    "robots": "noindex, nofollow",
+    "jsonLd": [],
+    "ogType": "website",
+    "ogTitle": "Order | Storefront",
+    "ogDescription": "Order detail.",
+    "ogImage": "https://storefront.example.com/assets/products/sku-nit-100.png",
+    "ogUrl": "https://storefront.example.com/account/orders"
+   }
+  },
+  {
+   "fixtureId": "ORD-DET-SHP-02",
+   "screenId": "SCR-028",
+   "state": "shipped",
+   "contractState": "ready",
+   "persona": "PER-BUYER",
+   "orderSummaryId": "ORD-10463",
+   "orderNumber": "ORD-2026-10463",
+   "orderedDate": "2026-12-15",
+   "status": "Shipped",
+   "paymentMethodLabel": "Paid - Card",
+   "poNumber": "PO-LD-2214",
+   "items": [
+    {
+     "sku": "SKU-MSK-50",
+     "productName": "Surgical Face Mask, Earloop",
+     "quantity": 10,
+     "unitPrice": 12.75,
+     "totalPrice": 127.5,
+     "altText": "Surgical Face Mask, Earloop"
+    },
+    {
+     "sku": "SKU-NIT-100",
+     "productName": "Nitrile Exam Gloves, Powder-Free, Medium",
+     "quantity": 6,
+     "unitPrice": 18.49,
+     "totalPrice": 110.94,
+     "altText": "Nitrile Exam Gloves, Powder-Free, Medium"
+    },
+    {
+     "sku": "SKU-THM-IR1",
+     "productName": "Infrared Forehead Thermometer, Non-Contact",
+     "quantity": 2,
+     "unitPrice": 34.95,
+     "totalPrice": 69.9,
+     "altText": "Infrared Forehead Thermometer, Non-Contact"
+    }
+   ],
+   "canReorder": true,
+   "reorderOrderSummaryId": "ORD-10463",
+   "deniedMessage": "Sign in to view this order.",
+   "errorMessage": "Unable to load this order.",
+   "shipments": [
+    {
+     "trackingNumber": "1Z6A44120398451277",
+     "carrier": "UPS",
+     "status": "Shipped",
+     "shippedDate": "2026-12-16"
+    }
+   ],
+   "subtotal": 308.34,
+   "discountTotal": 0.0,
+   "shippingTotal": 0.0,
+   "taxTotal": 25.44,
+   "grandTotalAmount": 333.78,
+   "currencyIsoCode": "USD",
+   "labels": {
+    "orderHistory": "Order History",
+    "order": "Order #",
+    "orderDate": "Order Date",
+    "status": "Status",
+    "total": "Total",
+    "viewDetails": "View Details",
+    "reorder": "Reorder",
+    "trackingNumber": "Tracking Number",
+    "empty": "No orders yet",
+    "denied": "Sign in to view your orders"
+   },
+   "seo": {
+    "title": "Order | Storefront",
+    "description": "Order detail.",
+    "canonical": "https://storefront.example.com/account/orders",
+    "robots": "noindex, nofollow",
+    "jsonLd": [],
+    "ogType": "website",
+    "ogTitle": "Order | Storefront",
+    "ogDescription": "Order detail.",
+    "ogImage": "https://storefront.example.com/assets/products/sku-nit-100.png",
+    "ogUrl": "https://storefront.example.com/account/orders"
+   }
+  },
+  {
+   "fixtureId": "ORD-DET-PRC-02",
+   "screenId": "SCR-028",
+   "state": "processing",
+   "contractState": "ready",
+   "persona": "PER-BUYER",
+   "orderSummaryId": "ORD-10499",
+   "orderNumber": "ORD-2026-10499",
+   "orderedDate": "2026-12-30",
+   "status": "Processing",
+   "paymentMethodLabel": "Authorized - Card",
+   "poNumber": "PO-LD-2231",
+   "items": [
+    {
+     "sku": "SKU-UND-2336",
+     "productName": "Disposable Underpads 23 x 36 in",
+     "quantity": 8,
+     "unitPrice": 21.3,
+     "totalPrice": 170.4,
+     "altText": "Disposable Underpads 23 x 36 in"
+    },
+    {
+     "sku": "SKU-TPE-1IN",
+     "productName": "Medical Paper Tape 1 in x 10 yd",
+     "quantity": 6,
+     "unitPrice": 16.85,
+     "totalPrice": 101.1,
+     "altText": "Medical Paper Tape 1 in x 10 yd"
+    },
+    {
+     "sku": "SKU-WIP-160",
+     "productName": "Disinfectant Surface Wipes, Lemon",
+     "quantity": 9,
+     "unitPrice": 11.6,
+     "totalPrice": 104.4,
+     "altText": "Disinfectant Surface Wipes, Lemon"
+    }
+   ],
+   "canReorder": true,
+   "reorderOrderSummaryId": "ORD-10499",
+   "deniedMessage": "Sign in to view this order.",
+   "errorMessage": "Unable to load this order.",
+   "shipments": [
+    {
+     "trackingNumber": null,
+     "carrier": null,
+     "status": "Preparing",
+     "shippedDate": null
+    }
+   ],
+   "subtotal": 375.9,
+   "discountTotal": 37.59,
+   "shippingTotal": 0.0,
+   "taxTotal": 27.91,
+   "grandTotalAmount": 366.22,
+   "currencyIsoCode": "USD",
+   "labels": {
+    "orderHistory": "Order History",
+    "order": "Order #",
+    "orderDate": "Order Date",
+    "status": "Status",
+    "total": "Total",
+    "viewDetails": "View Details",
+    "reorder": "Reorder",
+    "trackingNumber": "Tracking Number",
+    "empty": "No orders yet",
+    "denied": "Sign in to view your orders"
+   },
+   "seo": {
+    "title": "Order | Storefront",
+    "description": "Order detail.",
+    "canonical": "https://storefront.example.com/account/orders",
+    "robots": "noindex, nofollow",
+    "jsonLd": [],
+    "ogType": "website",
+    "ogTitle": "Order | Storefront",
+    "ogDescription": "Order detail.",
+    "ogImage": "https://storefront.example.com/assets/products/sku-nit-100.png",
+    "ogUrl": "https://storefront.example.com/account/orders"
+   }
+  },
+  {
+   "fixtureId": "ORD-DET-CAN-02",
+   "screenId": "SCR-028",
+   "state": "cancelled",
+   "contractState": "ready",
+   "persona": "PER-BUYER",
+   "orderSummaryId": "ORD-10440",
+   "orderNumber": "ORD-2026-10440",
+   "orderedDate": "2026-12-02",
+   "status": "Cancelled",
+   "paymentMethodLabel": "Authorization Voided",
+   "poNumber": "PO-LD-2198",
+   "items": [
+    {
+     "sku": "SKU-SYR-10",
+     "productName": "Luer-Lock Syringe 10 mL, Sterile",
+     "quantity": 4,
+     "unitPrice": 9.85,
+     "totalPrice": 39.4,
+     "altText": "Luer-Lock Syringe 10 mL, Sterile"
+    },
+    {
+     "sku": "SKU-PAD-100",
+     "productName": "Alcohol Prep Pads, Medium",
+     "quantity": 8,
+     "unitPrice": 6.4,
+     "totalPrice": 51.2,
+     "altText": "Alcohol Prep Pads, Medium"
+    }
+   ],
+   "canReorder": true,
+   "reorderOrderSummaryId": "ORD-10440",
+   "deniedMessage": "Sign in to view this order.",
+   "errorMessage": "Unable to load this order.",
+   "shipments": [
+    {
+     "trackingNumber": null,
+     "carrier": null,
+     "status": "Cancelled",
+     "shippedDate": null
+    }
+   ],
+   "subtotal": 90.6,
+   "discountTotal": 0.0,
+   "shippingTotal": 12.95,
+   "taxTotal": 7.47,
+   "grandTotalAmount": 111.02,
+   "currencyIsoCode": "USD",
+   "labels": {
+    "orderHistory": "Order History",
+    "order": "Order #",
+    "orderDate": "Order Date",
+    "status": "Status",
+    "total": "Total",
+    "viewDetails": "View Details",
+    "reorder": "Reorder",
+    "trackingNumber": "Tracking Number",
+    "empty": "No orders yet",
+    "denied": "Sign in to view your orders"
+   },
+   "seo": {
+    "title": "Order | Storefront",
+    "description": "Order detail.",
+    "canonical": "https://storefront.example.com/account/orders",
+    "robots": "noindex, nofollow",
+    "jsonLd": [],
+    "ogType": "website",
+    "ogTitle": "Order | Storefront",
+    "ogDescription": "Order detail.",
+    "ogImage": "https://storefront.example.com/assets/products/sku-nit-100.png",
+    "ogUrl": "https://storefront.example.com/account/orders"
+   }
+  },
+  {
+   "fixtureId": "ORD-DET-PAR-02",
+   "screenId": "SCR-028",
+   "state": "partial",
+   "contractState": "ready",
+   "persona": "PER-BUYER",
+   "orderSummaryId": "ORD-10481",
+   "orderNumber": "ORD-2026-10481",
+   "orderedDate": "2026-12-20",
+   "status": "Partially Shipped",
+   "paymentMethodLabel": "Paid - Card",
+   "poNumber": "PO-LD-2226",
+   "items": [
+    {
+     "sku": "SKU-SAN-500",
+     "productName": "Hand Sanitizer Gel 500 mL, 70% Ethanol",
+     "quantity": 10,
+     "unitPrice": 38.4,
+     "totalPrice": 384.0,
+     "altText": "Hand Sanitizer Gel 500 mL, 70% Ethanol"
+    },
+    {
+     "sku": "SKU-IVC-22G",
+     "productName": "IV Catheter 22G x 1 in, Safety",
+     "quantity": 6,
+     "unitPrice": 42.6,
+     "totalPrice": 255.6,
+     "altText": "IV Catheter 22G x 1 in, Safety"
+    },
+    {
+     "sku": "SKU-GZE-425",
+     "productName": "Sterile Gauze Pads 4 x 4 in, 12-Ply",
+     "quantity": 12,
+     "unitPrice": 14.2,
+     "totalPrice": 170.4,
+     "altText": "Sterile Gauze Pads 4 x 4 in, 12-Ply"
+    }
+   ],
+   "canReorder": true,
+   "reorderOrderSummaryId": "ORD-10481",
+   "deniedMessage": "Sign in to view this order.",
+   "errorMessage": "Unable to load this order.",
+   "shipments": [
+    {
+     "trackingNumber": "784509871204",
+     "carrier": "FedEx",
+     "status": "Partially Shipped",
+     "shippedDate": "2026-12-21"
+    }
+   ],
+   "subtotal": 810.0,
+   "discountTotal": 0.0,
+   "shippingTotal": 0.0,
+   "taxTotal": 66.83,
+   "grandTotalAmount": 876.83,
+   "currencyIsoCode": "USD",
+   "labels": {
+    "orderHistory": "Order History",
+    "order": "Order #",
+    "orderDate": "Order Date",
+    "status": "Status",
+    "total": "Total",
+    "viewDetails": "View Details",
+    "reorder": "Reorder",
+    "trackingNumber": "Tracking Number",
+    "empty": "No orders yet",
+    "denied": "Sign in to view your orders"
+   },
+   "seo": {
+    "title": "Order | Storefront",
+    "description": "Order detail.",
+    "canonical": "https://storefront.example.com/account/orders",
+    "robots": "noindex, nofollow",
+    "jsonLd": [],
+    "ogType": "website",
+    "ogTitle": "Order | Storefront",
+    "ogDescription": "Order detail.",
+    "ogImage": "https://storefront.example.com/assets/products/sku-nit-100.png",
+    "ogUrl": "https://storefront.example.com/account/orders"
+   }
+  }
+ ]
+}
