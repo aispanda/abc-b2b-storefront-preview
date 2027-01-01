@@ -9,8 +9,8 @@ const root = new URL('..', import.meta.url).pathname;
 export const SOURCE_COLUMNS = ['sourceId','topic','claim','title','publisher','sourceType','url',
   'supportsScreens','supportsComponents','supportsAssets','keywords','appliesTo',
   'implementationRule','unknowns','status','dateChecked'];
-export const REQUIRED_TOPICS = ['quantity-rules','quantity-selector','uom','trash-remove','trash-icon','cart-api'];
-const ALLOWED_HOSTS = ['help.salesforce.com','developer.salesforce.com','v1.lightningdesignsystem.com','www.lightningdesignsystem.com'];
+export const REQUIRED_TOPICS = ['quantity-rules','quantity-selector','uom','trash-remove','trash-icon','cart-api','baymard-cart-quantity','baymard-plp','baymard-forms','baymard-checkout','baymard-findability'];
+const ALLOWED_HOSTS = ['help.salesforce.com','developer.salesforce.com','v1.lightningdesignsystem.com','www.lightningdesignsystem.com','baymard.com','medium.com'];
 function parseCsv(text) {
   const rows = []; let row = [], cell = '', q = false;
   for (let i = 0; i < text.length; i++) { const c = text[i];
@@ -37,7 +37,7 @@ export function checkSources({ head, rows, assetIds }) {
       if (!r[col]?.trim()) f.push(`REG-SRC-006 blank ${col} ${r.sourceId}`);
     let host = ''; try { host = new URL(r.url).hostname; } catch { /* flagged below */ }
     if (!r.url?.startsWith('https://') || !ALLOWED_HOSTS.includes(host))
-      f.push(`REG-SRC-007 url not official Salesforce https ${r.sourceId}: ${r.url}`);
+      f.push(`REG-SRC-007 url not allowed-source https ${r.sourceId}: ${r.url}`);
     if (!/SCR-\d{3}/.test(r.supportsScreens || '') || !/CMP-\d{3}/.test(r.supportsComponents || ''))
       f.push(`REG-SRC-008 supportsScreens/Components not ID-linked ${r.sourceId}`);
     if ((r.keywords || '').split(';').filter(Boolean).length < 3)

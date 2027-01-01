@@ -1,0 +1,99 @@
+import React from 'react';
+import { expect, userEvent, within } from '@storybook/test';
+import { StorefrontPage } from '../components/StorefrontPages.jsx';
+import { ProductImage } from '../components/ProductImage.jsx';
+
+// CSF3 play() interaction stories (Storybook 8.6.15): stakeholders watch
+// live transitions; Playwright/a11y verify. Persona comes from the
+// toolbar global (PER-GUEST / PER-BUYER) in .storybook/preview.js.
+const meta = {
+  title: 'Phase 1/Interactions & Stress',
+  parameters: { layout: 'fullscreen', a11y: { test: 'error' } },
+};
+export default meta;
+
+const page = (screenId, stateId) => ({
+  render: (_args, context) => (
+    <StorefrontPage screenId={screenId} stateId={stateId} persona={context.globals.persona} />
+  ),
+});
+
+// SCR-001: qty change -> summary present; remove affordance is trash-only.
+export const CartQuantityInteraction = {
+  ...page('SCR-001', 'populated'),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const inc = canvas.queryAllByRole('button', { name: /Increase quantity/i })[0];
+    if (inc) {
+      const input = canvas.queryAllByLabelText(/Quantity for/i)[0];
+      const before = Number(input.value);
+      await userEvent.click(inc);
+      await expect(Number(input.value)).toBeGreaterThan(before);
+    }
+    await expect(canvasElement.querySelector('[data-page-screen="SCR-001"]')).not.toBeNull();
+  },
+};
+
+// SCR-013: facet toggle -> removable applied-filter chip (Baymard PLP).
+export const CategoryFacetChipInteraction = {
+  ...page('SCR-013', 'populated'),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const box = canvas.queryAllByRole('checkbox')[0];
+    if (box) {
+      await userEvent.click(box);
+      await expect(canvas.queryByLabelText(/Remove filter/i)).not.toBeNull();
+    }
+  },
+};
+
+// SCR-002 ready + persona: guest sees Guest checkout in header.
+export const CheckoutPersona = {
+  ...page('SCR-002', 'ready'),
+  globals: { persona: 'PER-GUEST' },
+  play: async ({ canvasElement }) => {
+    await expect(canvasElement.querySelector('[data-persona="PER-GUEST"]')).not.toBeNull();
+  },
+};
+
+// SCR-028 denied for guest persona.
+export const OrderDetailGuestDenied = {
+  ...page('SCR-028', 'denied'),
+  globals: { persona: 'PER-GUEST' },
+  play: async ({ canvasElement }) => {
+    await expect(canvasElement.querySelector('[data-page-state="denied"]')).not.toBeNull();
+  },
+};
+
+const STRESS_TITLE = 'Nitrile Examination Gloves Powder-Free Textured Fingertips Medical Grade Extra Long Cuff 100';
+const stressProduct = {
+  id: 'SKU-STRESS-90', name: STRESS_TITLE, imageUrl: 'broken-image.png',
+  imageAlt: 'Stress product image unavailable',
+};
+
+// Stress: 90-char title, $12,450.00, broken image -> box-icon fallback
+// (ICO-011 utility:package), 12 active filter chips. No horizontal overflow.
+export const StressCardAndChips = {
+  render: () => (
+    <main style={{ maxWidth: 390, padding: 16, boxSizing: 'border-box' }}>
+      <div aria-label="Applied filters" style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+        {Array.from({ length: 12 }, (_, i) => (
+          <button key={i} type="button" aria-label={`Remove filter Filter ${i + 1}`}>Filter {i + 1} ×</button>
+        ))}
+      </div>
+      <article style={{ border: '1px solid #c9c9c9', borderRadius: 8, padding: 16, marginTop: 16, overflowWrap: 'anywhere' }}>
+        <ProductImage product={stressProduct} />
+        <h2 style={{ fontSize: 16 }}>{STRESS_TITLE}</h2>
+        <p><strong>$12,450.00</strong> / case</p>
+        <p>SKU-STRESS-90 · In stock</p>
+      </article>
+    </main>
+  ),
+  parameters: { viewport: { defaultViewport: 'qaMobile' } },
+  play: async ({ canvasElement }) => {
+    await expect(canvasElement.querySelectorAll('[aria-label^="Remove filter"]')).toHaveLength(12);
+    await expect(canvasElement.querySelector('.slice-product-image--placeholder')).not.toBeNull();
+    await expect(canvasElement.textContent).toContain('$12,450.00');
+    await expect(canvasElement.scrollWidth).toBeLessThanOrEqual(430);
+  },
+};

@@ -76,6 +76,7 @@ export function StorefrontPage({
   actionHandlers = null,
   onAddToCart = null,
   valueOverrides = null,
+  persona = 'PER-BUYER',
 }) {
   const page = pagesCatalog.pages.find((item) => item.id === screenId);
   if (!page) throw new Error(`Unknown page fixture ${screenId}`);
@@ -97,6 +98,7 @@ export function StorefrontPage({
       data-page-state={stateId}
       data-page-layout={page.layout}
       data-page-placeholder={isPlaceholder ? 'true' : undefined}
+      data-persona={persona}
     >
       <SeoHead screenId={page.id} stateId={stateId} />
       <div className="preview-page preview-page--full">
@@ -110,7 +112,7 @@ export function StorefrontPage({
         <div className="storefront-page">
           <header className="storefront-header">
             <span className="storefront-brand">Synthetic Storefront</span>
-            <span className="storefront-account">Buyer account</span>
+            {persona === 'PER-GUEST' ? <span className="storefront-account">Guest checkout</span> : <span className="storefront-account">Buyer account</span>}
           </header>
           <nav className="storefront-nav" aria-label="Synthetic storefront navigation">
             <ul>
