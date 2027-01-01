@@ -3,7 +3,7 @@ import fixtures from '../../fixtures/storefront-screens.fixtures.json';
 import slice from '../../fixtures/slice-products.json';
 import { DEFERRED_POINT_IDS, isActionComponent } from '../lib/page-applicability.js';
 import { ProductImage } from './ProductImage.jsx';
-import { Icon } from './Icon.jsx';
+import { Icon, IconSprite } from './Icon.jsx';
 
 function visibleDataPoints(screen, componentId, stateId) {
   return Object.values(screen.dataPoints).filter(
@@ -193,6 +193,7 @@ function ScreenNode({
       aria-label={component.name}
       aria-busy={stateId === 'loading' ? 'true' : undefined}
     >
+      {root && <IconSprite />}
       {!buyerMode ? (
         <div className="screen-component-head">
           {!pageMode ? <span className="screen-component-kind">{component.lwrComponent}</span> : null}

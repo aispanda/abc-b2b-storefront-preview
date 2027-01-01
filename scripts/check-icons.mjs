@@ -36,22 +36,45 @@ export function checkIcons({ csv, sources }) {
   return findings;
 }
 
+export function checkImagesAndBlue({ css }) {
+  const findings = [];
+  const all = Object.values(css).join('\n').replace(/\/\*[\s\S]*?\*\//g, '');
+  if (/#066afe/i.test(all)) findings.push('VQA-ICO-007 brand blue drift: #066AFE present, owner lock #0176d3');
+  if (!/#0176d3/i.test(all)) findings.push('VQA-ICO-007 brand blue #0176d3 missing');
+  for (const cls of ['slice-product-image', 'slice-pdp-image', 'slice-cart-image', 'ms-img', 'ms-line img']) {
+    const m = all.match(new RegExp('\\.' + cls.replace(' ', '\\s+') + '\\{([^}]*)\\}'))
+      || all.match(new RegExp(cls.replace('.', '\\.') + '\\{([^}]*)\\}'));
+    const body = m?.[1] || '';
+    if (!/padding:\s*0/.test(body) || !/background:\s*transparent/.test(body)
+      || !/border:\s*0/.test(body) || !/(4\/3|--spec-image-aspect)/.test(body)) {
+      findings.push(`VQA-IMG-001 image not flush native 4/3: ${cls}`);
+    }
+  }
+  return findings;
+}
+
 const csv = readFileSync(join(root, 'fixtures/icons.csv'), 'utf8');
 const sources = Object.fromEntries(walk(join(root, 'src'))
   .filter((p) => /\.(jsx|js)$/.test(p))
   .map((p) => [p.replace(root, ''), readFileSync(p, 'utf8')]));
-const findings = checkIcons({ csv, sources });
+const css = Object.fromEntries(walk(join(root, 'src/styles'))
+  .filter((p) => p.endsWith('.css'))
+  .map((p) => [p.replace(root, ''), readFileSync(p, 'utf8')]));
+const findings = [...checkIcons({ csv, sources }), ...checkImagesAndBlue({ css })];
 if (process.argv.includes('--seeded')) {
   const seeded = checkIcons({
     csv: csv + 'ICO-099,ghost,utility:ghost,nowhere,16,decorative\n',
     sources: { ...sources, 'src/mock-site.jsx': sources['src/mock-site.jsx'] + '\n<Icon name="rocket" /> ★\n<svg></svg>' },
   });
-  const ok = seeded.some((f) => f.startsWith('VQA-ICO-006'))
+  const seededImg = checkImagesAndBlue({ css: { x: '.ms-img{padding:12px;background:#f3f3f3;border:1px solid #c9c9c9;aspect-ratio:1/1} a{color:#066AFE}' } });
+  const ok = seededImg.some((f) => f.startsWith('VQA-IMG-001'))
+    && seededImg.some((f) => f.startsWith('VQA-ICO-007'))
+    && seeded.some((f) => f.startsWith('VQA-ICO-006'))
     && seeded.some((f) => f.startsWith('VQA-ICO-005'))
     && seeded.some((f) => f.startsWith('VQA-ICO-004'))
     && seeded.some((f) => f.startsWith('VQA-ICO-003'));
-  console.log(ok ? `PASS seeded VQA-ICO findings=${seeded.length}` : `FAIL seeded ${seeded}`);
+  console.log(ok ? `PASS seeded VQA-ICO/IMG findings=${seeded.length + seededImg.length}` : `FAIL seeded ${seeded}`);
   process.exit(ok && !findings.length ? 0 : 1);
 }
-console.log(findings.length ? `FAIL\n${findings.join('\n')}` : `PASS VQA-ICO icons=${csv.trim().split('\n').length - 1} findings=0`);
+console.log(findings.length ? `FAIL\n${findings.join('\n')}` : `PASS VQA-ICO/IMG icons=${csv.trim().split('\n').length - 1} findings=0`);
 process.exit(findings.length ? 1 : 0);

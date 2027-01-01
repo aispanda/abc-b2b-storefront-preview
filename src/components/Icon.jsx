@@ -1,8 +1,10 @@
 import React from 'react';
 
-// SLDS utility-icon style inline SVGs (24 viewBox, currentColor, 16px,
-// decorative: visible text label always accompanies). Register:
-// fixtures/icons.csv, checker scripts/check-icons.mjs (VQA-ICO).
+// SLDS sprite reuse: one <symbol> sprite (IconSprite, mounted once per
+// app/screen root), every icon is <svg><use href="#ico-name"/></svg>.
+// 24 viewBox, currentColor, 16px, decorative (text label accompanies).
+// Register: fixtures/icons.csv. Checker: scripts/check-icons.mjs
+// (VQA-ICO + VQA-IMG). Brand blue stays #0176d3 (owner lock), not #066AFE.
 const PATHS = {
   star: 'M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9l-5.4 2.9 1.1-6.1L3.2 9.4l6.1-.8z',
   trash: 'M3 6h18M8 6V4h8v2m1 0-1 14H8L7 6m4 4v6m4-6v6',
@@ -18,16 +20,27 @@ const PATHS = {
   close: 'M6 6l12 12M18 6L6 18',
 };
 
+export function IconSprite() {
+  return (
+    <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true" focusable="false">
+      <defs>
+        {Object.entries(PATHS).map(([name, d]) => (
+          <symbol key={name} id={`ico-${name}`} viewBox="0 0 24 24"><path d={d} /></symbol>
+        ))}
+      </defs>
+    </svg>
+  );
+}
+
 export function Icon({ name, size = 16 }) {
-  const d = PATHS[name];
-  if (!d) return null;
+  if (!PATHS[name]) return null;
   const filled = name === 'star';
   return (
     <svg data-icon={name} width={size} height={size} viewBox="0 0 24 24"
       fill={filled ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="2"
       strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"
       style={{ flex: '0 0 auto', verticalAlign: '-3px' }}>
-      <path d={d} />
+      <use href={`#ico-${name}`} />
     </svg>
   );
 }

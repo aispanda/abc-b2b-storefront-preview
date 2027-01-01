@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { ProductImage } from './components/ProductImage.jsx';
-import { Icon } from './components/Icon.jsx';
+import { Icon, IconSprite } from './components/Icon.jsx';
 import { normalizeHashPath, routeHref } from './lib/mock-store-router.js';
 import { resolveMockSiteRoute, buildMockSiteNavItems } from './mock-site-config.js';
 import slice from '../fixtures/slice-products.json';
@@ -189,7 +189,7 @@ function App() {
       setOrders([order, ...orders]); setLastOrder(order); setCart([]); setDiscount(0); go('/confirmation'); }} />;
   else if (route.key === 'confirmation') {
     const o = lastOrder || checkoutBff.fixtures.find((f) => f.contractState === 'confirmed');
-    body = (<section className="ms-panel ms-form"><h1 id="mock-site-page-title" tabIndex={-1}>Order Confirmed</h1>
+    body = (<section className="ms-panel ms-form"><h1 id="mock-site-page-title" tabIndex={-1}><Icon name="check" size={20} /> Order Confirmed</h1>
       <p>Thank you. Your order is confirmed.</p>
       <p><strong>Order Number:</strong> {o.orderNumber || o.orderSummaryId}</p>
       <p><strong>Total:</strong> {money(o.grandTotalAmount)}</p>
@@ -212,7 +212,7 @@ function App() {
       <tbody>{orders.map((o) => (<tr key={o.orderSummaryId}>
         <td><a href={routeHref(`/order/${o.orderSummaryId}`)}>{o.orderNumber}</a></td>
         <td>{o.orderedDate}</td><td>{o.status}</td><td>{money(o.grandTotalAmount)}</td>
-        <td><a href={routeHref(`/order/${o.orderSummaryId}`)}>View Details</a></td></tr>))}</tbody></table>
+        <td><a href={routeHref(`/order/${o.orderSummaryId}`)}>View Details <Icon name="chevron" /></a></td></tr>))}</tbody></table>
     </section></>);
   else if (route.key === 'order') {
     const d = orderDetailBff.fixtures.find((f) => f.orderSummaryId === route.param) || orderDetailBff.fixtures[0];
@@ -236,7 +236,7 @@ function App() {
         </aside></div></>);
   }
 
-  return (<div data-mock-site data-mock-route={route.key} data-screen={route.screenId} data-cart-count={count}>
+  return (<div data-mock-site data-mock-route={route.key} data-screen={route.screenId} data-cart-count={count}><IconSprite />
     <header className="ms-header"><div className="ms-wrap ms-header-in">
       <a className="ms-logo" href={routeHref('/')}>Med<span>Supply</span> Storefront</a>
       <form className="ms-search" role="search" onSubmit={(e) => { e.preventDefault();
@@ -399,7 +399,7 @@ function ProfilePage({ profile, setProfile, setNotice }) {
   return (<section className="ms-panel ms-form"><h1 id="mock-site-page-title" tabIndex={-1}>Profile</h1>
     <p><strong>{profile.accountName}</strong></p>
     {!edit ? (<><p>{profile.firstName} {profile.lastName}</p><p>{profile.email}</p><p>{profile.phoneNumber}</p>
-      <button className="btn" onClick={() => { setForm(profile); setEdit(true); }}>Edit Profile</button>{' '}
+      <button className="btn" onClick={() => { setForm(profile); setEdit(true); }}><Icon name="user" /> Edit Profile</button>{' '}
       <a className="btn2" href={routeHref('/addresses')}>Saved Addresses</a>{' '}
       <a className="btn2" href={routeHref('/change-password')}>Change password</a></>)
     : (<form onSubmit={(e) => { e.preventDefault(); setProfile(form); setEdit(false); setNotice('Profile updated'); }}>
@@ -419,7 +419,7 @@ function AddressesPage({ addresses, setAddresses, go, setNotice }) {
     {!addresses.length && <div className="ms-panel">No saved addresses yet</div>}
     <div className="ms-grid2">{addresses.map((a) => (
       <article className="ms-card" key={a.addressId}>
-        <strong>{a.name}</strong>{a.isDefault && <span className="ms-badge">Default {a.addressType || 'Shipping'}</span>}
+        <strong>{a.name}</strong>{a.isDefault && <span className="ms-badge"><Icon name="check" /> Default {a.addressType || 'Shipping'}</span>}
         <span>{a.companyName}</span><span>{a.street}</span>
         <span>{a.city}, {a.region} {a.postalCode}, {a.country}</span>
         <div className="ms-foot">

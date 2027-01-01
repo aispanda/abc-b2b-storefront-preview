@@ -87,7 +87,6 @@ for (const fixture of fixtures.states) {
         primary: get('.btn-primary'),
         secondary: get('.btn-secondary'),
         notice: get('.state-notice'),
-        disclaimer: get('.preview-disclaimer'),
       };
     });
     expect(computed.body.color).toBe('rgb(3, 45, 96)');
@@ -97,8 +96,8 @@ for (const fixture of fixtures.states) {
     expect(computed.card.borderStyle).toBe('solid');
     expect(computed.card.borderWidth).toBe('1px');
     expect(computed.card.boxShadow).toBe('none');
-    expect(computed.disclaimer.background).toBe('rgb(238, 244, 255)');
-    expect(computed.disclaimer.color).toBe('rgb(3, 45, 96)');
+    // No top disclaimer banner; single footer notice only.
+    expect(await page.locator('.preview-disclaimer').count()).toBe(0);
     expect(computed.input.width).toBe('88px');
     expect(computed.input.minHeight).toBe('40px');
     if (editable) {
