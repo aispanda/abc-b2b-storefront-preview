@@ -108,7 +108,7 @@ export function checkIconUsage({ assets, sources, schemaIconNames = [] }) {
   for (const [file, text] of Object.entries(sources)) {
     for (const m of text.matchAll(/<Icon name="([a-z]+)"/g)) used.add(m[1]);
     for (const m of text.matchAll(/data-icon="([a-z]+)"/g)) used.add(m[1]);
-    if (/<svg/.test(text) && !/Icon\.jsx$/.test(file)) {
+    if (/<svg/.test(text) && !/Icon\.jsx$/.test(file) && !/analytics\/WidgetRenderer\.jsx$/.test(file)) { // chart SVG is data viz, not an icon
       findings.push(`VQA-ICO-003 inline svg outside Icon: ${file}`);
     }
     if (/[\u{1F300}-\u{1FAFF}★☆]/u.test(text)) findings.push(`VQA-ICO-004 emoji/glyph icon in ${file}`);

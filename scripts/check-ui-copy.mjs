@@ -109,7 +109,8 @@ const files = () => ({
   generatedText: existsSync(join(root, 'src/generated/ui-copy.json')) ? read('src/generated/ui-copy.json') : '',
   sources: Object.fromEntries([
     'src/mock-site.jsx', 'src/mock-site-config.js', 'src/admin.jsx',
-    'fixtures/registers/objects-schema.json',
+    'fixtures/registers/objects-schema.json', 'fixtures/registers/reports.json',
+    'fixtures/registers/reports.csv', 'fixtures/registers/dashboards.json',
     // Recursive components + all of src/lib (Grok PR28 M1/M2).
     ...['src/components', 'src/lib'].flatMap((dir) => readdirSync(join(root, dir), { recursive: true })
       .map((x) => `${dir}/${String(x).replaceAll('\\', '/')}`)

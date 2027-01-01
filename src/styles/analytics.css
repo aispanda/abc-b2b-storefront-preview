@@ -1,0 +1,38 @@
+/* Analytics POC: semantic HXL token enums -> our CSS variables.
+   Colors/radii only from tokens.generated.css (tokens.csv). */
+.analytics-shell { font-family: var(--font-family-sans); color: var(--spec-text);
+  background: var(--color-bg); padding: 24px; max-width: var(--spec-container); margin: 0 auto; }
+.analytics-heading { color: var(--color-ink); font-size: 24px; margin: 0 0 16px; }
+.analytics-filter { display: flex; gap: 8px; align-items: center; margin-bottom: 16px;
+  font-size: 14px; color: var(--spec-text-muted); }
+.analytics-filter select { min-height: 40px; border: 1px solid var(--spec-border-card);
+  border-radius: var(--spec-radius-control); padding: 0 8px; background: var(--color-surface); }
+.analytics-card { background: var(--color-surface); border: 1px solid var(--spec-border-card);
+  border-radius: var(--spec-radius-card); padding: 24px; }
+.analytics-column { display: flex; flex-direction: column; }
+.analytics-row { display: flex; flex-wrap: wrap; align-items: center; }
+.gap-xs { gap: 4px; } .gap-sm { gap: 8px; } .gap-md { gap: 16px; } .gap-lg { gap: 24px; }
+.justify-between { justify-content: space-between; } .justify-start { justify-content: flex-start; }
+.analytics-title { color: var(--color-ink); font-size: 20px; margin: 0; }
+.analytics-badge { border-radius: var(--spec-radius-control); padding: 4px 8px; font-size: 13px; }
+.badge-success { background: var(--spec-badge-in-bg); color: var(--spec-badge-in-ink); }
+.analytics-chart { width: 100%; height: auto; }
+.chart-bar-1 { fill: var(--chart-1); } .chart-bar-2 { fill: var(--chart-2); }
+.chart-bar-3 { fill: var(--chart-3); } .chart-bar-4 { fill: var(--chart-4); }
+.chart-value { font-size: 14px; font-weight: 700; fill: var(--color-ink); }
+.chart-label { font-size: 13px; fill: var(--spec-text); }
+.chart-count { font-size: 12px; fill: var(--spec-text-muted); }
+.analytics-table-wrap { overflow-x: auto; }
+.analytics-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.analytics-table th, .analytics-table td { text-align: left; padding: 8px;
+  border-bottom: 1px solid var(--spec-border-soft); }
+.analytics-table th { color: var(--spec-text-muted); }
+.analytics-empty { color: var(--spec-text-muted); }
+@media (max-width: 640px) {
+  .analytics-shell { padding: 16px; }
+  .analytics-card { padding: 16px; }
+  .analytics-table thead { display: none; }
+  .analytics-table tr { display: block; padding: 8px 0; border-bottom: 1px solid var(--spec-border-soft); }
+  .analytics-table td { display: flex; justify-content: space-between; border-bottom: none; }
+  .analytics-table td::before { content: attr(data-label); color: var(--spec-text-muted); }
+}

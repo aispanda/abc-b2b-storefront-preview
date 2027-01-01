@@ -19,3 +19,7 @@ name,value,role,source,notes
 --spec-image-fit,contain,product photo fit,owner direction,Whole product visible; no crop
 --spec-container,1180px,desktop page container max width,owner kept measured container,Not proposed 1280
 --spec-image-max-width,800px,product photo max display width (intrinsic 800x600),image spec PAT-IMG-001,Source 1344x1008 WebP q82 max 153600 bytes in assets.csv; display capped 800px wide native 4:3
+--chart-1,var(--color-accent),chart series 1 (Salesforce blue),analytics POC,Alias so hex lives once in generated SLDS layer
+--chart-2,var(--color-positive-ink),chart series 2,analytics POC,Alias of SLDS success ink
+--chart-3,var(--color-amber-line),chart series 3,analytics POC,Alias of SLDS warning line
+--chart-4,var(--color-negative-ink),chart series 4,analytics POC,Alias of SLDS error ink
