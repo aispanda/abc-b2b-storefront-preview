@@ -312,6 +312,7 @@ test('buyer slice: professional filters, Remove label, one border level, axe 0',
   await expect(filters.getByRole('checkbox', { name: /MedSupply Pro/ })).not.toBeChecked();
   await expect(filters.getByRole('radio', { name: /\$10-\$25/ })).not.toBeChecked();
   await expect(filters).toContainText('Wound Care');
+  await expect(page.getByTestId('slice-product-card')).toHaveCount(6);
   await filters.getByRole('checkbox', { name: /Injection/ }).check();
   await expect(page.getByTestId('slice-product-card')).toHaveCount(1);
   await expect(page.getByTestId('slice-product-card')).toContainText('SKU-SYR-10');
@@ -453,6 +454,59 @@ test('buyer slice: professional filters, Remove label, one border level, axe 0',
   // VQA-A11Y-001: axe 0 on final PDP state.
   await openPage(page, pdp, 'available');
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+});
+
+test('SCR-013 empty filter result shows live count, message and clear restores cards at both widths', async ({ page }) => {
+  const plp = pagesCatalog.pages.find((screen) => screen.id === 'SCR-013');
+  for (const width of [1280, 390]) {
+    await page.setViewportSize({ width, height: width === 390 ? 844 : 900 });
+    await openPage(page, plp, 'populated');
+    const filters = page.getByTestId('slice-filters');
+    const cards = page.getByTestId('slice-product-card');
+    await expect(cards).toHaveCount(6);
+    await expect(page.getByTestId('slice-products-count')).toHaveText('6 products');
+    await expect(filters.getByRole('checkbox', { name: 'Injection 1 product', exact: true })).toHaveCount(1);
+    await filters.getByRole('checkbox', { name: /Injection/ }).check();
+    await expect(cards).toHaveCount(1);
+    await expect(page.getByTestId('slice-products-count')).toHaveText('1 product');
+    await filters.getByRole('checkbox', { name: /SafeAir/ }).check();
+    await expect(cards).toHaveCount(0);
+    await expect(page.getByTestId('slice-products')).toHaveCount(1);
+    await expect(page.getByTestId('slice-products-count')).toHaveText('0 products');
+    await expect(page.getByText('No products found', { exact: true })).toBeVisible();
+    expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+    await page.getByRole('button', { name: 'Clear filters', exact: true }).click();
+    await expect(cards).toHaveCount(6);
+    await expect(page.getByTestId('slice-products-count')).toHaveText('6 products');
+    await expect(page.getByText('No products found', { exact: true })).toHaveCount(0);
+    await expect(filters.getByRole('checkbox', { name: /Injection/ })).not.toBeChecked();
+    await expect(filters.getByRole('checkbox', { name: /SafeAir/ })).not.toBeChecked();
+  }
+  await page.setViewportSize({ width: 1280, height: 900 });
+});
+
+test('SCR-013 filter chip removal and clear-all keep keyboard focus', async ({ page }) => {
+  const plp = pagesCatalog.pages.find((screen) => screen.id === 'SCR-013');
+  await openPage(page, plp, 'populated');
+  const filters = page.getByTestId('slice-filters');
+  const firstInput = filters.locator('fieldset input').first();
+  const ppe = filters.getByRole('checkbox', { name: /^PPE/ });
+  const brand = filters.getByRole('checkbox', { name: /MedSupply Pro/ });
+  await ppe.check();
+  await brand.check();
+  const ppeChip = page.getByRole('button', { name: 'Remove filter PPE' });
+  const brandChip = page.getByRole('button', { name: 'Remove filter MedSupply Pro' });
+  await ppeChip.focus();
+  await page.keyboard.press('Enter');
+  await expect(ppeChip).toHaveCount(0);
+  await expect(brandChip).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(brandChip).toHaveCount(0);
+  await expect(firstInput).toBeFocused();
+  await ppe.check();
+  await brand.check();
+  await page.getByRole('button', { name: 'Clear all filters', exact: true }).click();
+  await expect(firstInput).toBeFocused();
 });
 
 test('VQA-SEO-001..004 slice head contract', async ({ page }) => {
