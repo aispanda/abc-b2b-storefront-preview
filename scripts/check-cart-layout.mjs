@@ -20,11 +20,11 @@ export function checkCartLayout({ mockJsx, mockCss }) {
     findings.push('VQA-CART-013 line total is not 16px 700 navy right-aligned tabular');
   if (!/@media\(max-width:560px\)\{[^}]*\.ms-line\{grid-template-columns:64px minmax\(0,1fr\) auto/.test(mockCss.replace(/\n/g, '')))
     findings.push('VQA-CART-014 mobile cart line drops total below (no 64px/1fr/auto grid)');
-  if (!/couponOpen/.test(mockJsx) || !/Have a coupon code\?/.test(mockJsx) || !/aria-expanded="false"/.test(mockJsx))
+  if (!/couponOpen/.test(mockJsx) || !/mock\.common\.couponToggle/.test(mockJsx) || !/aria-expanded="false"/.test(mockJsx))
     findings.push('VQA-CART-015 coupon is not collapsed by default behind a toggle');
   if (!/\.ms-checkout-btn\{[^}]*width:100%[^}]*min-height:44px/.test(mockCss) || !/btn ms-checkout-btn/.test(mockJsx))
     findings.push('VQA-CART-016 Checkout primary is not full-width 44px');
-  if (!/Subtotal \(\{count\}/.test(mockJsx))
+  if (!/mock\.common\.subtotalCount/.test(mockJsx))
     findings.push('VQA-CART-017 summary subtotal lacks item count');
   if (/#066afe/i.test(mockCss) || /box-shadow/.test((mockCss.match(/\.ms-(line|coupon|checkout)[^{]*\{[^}]*\}/g) || []).join('')))
     findings.push('VQA-CART-018 cart blue drift #066AFE or shadow (one separation, owner lock)');

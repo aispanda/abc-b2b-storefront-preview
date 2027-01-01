@@ -18,7 +18,7 @@ export function checkBaymard({ mockJsx, mockCss, screensJsx, componentsCss, quan
   if (!/allowZero/.test(mockJsx) || !/cur <= rule\.min\) return commit\(0\)/.test(mockJsx)
       || !/Number\(q\) <= 0 \? removeLine/.test(mockJsx))
     f.push('VQA-BAY-004 "-" at minimum does not decrement to 0 and remove');
-  if (!/ms-undo/.test(mockJsx) || !/>Undo</.test(mockJsx) || !/undoRemove/.test(mockJsx))
+  if (!/ms-undo/.test(mockJsx) || !/mock\.common\.undo/.test(mockJsx) || !/undoRemove/.test(mockJsx))
     f.push('VQA-BAY-005 removal has no inline Undo restoring the line');
   if (!mockCss.includes('@media(max-width:560px)') || !mockCss.includes('.ms-qty .ms-stepper{height:46px}')
       || !mockCss.includes('.ms-qty .ms-stepper button{width:44px;height:44px}')
@@ -28,7 +28,7 @@ export function checkBaymard({ mockJsx, mockCss, screensJsx, componentsCss, quan
   if (!/count\('category', c\)/.test(mockJsx) || !/type="checkbox" checked=\{sel\[key\]\.includes\(v\)\}/.test(mockJsx)
       || !/slice-filter-count/.test(screensJsx))
     f.push('VQA-BAY-007 facet counts / multi-select missing');
-  if (!/ms-chips/.test(mockJsx) || !/Remove filter \$\{v\}/.test(mockJsx) || !/>Clear all</.test(mockJsx)
+  if (!/ms-chips/.test(mockJsx) || !/mock\.common\.removeFilter/.test(mockJsx) || !/mock\.common\.clearAll/.test(mockJsx)
       || !/slice-filter-chip/.test(screensJsx))
     f.push('VQA-BAY-008 applied filters are not removable chips + Clear all');
   // Uniform card attributes: every mock card renders badge/sku/title/
@@ -44,14 +44,14 @@ export function checkBaymard({ mockJsx, mockCss, screensJsx, componentsCss, quan
   if (/#066afe/i.test(mockCss + componentsCss))
     f.push('VQA-BAY-011 brand blue drift #066AFE, owner lock #0176d3');
   if (!/useState\(true\); \/\/ Baymard: billing same/.test(mockJsx)
-      || !/Billing address same as shipping/.test(mockJsx))
+      || !/mock\.checkout\.billingSame/.test(mockJsx))
     f.push('VQA-BAY-012 billing-same-as-shipping not default checked at checkout');
   if (!/blurCheck/.test(mockJsx) || !/onBlur=\{blurCheck/.test(mockJsx)
-      || !/scrollIntoView/.test(mockJsx) || !/Purchase Order Number \(optional\)/.test(mockJsx))
+      || !/scrollIntoView/.test(mockJsx) || !/mock\.checkout\.poOptional/.test(mockJsx))
     f.push('VQA-BAY-013 checkout lacks blur validation / focus-first-error / optional marking');
-  if (!/Guest checkout — no account needed/.test(mockJsx))
+  if (!/mock\.checkout\.guestNote/.test(mockJsx))
     f.push('VQA-BAY-014 guest checkout (DEC-007) not prominent at checkout');
-  if (!/Try a different search term/.test(mockJsx) || !/Browse Catalog/.test(mockJsx))
+  if (!/mock\.common\.noResultsHelp/.test(mockJsx) || !/mock\.common\.browseCatalog/.test(mockJsx))
     f.push('VQA-BAY-015 search no-results has no recovery links');
   return f;
 }

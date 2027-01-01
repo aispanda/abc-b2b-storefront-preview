@@ -4,8 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "generate": "node scripts/generate.mjs && node scripts/generate-components.mjs && node scripts/generate-screen-catalog.mjs && node scripts/generate-seo.mjs",
-    "generate:check": "node scripts/generate.mjs --check && node scripts/generate-components.mjs --check && node scripts/generate-screen-catalog.mjs --check && node scripts/generate-seo.mjs --check",
+    "generate": "node scripts/generate.mjs && node scripts/generate-components.mjs && node scripts/generate-screen-catalog.mjs && node scripts/generate-seo.mjs && node scripts/generate-ui-copy.mjs",
+    "generate:check": "node scripts/generate.mjs --check && node scripts/generate-components.mjs --check && node scripts/generate-screen-catalog.mjs --check && node scripts/generate-seo.mjs --check && node scripts/generate-ui-copy.mjs --check",
     "check:page-contracts": "node scripts/check-page-contracts.mjs",
     "test:automation-v2": "node scripts/run-automation-v2.mjs",
     "storybook": "storybook dev -p 6006",
@@ -23,7 +23,8 @@
     "check:csv": "node scripts/check-csv-consistency.mjs && node scripts/check-csv-consistency.mjs --seeded",
     "check:registers": "node scripts/check-registers.mjs && node scripts/check-registers.mjs --seeded",
     "check:home-category": "node scripts/check-home-category.mjs && node scripts/check-home-category.mjs --seeded",
-    "check:cart-layout": "node scripts/check-cart-layout.mjs && node scripts/check-cart-layout.mjs --seeded"
+    "check:cart-layout": "node scripts/check-cart-layout.mjs && node scripts/check-cart-layout.mjs --seeded",
+    "check:ui-copy": "node scripts/check-ui-copy.mjs && node scripts/check-ui-copy.mjs --seeded"
   },
   "dependencies": {
     "react": "18.3.1",

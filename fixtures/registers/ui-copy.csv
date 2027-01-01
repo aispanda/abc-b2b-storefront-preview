@@ -1,0 +1,221 @@
+key,text,notes
+mock.common.priceOnRequest,Price on request,price missing state
+mock.common.outOfStock,Out of stock,stock state
+mock.common.inStock,In stock,stock badge
+mock.common.reviews,({count} reviews),rating review count
+mock.common.noRatings,No ratings yet,rating empty
+mock.common.requestQuote,Request quote,quote action
+mock.common.addToCart,Add to cart,buy action
+mock.common.decreaseQuantity,Decrease quantity for {name},aria stepper
+mock.common.increaseQuantity,Increase quantity for {name},aria stepper
+mock.common.quantityFor,Quantity for {name},aria quantity input
+mock.common.filters,Filters,PLP filters
+mock.common.category,Category,facet / nav / title
+mock.common.brand,Brand,facet
+mock.common.clearAll,Clear all,filters
+mock.common.productsCount,{count} products,listing / category count
+mock.common.sortBy,Sort by,listing sort
+mock.common.appliedFilters,Applied filters,aria chips
+mock.common.removeFilter,Remove filter {value},aria chip
+mock.common.clearAllFilters,Clear all filters,aria clear chips
+mock.common.noResultsHelp,"Try a different search term, check the SKU, or browse a category:",search recovery
+mock.common.browseCatalog,Browse Catalog,catalog action
+mock.common.clearFilters,Clear filters,search recovery
+mock.common.featuredProducts,Featured products,home heading
+mock.common.quickOrder,Quick Order,home action
+mock.common.search,Search,nav / title / button
+mock.common.searchResultsFor,"Search Results for ""{query}""",search title
+mock.common.cart,Cart,nav / title
+mock.common.cartCount,Cart ({count}),nav cart count
+mock.common.removedFromCart,{name} was removed from your cart.,cart undo banner
+mock.common.undo,Undo,cart undo
+mock.common.dismiss,Dismiss,aria dismiss
+mock.common.cartEmpty,Your cart is empty.,cart / checkout empty
+mock.common.remove,Remove,cart trash tooltip
+mock.common.removeFromCart,Remove {name} from cart,aria cart trash
+mock.common.lineTotal,Line total {total},aria cart line total
+mock.common.orderSummary,Order Summary,cart / order rail
+mock.common.subtotalCount,Subtotal ({count} {unit}),summary subtotal
+mock.common.item,item,singular unit
+mock.common.items,items,plural unit
+mock.common.promotionCoupon,Promotion ({code}),cart promotion
+mock.common.shipping,Shipping,summary / address type
+mock.common.free,Free,shipping fee
+mock.common.tax,Tax,summary
+mock.common.total,Total,summary / table
+mock.common.couponToggle,Have a coupon code?,collapsed coupon
+mock.common.couponCode,Coupon code,coupon input
+mock.common.apply,Apply,coupon action
+mock.common.couponApplied,Coupon applied: 10% off.,notice
+mock.common.couponNotRecognized,Coupon not recognized.,notice
+mock.common.checkout,Checkout,nav / title / action
+mock.common.addedToCart,{name} added to cart.,notice
+mock.common.orderConfirmed,Order Confirmed,confirmation title
+mock.common.orderConfirmedBody,Thank you. Your order is confirmed.,confirmation body
+mock.common.orderNumberLabel,Order Number:,confirmation
+mock.common.totalLabel,Total:,confirmation
+mock.common.receiptSent,Receipt sent to {email}.,confirmation
+mock.common.yourEmail,your email,confirmation fallback
+mock.common.viewOrders,View orders,confirmation action
+mock.common.continueShopping,Continue shopping,confirmation action
+mock.common.orderHistory,Order History,orders title
+mock.common.orderHash,Order #,orders table
+mock.common.orderDate,Order Date,orders table
+mock.common.status,Status,orders table
+mock.common.viewDetails,View Details,orders action
+mock.common.orderTitle,Order {number},order detail title
+mock.common.statusLabel,Status:,order detail
+mock.common.orderDateLabel,Order Date:,order detail
+mock.common.paymentLabel,Payment:,order detail
+mock.common.poNumberLabel,Purchase Order Number:,order detail
+mock.common.trackingLabel,Tracking Number:,order detail
+mock.common.product,Product,nav / table
+mock.common.qty,Qty,order table
+mock.common.unitPrice,Unit Price,order table
+mock.common.reorder,Reorder,order action
+mock.common.subtotal,Subtotal,summary
+mock.common.discount,Discount,summary
+mock.common.promotion,Promotion,checkout summary
+mock.brand.part1,Med,logo
+mock.brand.part2,Supply,logo highlighted
+mock.brand.storefront,Storefront,logo
+mock.common.searchProducts,Search products,aria search
+mock.common.searchPlaceholder,"Search by product, SKU or brand",search placeholder
+mock.common.mainNav,Main,aria nav
+mock.common.signIn,Sign in,nav / auth
+mock.common.sampleData,Prices and availability are sample data.,footer
+mock.common.home,Home,nav / breadcrumb
+mock.common.viewImage,View image {number},aria PDP thumb
+mock.common.skuLabel,SKU: {sku},PDP sku
+mock.common.listPrice,List {price},PDP list price
+mock.common.inStockCount,{count} in stock,PDP stock
+mock.common.quantity,Quantity,PDP label
+mock.common.quantityRange,Enter {min}–{max} in steps of {step}.,PDP quantity error
+mock.common.quantityRule,"Minimum {min}, in steps of {step}.",PDP quantity help
+mock.common.detailAlt,Nitrile gloves detail view,PDP detail image alt
+mock.checkout.guestNote,Guest checkout — no account needed.,checkout guest
+mock.checkout.signInFaster,for faster checkout.,checkout guest
+mock.checkout.stepShippingAddress,Shipping Address,checkout step / heading
+mock.checkout.stepShippingMethod,Shipping Method,checkout step / heading
+mock.checkout.stepPayment,Payment,checkout step / heading
+mock.checkout.stepReview,Review & Place Order,checkout step / heading
+mock.common.fullName,Full name,form label
+mock.common.emailAddress,Email Address,form label
+mock.common.streetAddress,Street Address,form label
+mock.common.city,City,form label
+mock.common.stateProvince,State / Province,form label
+mock.common.postalCode,Postal Code,form label
+mock.checkout.businessDays,({days} business days),delivery method
+mock.checkout.billingAddress,Billing Address,checkout heading
+mock.checkout.billingSame,Billing address same as shipping,checkout checkbox
+mock.checkout.billingStreet,Billing Street Address,form label
+mock.checkout.poOptional,Purchase Order Number (optional),form label
+mock.checkout.placeOrder,Place Order,checkout action
+mock.common.required,Required,validation
+mock.common.validEmail,Enter a valid email,validation
+mock.order.statusProcessing,Processing,new order status
+mock.auth.createAccount,Create account,auth title / action
+mock.auth.forgotPassword,Forgot password,auth title / nav
+mock.auth.changePassword,Change password,auth title / action
+mock.auth.validEmail,Enter a valid email address.,validation
+mock.auth.passwordMin,Password must be at least 8 characters.,validation
+mock.auth.resetSent,Password reset link sent to your email.,notice
+mock.auth.passwordChanged,Password changed.,notice
+mock.auth.accountCreated,Account created. Welcome!,notice
+mock.auth.welcomeBack,Welcome back!,notice
+mock.common.password,Password,form label
+mock.auth.newPassword,New password,form label
+mock.auth.sendResetLink,Send reset link,auth action
+mock.auth.forgotPasswordLink,Forgot password?,auth link
+mock.auth.alreadyAccount,Already have an account? Sign in,auth link
+mock.auth.guestAvailable,Guest checkout is available — no account needed to order.,auth note
+mock.common.profile,Profile,nav / title
+mock.profile.edit,Edit Profile,profile action
+mock.common.savedAddresses,Saved Addresses,addresses title / link
+mock.common.firstName,First Name,form label
+mock.common.lastName,Last Name,form label
+mock.common.phoneNumber,Phone Number,form label
+mock.common.saveChanges,Save Changes,profile action
+mock.common.cancel,Cancel,form action
+mock.profile.updated,Profile updated,notice
+mock.address.saved,Address saved,notice
+mock.address.add,Add Address,addresses title / action
+mock.address.none,No saved addresses yet,addresses empty
+mock.address.defaultType,Default {type},address badge
+mock.address.makeDefault,Make default,address action
+mock.address.confirmDelete,Confirm Delete,address action
+mock.address.delete,Delete,address action
+mock.address.defaultUpdated,Default address updated,notice
+mock.address.deleted,Address deleted,notice
+mock.address.name,Address Name,form label
+mock.address.companyName,Company Name,form label
+mock.address.type,Address Type,form label
+mock.address.billing,Billing,address type option
+mock.address.save,Save Address,address action
+mock.address.completeRequired,Complete the required address fields.,validation
+mock.nav.confirmation,Confirmation,route label
+mock.nav.register,Register,route label
+mock.nav.addresses,Addresses,route label
+mock.nav.addressForm,Address form,route label
+mock.nav.orders,Orders,route label
+mock.nav.orderDetails,Order details,route label
+storybook.common.productImage,Product image,fallback alt
+storybook.gallery.mainView,Main view,gallery thumb label
+storybook.gallery.detailView,Detail view,gallery thumb label
+storybook.gallery.views,Product image views,aria gallery thumbs
+storybook.variation.illustrative,Illustrative only — variation selection is not connected in this mock.,variation helper
+storybook.preview.example,Preview example — static only; no action connected in this mock.,static action note
+storybook.bundle.selected,Selected,bundle item state
+storybook.bundle.addSelected,Add selected products,bundle action
+storybook.bundle.title,Bundle and set,bundle heading
+storybook.nav.categories,Categories,nav item
+storybook.nav.quotes,Quotes,nav item
+storybook.nav.account,Account,nav item
+storybook.page.productState,Product state,aria state row
+storybook.page.eyebrow,Synthetic full-page preview,preview eyebrow
+storybook.page.subtitle,Synthetic screen preview. Navigation and unconnected actions are illustrative.,preview subtitle
+storybook.page.brand,Synthetic Storefront,preview brand / SEO store name
+storybook.page.guestCheckout,Guest checkout,persona label
+storybook.page.buyerAccount,Buyer account,persona label
+storybook.page.navLabel,Synthetic storefront navigation,aria nav
+storybook.page.stateLabel,Page state,aria state row
+storybook.cart.summaryLabel,Cart summary and checkout,aria cart rail
+storybook.review.details,Review details,review disclosure
+storybook.review.screen,Screen:,review label
+storybook.review.route,Route:,review label
+storybook.review.scenarioState,Scenario state:,review label
+storybook.review.trigger,Trigger:,review label
+storybook.review.nextStep,Next step:,review label
+storybook.review.components,Components:,review label
+storybook.review.mappingNotes,Mapping notes:,review label
+storybook.review.gapNote,{count} gap component(s) carry visible GAP labels and register notes in the page body.,review gap note
+storybook.filters.productFilters,Product filters,aria filters form
+storybook.filters.price,Price,facet legend
+storybook.card.inStockBadge,In Stock,card badge
+storybook.card.outOfStockBadge,Out of Stock,card badge
+storybook.card.priceOnRequestBadge,Price on Request,card badge
+storybook.card.reviews,({count} reviews),card rating
+storybook.card.noReviews,No reviews yet,card rating empty
+storybook.card.inStockCount,In stock: {count},card stock
+storybook.summary.promotion,Promotion ({code}),cart summary promotion
+storybook.gap.badge,GAP placeholder,gap badge
+storybook.state.disabledBadge,Disabled in this state,disabled badge
+storybook.buyer.product,Product,buyer field label
+storybook.buyer.lineTotal,Line total,buyer field label
+storybook.buyer.quantity,Quantity,buyer field label
+storybook.buyer.couponCode,Coupon code,buyer field label
+storybook.buyer.promotionApplied,Promotion applied,buyer field label
+storybook.buyer.subtotal,Subtotal,buyer field label
+storybook.buyer.quoteHelp,Need a quote?,buyer field label
+storybook.action.gapNote,GAP placeholder — static example; no action connected; fixture state: {state}.,gap action note
+storybook.action.previewNote,Preview example — static only; no action connected; fixture state: {state}.,preview action note
+storybook.state.disabled,disabled,fixture state word
+storybook.state.enabled,enabled,fixture state word
+storybook.quantity.decrease,Decrease quantity,aria stepper
+storybook.quantity.increase,Increase quantity,aria stepper
+storybook.story.purchasePreview,Product purchase preview,quantity story heading
+storybook.story.appliedFilters,Applied filters,aria stress chips
+storybook.page.statePrefix,Page state: {state},state row label
+storybook.page.placeholderBadge,Placeholder state — preview only, pending source-verified behavior,placeholder badge
+storybook.review.deferredNote,"Deferred source question: DP-129 quoted-cart coupon restriction is listed under populated, but no quoted-cart condition is proven; hidden in this preview pending source decision.",review deferred note
+storybook.gallery.viewLabel,View {label}: {alt},aria gallery thumb

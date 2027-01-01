@@ -15,7 +15,7 @@ export function checkCartControls({ mockJsx, mockCss, screensJsx, componentsCss 
     findings.push('VQA-CART-003 .ms-stepper is not a single-border 32px control');
   if (/btn2 ms-remove|ms-remove[^>]*>\s*<Icon[^>]*\/>\s*Remove/.test(mockJsx))
     findings.push('VQA-CART-004 mock Remove shows visible word / labelled button');
-  if (!/className="ms-remove"[^>]*aria-label=\{`Remove /.test(mockJsx))
+  if (!/className="ms-remove"[^>]*aria-label=\{copy\('mock\.common\.removeFromCart'/.test(mockJsx))
     findings.push('VQA-CART-005 mock Remove aria-label must carry "Remove ..."');
   if (!/\.ms-remove\{[^}]*width:40px[^}]*height:40px[^}]*border:0[^}]*background:transparent/.test(mockCss))
     findings.push('VQA-CART-006 mock Remove is not a 40px borderless icon button (owner: bigger, top-right)');

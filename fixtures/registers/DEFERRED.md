@@ -15,6 +15,10 @@ Registers of record (checked, do not duplicate):
   Known gap: no SEO/WCAG/FLUX-licence source rows yet; two URLs also exist
   in the canonical spec-repo `docsources.csv` (quantity-rule object,
   cart page) — reconcile there, do not fork a third copy.
+- `ui-copy.csv` — every mock label (key,text,notes, same schema as
+  upstream); generated to `src/generated/ui-copy.json`, never hand-edit
+  the JSON, no hardcoded labels in the mock. Checked by
+  `scripts/check-ui-copy.mjs` (REG-COPY).
 - Fixtures manifest is JSON only (`fixtures-manifest.json` in phase1-data);
   no fixtures-manifest.csv duplicate, and it is not a showcase asset.
 
