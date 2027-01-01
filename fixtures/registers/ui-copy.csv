@@ -300,3 +300,33 @@ storybook.admin.trackingNumber,Tracking Number,SCR-027;SCR-028,SchemaListView;Sc
 storybook.admin.shippedDate,Shipped Date,SCR-027;SCR-028,SchemaListView;SchemaRecordDetail,admin field
 storybook.admin.shipmentInfo,Shipment Information,SCR-027;SCR-028,SchemaRecordDetail,admin section
 storybook.admin.searchPlaceholder,Search {fields},SCR-027;SCR-028,SchemaListView,admin search placeholder naming schema fields
+storybook.admin.wishlist,Wishlist,SCR-027;SCR-028,BackOfficeExplorer,admin object
+storybook.admin.wishlists,Wishlists,SCR-027;SCR-028,BackOfficeExplorer,admin object plural
+storybook.admin.savedCart,Saved Cart,SCR-027;SCR-028,BackOfficeExplorer,admin object
+storybook.admin.savedCarts,Saved Carts,SCR-027;SCR-028,BackOfficeExplorer,admin object plural
+storybook.admin.orderTemplate,Order Template,SCR-027;SCR-028,BackOfficeExplorer,admin object
+storybook.admin.orderTemplates,Order Templates,SCR-027;SCR-028,BackOfficeExplorer,admin object plural
+storybook.admin.quote,Quote,SCR-027;SCR-028,BackOfficeExplorer,admin object
+storybook.admin.quoteLine,Quote Line,SCR-027;SCR-028,BackOfficeExplorer,admin object
+storybook.admin.quoteLines,Quote Lines,SCR-027;SCR-028,BackOfficeExplorer,admin object plural
+storybook.admin.subscription,Subscription,SCR-027;SCR-028,BackOfficeExplorer,admin object
+storybook.admin.subscriptions,Subscriptions,SCR-027;SCR-028,BackOfficeExplorer,admin object plural
+storybook.admin.visibility,Visibility,SCR-027;SCR-028,SchemaListView;SchemaRecordDetail,admin field
+storybook.admin.itemCount,Item Count,SCR-027;SCR-028,SchemaListView;SchemaRecordDetail,admin field
+storybook.admin.createdDate,Created Date,SCR-027;SCR-028,SchemaListView;SchemaRecordDetail,admin field
+storybook.admin.updatedDate,Updated Date,SCR-027;SCR-028,SchemaListView;SchemaRecordDetail,admin field
+storybook.admin.description,Description,SCR-027;SCR-028,SchemaRecordDetail,admin field
+storybook.admin.featuredProduct,Featured Product,SCR-027;SCR-028,SchemaListView;SchemaRecordDetail,admin field
+storybook.admin.convertedOrder,Converted Order,SCR-027;SCR-028,SchemaListView;SchemaRecordDetail,admin field
+storybook.admin.reorderFrequency,Reorder Frequency,SCR-027;SCR-028,SchemaListView;SchemaRecordDetail,admin field
+storybook.admin.lastOrderedDate,Last Ordered Date,SCR-027;SCR-028,SchemaListView;SchemaRecordDetail,admin field
+storybook.admin.quoteNumber,Quote Number,SCR-027;SCR-028,SchemaListView;SchemaRecordDetail,admin field
+storybook.admin.requestedDate,Requested Date,SCR-027;SCR-028,SchemaListView;SchemaRecordDetail,admin field
+storybook.admin.expirationDate,Expiration Date,SCR-027;SCR-028,SchemaListView;SchemaRecordDetail,admin field
+storybook.admin.lineNumber,Line Number,SCR-027;SCR-028,SchemaListView;SchemaRecordDetail,admin field
+storybook.admin.discountPercent,Discount %,SCR-027;SCR-028,SchemaListView;SchemaRecordDetail,admin field
+storybook.admin.frequency,Frequency,SCR-027;SCR-028,SchemaListView;SchemaRecordDetail,admin field
+storybook.admin.nextOrderDate,Next Order Date,SCR-027;SCR-028,SchemaListView;SchemaRecordDetail,admin field
+storybook.admin.lastOrderDate,Last Order Date,SCR-027;SCR-028,SchemaListView;SchemaRecordDetail,admin field
+storybook.admin.startDate,Start Date,SCR-027;SCR-028,SchemaListView;SchemaRecordDetail,admin field
+storybook.admin.recurringAmount,Recurring Amount,SCR-027;SCR-028,SchemaListView;SchemaRecordDetail,admin field

@@ -76,6 +76,66 @@
             "addressType",
             "isDefault"
           ]
+        },
+        {
+          "titleKey": "mock.nav.orders",
+          "childResource": "orders",
+          "foreignKey": "accountId",
+          "columns": [
+            "orderNumber",
+            "status",
+            "grandTotalAmount"
+          ]
+        },
+        {
+          "titleKey": "storybook.admin.wishlists",
+          "childResource": "wishlists",
+          "foreignKey": "accountId",
+          "columns": [
+            "name",
+            "visibility",
+            "itemCount"
+          ]
+        },
+        {
+          "titleKey": "storybook.admin.savedCarts",
+          "childResource": "savedCarts",
+          "foreignKey": "accountId",
+          "columns": [
+            "name",
+            "status",
+            "subtotal"
+          ]
+        },
+        {
+          "titleKey": "storybook.admin.orderTemplates",
+          "childResource": "orderTemplates",
+          "foreignKey": "accountId",
+          "columns": [
+            "name",
+            "status",
+            "reorderFrequency"
+          ]
+        },
+        {
+          "titleKey": "storybook.nav.quotes",
+          "childResource": "quotes",
+          "foreignKey": "accountId",
+          "columns": [
+            "quoteNumber",
+            "status",
+            "grandTotalAmount"
+          ]
+        },
+        {
+          "titleKey": "storybook.admin.subscriptions",
+          "childResource": "subscriptions",
+          "foreignKey": "accountId",
+          "columns": [
+            "name",
+            "status",
+            "frequency"
+          ]
         }
       ]
     },
@@ -585,6 +645,27 @@
           ],
           "foreignKey": "productId",
           "titleKey": "mock.common.orderHistory"
+        },
+        {
+          "titleKey": "storybook.admin.quoteLines",
+          "childResource": "quoteLines",
+          "foreignKey": "productId",
+          "columns": [
+            "quoteId",
+            "quantity",
+            "unitPrice",
+            "totalPrice"
+          ]
+        },
+        {
+          "titleKey": "storybook.admin.subscriptions",
+          "childResource": "subscriptions",
+          "foreignKey": "productId",
+          "columns": [
+            "name",
+            "status",
+            "frequency"
+          ]
         }
       ],
       "searchFields": [
@@ -844,6 +925,637 @@
         }
       },
       "relatedLists": []
+    },
+    "wishlists": {
+      "apiName": "Wishlist",
+      "labelKey": "storybook.admin.wishlist",
+      "pluralLabelKey": "storybook.admin.wishlists",
+      "iconName": "heart",
+      "idField": "id",
+      "titleField": "name",
+      "listColumns": [
+        "name",
+        "accountId",
+        "contactId",
+        "visibility",
+        "itemCount",
+        "createdDate"
+      ],
+      "searchFields": [
+        "name",
+        "accountId",
+        "featuredProductId"
+      ],
+      "filterFields": [
+        "visibility"
+      ],
+      "sections": [
+        {
+          "titleKey": "storybook.admin.information",
+          "defaultOpen": true,
+          "fields": [
+            "name",
+            "accountId",
+            "contactId",
+            "visibility",
+            "itemCount",
+            "featuredProductId",
+            "createdDate",
+            "description"
+          ]
+        }
+      ],
+      "fields": {
+        "name": {
+          "type": "text",
+          "labelKey": "storybook.admin.name",
+          "apiName": "Name"
+        },
+        "accountId": {
+          "type": "lookup",
+          "labelKey": "storybook.nav.account",
+          "apiName": "AccountId",
+          "lookupTarget": "accounts"
+        },
+        "contactId": {
+          "type": "lookup",
+          "labelKey": "storybook.admin.contact",
+          "apiName": "ContactId",
+          "lookupTarget": "contacts"
+        },
+        "visibility": {
+          "type": "badge",
+          "labelKey": "storybook.admin.visibility",
+          "apiName": "Visibility"
+        },
+        "itemCount": {
+          "type": "text",
+          "labelKey": "storybook.admin.itemCount",
+          "apiName": "ItemCount"
+        },
+        "featuredProductId": {
+          "type": "lookup",
+          "labelKey": "storybook.admin.featuredProduct",
+          "apiName": "FeaturedProductId",
+          "lookupTarget": "products"
+        },
+        "createdDate": {
+          "type": "date",
+          "labelKey": "storybook.admin.createdDate",
+          "apiName": "CreatedDate"
+        },
+        "description": {
+          "type": "text",
+          "labelKey": "storybook.admin.description",
+          "apiName": "Description"
+        }
+      },
+      "relatedLists": []
+    },
+    "savedCarts": {
+      "apiName": "WebCart",
+      "labelKey": "storybook.admin.savedCart",
+      "pluralLabelKey": "storybook.admin.savedCarts",
+      "iconName": "bookmark",
+      "idField": "id",
+      "titleField": "name",
+      "listColumns": [
+        "name",
+        "accountId",
+        "status",
+        "itemCount",
+        "subtotal",
+        "updatedDate"
+      ],
+      "searchFields": [
+        "name",
+        "accountId",
+        "contactId"
+      ],
+      "filterFields": [
+        "status"
+      ],
+      "sections": [
+        {
+          "titleKey": "storybook.admin.information",
+          "defaultOpen": true,
+          "fields": [
+            "name",
+            "accountId",
+            "contactId",
+            "status",
+            "itemCount",
+            "subtotal",
+            "currencyIsoCode",
+            "deliveryMethodId",
+            "convertedOrderId",
+            "createdDate",
+            "updatedDate"
+          ]
+        }
+      ],
+      "fields": {
+        "name": {
+          "type": "text",
+          "labelKey": "storybook.admin.name",
+          "apiName": "Name"
+        },
+        "accountId": {
+          "type": "lookup",
+          "labelKey": "storybook.nav.account",
+          "apiName": "AccountId",
+          "lookupTarget": "accounts"
+        },
+        "contactId": {
+          "type": "lookup",
+          "labelKey": "storybook.admin.contact",
+          "apiName": "ContactId",
+          "lookupTarget": "contacts"
+        },
+        "status": {
+          "type": "badge",
+          "labelKey": "mock.common.status",
+          "apiName": "Status"
+        },
+        "itemCount": {
+          "type": "text",
+          "labelKey": "storybook.admin.itemCount",
+          "apiName": "ItemCount"
+        },
+        "subtotal": {
+          "type": "currency",
+          "labelKey": "mock.common.subtotal",
+          "apiName": "Subtotal"
+        },
+        "currencyIsoCode": {
+          "type": "text",
+          "labelKey": "storybook.admin.currency",
+          "apiName": "CurrencyIsoCode"
+        },
+        "deliveryMethodId": {
+          "type": "lookup",
+          "labelKey": "storybook.admin.deliveryMethod",
+          "apiName": "DeliveryMethodId",
+          "lookupTarget": "deliveryMethods"
+        },
+        "convertedOrderId": {
+          "type": "lookup",
+          "labelKey": "storybook.admin.convertedOrder",
+          "apiName": "ConvertedOrderId",
+          "lookupTarget": "orders"
+        },
+        "createdDate": {
+          "type": "date",
+          "labelKey": "storybook.admin.createdDate",
+          "apiName": "CreatedDate"
+        },
+        "updatedDate": {
+          "type": "date",
+          "labelKey": "storybook.admin.updatedDate",
+          "apiName": "UpdatedDate"
+        }
+      },
+      "relatedLists": []
+    },
+    "orderTemplates": {
+      "apiName": "OrderTemplate",
+      "labelKey": "storybook.admin.orderTemplate",
+      "pluralLabelKey": "storybook.admin.orderTemplates",
+      "iconName": "file",
+      "idField": "id",
+      "titleField": "name",
+      "listColumns": [
+        "name",
+        "accountId",
+        "status",
+        "itemCount",
+        "reorderFrequency",
+        "lastOrderedDate"
+      ],
+      "searchFields": [
+        "name",
+        "accountId",
+        "contactId"
+      ],
+      "filterFields": [
+        "status",
+        "reorderFrequency"
+      ],
+      "sections": [
+        {
+          "titleKey": "storybook.admin.information",
+          "defaultOpen": true,
+          "fields": [
+            "name",
+            "accountId",
+            "contactId",
+            "status",
+            "itemCount",
+            "reorderFrequency",
+            "deliveryMethodId",
+            "lastOrderedDate",
+            "createdDate",
+            "description"
+          ]
+        }
+      ],
+      "fields": {
+        "name": {
+          "type": "text",
+          "labelKey": "storybook.admin.name",
+          "apiName": "Name"
+        },
+        "accountId": {
+          "type": "lookup",
+          "labelKey": "storybook.nav.account",
+          "apiName": "AccountId",
+          "lookupTarget": "accounts"
+        },
+        "contactId": {
+          "type": "lookup",
+          "labelKey": "storybook.admin.contact",
+          "apiName": "ContactId",
+          "lookupTarget": "contacts"
+        },
+        "status": {
+          "type": "badge",
+          "labelKey": "mock.common.status",
+          "apiName": "Status"
+        },
+        "itemCount": {
+          "type": "text",
+          "labelKey": "storybook.admin.itemCount",
+          "apiName": "ItemCount"
+        },
+        "reorderFrequency": {
+          "type": "badge",
+          "labelKey": "storybook.admin.reorderFrequency",
+          "apiName": "ReorderFrequency"
+        },
+        "deliveryMethodId": {
+          "type": "lookup",
+          "labelKey": "storybook.admin.deliveryMethod",
+          "apiName": "DeliveryMethodId",
+          "lookupTarget": "deliveryMethods"
+        },
+        "lastOrderedDate": {
+          "type": "date",
+          "labelKey": "storybook.admin.lastOrderedDate",
+          "apiName": "LastOrderedDate"
+        },
+        "createdDate": {
+          "type": "date",
+          "labelKey": "storybook.admin.createdDate",
+          "apiName": "CreatedDate"
+        },
+        "description": {
+          "type": "text",
+          "labelKey": "storybook.admin.description",
+          "apiName": "Description"
+        }
+      },
+      "relatedLists": []
+    },
+    "quotes": {
+      "apiName": "Quote",
+      "labelKey": "storybook.admin.quote",
+      "pluralLabelKey": "storybook.nav.quotes",
+      "iconName": "quote",
+      "idField": "id",
+      "titleField": "quoteNumber",
+      "listColumns": [
+        "quoteNumber",
+        "accountId",
+        "status",
+        "requestedDate",
+        "expirationDate",
+        "grandTotalAmount"
+      ],
+      "searchFields": [
+        "quoteNumber",
+        "accountId",
+        "contactId"
+      ],
+      "filterFields": [
+        "status"
+      ],
+      "sections": [
+        {
+          "titleKey": "storybook.admin.information",
+          "defaultOpen": true,
+          "fields": [
+            "quoteNumber",
+            "accountId",
+            "contactId",
+            "status",
+            "requestedDate",
+            "expirationDate",
+            "currencyIsoCode",
+            "description"
+          ]
+        },
+        {
+          "titleKey": "storybook.admin.totals",
+          "defaultOpen": false,
+          "fields": [
+            "subtotal",
+            "discountTotal",
+            "taxTotal",
+            "grandTotalAmount"
+          ]
+        }
+      ],
+      "fields": {
+        "quoteNumber": {
+          "type": "text",
+          "labelKey": "storybook.admin.quoteNumber",
+          "apiName": "QuoteNumber"
+        },
+        "accountId": {
+          "type": "lookup",
+          "labelKey": "storybook.nav.account",
+          "apiName": "AccountId",
+          "lookupTarget": "accounts"
+        },
+        "contactId": {
+          "type": "lookup",
+          "labelKey": "storybook.admin.contact",
+          "apiName": "ContactId",
+          "lookupTarget": "contacts"
+        },
+        "status": {
+          "type": "badge",
+          "labelKey": "mock.common.status",
+          "apiName": "Status"
+        },
+        "requestedDate": {
+          "type": "date",
+          "labelKey": "storybook.admin.requestedDate",
+          "apiName": "RequestedDate"
+        },
+        "expirationDate": {
+          "type": "date",
+          "labelKey": "storybook.admin.expirationDate",
+          "apiName": "ExpirationDate"
+        },
+        "subtotal": {
+          "type": "currency",
+          "labelKey": "mock.common.subtotal",
+          "apiName": "Subtotal"
+        },
+        "discountTotal": {
+          "type": "currency",
+          "labelKey": "mock.common.discount",
+          "apiName": "DiscountTotal"
+        },
+        "taxTotal": {
+          "type": "currency",
+          "labelKey": "mock.common.tax",
+          "apiName": "TaxTotal"
+        },
+        "grandTotalAmount": {
+          "type": "currency",
+          "labelKey": "storybook.admin.grandTotal",
+          "apiName": "GrandTotalAmount"
+        },
+        "currencyIsoCode": {
+          "type": "text",
+          "labelKey": "storybook.admin.currency",
+          "apiName": "CurrencyIsoCode"
+        },
+        "description": {
+          "type": "text",
+          "labelKey": "storybook.admin.description",
+          "apiName": "Description"
+        }
+      },
+      "relatedLists": [
+        {
+          "titleKey": "storybook.admin.quoteLines",
+          "childResource": "quoteLines",
+          "foreignKey": "quoteId",
+          "columns": [
+            "productId",
+            "quantity",
+            "unitPrice",
+            "totalPrice",
+            "status"
+          ]
+        }
+      ]
+    },
+    "quoteLines": {
+      "apiName": "QuoteLineItem",
+      "labelKey": "storybook.admin.quoteLine",
+      "pluralLabelKey": "storybook.admin.quoteLines",
+      "iconName": "list",
+      "idField": "id",
+      "titleField": "lineNumber",
+      "listColumns": [
+        "lineNumber",
+        "quoteId",
+        "productId",
+        "quantity",
+        "unitPrice",
+        "totalPrice",
+        "status"
+      ],
+      "searchFields": [
+        "lineNumber",
+        "quoteId",
+        "productId",
+        "sku",
+        "status"
+      ],
+      "filterFields": [
+        "status"
+      ],
+      "sections": [
+        {
+          "titleKey": "storybook.admin.information",
+          "defaultOpen": true,
+          "fields": [
+            "lineNumber",
+            "quoteId",
+            "productId",
+            "sku",
+            "quantity",
+            "unitPrice",
+            "discountPercent",
+            "totalPrice",
+            "status"
+          ]
+        }
+      ],
+      "fields": {
+        "lineNumber": {
+          "type": "text",
+          "labelKey": "storybook.admin.lineNumber",
+          "apiName": "LineNumber"
+        },
+        "quoteId": {
+          "type": "lookup",
+          "labelKey": "storybook.admin.quote",
+          "apiName": "QuoteId",
+          "lookupTarget": "quotes"
+        },
+        "productId": {
+          "type": "lookup",
+          "labelKey": "mock.common.product",
+          "apiName": "Product2Id",
+          "lookupTarget": "products"
+        },
+        "sku": {
+          "type": "text",
+          "labelKey": "storybook.admin.sku",
+          "apiName": "ProductCode"
+        },
+        "quantity": {
+          "type": "text",
+          "labelKey": "mock.common.quantity",
+          "apiName": "Quantity"
+        },
+        "unitPrice": {
+          "type": "currency",
+          "labelKey": "mock.common.unitPrice",
+          "apiName": "UnitPrice"
+        },
+        "discountPercent": {
+          "type": "text",
+          "labelKey": "storybook.admin.discountPercent",
+          "apiName": "DiscountPercent"
+        },
+        "totalPrice": {
+          "type": "currency",
+          "labelKey": "storybook.buyer.lineTotal",
+          "apiName": "TotalPrice"
+        },
+        "status": {
+          "type": "badge",
+          "labelKey": "mock.common.status",
+          "apiName": "Status"
+        }
+      },
+      "relatedLists": []
+    },
+    "subscriptions": {
+      "apiName": "Subscription",
+      "labelKey": "storybook.admin.subscription",
+      "pluralLabelKey": "storybook.admin.subscriptions",
+      "iconName": "repeat",
+      "idField": "id",
+      "titleField": "name",
+      "listColumns": [
+        "name",
+        "accountId",
+        "status",
+        "frequency",
+        "recurringAmount",
+        "nextOrderDate"
+      ],
+      "searchFields": [
+        "name",
+        "accountId",
+        "contactId",
+        "productId"
+      ],
+      "filterFields": [
+        "status",
+        "frequency"
+      ],
+      "sections": [
+        {
+          "titleKey": "storybook.admin.information",
+          "defaultOpen": true,
+          "fields": [
+            "name",
+            "accountId",
+            "contactId",
+            "status",
+            "frequency",
+            "productId",
+            "quantity",
+            "unitPrice",
+            "recurringAmount",
+            "deliveryMethodId",
+            "nextOrderDate",
+            "lastOrderDate",
+            "startDate"
+          ]
+        }
+      ],
+      "fields": {
+        "name": {
+          "type": "text",
+          "labelKey": "storybook.admin.name",
+          "apiName": "Name"
+        },
+        "accountId": {
+          "type": "lookup",
+          "labelKey": "storybook.nav.account",
+          "apiName": "AccountId",
+          "lookupTarget": "accounts"
+        },
+        "contactId": {
+          "type": "lookup",
+          "labelKey": "storybook.admin.contact",
+          "apiName": "ContactId",
+          "lookupTarget": "contacts"
+        },
+        "status": {
+          "type": "badge",
+          "labelKey": "mock.common.status",
+          "apiName": "Status"
+        },
+        "frequency": {
+          "type": "badge",
+          "labelKey": "storybook.admin.frequency",
+          "apiName": "Frequency"
+        },
+        "productId": {
+          "type": "lookup",
+          "labelKey": "mock.common.product",
+          "apiName": "Product2Id",
+          "lookupTarget": "products"
+        },
+        "quantity": {
+          "type": "text",
+          "labelKey": "mock.common.quantity",
+          "apiName": "Quantity"
+        },
+        "unitPrice": {
+          "type": "currency",
+          "labelKey": "mock.common.unitPrice",
+          "apiName": "UnitPrice"
+        },
+        "recurringAmount": {
+          "type": "currency",
+          "labelKey": "storybook.admin.recurringAmount",
+          "apiName": "RecurringAmount"
+        },
+        "deliveryMethodId": {
+          "type": "lookup",
+          "labelKey": "storybook.admin.deliveryMethod",
+          "apiName": "DeliveryMethodId",
+          "lookupTarget": "deliveryMethods"
+        },
+        "nextOrderDate": {
+          "type": "date",
+          "labelKey": "storybook.admin.nextOrderDate",
+          "apiName": "NextOrderDate"
+        },
+        "lastOrderDate": {
+          "type": "date",
+          "labelKey": "storybook.admin.lastOrderDate",
+          "apiName": "LastOrderDate"
+        },
+        "startDate": {
+          "type": "date",
+          "labelKey": "storybook.admin.startDate",
+          "apiName": "StartDate"
+        }
+      },
+      "relatedLists": []
     }
   },
   "version": 1,
@@ -878,6 +1590,45 @@
       "object": "orderItems",
       "type": "product",
       "target": "totalPrice",
+      "left": "quantity",
+      "right": "unitPrice",
+      "round": 2
+    },
+    {
+      "id": "quote-grand-total",
+      "object": "quotes",
+      "type": "formula",
+      "target": "grandTotalAmount",
+      "terms": [
+        {
+          "field": "subtotal",
+          "sign": 1
+        },
+        {
+          "field": "discountTotal",
+          "sign": -1
+        },
+        {
+          "field": "taxTotal",
+          "sign": 1
+        }
+      ],
+      "round": 2
+    },
+    {
+      "id": "quote-line-total",
+      "object": "quoteLines",
+      "type": "product",
+      "target": "totalPrice",
+      "left": "quantity",
+      "right": "unitPrice",
+      "round": 2
+    },
+    {
+      "id": "subscription-recurring-amount",
+      "object": "subscriptions",
+      "type": "product",
+      "target": "recurringAmount",
       "left": "quantity",
       "right": "unitPrice",
       "round": 2
