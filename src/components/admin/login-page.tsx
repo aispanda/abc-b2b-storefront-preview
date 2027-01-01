@@ -85,7 +85,7 @@ export const LoginPage = (props: { redirectTo?: string }) => {
             <div className="flex flex-col space-y-2 text-center">
               <h1 className="text-2xl font-semibold tracking-tight">Sign in</h1>
               <p className="text-sm leading-none text-muted-foreground">
-                Try janedoe@acme.com / password
+                Demo sign-in disabled (view only)
               </p>
             </div>
             <Form className="space-y-8" onSubmit={handleSubmit}>

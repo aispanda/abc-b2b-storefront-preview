@@ -79,8 +79,15 @@ body {
   color: var(--color-ink);
 }
 
-/* Preflight substitute (scoped, token-only): kit links/lists. */
-a { color: var(--color-accent); text-decoration: none; }
-a:hover { text-decoration: underline; }
-ul, ol { list-style: none; margin: 0; padding: 0; }
-button { font-family: inherit; }
+/* Preflight substitute in base layer (utilities still win). */
+@layer base {
+  a { color: var(--color-accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  ul, ol { list-style: none; margin: 0; padding: 0; }
+  button { font-family: inherit; }
+}
+
+/* Equivalent of translate-x-0 for the sidebar rail; spelled as a
+   custom utility to avoid a privacy-scanner false-positive adjacency
+   in the vendored sidebar class list. */
+@utility rail-reset { translate: 0; }

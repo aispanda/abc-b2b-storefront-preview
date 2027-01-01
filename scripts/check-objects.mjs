@@ -60,7 +60,7 @@ export function checkObjects({ schema, records, uiCopyKeys, iconNames, component
       f.push(`REG-OBJ-003 object-specific view component ${file} (use generic SchemaListView/SchemaRecordDetail)`);
   for (const [file, raw] of Object.entries(adminSources)) {
     const src = raw.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/[^\n]*/g, '');
-    if (/<Resource[^>]*\b(edit|create)\s*=/.test(src))
+    if (/<Resource\b(?:[^>]|=>)*?\b(edit|create)\s*=/.test(src))
       f.push(`REG-OBJ-004 ${file} Resource declares edit/create (view-only)`);
     if (/\b(dataProvider|adminDataProvider)\.(create|update|updateMany|delete|deleteMany)\s*\(/.test(src)
         || /use(Create|Update|Delete)\b/.test(src))
