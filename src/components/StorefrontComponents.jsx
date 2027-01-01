@@ -1,9 +1,12 @@
 import React, { useEffect, useId, useState } from 'react';
 import { QuantitySelector } from './QuantitySelector.jsx';
-import { propsForStateId } from '../lib/quantity-presentation.js';
+import { propsForStateId, resolveRuleId } from '../lib/quantity-presentation.js';
 import { resolveQuantityState } from '../lib/quantity.js';
 import catalog from '../generated/storefront-components.json';
 import fixtures from '../../fixtures/storefront-components.fixtures.json';
+import skuNit100Image from '../assets/sku-nit-100.webp';
+
+const activeRuleId = () => (typeof window === 'undefined' ? undefined : resolveRuleId(window.location.search));
 
 const product = fixtures.product;
 const uiCopy = catalog.uiCopy;
@@ -51,7 +54,7 @@ function ProductMediaGallery({ stateId, hideMessages = false, hideNotice = false
   if (dataPointVisible('DP-104', stateId)) {
     return (
       <div className="media-placeholder media-placeholder--ready" role="img" aria-label={product.imageAlt}>
-        <span>{product.imageAlt}</span>
+        <img className="product-media-image" src={skuNit100Image} alt="" />
       </div>
     );
   }
@@ -190,7 +193,8 @@ function PurchaseOptions({
   noticeId = undefined,
   onAddToCart = undefined,
 }) {
-  const props = propsForStateId(stateId);
+  const ruleId = activeRuleId();
+  const props = propsForStateId(stateId, ruleId);
   const initialState = resolveQuantityState(stateId, props.initialQuantity, props.rule);
   const [actionState, setActionState] = useState(initialState);
   const [selectedQuantity, setSelectedQuantity] = useState(String(props.initialQuantity ?? ''));
@@ -272,7 +276,7 @@ function contentFor(componentId, stateId, options = {}) {
     case 'CMP-104': return <ProductPrice stateId={stateId} />;
     case 'CMP-105': return <ProductDescription stateId={stateId} hideMessages={hideMessages} hideNotice={hideNotice} />;
     case 'CMP-106': return <VariationSelector stateId={stateId} hideMessages={hideMessages} hideNotice={hideNotice} mockMode={mockMode} />;
-    case 'CMP-107': return <QuantitySelector {...propsForStateId(stateId)} />;
+    case 'CMP-107': return <QuantitySelector {...propsForStateId(stateId, activeRuleId())} />;
     case 'CMP-108': return (
       <PurchaseOptions
         stateId={stateId}

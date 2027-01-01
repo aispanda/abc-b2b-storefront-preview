@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "synthetic": true,
+  "defaultRuleId": "step-2",
+  "rules": [
+    {
+      "id": "step-2",
+      "label": "2 to 10, step 2",
+      "minimum": 2,
+      "maximum": 10,
+      "increment": 2,
+      "invalidSample": 7,
+      "validSample": 10,
+      "staleCheckoutSample": 2
+    },
+    {
+      "id": "step-5",
+      "label": "5 to 25, step 5",
+      "minimum": 5,
+      "maximum": 25,
+      "increment": 5,
+      "invalidSample": 7,
+      "validSample": 15,
+      "staleCheckoutSample": 5
+    }
+  ]
+}
