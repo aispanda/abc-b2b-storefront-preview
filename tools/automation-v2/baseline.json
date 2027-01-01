@@ -818,6 +818,120 @@
       "story"
     ],
     [
+      "phase-1-interactions-stress--cart-quantity-interaction",
+      "./src/stories/Phase1Interactions.stories.jsx",
+      "Phase 1/Interactions & Stress",
+      "story"
+    ],
+    [
+      "phase-1-interactions-stress--category-facet-chip-interaction",
+      "./src/stories/Phase1Interactions.stories.jsx",
+      "Phase 1/Interactions & Stress",
+      "story"
+    ],
+    [
+      "phase-1-interactions-stress--checkout-persona",
+      "./src/stories/Phase1Interactions.stories.jsx",
+      "Phase 1/Interactions & Stress",
+      "story"
+    ],
+    [
+      "phase-1-interactions-stress--order-detail-guest-denied",
+      "./src/stories/Phase1Interactions.stories.jsx",
+      "Phase 1/Interactions & Stress",
+      "story"
+    ],
+    [
+      "phase-1-interactions-stress--stress-card-and-chips",
+      "./src/stories/Phase1Interactions.stories.jsx",
+      "Phase 1/Interactions & Stress",
+      "story"
+    ],
+    [
+      "phase-1-journey-components--address",
+      "./src/stories/StorefrontJourney.stories.jsx",
+      "Phase 1/Journey Components",
+      "story"
+    ],
+    [
+      "phase-1-journey-components--addresses",
+      "./src/stories/StorefrontJourney.stories.jsx",
+      "Phase 1/Journey Components",
+      "story"
+    ],
+    [
+      "phase-1-journey-components--auth",
+      "./src/stories/StorefrontJourney.stories.jsx",
+      "Phase 1/Journey Components",
+      "story"
+    ],
+    [
+      "phase-1-journey-components--card",
+      "./src/stories/StorefrontJourney.stories.jsx",
+      "Phase 1/Journey Components",
+      "story"
+    ],
+    [
+      "phase-1-journey-components--card-slice",
+      "./src/stories/StorefrontJourney.stories.jsx",
+      "Phase 1/Journey Components",
+      "story"
+    ],
+    [
+      "phase-1-journey-components--checkout-page",
+      "./src/stories/StorefrontJourney.stories.jsx",
+      "Phase 1/Journey Components",
+      "story"
+    ],
+    [
+      "phase-1-journey-components--filters-journey",
+      "./src/stories/StorefrontJourney.stories.jsx",
+      "Phase 1/Journey Components",
+      "story"
+    ],
+    [
+      "phase-1-journey-components--form-field",
+      "./src/stories/StorefrontJourney.stories.jsx",
+      "Phase 1/Journey Components",
+      "story"
+    ],
+    [
+      "phase-1-journey-components--journey-app",
+      "./src/stories/StorefrontJourney.stories.jsx",
+      "Phase 1/Journey Components",
+      "story"
+    ],
+    [
+      "phase-1-journey-components--listing-page",
+      "./src/stories/StorefrontJourney.stories.jsx",
+      "Phase 1/Journey Components",
+      "story"
+    ],
+    [
+      "phase-1-journey-components--order-summary-rows",
+      "./src/stories/StorefrontJourney.stories.jsx",
+      "Phase 1/Journey Components",
+      "story"
+    ],
+    [
+      "phase-1-journey-components--order-summary-slice",
+      "./src/stories/StorefrontJourney.stories.jsx",
+      "Phase 1/Journey Components",
+      "story"
+    ],
+    [
+      "phase-1-journey-components--product",
+      "./src/stories/StorefrontJourney.stories.jsx",
+      "Phase 1/Journey Components",
+      "story"
+    ],
+    [
+      "phase-1-journey-components--profile",
+      "./src/stories/StorefrontJourney.stories.jsx",
+      "Phase 1/Journey Components",
+      "story"
+    ],
+    [
       "scr-001-cart-page--cmp-115-denied",
       "./src/stories/screens/SCR-001.stories.jsx",
       "SCR-001 Cart page",

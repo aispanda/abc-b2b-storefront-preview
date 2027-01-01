@@ -16,10 +16,10 @@ test('automation v2 kit is frozen at PR #22 and its 37 seeded mutations catch ex
   assert.equal(baseline.sha, '6c5716284d5f9d702cae3b6b8fa3d2048ac7fa7c');
   assert.equal(
     crypto.createHash('sha256').update(baselineBytes).digest('hex'),
-    'c887e2426d370394881b6d5f6971215084eb15e087723dcb7e23241afcffc863',
+    '421f444bc1c1b9e461708d7663d4a958245e3d840737c8acdd63da33049a6294',
     'baseline.json content hash must remain pinned; baseline changes require a separate reviewed commit',
   );
-  assert.equal(baseline.stories.length, 666);
+  assert.equal(baseline.stories.length, 685);
   assert.equal(Object.keys(baseline.pages).length, 136);
   const result = spawnSync(process.execPath, ['tools/automation-v2/seeds.mjs', 'scripts/lib/page-contract-checker.mjs'], {
     cwd: root,
