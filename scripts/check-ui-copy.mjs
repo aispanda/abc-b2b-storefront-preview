@@ -65,14 +65,16 @@ export function checkUiCopy({ csvText, generatedText, sources, askText = '' }) {
   const used = new Set();
   for (const [file, raw0] of Object.entries(sources)) {
     // Generated story meta titles are screen-title register data, not labels.
-    const raw = /src\/stories\/(pages|screens)\//.test(file) ? raw0.replace(/^\s*title:.*$/gm, '') : raw0;
+    const raw = /src\/stories\/(pages|screens)\//.test(file) ? raw0.replace(/^\s*title:.*$/gm, '')
+      : file.endsWith('objects-schema.json') ? raw0.replace(/^\s*"apiName":.*$/gm, '') // API names are data, not labels
+      : raw0;
     const src = raw.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/[^\n]*/g, '') // strip block+line comments
       .replace(/new Error\((?:`[^`]*`|'[^']*'|"[^"]*")\)/g, ''); // developer errors, not buyer labels
     for (const m of src.matchAll(/copy\('([^']+)'/g)) {
       used.add(m[1]);
       if (!keys.has(m[1])) f.push(`REG-COPY-006 ${file} uses missing ui-copy key ${m[1]}`);
     }
-    for (const m of src.matchAll(/'((?:mock|storybook)\.[^']+)'/g)) used.add(m[1]);
+    for (const m of src.matchAll(/['"]((?:mock|storybook)\.[^'"]+)['"]/g)) used.add(m[1]); // schema JSON labelKeys count as use
     for (const m of src.matchAll(/labelKey:'([^']+)'/g)) {
       used.add(m[1]);
       if (!keys.has(m[1])) f.push(`REG-COPY-006 ${file} uses missing ui-copy key ${m[1]}`);
@@ -90,6 +92,7 @@ export function checkUiCopy({ csvText, generatedText, sources, askText = '' }) {
       if (/^((mock|storybook)\.|ms-|btn|SCR-|DP-|SKU-|assets\/|\/|#|f-|addr-|mock-site|data-|\d+px )/.test(lit)) continue;
       if (/^[a-z0-9][a-z0-9\-_./#?=&%@:;+*()[\]]*$/.test(lit)) continue; // code/data token
       if (/^[a-z0-9][a-z0-9\-_ ]*(\$\{[^}]*\}[a-z0-9\-_ ]*)*$/.test(lit) && lit.includes('-')) continue; // class names
+      if (lit.split(' ').every((t) => /^[a-z0-9][a-z0-9\-_\/:.\[\]%]*$/.test(t)) && lit.includes('-')) continue; // tailwind utility classes
       if (lit.startsWith('[')) continue; // DOM selector in play() tests
       if (/^--[a-z-]+( [a-z-]+)?$/.test(lit)) continue; // class-name suffix
       if (/^[A-Z][A-Za-z]*( [A-Za-z]+)+/.test(lit) || /^[A-Z][a-z]+$/.test(lit) || /[a-z] [a-z]/.test(lit))
@@ -105,7 +108,8 @@ const files = () => ({
   askText: existsSync(join(root, 'fixtures/registers/ui-copy-duplicates-ask.md')) ? read('fixtures/registers/ui-copy-duplicates-ask.md') : '',
   generatedText: existsSync(join(root, 'src/generated/ui-copy.json')) ? read('src/generated/ui-copy.json') : '',
   sources: Object.fromEntries([
-    'src/mock-site.jsx', 'src/mock-site-config.js',
+    'src/mock-site.jsx', 'src/mock-site-config.js', 'src/admin.jsx',
+    'fixtures/registers/objects-schema.json',
     // Recursive components + all of src/lib (Grok PR28 M1/M2).
     ...['src/components', 'src/lib'].flatMap((dir) => readdirSync(join(root, dir), { recursive: true })
       .map((x) => `${dir}/${String(x).replaceAll('\\', '/')}`)

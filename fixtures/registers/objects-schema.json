@@ -1,0 +1,299 @@
+{
+  "note": "schema-driven-view-only",
+  "objects": {
+    "orderItems": {
+      "apiName": "OrderItem",
+      "fields": {
+        "orderId": {
+          "labelKey": "storybook.admin.order",
+          "lookupTarget": "orders",
+          "type": "lookup"
+        },
+        "productId": {
+          "labelKey": "mock.common.product",
+          "lookupTarget": "products",
+          "type": "lookup"
+        },
+        "quantity": {
+          "labelKey": "mock.common.quantity",
+          "type": "text"
+        },
+        "sku": {
+          "labelKey": "storybook.admin.sku",
+          "type": "text"
+        },
+        "status": {
+          "labelKey": "mock.common.status",
+          "type": "badge"
+        },
+        "totalPrice": {
+          "labelKey": "storybook.buyer.lineTotal",
+          "type": "currency"
+        },
+        "unitPrice": {
+          "labelKey": "mock.common.unitPrice",
+          "type": "currency"
+        }
+      },
+      "filterFields": [
+        "status"
+      ],
+      "iconName": "cart",
+      "idField": "id",
+      "labelKey": "storybook.admin.orderItems",
+      "listColumns": [
+        "orderId",
+        "productId",
+        "quantity",
+        "unitPrice",
+        "totalPrice",
+        "status"
+      ],
+      "pluralLabelKey": "storybook.admin.orderItems",
+      "relatedLists": [],
+      "searchFields": [
+        "sku",
+        "status"
+      ],
+      "sections": [
+        {
+          "defaultOpen": true,
+          "fields": [
+            "orderId",
+            "productId",
+            "quantity",
+            "unitPrice",
+            "totalPrice",
+            "status"
+          ],
+          "titleKey": "storybook.admin.information"
+        }
+      ],
+      "titleField": "sku"
+    },
+    "orders": {
+      "apiName": "Order",
+      "fields": {
+        "currencyIsoCode": {
+          "labelKey": "storybook.admin.currency",
+          "type": "text"
+        },
+        "discountTotal": {
+          "labelKey": "mock.common.discount",
+          "type": "currency"
+        },
+        "grandTotalAmount": {
+          "labelKey": "storybook.admin.grandTotal",
+          "type": "currency"
+        },
+        "orderNumber": {
+          "labelKey": "mock.common.orderHash",
+          "type": "text"
+        },
+        "orderedDate": {
+          "labelKey": "mock.common.orderDate",
+          "type": "date"
+        },
+        "paymentMethodLabel": {
+          "labelKey": "storybook.admin.paymentMethod",
+          "type": "text"
+        },
+        "poNumber": {
+          "labelKey": "storybook.admin.poNumber",
+          "type": "text"
+        },
+        "shippingTotal": {
+          "labelKey": "mock.common.shipping",
+          "type": "currency"
+        },
+        "status": {
+          "labelKey": "mock.common.status",
+          "type": "badge"
+        },
+        "subtotal": {
+          "labelKey": "mock.common.subtotal",
+          "type": "currency"
+        },
+        "taxTotal": {
+          "labelKey": "mock.common.tax",
+          "type": "currency"
+        }
+      },
+      "filterFields": [
+        "status"
+      ],
+      "iconName": "cart",
+      "idField": "id",
+      "labelKey": "storybook.admin.order",
+      "listColumns": [
+        "orderNumber",
+        "orderedDate",
+        "status",
+        "grandTotalAmount",
+        "poNumber"
+      ],
+      "pluralLabelKey": "mock.nav.orders",
+      "relatedLists": [
+        {
+          "childResource": "orderItems",
+          "columns": [
+            "productId",
+            "quantity",
+            "unitPrice",
+            "totalPrice"
+          ],
+          "foreignKey": "orderId",
+          "titleKey": "storybook.admin.orderItems"
+        }
+      ],
+      "searchFields": [
+        "orderNumber",
+        "status",
+        "poNumber"
+      ],
+      "sections": [
+        {
+          "defaultOpen": true,
+          "fields": [
+            "orderNumber",
+            "orderedDate",
+            "status",
+            "paymentMethodLabel",
+            "poNumber",
+            "currencyIsoCode"
+          ],
+          "titleKey": "storybook.admin.orderInformation"
+        },
+        {
+          "defaultOpen": false,
+          "fields": [
+            "subtotal",
+            "discountTotal",
+            "shippingTotal",
+            "taxTotal",
+            "grandTotalAmount"
+          ],
+          "titleKey": "storybook.admin.totals"
+        }
+      ],
+      "titleField": "orderNumber"
+    },
+    "products": {
+      "apiName": "Product2",
+      "fields": {
+        "brand": {
+          "labelKey": "mock.common.brand",
+          "type": "text"
+        },
+        "category": {
+          "labelKey": "mock.common.category",
+          "type": "badge"
+        },
+        "currency": {
+          "labelKey": "storybook.admin.currency",
+          "type": "text"
+        },
+        "listPrice": {
+          "labelKey": "storybook.admin.listPrice",
+          "type": "currency"
+        },
+        "name": {
+          "labelKey": "storybook.admin.name",
+          "type": "text"
+        },
+        "price": {
+          "labelKey": "storybook.filters.price",
+          "type": "currency"
+        },
+        "rating": {
+          "labelKey": "storybook.admin.rating",
+          "type": "text"
+        },
+        "reviews": {
+          "labelKey": "mock.common.reviews",
+          "type": "text"
+        },
+        "sku": {
+          "labelKey": "storybook.admin.sku",
+          "type": "text"
+        },
+        "stock": {
+          "labelKey": "storybook.admin.stock",
+          "type": "text"
+        },
+        "uom": {
+          "labelKey": "storybook.admin.unitOfMeasure",
+          "type": "text"
+        }
+      },
+      "filterFields": [
+        "category",
+        "brand"
+      ],
+      "iconName": "box",
+      "idField": "id",
+      "labelKey": "mock.common.product",
+      "listColumns": [
+        "name",
+        "sku",
+        "brand",
+        "category",
+        "price",
+        "stock"
+      ],
+      "pluralLabelKey": "storybook.admin.products",
+      "relatedLists": [
+        {
+          "childResource": "orderItems",
+          "columns": [
+            "orderId",
+            "quantity",
+            "unitPrice",
+            "status"
+          ],
+          "foreignKey": "productId",
+          "titleKey": "mock.common.orderHistory"
+        }
+      ],
+      "searchFields": [
+        "name",
+        "sku",
+        "brand",
+        "category"
+      ],
+      "sections": [
+        {
+          "defaultOpen": true,
+          "fields": [
+            "name",
+            "sku",
+            "brand",
+            "category",
+            "uom"
+          ],
+          "titleKey": "storybook.admin.productInformation"
+        },
+        {
+          "defaultOpen": false,
+          "fields": [
+            "price",
+            "listPrice",
+            "currency"
+          ],
+          "titleKey": "storybook.admin.pricing"
+        },
+        {
+          "defaultOpen": false,
+          "fields": [
+            "stock",
+            "rating",
+            "reviews"
+          ],
+          "titleKey": "storybook.admin.inventory"
+        }
+      ],
+      "titleField": "name"
+    }
+  },
+  "version": 1
+}

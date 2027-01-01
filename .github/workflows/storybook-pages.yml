@@ -78,6 +78,12 @@ jobs:
               && grep -q "assets/mock-site.css" /tmp/mock-site.html \
               && curl -fsS "$BASE/assets/mock-site.js" -o /dev/null \
               && curl -fsS "$BASE/assets/mock-site.css" -o /dev/null \
+              && curl -fsS "$BASE/admin.html" -o /tmp/admin.html \
+              && grep -q "Back-Office Explorer" /tmp/admin.html \
+              && grep -q "assets/admin.js" /tmp/admin.html \
+              && grep -q "assets/admin.css" /tmp/admin.html \
+              && curl -fsS "$BASE/assets/admin.js" -o /dev/null \
+              && curl -fsS "$BASE/assets/admin.css" -o /dev/null \
               && python3 -c "import json; entries=len(json.load(open('/tmp/storybook-index.json'))['entries']); baseline=json.load(open('tools/automation-v2/baseline.json')); expected=len(baseline['stories']); assert entries == expected, f'live entries {entries} != baseline stories {expected} (contract totalStoryCount {baseline[\"contract\"][\"totalStoryCount\"]} is the component/page contract subset, not the full inventory)'"; then
               echo "Live Storybook verified: $BASE/"
               exit 0

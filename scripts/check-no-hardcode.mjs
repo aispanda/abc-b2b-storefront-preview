@@ -75,7 +75,8 @@ function load() {
   ];
   const code = Object.fromEntries(codeFiles.map((f) => [f, read(f)]));
   const uiCopySources = Object.fromEntries([
-    'src/mock-site.jsx', 'src/mock-site-config.js',
+    'src/mock-site.jsx', 'src/mock-site-config.js', 'src/admin.jsx',
+    'fixtures/registers/objects-schema.json',
     ...codeFiles.filter((f) => f.startsWith('src/components/') || f.startsWith('src/lib/')
       || f.startsWith('src/stories/')),
   ].map((f) => [f, read(f)]));
