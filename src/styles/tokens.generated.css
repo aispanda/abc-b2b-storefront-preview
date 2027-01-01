@@ -79,4 +79,8 @@
   --spec-image-fit: contain; /* product photo fit */
   --spec-container: 1180px; /* desktop page container max width */
   --spec-image-max-width: 800px; /* product photo max display width (intrinsic 800x600) */
+  --chart-1: var(--color-accent); /* chart series 1 (Salesforce blue) */
+  --chart-2: var(--color-positive-ink); /* chart series 2 */
+  --chart-3: var(--color-amber-line); /* chart series 3 */
+  --chart-4: var(--color-negative-ink); /* chart series 4 */
 }

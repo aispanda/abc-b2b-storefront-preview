@@ -1,17 +1,24 @@
 {
   "sha": "6c5716284d5f9d702cae3b6b8fa3d2048ac7fa7c",
   "inventory": {
-    "storyCount": 690,
+    "storyCount": 691,
     "contractStoryCount": 666,
-    "additionalStoryCount": 24,
+    "additionalStoryCount": 25,
     "additionalStoriesByImportPath": {
       "./src/stories/Phase1Interactions.stories.jsx": 5,
       "./src/stories/StorefrontJourney.stories.jsx": 15,
-      "./src/stories/BackOfficeExplorer.stories.jsx": 4
+      "./src/stories/BackOfficeExplorer.stories.jsx": 4,
+      "./src/stories/AnalyticsDashboard.stories.jsx": 1
     },
     "note": "stories is the full Storybook index inventory. contract.totalStoryCount (666 = 136 page-state + 530 component-state previews) excludes the additional journey and interaction/stress stories. sha identifies the PR #22 page-contract reference, not the commit that added the additional stories."
   },
   "stories": [
+    [
+      "analytics-dashboard--operations-db-ops",
+      "./src/stories/AnalyticsDashboard.stories.jsx",
+      "Analytics/Dashboard",
+      "story"
+    ],
     [
       "backoffice-explorer--order-detail",
       "./src/stories/BackOfficeExplorer.stories.jsx",
@@ -4237,7 +4244,7 @@
     "pages-scr-004-login-page--page-redirected": [
       "SCR-004",
       "redirected",
-      "Signed in \u2014 redirecting"
+      "Signed in — redirecting"
     ],
     "pages-scr-005-register-self-registration-page--page-form": [
       "SCR-005",

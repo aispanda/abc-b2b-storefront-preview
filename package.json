@@ -31,12 +31,13 @@
     "check:nested": "node scripts/check-nested.mjs && node scripts/check-nested.mjs --seeded",
     "check:storybook-patterns": "node scripts/check-storybook-patterns.mjs && node scripts/check-storybook-patterns.mjs --seeded",
     "check:duplicate-components": "node scripts/check-duplicate-components.mjs && node scripts/check-duplicate-components.mjs --seeded",
-    "check:all": "npm run check:baymard && npm run check:buy-row && npm run check:cart-controls && npm run check:cart-layout && npm run check:commercial && npm run check:csv && npm run check:duplicate-components && npm run check:home-category && npm run check:mobile-tables && npm run check:nested && npm run check:objects && npm run check:no-hardcode && npm run check:order-quote && npm run check:page-contracts && npm run check:registers && npm run check:seo && npm run check:sources && npm run check:storybook-patterns && npm run check:tokens && npm run check:ui-copy",
+    "check:all": "npm run check:baymard && npm run check:buy-row && npm run check:cart-controls && npm run check:cart-layout && npm run check:commercial && npm run check:csv && npm run check:duplicate-components && npm run check:home-category && npm run check:mobile-tables && npm run check:nested && npm run check:objects && npm run check:no-hardcode && npm run check:order-quote && npm run check:page-contracts && npm run check:registers && npm run check:reports && npm run check:seo && npm run check:sources && npm run check:storybook-patterns && npm run check:tokens && npm run check:ui-copy",
     "check:order-quote": "node scripts/check-order-quote.mjs && node scripts/check-order-quote.mjs --seeded",
     "check:commercial": "node scripts/check-commercial-rules.mjs && node scripts/check-commercial-rules.mjs --seeded",
     "check:objects": "node scripts/check-objects.mjs && node scripts/check-objects.mjs --seeded",
     "build:admin": "node scripts/build-admin.mjs",
-    "check:mobile-tables": "node scripts/check-mobile-tables.mjs && node scripts/check-mobile-tables.mjs --seeded"
+    "check:mobile-tables": "node scripts/check-mobile-tables.mjs && node scripts/check-mobile-tables.mjs --seeded",
+    "check:reports": "node scripts/check-reports.mjs && node scripts/check-reports.mjs --seeded"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",

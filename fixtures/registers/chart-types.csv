@@ -1,0 +1,11 @@
+chartType,family,needsGrouping,needsMeasure,maxSlices,componentKind
+column,column,true,true,,chart
+bar,bar,true,true,,chart
+line,line,true,true,,chart
+pie,pie,true,true,8,chart
+donut,donut,true,true,8,chart
+funnel,funnel,true,true,,chart
+scatter,scatter,true,true,,chart
+gauge,gauge,false,true,,gauge
+metric,metric,false,true,,metric
+table,table,false,false,,table

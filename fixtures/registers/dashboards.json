@@ -1,0 +1,37 @@
+{
+  "dashboards": {
+    "DB-OPS": {
+      "components": [
+        {
+          "componentId": "CMP-OPS-ORDERS-BY-STATUS",
+          "reportId": "RPT-ORDERS-BY-STATUS",
+          "kpiId": "KPI-011",
+          "chartType": "column",
+          "titleKey": "storybook.analytics.ordersByStatus",
+          "measure": "grandTotalAmount",
+          "grouping": "status",
+          "layout": {
+            "col": 1,
+            "row": 1,
+            "w": 12,
+            "h": 4
+          },
+          "mobileOrder": 1,
+          "widgetId": "WGT-OPS-ORDERS-BY-STATUS"
+        }
+      ],
+      "filters": [
+        {
+          "filterId": "FLT-OPS-ACCOUNT",
+          "nameKey": "storybook.nav.account",
+          "field": "accountId",
+          "op": "eq",
+          "values": [],
+          "mapping": {
+            "RPT-ORDERS-BY-STATUS": "accountId"
+          }
+        }
+      ]
+    }
+  }
+}

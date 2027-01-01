@@ -305,6 +305,12 @@
     "storybook.admin.searchPlaceholder": "Search {fields}",
     "storybook.admin.shippingOrders": "Shipping Orders",
     "storybook.admin.billingOrders": "Billing Orders",
-    "storybook.admin.ordersSearchPlaceholder": "Search order, PO, customer or contact"
+    "storybook.admin.ordersSearchPlaceholder": "Search order, PO, customer or contact",
+    "storybook.analytics.dbOps": "Operations and service",
+    "storybook.analytics.ordersByStatus": "Orders by Status",
+    "storybook.analytics.orderCount": "Order Count",
+    "storybook.analytics.allAccounts": "All Accounts",
+    "storybook.analytics.kpiLabel": "KPI-011 Order status transparency",
+    "storybook.analytics.noData": "No orders match this filter."
   }
 }
