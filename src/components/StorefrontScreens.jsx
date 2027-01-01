@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { createContext, useContext, useState } from 'react';
 import fixtures from '../../fixtures/storefront-screens.fixtures.json';
 import slice from '../../fixtures/slice-products.json';
 import { DEFERRED_POINT_IDS, isActionComponent } from '../lib/page-applicability.js';
@@ -9,6 +9,12 @@ import { copy } from '../lib/ui-copy.js';
 import { formatMoney as money } from '../lib/format.js';
 import { OrderSummary } from './OrderSummary.jsx';
 import { sliceCartTotals } from '../lib/commercial-rules.js';
+import { EMPTY_SLICE_FILTER, filterSliceProducts } from '../lib/slice-filter.js';
+
+// SCR-013 populated page story: Filters (CMP-138) and cards
+// (CMP-137) share one selection so ticking a facet filters the
+// cards, same as the mock site. Empty selection = all products.
+const SliceFilterContext = createContext(null);
 
 function visibleDataPoints(screen, componentId, stateId) {
   return Object.values(screen.dataPoints).filter(
@@ -40,11 +46,15 @@ function FieldValue({ point }) {
 // data-owner/data-dp fields and mount no buttons (Grok PR28 B2:
 // SCR-001 CMP-120, SCR-013 CMP-136/137/138 contract tests).
 function ScreenStatePanel({ screenId, componentId, stateId, pageMode }) {
+  const sliceFilter = useContext(SliceFilterContext);
   if (!pageMode || stateId !== 'populated') return null;
-  if (screenId === 'SCR-013' && componentId === 'CMP-138') return <Filters variant="slice" facets={slice.facets} products={slice.products} />;
+  if (screenId === 'SCR-013' && componentId === 'CMP-138') return (
+    <Filters variant="slice" facets={slice.facets} products={slice.products}
+      sel={sliceFilter?.sel} setSel={sliceFilter?.setSel} />);
   if (screenId === 'SCR-013' && componentId === 'CMP-137') return (
     <div className="slice-products" data-testid="slice-products">
-      {slice.products.map(prod => <ProductCard key={prod.id} p={prod} variant="slice" />)}
+      {filterSliceProducts(slice.products, sliceFilter?.sel, slice.facets)
+        .map(prod => <ProductCard key={prod.id} p={prod} variant="slice" />)}
     </div>);
   if (screenId === 'SCR-001' && componentId === 'CMP-117') {
     const line = slice.cart.lines[0];
@@ -247,6 +257,7 @@ export function ScreenPageBody({
   const screen = fixtures.screens[screenId];
   if (!screen) throw new Error(`Unknown screen fixture ${screenId}`);
   if (!screen.states.some((state) => state.stateId === stateId)) throw new Error(`Unknown state fixture ${screenId}/${stateId}`);
+  const [sliceSel, setSliceSel] = useState(EMPTY_SLICE_FILTER);
   const visibleSet = visibleComponentIds ? new Set(visibleComponentIds) : null;
   const orderedIds = (topLevelComponentIds
     || Object.values(screen.components)
@@ -255,6 +266,7 @@ export function ScreenPageBody({
       .sort())
     .filter((componentId) => !visibleSet || visibleSet.has(componentId));
   return (
+    <SliceFilterContext.Provider value={{ sel: sliceSel, setSel: setSliceSel }}>
     <div className="screen-page-body" data-page-body>
       {orderedIds.map((componentId) => (
         <ScreenNode
@@ -271,6 +283,7 @@ export function ScreenPageBody({
         />
       ))}
     </div>
+    </SliceFilterContext.Provider>
   );
 }
 
