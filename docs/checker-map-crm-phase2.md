@@ -1,0 +1,41 @@
+# Checker map — B2B Commerce → CRM / Phase 2
+
+Consistency gate (owner 2027-01-01): same tokens, design system,
+Storybook components, labels, assets, duplicate checks everywhere;
+change once in component/register, updates everywhere.
+
+## Existing checkers reused as-is (check:all, normal+seeded)
+baymard, buy-row, cart-controls, cart-layout, commercial-rules,
+csv-consistency, duplicate-components, home-category, nested,
+no-hardcode, order-quote, page-contracts, registers, seo, sources,
+storybook-patterns, tokens, ui-copy — storefront rules; CRM/admin
+code is inside their scan scope where noted below.
+
+## Adapted for CRM/admin
+- check-ui-copy (REG-COPY): scans admin code, objects-schema.json,
+  admin records register; duplicate text must reuse existing key
+  or go on ask list; apiName exempt (data).
+- check-no-hardcode (REG-HARD): admin labels/hex must come from
+  ui-copy/tokens; zero hex in admin code enforced by scan + audit.
+- check-tokens: tokens.generated.css single source; admin theme
+  maps shadcn vars to token vars only.
+- check-duplicate-components: one generic SchemaListView +
+  SchemaRecordDetail; no per-object views.
+- privacy test: banned-substring scan incl vendored kit.
+
+## CRM object checkers (check-objects, seeded proof in check:all)
+- REG-OBJ-001 label/icon/lookup references resolve.
+- REG-OBJ-002 referential integrity across every lookup.
+- REG-OBJ-003 zero object-specific view components.
+- REG-OBJ-004 view-only: list+show, rowClick show, ReferenceField
+  link show, write methods throw READ_ONLY_MODE.
+- REG-OBJ-005 keyboard-openable record links (Grok F1, PR34).
+- REG-OBJ-006 schema searchFields/apiName/idField honored (F4, PR34).
+- REG-OBJ-007 order account/contact/address link integrity (F2, PR34).
+
+## Expansion rule
+New CRM/Phase 2 object = objects-schema.json entry + records in
+admin-records.json + ui-copy/assets rows only. Generic loader and
+views stay untouched. Duplicate-pattern audit before any new
+pattern; add patterns.csv row first. Storybook baseline updated
+per new story. Each new checker ships with seeded proof.
