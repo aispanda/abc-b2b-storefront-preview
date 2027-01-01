@@ -89,16 +89,6 @@
           ]
         },
         {
-          "titleKey": "mock.nav.orders",
-          "childResource": "orders",
-          "foreignKey": "accountId",
-          "columns": [
-            "orderNumber",
-            "status",
-            "grandTotalAmount"
-          ]
-        },
-        {
           "titleKey": "storybook.admin.wishlists",
           "childResource": "wishlists",
           "foreignKey": "accountId",
