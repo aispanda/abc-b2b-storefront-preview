@@ -24,7 +24,7 @@ async function openEmbed(page, stateId) {
 for (const fixture of fixtures.states) {
   test(`compact embed ${fixture.storyName}: state, notice and accessibility`, async ({ page }) => {
     await openEmbed(page, fixture.stateId);
-    const input = page.getByLabel(labels.quantity);
+    const input = page.getByLabel(labels.quantity, { exact: true });
     const addToCart = page.getByRole('button', { name: labels.addToCart });
     const requestQuote = page.getByRole('button', { name: labels.requestQuote });
     const noticeRegion = page.getByTestId('state-message');
@@ -68,7 +68,7 @@ for (const fixture of fixtures.states) {
 test('compact embed supports hash state and keeps validation behaviour', async ({ page }) => {
   await page.goto('/embed.html#invalid-quantity');
   await expect(page.locator('[data-state="invalid-quantity"]')).toBeVisible();
-  const input = page.getByLabel(labels.quantity);
+  const input = page.getByLabel(labels.quantity, { exact: true });
   const addToCart = page.getByRole('button', { name: labels.addToCart });
   const requestQuote = page.getByRole('button', { name: labels.requestQuote });
 
@@ -84,7 +84,7 @@ test('compact embed supports hash state and keeps validation behaviour', async (
 
 test('compact embed preserves keyboard focus outline', async ({ page }) => {
   await openEmbed(page, 'available');
-  const input = page.getByLabel(labels.quantity);
+  const input = page.getByLabel(labels.quantity, { exact: true });
   await input.focus();
   const focus = await input.evaluate((element) => {
     const style = getComputedStyle(element);
@@ -116,6 +116,7 @@ test('compact embed fits narrow mobile widths with no horizontal overflow', asyn
 });
 
 test('compact embed posts its content height to the parent', async ({ page }) => {
+  await page.goto('/embed.html?state=available');
   const height = await page.evaluate(() => new Promise((resolve) => {
     const listener = (event) => {
       if (event.data?.type === 'quantity-embed-height' && event.data.state === 'invalid-quantity') {
@@ -125,7 +126,7 @@ test('compact embed posts its content height to the parent', async ({ page }) =>
     };
     window.addEventListener('message', listener);
     const iframe = document.createElement('iframe');
-    iframe.src = 'http://127.0.0.1:6006/embed.html?state=invalid-quantity';
+    iframe.src = new URL('/embed.html?state=invalid-quantity', location.href).href;
     iframe.style.width = '323px';
     iframe.style.height = '600px';
     document.body.append(iframe);

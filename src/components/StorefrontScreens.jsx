@@ -1,6 +1,14 @@
 import React from 'react';
 import fixtures from '../../fixtures/storefront-screens.fixtures.json';
+import slice from '../../fixtures/slice-products.json';
 import { DEFERRED_POINT_IDS, isActionComponent } from '../lib/page-applicability.js';
+import { ProductImage } from './ProductImage.jsx';
+import { ProductCard, Filters } from './StorefrontJourney.jsx';
+import { Icon, IconSprite } from './Icon.jsx';
+import { copy } from '../lib/ui-copy.js';
+import { formatMoney as money } from '../lib/format.js';
+import { OrderSummary } from './OrderSummary.jsx';
+import { sliceCartTotals } from '../lib/commercial-rules.js';
 
 function visibleDataPoints(screen, componentId, stateId) {
   return Object.values(screen.dataPoints).filter(
@@ -25,6 +33,37 @@ function FieldValue({ point }) {
     return <strong className="screen-value">{point.value}</strong>;
   }
   return <span className="screen-value">{point.value}</span>;
+}
+
+// Buyer replacements (rich slice panels with live buttons) render only
+// in pageMode. Component contract stories (!pageMode) keep the generic
+// data-owner/data-dp fields and mount no buttons (Grok PR28 B2:
+// SCR-001 CMP-120, SCR-013 CMP-136/137/138 contract tests).
+function ScreenStatePanel({ screenId, componentId, stateId, pageMode }) {
+  if (!pageMode || stateId !== 'populated') return null;
+  if (screenId === 'SCR-013' && componentId === 'CMP-138') return <Filters variant="slice" facets={slice.facets} products={slice.products} />;
+  if (screenId === 'SCR-013' && componentId === 'CMP-137') return (
+    <div className="slice-products" data-testid="slice-products">
+      {slice.products.map(prod => <ProductCard key={prod.id} p={prod} variant="slice" />)}
+    </div>);
+  if (screenId === 'SCR-001' && componentId === 'CMP-117') {
+    const line = slice.cart.lines[0];
+    const prod = slice.products.find((item) => item.id === line.sku);
+    return prod ? <ProductImage product={prod} className="slice-cart-image" /> : null;
+  }
+  if (screenId === 'SCR-001' && componentId === 'CMP-120') {
+    // Computed from commercial-rules register, not stored fixture totals
+    // (checker verifies the stored slice totals still match).
+    const t = sliceCartTotals(slice);
+    return (
+    <OrderSummary variant="slice" rows={[
+      { label: copy('mock.common.subtotal'), value: t.subtotal },
+      { label: copy('mock.common.promotionCoupon', { code: t.couponCode }), value: -t.disc },
+      { label: copy('mock.common.shipping'), value: t.shipping },
+      { label: copy('mock.common.tax'), value: t.tax },
+      { label: copy('mock.common.total'), value: t.total, grand: true },
+    ]} />); }
+  return null;
 }
 
 function ScreenNode({
@@ -58,10 +97,17 @@ function ScreenNode({
   const renderedChildIds = pageMode && visibleComponentIds
     ? orderedChildIds.filter((childId) => visibleComponentIds.has(childId))
     : orderedChildIds;
+  const buyerMode = pageMode && stateId === 'populated' && ['SCR-001', 'SCR-013'].includes(screen.id);
+  if (buyerMode && component.id === 'CMP-126') return null;
+  const buyerActionLabel = {
+    'CMP-119': copy('mock.common.remove'),
+    'CMP-124': copy('mock.common.checkout'),
+    'CMP-125': copy('mock.common.requestQuote'),
+  }[component.id] || component.name.replace(/ button$| action$/i, '');
 
   return (
     <section
-      className={`screen-component${root ? ' screen-component--root' : ''}${isGap ? ' screen-component--gap' : ''}${disabled ? ' screen-component--disabled' : ''}`}
+      className={`screen-component${root ? ' screen-component--root' : ''}${isGap ? ' screen-component--gap' : ''}${disabled ? ' screen-component--disabled' : ''}${buyerMode ? ' screen-component--buyer' : ''}`}
       data-screen={screen.id}
       data-component={component.id}
       data-state={stateId}
@@ -71,13 +117,16 @@ function ScreenNode({
       aria-label={component.name}
       aria-busy={stateId === 'loading' ? 'true' : undefined}
     >
-      <div className="screen-component-head">
-        {!pageMode ? <span className="screen-component-kind">{component.lwrComponent}</span> : null}
-        <h2 className="screen-component-name">{component.name}</h2>
-        {isGap ? <span className="screen-gap-badge">GAP placeholder</span> : null}
-        {disabled && !action ? <span className="screen-disabled-badge">Disabled in this state</span> : null}
-      </div>
-      {isGap && component.notes ? <p className="screen-gap-note">{component.notes}</p> : null}
+      {root && <IconSprite />}
+      {!buyerMode ? (
+        <div className="screen-component-head">
+          {!pageMode ? <span className="screen-component-kind">{component.lwrComponent}</span> : null}
+          <h2 className="screen-component-name">{component.name}</h2>
+          {isGap ? <span className="screen-gap-badge">{copy('storybook.gap.badge')}</span> : null}
+          {disabled && !action ? <span className="screen-disabled-badge">{copy('storybook.state.disabledBadge')}</span> : null}
+        </div>
+      ) : null}
+      {!buyerMode && isGap && component.notes ? <p className="screen-gap-note">{component.notes}</p> : null}
       {messages.map((point) => (
         <p
           key={point.id}
@@ -89,17 +138,39 @@ function ScreenNode({
           {point.value}
         </p>
       ))}
-      {fields.length > 0 && (
+      <ScreenStatePanel screenId={screen.id} componentId={component.id} stateId={stateId} pageMode={pageMode} />
+      {fields.length > 0 && !(pageMode && stateId === 'populated' && ((screen.id === 'SCR-013' && component.id === 'CMP-137') || (screen.id === 'SCR-001' && component.id === 'CMP-120'))) && (
         <dl className="screen-fields">
           {fields.map((point) => (
             <div key={point.id} data-dp={point.id} data-owner={component.id} className={`screen-field screen-field--${point.kind}`}>
-              <dt>{point.name}</dt>
+              <dt>{buyerMode ? ({
+                'Cart line product name': copy('mock.common.product'),
+                'Cart line total': copy('storybook.buyer.lineTotal'),
+                'Cart line quantity': copy('mock.common.quantity'),
+                'Coupon code placeholder': copy('mock.common.couponCode'),
+                'Applied promotion adjustment': copy('storybook.buyer.promotionApplied'),
+                'Cart product subtotal': copy('mock.common.subtotal'),
+                'Cart quote help': copy('storybook.buyer.quoteHelp'),
+              }[point.name] || point.name) : point.name}</dt>
               <dd><FieldValue point={{ ...point, value: valueOverrides?.[point.id] ?? point.value }} /></dd>
             </div>
           ))}
         </dl>
       )}
-      {action && (actionHandler ? (
+      {action && (buyerMode ? (
+        <button
+          type="button"
+          className={`btn screen-action${component.id === 'CMP-124' ? ' btn-primary' : component.id === 'CMP-119' ? ' screen-action--icon-only' : ' btn-secondary'}`}
+          disabled={disabled}
+          onClick={actionHandler?.onClick}
+          aria-label={component.id === 'CMP-119' ? copy('mock.common.remove') : undefined}
+          title={component.id === 'CMP-119' ? copy('mock.common.remove') : undefined}
+        >
+          {component.id === 'CMP-119' ? (
+            <Icon name="trash" />
+          ) : buyerActionLabel}
+        </button>
+      ) : actionHandler ? (
         <button
           type="button"
           className="btn btn-primary screen-action"
@@ -116,7 +187,7 @@ function ScreenNode({
         >
           <span className="screen-action-label">{component.name}</span>
           <span className="screen-action-note">
-            GAP placeholder — static example; no action connected; fixture state: {disabled ? 'disabled' : 'enabled'}.
+            {copy('storybook.action.gapNote', { state: copy(disabled ? 'storybook.state.disabled' : 'storybook.state.enabled') })}
           </span>
         </div>
       ) : (
@@ -127,7 +198,7 @@ function ScreenNode({
         >
           <span className="screen-action-label">{component.name}</span>
           <span className="screen-action-note">
-            Preview example — static only; no action connected; fixture state: {disabled ? 'disabled' : 'enabled'}.
+            {copy('storybook.action.previewNote', { state: copy(disabled ? 'storybook.state.disabled' : 'storybook.state.enabled') })}
           </span>
         </div>
       ))}

@@ -1,0 +1,30 @@
+# Synthetic Storefront
+
+> Medical and facility supplies storefront: browse categories and products with SKUs, pack sizes (unit of measure), stock status and pricing. Public catalog only; cart, checkout, account and order pages require a buyer session and are not listed here.
+
+Generated from fixtures/registers/seo-metadata.csv by scripts/generate-seo.mjs; never hand-edit. Origin is a placeholder; production host substitutes the real domain and expands category/product instances from the live catalog. For crawlers use robots.txt and sitemap.xml; this file is the LLM-agent index of the same public catalog.
+
+## Catalog
+
+- [Home](https://storefront.example.com/): storefront home, top categories and featured products.
+- [Category index](https://storefront.example.com/category): all product categories.
+- [PPE / Gloves](https://storefront.example.com/category/ppe-gloves): products in PPE / Gloves, filterable by brand and price.
+- [PPE / Masks](https://storefront.example.com/category/ppe-masks): products in PPE / Masks, filterable by brand and price.
+- [Injection](https://storefront.example.com/category/injection): products in Injection, filterable by brand and price.
+- [Wound Care](https://storefront.example.com/category/wound-care): products in Wound Care, filterable by brand and price.
+- [PPE / Respiratory](https://storefront.example.com/category/ppe-respiratory): products in PPE / Respiratory, filterable by brand and price.
+- [PPE / Gowns](https://storefront.example.com/category/ppe-gowns): products in PPE / Gowns, filterable by brand and price.
+
+## Products
+
+- [Nitrile Exam Gloves, Powder-Free, Medium (SKU-NIT-100)](https://storefront.example.com/product/SKU-NIT-100): MedSupply Pro, PPE / Gloves, sold by box of 100.
+- [Surgical Face Mask, Earloop (SKU-MSK-50)](https://storefront.example.com/product/SKU-MSK-50): SafeAir, PPE / Masks, sold by box of 50.
+- [Luer-Lock Syringe 10 mL, Sterile (SKU-SYR-10)](https://storefront.example.com/product/SKU-SYR-10): ClinicalWorks, Injection, sold by pack of 50.
+- [Alcohol Prep Pads, Medium (SKU-PAD-100)](https://storefront.example.com/product/SKU-PAD-100): ClinicalWorks, Wound Care, sold by box of 100.
+- [N95 Respirator, Fit-Tested (SKU-MSK-N95)](https://storefront.example.com/product/SKU-MSK-N95): SafeAir, PPE / Respiratory, sold by box of 20.
+- [Isolation Gown, Level 2 (SKU-GWN-10)](https://storefront.example.com/product/SKU-GWN-10): MedSupply Pro, PPE / Gowns, sold by pack of 10.
+
+## Optional
+
+- [Sitemap](https://storefront.example.com/sitemap.xml): every indexable catalog URL.
+- [Robots](https://storefront.example.com/robots.txt): crawler rules; private routes are disallowed.

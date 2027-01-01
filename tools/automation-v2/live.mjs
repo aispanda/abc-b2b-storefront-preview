@@ -19,6 +19,7 @@ try{
  await Promise.all(Array.from({length:remote?1:4},async()=>{
  while(queue.length&&!blocked){
  const {id,width}=queue.shift(),[screen,state,message]=base.pages[id];
+ const buyerSlice=state==='populated'&&['SCR-001','SCR-013'].includes(screen);
  const p=await api.newPage();
  await p.setViewportSize({width,height:width===390?844:900});
  p.setDefaultTimeout(8000);
@@ -43,13 +44,13 @@ try{
  });
  step='body';
  const s=await snapshot();
- test(!s.overflow,'overflow.closed');test(!s.active,'static.controls');test(!s.hiddenPoint,'deferred');
+ test(!s.overflow,'overflow.closed');test(buyerSlice?s.active>=1:!s.active,buyerSlice?'buyer.controls':'static.controls');test(!s.hiddenPoint,'deferred');
  const msg=r.locator('[data-testid="page-state-message"]');
  const msgCount=await msg.count();
  test(msgCount===1,'message.count');
  if(msgCount===1)test(await msg.isVisible()&&(await msg.innerText()).trim()===message,'message');
  if(meta.layout==='standard'){
- const expected=[...meta.visibleComponentIdsByState[state]].sort();
+ const expected=[...meta.visibleComponentIdsByState[state]].filter(id=>!(buyerSlice&&screen==='SCR-001'&&id==='CMP-126')).sort();
  test(JSON.stringify(s.ids)===JSON.stringify(expected),'components');
  test(JSON.stringify(s.gaps)===JSON.stringify(expected.filter(i=>meta.gapComponentIds.includes(i))),'gap.labels');
  }else{

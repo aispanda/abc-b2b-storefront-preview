@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DEFERRED_POINT_IDS, isActionComponent } from '../src/lib/page-applicability.js';
+import { sliceCartTotals } from '../src/lib/commercial-rules.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -133,7 +134,18 @@ function levelOf(componentId, seen = new Set()) {
   return parentId ? 1 + levelOf(parentId, new Set(seen)) : 0;
 }
 
+const sliceTotals = sliceCartTotals(JSON.parse(fs.readFileSync(path.join(root, 'fixtures/slice-products.json'), 'utf8')));
+const SLICE_VALUES = {
+  'DP-123': 'Nitrile Exam Gloves, Powder-Free, Medium (SKU-NIT-100) — MedSupply Pro, box of 100, $18.49 each',
+  'DP-125': '$36.98',
+  'DP-126': '$36.98',
+  'DP-127': sliceTotals.couponCode,
+  'DP-128': `−$${sliceTotals.disc.toFixed(2)} (${sliceTotals.couponCode})`,
+  'DP-147': 'SKU-NIT-100 · SKU-SYR-10 · SKU-MSK-N95',
+  'DP-148': 'Nitrile Exam Gloves $18.49 in stock · Luer-Lock Syringe $9.85 out of stock · N95 Respirator price on request',
+};
 function syntheticValue(point) {
+  if (SLICE_VALUES[point.id]) return SLICE_VALUES[point.id];
   if (point.copyKey && uiCopy[point.copyKey]) return uiCopy[point.copyKey];
   if (point.kind === 'number') return '2';
   if (point.kind === 'currency') return '$24.00';
@@ -257,9 +269,9 @@ for (const screen of externalScreens) {
     "import { expect } from '@storybook/test';",
     "import { ScreenComponent } from '../../components/StorefrontScreens.jsx';",
     "import fixtures from '../../../fixtures/storefront-screens.fixtures.json';",
+    "import { copy } from '../../lib/ui-copy.js';",
     '',
     'const SCREEN_ID = ' + JSON.stringify(screen.id) + ';',
-    'const SCREEN_TITLE = ' + JSON.stringify(screen.title) + ';',
     '',
     'function Frame({ componentId, stateId }) {',
     '  const screen = fixtures.screens[SCREEN_ID];',
@@ -271,8 +283,8 @@ for (const screen of externalScreens) {
     '        <header className="preview-header">',
     '          <p className="preview-eyebrow">{SCREEN_ID} / {componentId}</p>',
     '          <h1 className="preview-title">{component.name}</h1>',
-    '          <p className="preview-subtitle">Synthetic preview from frozen CSV contracts. State messages and disabled actions come from the screen registers.</p>',
-    '          <p className="story-meta">Synthetic fixture: {SCREEN_TITLE} | {component.name} | state {stateId} | {state.trigger}</p>',
+    "          <p className=\"preview-subtitle\">{copy('storybook.story.componentsSubtitle')}</p>",
+    "          <p className=\"story-meta\">{copy('storybook.chrome.syntheticFixture', { title: screen.title, component: component.name, state: stateId, trigger: state.trigger })}</p>",
     '        </header>',
     '        <ScreenComponent screenId={SCREEN_ID} componentId={componentId} stateId={stateId} />',
     '      </div>',

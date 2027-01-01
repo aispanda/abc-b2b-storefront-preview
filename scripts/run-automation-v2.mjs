@@ -50,12 +50,13 @@ async function main() {
   fs.writeFileSync(path.join(outDir, 'gate-result.json'), gateOutput);
   const gate = JSON.parse(gateOutput);
   if (gate.result !== 'PASS' || (gate.errors || []).length) fail('automation v2 gate did not pass', gateOutput);
-  console.log(`PASS automation-v2 gate: baseline=${gate.baseline} errors=0`);
+  if (gate.storyCount !== gate.contractStoryCount + gate.additionalStoryCount) fail('automation v2 gate inventory counts are inconsistent', gateOutput);
+  console.log(`PASS automation-v2 gate: baseline=${gate.baseline} stories=${gate.storyCount} contractStories=${gate.contractStoryCount} additionalStories=${gate.additionalStoryCount} errors=0`);
 
   const seedsOutput = runNode('seeds', 'tools/automation-v2/seeds.mjs', ['scripts/lib/page-contract-checker.mjs']);
   fs.writeFileSync(path.join(outDir, 'seed-result.json'), seedsOutput);
   const seeds = JSON.parse(seedsOutput);
-  if (seeds.result !== 'PASS' || seeds.caught !== 37) fail('automation v2 seeds did not catch 37 mutations', seedsOutput);
+  if (seeds.result !== 'PASS' || seeds.caught !== 40) fail('automation v2 seeds did not catch 40 mutations', seedsOutput);
   console.log(`PASS automation-v2 seeds: caught=${seeds.caught} missedByV1Contract=${seeds.missedByV1Contract}`);
 
   const port = await freePort();

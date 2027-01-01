@@ -179,9 +179,9 @@ const fixtures = {
   upstream: { repo: upstream.repo, commit: upstream.commit },
   screenId: 'SCR-015',
   product: {
-    title: 'Synthetic exam gloves',
-    description: 'Fictional product description for preview only.',
-    price: '$24.00',
+    title: 'Nitrile Exam Gloves, Powder-Free, Medium',
+    description: 'MedSupply Pro · PPE / Gloves · SKU-NIT-100 · box of 100 · In stock: 1,240 · Rating 4.7 (312 reviews) · Size: Medium · Material: Nitrile · Latex-free.',
+    price: '$18.49 (list $22.99) per box of 100',
     priceHelp: 'Price includes tax',
     priceMissing: uiCopy['storefront.pdp.price.missing'],
     imageAlt: uiCopy['storefront.pdp.image.alt'],
@@ -189,11 +189,11 @@ const fixtures = {
     variationLabel: 'Size',
     variations: ['Medium', 'Large'],
     bundleItems: [
-      ['Synthetic glove box', 2],
-      ['Synthetic glove refill', 1],
+      ['Nitrile Exam Gloves, Powder-Free, Medium (SKU-NIT-100)', 2],
+      ['N95 Respirator, Fit-Tested (SKU-MSK-N95)', 1],
     ],
-    quoteTargetPrice: '$22.00',
-    setItems: ['Synthetic exam gloves', 'Synthetic glove refill'],
+    quoteTargetPrice: '$16.99',
+    setItems: ['Nitrile Exam Gloves, Powder-Free, Medium', 'N95 Respirator, Fit-Tested'],
   },
   states: stateRows.map((state) => ({
     ...state,

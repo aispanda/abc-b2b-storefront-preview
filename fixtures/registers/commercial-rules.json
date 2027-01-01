@@ -1,0 +1,15 @@
+{
+    "coupon": {
+        "appliesTo": "subtotal",
+        "code": "WELCOME10",
+        "percentOff": 10
+    },
+    "shipping": {
+        "cartEstimateFee": 0,
+        "freeAboveSubtotalAfterDiscount": 0
+    },
+    "tax": {
+        "basis": "subtotal-minus-discount",
+        "ratePercent": 8
+    }
+}

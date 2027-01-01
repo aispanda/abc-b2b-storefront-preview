@@ -9,6 +9,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const fixtures = JSON.parse(fs.readFileSync(path.join(root, 'fixtures/storefront-screens.fixtures.json'), 'utf8'));
 const catalog = JSON.parse(fs.readFileSync(path.join(root, 'src/generated/storefront-screens.json'), 'utf8'));
 const storyIndex = JSON.parse(fs.readFileSync(path.join(root, 'storybook-static/index.json'), 'utf8'));
+const baseline = JSON.parse(fs.readFileSync(path.join(root, 'tools/automation-v2/baseline.json'), 'utf8'));
 const ALERT_STATES = ['invalid-quantity', 'validation-error', 'error', 'unavailable', 'denied'];
 
 function storyId(screen, componentId, stateId) {
@@ -98,5 +99,5 @@ test('screen story index exposes all non-PDP screen component states', () => {
   const expected = catalog.screens.reduce((sum, screen) => sum + screen.components.length * screen.states.length, 0);
   expect(entries).toHaveLength(expected);
   expect(expected).toBe(432);
-  expect(Object.keys(storyIndex.entries)).toHaveLength(666);
+  expect(Object.keys(storyIndex.entries)).toHaveLength(baseline.stories.length); // derived: 666 contract + journey/interaction inventory
 });

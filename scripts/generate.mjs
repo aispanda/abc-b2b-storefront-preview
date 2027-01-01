@@ -131,12 +131,19 @@ function renderJson(value) {
   return `${JSON.stringify(value, null, 2)}\n`;
 }
 
-function renderTokensCss(dxpHooks, previewLayer) {
+function loadSpecTokens() {
+  const text = fs.readFileSync(path.join(root, 'fixtures/registers/tokens.csv'), 'utf8');
+  return csvObjects(text);
+}
+
+function renderTokensCss(dxpHooks, previewLayer, specTokens = []) {
   const activeHooks = dxpHooks.filter((hook) => hook.tier === 'T2' || hook.tier === 'T3');
   const previewFallback = previewLayer.tokens;
   const sldsVersion = previewLayer?.source?.version || 'verified';
   const lines = [
-    '/* GENERATED TOKEN LAYERS — from upstream DeliveryGuide/design/tokens.json and dxp-hook-inventory.json.',
+    '/* GENERATED — SINGLE TOKEN FILE. Layers: upstream DeliveryGuide/design/tokens.json,',
+    '   dxp-hook-inventory.json, and fixtures/registers/tokens.csv (slice spec tokens).',
+    '   Do not hand-edit; do not add a second token CSS file (REG-TOK-001).',
     `   Upstream: ${upstream.repo} @ ${upstream.commit}.`,
     '   salesforce_standard: only T2 literal fallbacks and T3 dxp dependencies; 24 unknown U hooks stay unset.',
     `   preview_fallback: verified Salesforce Lightning Design System ${sldsVersion} preview values; not LWR runtime org values. */`,
@@ -148,10 +155,18 @@ function renderTokensCss(dxpHooks, previewLayer) {
     lines.push(`  ${hook.hook}: ${hook.cssValue}; /* ${hook.tier} ${kind} */`);
   }
   lines.push('', '  /* preview_fallback (SLDS preview values) */');
+  const specNames = new Set(specTokens.map((row) => row.name));
   for (const key of Object.keys(previewFallback).sort()) {
+    if (specNames.has(`--${key}`)) continue; // tokens.csv row replaces upstream value (defined once)
     const source = previewLayer?.tokenSources?.[key];
     const sourceNote = source ? ` — ${source}` : '';
     lines.push(`  --${key}: ${previewFallback[key]}; /* SLDS ${sldsVersion}${sourceNote} */`);
+  }
+  if (specTokens.length) {
+    lines.push('', '  /* slice spec tokens (fixtures/registers/tokens.csv) */');
+    for (const row of specTokens) {
+      lines.push(`  ${row.name}: ${row.value}; /* ${row.role} */`);
+    }
   }
   lines.push('}');
   const css = `${lines.join('\n')}\n`;
@@ -422,7 +437,7 @@ function buildOutputs(input) {
     { path: 'src/generated/quantity-selector.json', content: renderJson(quantitySelector) },
     { path: 'fixtures/quantity-selector.fixtures.json', content: renderJson(fixtures) },
     { path: 'src/generated/tokens.json', content: renderJson(tokensPayload) },
-    { path: 'src/styles/tokens.generated.css', content: renderTokensCss(dxpHooks, previewLayer) },
+    { path: 'src/styles/tokens.generated.css', content: renderTokensCss(dxpHooks, previewLayer, loadSpecTokens()) },
   ];
 }
 

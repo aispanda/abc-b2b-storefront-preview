@@ -80,7 +80,7 @@ jobs:
           import subprocess
           from pathlib import PurePosixPath
 
-          ALLOWED_EXT = {".js", ".mjs", ".jsx", ".ts", ".tsx", ".css", ".json", ".yml", ".md", ".csv", ".svg"}
+          ALLOWED_EXT = {".js", ".mjs", ".jsx", ".ts", ".tsx", ".css", ".json", ".yml", ".md", ".csv", ".svg", ".png", ".webp", ".txt", ".xml", ".toml"}
           ALLOWED_NAMES = {"LICENSE", ".gitignore", ".gitkeep", ".gitleaksignore"}
           files = [p for p in subprocess.check_output(["git", "ls-files", "-z"]).decode().split("\0") if p]
           bad = [p for p in files if PurePosixPath(p).name not in ALLOWED_NAMES and PurePosixPath(p).suffix.lower() not in ALLOWED_EXT]

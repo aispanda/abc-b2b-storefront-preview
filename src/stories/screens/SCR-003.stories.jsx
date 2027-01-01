@@ -2,9 +2,9 @@ import React from 'react';
 import { expect } from '@storybook/test';
 import { ScreenComponent } from '../../components/StorefrontScreens.jsx';
 import fixtures from '../../../fixtures/storefront-screens.fixtures.json';
+import { copy } from '../../lib/ui-copy.js';
 
 const SCREEN_ID = "SCR-003";
-const SCREEN_TITLE = "Order confirmation page";
 
 function Frame({ componentId, stateId }) {
   const screen = fixtures.screens[SCREEN_ID];
@@ -16,8 +16,8 @@ function Frame({ componentId, stateId }) {
         <header className="preview-header">
           <p className="preview-eyebrow">{SCREEN_ID} / {componentId}</p>
           <h1 className="preview-title">{component.name}</h1>
-          <p className="preview-subtitle">Synthetic preview from frozen CSV contracts. State messages and disabled actions come from the screen registers.</p>
-          <p className="story-meta">Synthetic fixture: {SCREEN_TITLE} | {component.name} | state {stateId} | {state.trigger}</p>
+          <p className="preview-subtitle">{copy('storybook.story.componentsSubtitle')}</p>
+          <p className="story-meta">{copy('storybook.chrome.syntheticFixture', { title: screen.title, component: component.name, state: stateId, trigger: state.trigger })}</p>
         </header>
         <ScreenComponent screenId={SCREEN_ID} componentId={componentId} stateId={stateId} />
       </div>

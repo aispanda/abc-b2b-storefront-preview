@@ -1,0 +1,193 @@
+{
+  "products": [
+    {
+      "id": "SKU-NIT-100",
+      "name": "Nitrile Exam Gloves, Powder-Free, Medium",
+      "brand": "MedSupply Pro",
+      "category": "PPE / Gloves",
+      "price": 18.49,
+      "listPrice": 22.99,
+      "currency": "USD",
+      "uom": "box of 100",
+      "pack": "10 boxes/case",
+      "stock": 1240,
+      "rating": 4.7,
+      "reviews": 312,
+      "attributes": {
+        "size": "Medium",
+        "material": "Nitrile",
+        "latexFree": true
+      },
+      "quantityRule": {
+        "min": 1,
+        "max": 100,
+        "step": 1
+      },
+      "imageUrl": "assets/products/sku-nit-100.webp",
+      "imageAlt": "Box of powder-free nitrile exam gloves, medium",
+      "detailImageUrl": "assets/products/sku-nit-100-detail.webp",
+      "detailImageAlt": "Nitrile exam gloves detail view"
+    },
+    {
+      "id": "SKU-MSK-50",
+      "name": "Surgical Face Mask, Earloop",
+      "brand": "SafeAir",
+      "category": "PPE / Masks",
+      "price": 12.75,
+      "listPrice": 15.5,
+      "currency": "USD",
+      "uom": "box of 50",
+      "stock": 860,
+      "rating": 4.6,
+      "reviews": 204,
+      "attributes": {
+        "size": "Regular",
+        "material": "Non-woven polypropylene",
+        "latexFree": true
+      },
+      "quantityRule": {
+        "min": 2,
+        "max": 50,
+        "step": 2
+      },
+      "imageUrl": "assets/products/sku-msk-50.webp",
+      "imageAlt": "Surgical face mask with earloops"
+    },
+    {
+      "id": "SKU-SYR-10",
+      "name": "Luer-Lock Syringe 10 mL, Sterile",
+      "brand": "ClinicalWorks",
+      "category": "Injection",
+      "price": 9.85,
+      "currency": "USD",
+      "uom": "pack of 50",
+      "stock": 0,
+      "rating": 4.5,
+      "reviews": 98,
+      "quantityRule": {
+        "min": 2,
+        "max": 50,
+        "step": 2
+      },
+      "attributes": {
+        "size": "10 mL",
+        "material": "Polypropylene",
+        "latexFree": true
+      },
+      "imageUrl": "assets/products/sku-syr-10.webp",
+      "imageAlt": "Sterile 10 mL luer-lock syringe"
+    },
+    {
+      "id": "SKU-PAD-100",
+      "name": "Alcohol Prep Pads, Medium",
+      "brand": "ClinicalWorks",
+      "category": "Wound Care",
+      "price": 6.4,
+      "currency": "USD",
+      "uom": "box of 100",
+      "stock": 0,
+      "rating": 4.3,
+      "reviews": 67,
+      "attributes": {
+        "size": "Medium",
+        "material": "Non-woven pad",
+        "latexFree": true
+      },
+      "quantityRule": {
+        "min": 1,
+        "max": 100,
+        "step": 1
+      },
+      "imageUrl": "assets/products/sku-pad-100.webp",
+      "imageAlt": "Box of medium alcohol prep pads"
+    },
+    {
+      "id": "SKU-MSK-N95",
+      "name": "N95 Respirator, Fit-Tested",
+      "brand": "SafeAir",
+      "category": "PPE / Respiratory",
+      "price": null,
+      "priceMissing": true,
+      "currency": "USD",
+      "uom": "box of 20",
+      "stock": 430,
+      "quantityRule": {
+        "min": 1,
+        "max": 20,
+        "step": 1
+      },
+      "rating": 4.8,
+      "reviews": 176,
+      "attributes": {
+        "size": "Regular",
+        "material": "Melt-blown polypropylene",
+        "latexFree": true
+      },
+      "imageUrl": "assets/products/sku-msk-n95.webp",
+      "imageAlt": "Fit-tested N95 respirator mask"
+    },
+    {
+      "id": "SKU-GWN-10",
+      "name": "Isolation Gown, Level 2",
+      "brand": "MedSupply Pro",
+      "category": "PPE / Gowns",
+      "price": null,
+      "priceMissing": true,
+      "currency": "USD",
+      "uom": "pack of 10",
+      "stock": 215,
+      "rating": 4.9,
+      "reviews": 41,
+      "attributes": {
+        "size": "Large",
+        "material": "SMS polypropylene",
+        "latexFree": true
+      },
+      "quantityRule": {
+        "min": 1,
+        "max": 20,
+        "step": 1
+      },
+      "imageUrl": "assets/products/sku-gwn-10.webp",
+      "imageAlt": "Level 2 isolation gown"
+    }
+  ],
+  "cart": {
+    "lines": [
+      {
+        "sku": "SKU-NIT-100",
+        "quantity": 2,
+        "unitPrice": 18.49,
+        "lineTotal": 36.98
+      }
+    ],
+    "subtotal": 36.98,
+    "promotion": -3.7,
+    "shipping": 0,
+    "tax": 2.66,
+    "total": 35.94,
+    "coupon": "WELCOME10"
+  },
+  "facets": {
+    "category": [
+      "PPE",
+      "Injection",
+      "Wound Care"
+    ],
+    "brand": [
+      "MedSupply Pro",
+      "ClinicalWorks",
+      "SafeAir"
+    ],
+    "price": [
+      "Under $10",
+      "$10-$25",
+      "$25+"
+    ]
+  },
+  "media": {
+    "source": "github",
+    "futureSource": "external-cms",
+    "note": "Product images live in this GitHub repo now (src/assets/products); production images will come from an external CMS, not Salesforce. imageUrl is the bindable path/URL."
+  }
+}

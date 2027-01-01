@@ -1,0 +1,944 @@
+{
+ "mockBff": true,
+ "backend": "github-json (swap: Salesforce Commerce Connect)",
+ "route": "GET /services/data/v67.0/commerce/webstores/0ZE000000000001AAA/product-categories",
+ "count": 8,
+ "fixtures": [
+  {
+   "fixtureId": "home-populated-1",
+   "screenId": "SCR-012",
+   "state": "populated",
+   "contractState": "ready",
+   "persona": "PER-BUYER",
+   "hero": {
+    "headline": "Respiratory season essentials, ready to reorder",
+    "subcopy": "Contract pricing for Northgate Family Medicine on gloves, masks and infection-control supplies, with same-day shipping on in-stock orders placed by 4 p.m. ET.",
+    "ctaLabel": "Shop PPE essentials",
+    "ctaHref": "/catalog/ppe"
+   },
+   "showQuickOrderLink": true,
+   "productCategories": [
+    {
+     "id": "CAT-PPE-GLOVES",
+     "name": "PPE / Gloves",
+     "urlSlug": "ppe-gloves",
+     "productCount": 148,
+     "imageUrl": null,
+     "altTextKey": "alt.category.ppe-gloves"
+    },
+    {
+     "id": "CAT-PPE-MASKS",
+     "name": "PPE / Masks",
+     "urlSlug": "ppe-masks",
+     "productCount": 86,
+     "imageUrl": null,
+     "altTextKey": "alt.category.ppe-masks"
+    },
+    {
+     "id": "CAT-WOUND-CARE",
+     "name": "Wound Care",
+     "urlSlug": "wound-care",
+     "productCount": 212,
+     "imageUrl": null,
+     "altTextKey": "alt.category.wound-care"
+    },
+    {
+     "id": "CAT-INFECTION-CONTROL",
+     "name": "Infection Control",
+     "urlSlug": "infection-control",
+     "productCount": 174,
+     "imageUrl": null,
+     "altTextKey": "alt.category.infection-control"
+    }
+   ],
+   "primaryCtaLabel": "Shop PPE essentials",
+   "primaryCtaTarget": "/category/root",
+   "emptyStateMessage": "No categories available.",
+   "errorMessage": "Unable to load storefront catalog.",
+   "featuredProducts": [
+    {
+     "id": "SKU-NIT-100",
+     "name": "Nitrile Exam Gloves, Powder-Free, Medium",
+     "sku": "SKU-NIT-100",
+     "urlSlug": "nitrile-exam-gloves-powder-free-medium",
+     "productUrl": "/product/SKU-NIT-100",
+     "brand": "MedSupply Pro",
+     "unitPrice": 18.49,
+     "priceMissing": false,
+     "currencyIsoCode": "USD",
+     "unitOfMeasure": "box of 100",
+     "availabilityStatus": "InStock",
+     "image": {
+      "url": "assets/products/sku-nit-100.webp",
+      "altText": "Box of powder-free nitrile exam gloves, medium",
+      "altTextKey": "alt.sku-nit-100",
+      "aspectRatio": "1:1",
+      "objectFit": "contain"
+     }
+    },
+    {
+     "id": "SKU-MSK-50",
+     "name": "Surgical Face Mask, Earloop",
+     "sku": "SKU-MSK-50",
+     "urlSlug": "surgical-face-mask-earloop",
+     "productUrl": "/product/SKU-MSK-50",
+     "brand": "SafeAir",
+     "unitPrice": 12.75,
+     "priceMissing": false,
+     "currencyIsoCode": "USD",
+     "unitOfMeasure": "box of 50",
+     "availabilityStatus": "InStock",
+     "image": {
+      "url": "assets/products/sku-msk-50.webp",
+      "altText": "Surgical face mask with earloops",
+      "altTextKey": "alt.sku-msk-50",
+      "aspectRatio": "1:1",
+      "objectFit": "contain"
+     }
+    },
+    {
+     "id": "SKU-WIP-DIS-160",
+     "name": "Disinfectant Surface Wipes, Lemon Scent",
+     "sku": "SKU-WIP-DIS-160",
+     "urlSlug": "disinfectant-surface-wipes-lemon-scent",
+     "productUrl": "/product/SKU-WIP-DIS-160",
+     "brand": "SafeAir",
+     "unitPrice": 13.95,
+     "priceMissing": false,
+     "currencyIsoCode": "USD",
+     "unitOfMeasure": "canister of 160",
+     "availabilityStatus": "InStock",
+     "image": {
+      "url": "assets/products/sku-wip-dis-160.png",
+      "altText": "Canister of disinfectant surface wipes",
+      "altTextKey": "alt.sku-wip-dis-160",
+      "aspectRatio": "1:1",
+      "objectFit": "contain"
+     }
+    },
+    {
+     "id": "SKU-SAN-GEL-8OZ",
+     "name": "Hand Sanitizer Gel, 70% Ethyl Alcohol, 8 fl oz",
+     "sku": "SKU-SAN-GEL-8OZ",
+     "urlSlug": "hand-sanitizer-gel-70-ethyl-alcohol-8-fl-oz",
+     "productUrl": "/product/SKU-SAN-GEL-8OZ",
+     "brand": "SafeAir",
+     "unitPrice": 5.85,
+     "priceMissing": false,
+     "currencyIsoCode": "USD",
+     "unitOfMeasure": "bottle of 8 fl oz",
+     "availabilityStatus": "InStock",
+     "image": {
+      "url": "assets/products/sku-san-gel-8oz.png",
+      "altText": "Bottle of 70 percent ethyl alcohol hand sanitizer gel",
+      "altTextKey": "alt.sku-san-gel-8oz",
+      "aspectRatio": "1:1",
+      "objectFit": "contain"
+     }
+    },
+    {
+     "id": "SKU-GZE-4X4-25",
+     "name": "Sterile Gauze Pads 4 x 4 in, 12-Ply",
+     "sku": "SKU-GZE-4X4-25",
+     "urlSlug": "sterile-gauze-pads-4-x-4-in-12-ply",
+     "productUrl": "/product/SKU-GZE-4X4-25",
+     "brand": "ClinicalWorks",
+     "unitPrice": 8.95,
+     "priceMissing": false,
+     "currencyIsoCode": "USD",
+     "unitOfMeasure": "box of 25",
+     "availabilityStatus": "InStock",
+     "image": {
+      "url": "assets/products/sku-gze-4x4-25.png",
+      "altText": "Box of sterile 4 by 4 inch gauze pads",
+      "altTextKey": "alt.sku-gze-4x4-25",
+      "aspectRatio": "1:1",
+      "objectFit": "contain"
+     }
+    },
+    {
+     "id": "SKU-BND-ADH-100",
+     "name": "Adhesive Bandages, Fabric, 1 x 3 in",
+     "sku": "SKU-BND-ADH-100",
+     "urlSlug": "adhesive-bandages-fabric-1-x-3-in",
+     "productUrl": "/product/SKU-BND-ADH-100",
+     "brand": "MedSupply Pro",
+     "unitPrice": 7.25,
+     "priceMissing": false,
+     "currencyIsoCode": "USD",
+     "unitOfMeasure": "box of 100",
+     "availabilityStatus": "InStock",
+     "image": {
+      "url": "assets/products/sku-bnd-adh-100.png",
+      "altText": "Box of fabric adhesive bandages",
+      "altTextKey": "alt.sku-bnd-adh-100",
+      "aspectRatio": "1:1",
+      "objectFit": "contain"
+     }
+    }
+   ],
+   "labels": {
+    "shopByCategory": "Shop by Category",
+    "browseCatalog": "Browse Catalog",
+    "quickOrder": "Quick Order",
+    "empty": "No categories available yet",
+    "error": "We could not load the catalog. Try again."
+   },
+   "seo": {
+    "title": "Medical Supplies | Storefront",
+    "description": "Shop PPE, wound care and infection-control supplies with contract pricing.",
+    "canonical": "https://storefront.example.com/",
+    "robots": "index, follow",
+    "jsonLd": [
+     {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Storefront",
+      "url": "https://storefront.example.com/"
+     },
+     {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "url": "https://storefront.example.com/",
+      "potentialAction": {
+       "@type": "SearchAction",
+       "target": "https://storefront.example.com/search?q={search_term_string}",
+       "query-input": "required name=search_term_string"
+      }
+     }
+    ],
+    "ogType": "website",
+    "ogTitle": "Medical Supplies | Storefront",
+    "ogDescription": "Shop PPE, wound care and infection-control supplies with contract pricing.",
+    "ogImage": "https://storefront.example.com/assets/products/sku-nit-100.webp",
+    "ogUrl": "https://storefront.example.com/"
+   }
+  },
+  {
+   "fixtureId": "home-populated-2",
+   "screenId": "SCR-012",
+   "state": "populated",
+   "contractState": "ready",
+   "persona": "PER-BUYER",
+   "hero": {
+    "headline": "Wound care and diagnostics for high-volume clinics",
+    "subcopy": "Lakeside Urgent Care contract pricing, volume tiers on gauze and bandages, and delivery to all three clinic locations from one account.",
+    "ctaLabel": "Shop wound care",
+    "ctaHref": "/catalog/wound-care"
+   },
+   "showQuickOrderLink": true,
+   "productCategories": [
+    {
+     "id": "CAT-WOUND-CARE",
+     "name": "Wound Care",
+     "urlSlug": "wound-care",
+     "productCount": 212,
+     "imageUrl": null,
+     "altTextKey": "alt.category.wound-care"
+    },
+    {
+     "id": "CAT-DIAGNOSTICS",
+     "name": "Diagnostics",
+     "urlSlug": "diagnostics",
+     "productCount": 97,
+     "imageUrl": null,
+     "altTextKey": "alt.category.diagnostics"
+    },
+    {
+     "id": "CAT-INJECTION",
+     "name": "Injection",
+     "urlSlug": "injection",
+     "productCount": 64,
+     "imageUrl": null,
+     "altTextKey": "alt.category.injection"
+    },
+    {
+     "id": "CAT-PATIENT-CARE",
+     "name": "Patient Care",
+     "urlSlug": "patient-care",
+     "productCount": 129,
+     "imageUrl": null,
+     "altTextKey": "alt.category.patient-care"
+    }
+   ],
+   "primaryCtaLabel": "Shop wound care",
+   "primaryCtaTarget": "/category/root",
+   "emptyStateMessage": "No categories available.",
+   "errorMessage": "Unable to load storefront catalog.",
+   "featuredProducts": [
+    {
+     "id": "SKU-GZE-4X4-25",
+     "name": "Sterile Gauze Pads 4 x 4 in, 12-Ply",
+     "sku": "SKU-GZE-4X4-25",
+     "urlSlug": "sterile-gauze-pads-4-x-4-in-12-ply",
+     "productUrl": "/product/SKU-GZE-4X4-25",
+     "brand": "ClinicalWorks",
+     "unitPrice": 8.95,
+     "priceMissing": false,
+     "currencyIsoCode": "USD",
+     "unitOfMeasure": "box of 25",
+     "availabilityStatus": "InStock",
+     "image": {
+      "url": "assets/products/sku-gze-4x4-25.png",
+      "altText": "Box of sterile 4 by 4 inch gauze pads",
+      "altTextKey": "alt.sku-gze-4x4-25",
+      "aspectRatio": "1:1",
+      "objectFit": "contain"
+     }
+    },
+    {
+     "id": "SKU-ANT-OINT-144",
+     "name": "Antibiotic Ointment Packets, 0.9 g",
+     "sku": "SKU-ANT-OINT-144",
+     "urlSlug": "antibiotic-ointment-packets-0-9-g",
+     "productUrl": "/product/SKU-ANT-OINT-144",
+     "brand": "MedSupply Pro",
+     "unitPrice": 21.8,
+     "priceMissing": false,
+     "currencyIsoCode": "USD",
+     "unitOfMeasure": "box of 144 packets",
+     "availabilityStatus": "InStock",
+     "image": {
+      "url": "assets/products/sku-ant-oint-144.png",
+      "altText": "Box of single-use antibiotic ointment packets",
+      "altTextKey": "alt.sku-ant-oint-144",
+      "aspectRatio": "1:1",
+      "objectFit": "contain"
+     }
+    },
+    {
+     "id": "SKU-THM-DIG-01",
+     "name": "Digital Thermometer, Oral, 10-Second Read",
+     "sku": "SKU-THM-DIG-01",
+     "urlSlug": "digital-thermometer-oral-10-second-read",
+     "productUrl": "/product/SKU-THM-DIG-01",
+     "brand": "ClinicalWorks",
+     "unitPrice": 11.49,
+     "priceMissing": false,
+     "currencyIsoCode": "USD",
+     "unitOfMeasure": "each",
+     "availabilityStatus": "InStock",
+     "image": {
+      "url": "assets/products/sku-thm-dig-01.png",
+      "altText": "Digital oral thermometer with 10-second read",
+      "altTextKey": "alt.sku-thm-dig-01",
+      "aspectRatio": "1:1",
+      "objectFit": "contain"
+     }
+    },
+    {
+     "id": "SKU-BPC-CUFF-ADT",
+     "name": "Manual Blood Pressure Cuff, Adult, Latex-Free",
+     "sku": "SKU-BPC-CUFF-ADT",
+     "urlSlug": "manual-blood-pressure-cuff-adult-latex-free",
+     "productUrl": "/product/SKU-BPC-CUFF-ADT",
+     "brand": "ClinicalWorks",
+     "unitPrice": 32.75,
+     "priceMissing": false,
+     "currencyIsoCode": "USD",
+     "unitOfMeasure": "each",
+     "availabilityStatus": "InStock",
+     "image": {
+      "url": "assets/products/sku-bpc-cuff-adt.png",
+      "altText": "Adult latex-free manual blood pressure cuff",
+      "altTextKey": "alt.sku-bpc-cuff-adt",
+      "aspectRatio": "1:1",
+      "objectFit": "contain"
+     }
+    },
+    {
+     "id": "SKU-NIT-100-L",
+     "name": "Nitrile Exam Gloves, Powder-Free, Large",
+     "sku": "SKU-NIT-100-L",
+     "urlSlug": "nitrile-exam-gloves-powder-free-large",
+     "productUrl": "/product/SKU-NIT-100-L",
+     "brand": "MedSupply Pro",
+     "unitPrice": 18.49,
+     "priceMissing": false,
+     "currencyIsoCode": "USD",
+     "unitOfMeasure": "box of 100",
+     "availabilityStatus": "InStock",
+     "image": {
+      "url": "assets/products/sku-nit-100-l.png",
+      "altText": "Box of powder-free nitrile exam gloves, large",
+      "altTextKey": "alt.sku-nit-100-l",
+      "aspectRatio": "1:1",
+      "objectFit": "contain"
+     }
+    },
+    {
+     "id": "SKU-SHRP-5QT",
+     "name": "Sharps Container, 5 Quart, Red",
+     "sku": "SKU-SHRP-5QT",
+     "urlSlug": "sharps-container-5-quart-red",
+     "productUrl": "/product/SKU-SHRP-5QT",
+     "brand": "MedSupply Pro",
+     "unitPrice": 8.35,
+     "priceMissing": false,
+     "currencyIsoCode": "USD",
+     "unitOfMeasure": "each",
+     "availabilityStatus": "InStock",
+     "image": {
+      "url": "assets/products/sku-shrp-5qt.png",
+      "altText": "Red 5 quart sharps container",
+      "altTextKey": "alt.sku-shrp-5qt",
+      "aspectRatio": "1:1",
+      "objectFit": "contain"
+     }
+    }
+   ],
+   "labels": {
+    "shopByCategory": "Shop by Category",
+    "browseCatalog": "Browse Catalog",
+    "quickOrder": "Quick Order",
+    "empty": "No categories available yet",
+    "error": "We could not load the catalog. Try again."
+   },
+   "seo": {
+    "title": "Medical Supplies | Storefront",
+    "description": "Shop PPE, wound care and infection-control supplies with contract pricing.",
+    "canonical": "https://storefront.example.com/",
+    "robots": "index, follow",
+    "jsonLd": [
+     {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Storefront",
+      "url": "https://storefront.example.com/"
+     },
+     {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "url": "https://storefront.example.com/",
+      "potentialAction": {
+       "@type": "SearchAction",
+       "target": "https://storefront.example.com/search?q={search_term_string}",
+       "query-input": "required name=search_term_string"
+      }
+     }
+    ],
+    "ogType": "website",
+    "ogTitle": "Medical Supplies | Storefront",
+    "ogDescription": "Shop PPE, wound care and infection-control supplies with contract pricing.",
+    "ogImage": "https://storefront.example.com/assets/products/sku-nit-100.webp",
+    "ogUrl": "https://storefront.example.com/"
+   }
+  },
+  {
+   "fixtureId": "home-empty-promo-1",
+   "screenId": "SCR-012",
+   "state": "empty-promo",
+   "contractState": "ready",
+   "persona": "PER-BUYER",
+   "hero": {
+    "headline": "Your contract catalog, priced for your practice",
+    "subcopy": "Browse gloves, masks, wound care and diagnostics at Northgate Family Medicine contract prices. No promotions are running on your account right now.",
+    "ctaLabel": "Browse the catalog",
+    "ctaHref": "/catalog"
+   },
+   "showQuickOrderLink": true,
+   "productCategories": [
+    {
+     "id": "CAT-PPE-GLOVES",
+     "name": "PPE / Gloves",
+     "urlSlug": "ppe-gloves",
+     "productCount": 148,
+     "imageUrl": null,
+     "altTextKey": "alt.category.ppe-gloves"
+    },
+    {
+     "id": "CAT-WOUND-CARE",
+     "name": "Wound Care",
+     "urlSlug": "wound-care",
+     "productCount": 212,
+     "imageUrl": null,
+     "altTextKey": "alt.category.wound-care"
+    },
+    {
+     "id": "CAT-DIAGNOSTICS",
+     "name": "Diagnostics",
+     "urlSlug": "diagnostics",
+     "productCount": 97,
+     "imageUrl": null,
+     "altTextKey": "alt.category.diagnostics"
+    }
+   ],
+   "primaryCtaLabel": "Browse the catalog",
+   "primaryCtaTarget": "/category/root",
+   "emptyStateMessage": "No categories available.",
+   "errorMessage": "Unable to load storefront catalog.",
+   "featuredProducts": [
+    {
+     "id": "SKU-NIT-100",
+     "name": "Nitrile Exam Gloves, Powder-Free, Medium",
+     "sku": "SKU-NIT-100",
+     "urlSlug": "nitrile-exam-gloves-powder-free-medium",
+     "productUrl": "/product/SKU-NIT-100",
+     "brand": "MedSupply Pro",
+     "unitPrice": 18.49,
+     "priceMissing": false,
+     "currencyIsoCode": "USD",
+     "unitOfMeasure": "box of 100",
+     "availabilityStatus": "InStock",
+     "image": {
+      "url": "assets/products/sku-nit-100.webp",
+      "altText": "Box of powder-free nitrile exam gloves, medium",
+      "altTextKey": "alt.sku-nit-100",
+      "aspectRatio": "1:1",
+      "objectFit": "contain"
+     }
+    },
+    {
+     "id": "SKU-MSK-KN95-20",
+     "name": "KN95 Respirator Mask, Earloop",
+     "sku": "SKU-MSK-KN95-20",
+     "urlSlug": "kn95-respirator-mask-earloop",
+     "productUrl": "/product/SKU-MSK-KN95-20",
+     "brand": "SafeAir",
+     "unitPrice": 14.6,
+     "priceMissing": false,
+     "currencyIsoCode": "USD",
+     "unitOfMeasure": "box of 20",
+     "availabilityStatus": "InStock",
+     "image": {
+      "url": "assets/products/sku-msk-kn95-20.png",
+      "altText": "KN95 respirator mask with earloops",
+      "altTextKey": "alt.sku-msk-kn95-20",
+      "aspectRatio": "1:1",
+      "objectFit": "contain"
+     }
+    },
+    {
+     "id": "SKU-WIP-DIS-160",
+     "name": "Disinfectant Surface Wipes, Lemon Scent",
+     "sku": "SKU-WIP-DIS-160",
+     "urlSlug": "disinfectant-surface-wipes-lemon-scent",
+     "productUrl": "/product/SKU-WIP-DIS-160",
+     "brand": "SafeAir",
+     "unitPrice": 13.95,
+     "priceMissing": false,
+     "currencyIsoCode": "USD",
+     "unitOfMeasure": "canister of 160",
+     "availabilityStatus": "InStock",
+     "image": {
+      "url": "assets/products/sku-wip-dis-160.png",
+      "altText": "Canister of disinfectant surface wipes",
+      "altTextKey": "alt.sku-wip-dis-160",
+      "aspectRatio": "1:1",
+      "objectFit": "contain"
+     }
+    }
+   ],
+   "labels": {
+    "shopByCategory": "Shop by Category",
+    "browseCatalog": "Browse Catalog",
+    "quickOrder": "Quick Order",
+    "empty": "No categories available yet",
+    "error": "We could not load the catalog. Try again."
+   },
+   "seo": {
+    "title": "Medical Supplies | Storefront",
+    "description": "Shop PPE, wound care and infection-control supplies with contract pricing.",
+    "canonical": "https://storefront.example.com/",
+    "robots": "index, follow",
+    "jsonLd": [
+     {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Storefront",
+      "url": "https://storefront.example.com/"
+     },
+     {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "url": "https://storefront.example.com/",
+      "potentialAction": {
+       "@type": "SearchAction",
+       "target": "https://storefront.example.com/search?q={search_term_string}",
+       "query-input": "required name=search_term_string"
+      }
+     }
+    ],
+    "ogType": "website",
+    "ogTitle": "Medical Supplies | Storefront",
+    "ogDescription": "Shop PPE, wound care and infection-control supplies with contract pricing.",
+    "ogImage": "https://storefront.example.com/assets/products/sku-nit-100.webp",
+    "ogUrl": "https://storefront.example.com/"
+   }
+  },
+  {
+   "fixtureId": "home-empty-promo-2",
+   "screenId": "SCR-012",
+   "state": "empty-promo",
+   "contractState": "ready",
+   "persona": "PER-BUYER",
+   "hero": {
+    "headline": "Pediatric supplies, sized for your patients",
+    "subcopy": "Pediatric masks, thermometers and exam supplies at Harborview Pediatrics contract prices. Check back for seasonal promotions.",
+    "ctaLabel": "Shop pediatric supplies",
+    "ctaHref": "/catalog/patient-care"
+   },
+   "showQuickOrderLink": true,
+   "productCategories": [
+    {
+     "id": "CAT-PPE-MASKS",
+     "name": "PPE / Masks",
+     "urlSlug": "ppe-masks",
+     "productCount": 86,
+     "imageUrl": null,
+     "altTextKey": "alt.category.ppe-masks"
+    },
+    {
+     "id": "CAT-DIAGNOSTICS",
+     "name": "Diagnostics",
+     "urlSlug": "diagnostics",
+     "productCount": 97,
+     "imageUrl": null,
+     "altTextKey": "alt.category.diagnostics"
+    },
+    {
+     "id": "CAT-PATIENT-CARE",
+     "name": "Patient Care",
+     "urlSlug": "patient-care",
+     "productCount": 129,
+     "imageUrl": null,
+     "altTextKey": "alt.category.patient-care"
+    },
+    {
+     "id": "CAT-INFECTION-CONTROL",
+     "name": "Infection Control",
+     "urlSlug": "infection-control",
+     "productCount": 174,
+     "imageUrl": null,
+     "altTextKey": "alt.category.infection-control"
+    }
+   ],
+   "primaryCtaLabel": "Shop pediatric supplies",
+   "primaryCtaTarget": "/category/root",
+   "emptyStateMessage": "No categories available.",
+   "errorMessage": "Unable to load storefront catalog.",
+   "featuredProducts": [
+    {
+     "id": "SKU-MSK-PED-50",
+     "name": "Pediatric Surgical Face Mask, Earloop",
+     "sku": "SKU-MSK-PED-50",
+     "urlSlug": "pediatric-surgical-face-mask-earloop",
+     "productUrl": "/product/SKU-MSK-PED-50",
+     "brand": "ClinicalWorks",
+     "unitPrice": 13.4,
+     "priceMissing": false,
+     "currencyIsoCode": "USD",
+     "unitOfMeasure": "box of 50",
+     "availabilityStatus": "InStock",
+     "image": {
+      "url": "assets/products/sku-msk-ped-50.png",
+      "altText": "Pediatric surgical face mask with earloops",
+      "altTextKey": "alt.sku-msk-ped-50",
+      "aspectRatio": "1:1",
+      "objectFit": "contain"
+     }
+    },
+    {
+     "id": "SKU-THM-DIG-01",
+     "name": "Digital Thermometer, Oral, 10-Second Read",
+     "sku": "SKU-THM-DIG-01",
+     "urlSlug": "digital-thermometer-oral-10-second-read",
+     "productUrl": "/product/SKU-THM-DIG-01",
+     "brand": "ClinicalWorks",
+     "unitPrice": 11.49,
+     "priceMissing": false,
+     "currencyIsoCode": "USD",
+     "unitOfMeasure": "each",
+     "availabilityStatus": "InStock",
+     "image": {
+      "url": "assets/products/sku-thm-dig-01.png",
+      "altText": "Digital oral thermometer with 10-second read",
+      "altTextKey": "alt.sku-thm-dig-01",
+      "aspectRatio": "1:1",
+      "objectFit": "contain"
+     }
+    },
+    {
+     "id": "SKU-NIT-100-S",
+     "name": "Nitrile Exam Gloves, Powder-Free, Small",
+     "sku": "SKU-NIT-100-S",
+     "urlSlug": "nitrile-exam-gloves-powder-free-small",
+     "productUrl": "/product/SKU-NIT-100-S",
+     "brand": "MedSupply Pro",
+     "unitPrice": 18.49,
+     "priceMissing": false,
+     "currencyIsoCode": "USD",
+     "unitOfMeasure": "box of 100",
+     "availabilityStatus": "InStock",
+     "image": {
+      "url": "assets/products/sku-nit-100-s.png",
+      "altText": "Box of powder-free nitrile exam gloves, small",
+      "altTextKey": "alt.sku-nit-100-s",
+      "aspectRatio": "1:1",
+      "objectFit": "contain"
+     }
+    },
+    {
+     "id": "SKU-SAN-GEL-8OZ",
+     "name": "Hand Sanitizer Gel, 70% Ethyl Alcohol, 8 fl oz",
+     "sku": "SKU-SAN-GEL-8OZ",
+     "urlSlug": "hand-sanitizer-gel-70-ethyl-alcohol-8-fl-oz",
+     "productUrl": "/product/SKU-SAN-GEL-8OZ",
+     "brand": "SafeAir",
+     "unitPrice": 5.85,
+     "priceMissing": false,
+     "currencyIsoCode": "USD",
+     "unitOfMeasure": "bottle of 8 fl oz",
+     "availabilityStatus": "InStock",
+     "image": {
+      "url": "assets/products/sku-san-gel-8oz.png",
+      "altText": "Bottle of 70 percent ethyl alcohol hand sanitizer gel",
+      "altTextKey": "alt.sku-san-gel-8oz",
+      "aspectRatio": "1:1",
+      "objectFit": "contain"
+     }
+    }
+   ],
+   "labels": {
+    "shopByCategory": "Shop by Category",
+    "browseCatalog": "Browse Catalog",
+    "quickOrder": "Quick Order",
+    "empty": "No categories available yet",
+    "error": "We could not load the catalog. Try again."
+   },
+   "seo": {
+    "title": "Medical Supplies | Storefront",
+    "description": "Shop PPE, wound care and infection-control supplies with contract pricing.",
+    "canonical": "https://storefront.example.com/",
+    "robots": "index, follow",
+    "jsonLd": [
+     {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Storefront",
+      "url": "https://storefront.example.com/"
+     },
+     {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "url": "https://storefront.example.com/",
+      "potentialAction": {
+       "@type": "SearchAction",
+       "target": "https://storefront.example.com/search?q={search_term_string}",
+       "query-input": "required name=search_term_string"
+      }
+     }
+    ],
+    "ogType": "website",
+    "ogTitle": "Medical Supplies | Storefront",
+    "ogDescription": "Shop PPE, wound care and infection-control supplies with contract pricing.",
+    "ogImage": "https://storefront.example.com/assets/products/sku-nit-100.webp",
+    "ogUrl": "https://storefront.example.com/"
+   }
+  },
+  {
+   "fixtureId": "home-error-1",
+   "screenId": "SCR-012",
+   "state": "error",
+   "contractState": "error",
+   "persona": "PER-BUYER",
+   "hero": null,
+   "showQuickOrderLink": true,
+   "productCategories": [],
+   "primaryCtaLabel": "Browse Catalog",
+   "primaryCtaTarget": "/category/root",
+   "emptyStateMessage": "No categories available.",
+   "errorMessage": "Unable to load storefront catalog.",
+   "featuredProducts": [],
+   "labels": {
+    "shopByCategory": "Shop by Category",
+    "browseCatalog": "Browse Catalog",
+    "quickOrder": "Quick Order",
+    "empty": "No categories available yet",
+    "error": "We could not load the catalog. Try again."
+   },
+   "seo": {
+    "title": "Medical Supplies | Storefront",
+    "description": "Shop PPE, wound care and infection-control supplies with contract pricing.",
+    "canonical": "https://storefront.example.com/",
+    "robots": "index, follow",
+    "jsonLd": [
+     {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Storefront",
+      "url": "https://storefront.example.com/"
+     },
+     {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "url": "https://storefront.example.com/",
+      "potentialAction": {
+       "@type": "SearchAction",
+       "target": "https://storefront.example.com/search?q={search_term_string}",
+       "query-input": "required name=search_term_string"
+      }
+     }
+    ],
+    "ogType": "website",
+    "ogTitle": "Medical Supplies | Storefront",
+    "ogDescription": "Shop PPE, wound care and infection-control supplies with contract pricing.",
+    "ogImage": "https://storefront.example.com/assets/products/sku-nit-100.webp",
+    "ogUrl": "https://storefront.example.com/"
+   }
+  },
+  {
+   "fixtureId": "home-error-2",
+   "screenId": "SCR-012",
+   "state": "error",
+   "contractState": "error",
+   "persona": "PER-BUYER",
+   "hero": null,
+   "showQuickOrderLink": true,
+   "productCategories": [],
+   "primaryCtaLabel": "Browse Catalog",
+   "primaryCtaTarget": "/category/root",
+   "emptyStateMessage": "No categories available.",
+   "errorMessage": "Unable to load storefront catalog.",
+   "featuredProducts": [],
+   "labels": {
+    "shopByCategory": "Shop by Category",
+    "browseCatalog": "Browse Catalog",
+    "quickOrder": "Quick Order",
+    "empty": "No categories available yet",
+    "error": "We could not load the catalog. Try again."
+   },
+   "seo": {
+    "title": "Medical Supplies | Storefront",
+    "description": "Shop PPE, wound care and infection-control supplies with contract pricing.",
+    "canonical": "https://storefront.example.com/",
+    "robots": "index, follow",
+    "jsonLd": [
+     {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Storefront",
+      "url": "https://storefront.example.com/"
+     },
+     {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "url": "https://storefront.example.com/",
+      "potentialAction": {
+       "@type": "SearchAction",
+       "target": "https://storefront.example.com/search?q={search_term_string}",
+       "query-input": "required name=search_term_string"
+      }
+     }
+    ],
+    "ogType": "website",
+    "ogTitle": "Medical Supplies | Storefront",
+    "ogDescription": "Shop PPE, wound care and infection-control supplies with contract pricing.",
+    "ogImage": "https://storefront.example.com/assets/products/sku-nit-100.webp",
+    "ogUrl": "https://storefront.example.com/"
+   }
+  },
+  {
+   "fixtureId": "home-loading-1",
+   "screenId": "SCR-012",
+   "state": "loading",
+   "contractState": "loading",
+   "persona": "PER-BUYER",
+   "hero": null,
+   "showQuickOrderLink": true,
+   "productCategories": [],
+   "primaryCtaLabel": "Browse Catalog",
+   "primaryCtaTarget": "/category/root",
+   "emptyStateMessage": "No categories available.",
+   "errorMessage": "Unable to load storefront catalog.",
+   "featuredProducts": [],
+   "labels": {
+    "shopByCategory": "Shop by Category",
+    "browseCatalog": "Browse Catalog",
+    "quickOrder": "Quick Order",
+    "empty": "No categories available yet",
+    "error": "We could not load the catalog. Try again."
+   },
+   "seo": {
+    "title": "Medical Supplies | Storefront",
+    "description": "Shop PPE, wound care and infection-control supplies with contract pricing.",
+    "canonical": "https://storefront.example.com/",
+    "robots": "index, follow",
+    "jsonLd": [
+     {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Storefront",
+      "url": "https://storefront.example.com/"
+     },
+     {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "url": "https://storefront.example.com/",
+      "potentialAction": {
+       "@type": "SearchAction",
+       "target": "https://storefront.example.com/search?q={search_term_string}",
+       "query-input": "required name=search_term_string"
+      }
+     }
+    ],
+    "ogType": "website",
+    "ogTitle": "Medical Supplies | Storefront",
+    "ogDescription": "Shop PPE, wound care and infection-control supplies with contract pricing.",
+    "ogImage": "https://storefront.example.com/assets/products/sku-nit-100.webp",
+    "ogUrl": "https://storefront.example.com/"
+   }
+  },
+  {
+   "fixtureId": "home-loading-2",
+   "screenId": "SCR-012",
+   "state": "loading",
+   "contractState": "loading",
+   "persona": "PER-BUYER",
+   "hero": null,
+   "showQuickOrderLink": true,
+   "productCategories": [],
+   "primaryCtaLabel": "Browse Catalog",
+   "primaryCtaTarget": "/category/root",
+   "emptyStateMessage": "No categories available.",
+   "errorMessage": "Unable to load storefront catalog.",
+   "featuredProducts": [],
+   "labels": {
+    "shopByCategory": "Shop by Category",
+    "browseCatalog": "Browse Catalog",
+    "quickOrder": "Quick Order",
+    "empty": "No categories available yet",
+    "error": "We could not load the catalog. Try again."
+   },
+   "seo": {
+    "title": "Medical Supplies | Storefront",
+    "description": "Shop PPE, wound care and infection-control supplies with contract pricing.",
+    "canonical": "https://storefront.example.com/",
+    "robots": "index, follow",
+    "jsonLd": [
+     {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Storefront",
+      "url": "https://storefront.example.com/"
+     },
+     {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "url": "https://storefront.example.com/",
+      "potentialAction": {
+       "@type": "SearchAction",
+       "target": "https://storefront.example.com/search?q={search_term_string}",
+       "query-input": "required name=search_term_string"
+      }
+     }
+    ],
+    "ogType": "website",
+    "ogTitle": "Medical Supplies | Storefront",
+    "ogDescription": "Shop PPE, wound care and infection-control supplies with contract pricing.",
+    "ogImage": "https://storefront.example.com/assets/products/sku-nit-100.webp",
+    "ogUrl": "https://storefront.example.com/"
+   }
+  }
+ ]
+}

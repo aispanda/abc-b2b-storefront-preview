@@ -81,7 +81,7 @@ test('dxp hooks stay verified and preview fallback uses labelled SLDS 2.264.3 va
   assert.equal(tokens.dxpHooks.summary.T2_literal_fallbacks, 6);
   assert.equal(tokens.dxpHooks.summary.T3_variable_dependencies, 7);
   assert.equal(tokens.dxpHooks.summary.U_unknown, 24);
-  assert.match(css, /GENERATED TOKEN LAYERS/);
+  assert.match(css, /GENERATED — SINGLE TOKEN FILE/);
   assert.match(css, /preview_fallback: verified Salesforce Lightning Design System 2\.264\.3 preview values/);
   assert.match(css, /--dxp-c-number-input-width: 5\.5rem; \/\* T2 literal fallback \*\//);
   assert.match(css, /--dxp-s-button-color: var\(--dxp-g-brand\); \/\* T3 dependency \*\//);
