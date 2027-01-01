@@ -4,8 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "generate": "node scripts/generate.mjs && node scripts/generate-components.mjs && node scripts/generate-screen-catalog.mjs && node scripts/generate-seo.mjs && node scripts/generate-ui-copy.mjs",
-    "generate:check": "node scripts/generate.mjs --check && node scripts/generate-components.mjs --check && node scripts/generate-screen-catalog.mjs --check && node scripts/generate-seo.mjs --check && node scripts/generate-ui-copy.mjs --check",
+    "generate": "node scripts/generate.mjs && node scripts/generate-components.mjs && node scripts/generate-screen-catalog.mjs && node scripts/generate-seo.mjs && node scripts/generate-ui-copy.mjs && node scripts/generate-crm-shells.mjs",
+    "generate:check": "node scripts/generate.mjs --check && node scripts/generate-components.mjs --check && node scripts/generate-screen-catalog.mjs --check && node scripts/generate-seo.mjs --check && node scripts/generate-ui-copy.mjs --check && node scripts/generate-crm-shells.mjs --check",
     "check:page-contracts": "node scripts/check-page-contracts.mjs",
     "check:pages": "node scripts/check-pages.mjs && node scripts/check-pages.mjs --seeded",
     "test:automation-v2": "node scripts/run-automation-v2.mjs",

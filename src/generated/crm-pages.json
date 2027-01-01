@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "scripts/generate-crm-shells.mjs",
+  "source": "fixtures/registers/pages.csv",
+  "pages": [
+    {
+      "pageId": "orders-list",
+      "object": "orders",
+      "objectApiName": "Order",
+      "mode": "list",
+      "shell": "SchemaListView",
+      "recordSelector": "none",
+      "recordId": null,
+      "patternIds": [
+        "PAT-HDR-001"
+      ],
+      "patterns": [
+        {
+          "patternId": "PAT-HDR-001",
+          "name": "page-header",
+          "shell": "AppShell/PageHeader",
+          "componentIds": "AppShell/PageHeader"
+        }
+      ],
+      "state": "Default",
+      "density": "comfy",
+      "viewports": [
+        "1280x800",
+        "390x844"
+      ],
+      "metaTitle": "CRM/orders-list",
+      "storyId": "crm-orders-list--default",
+      "storyFile": "src/stories/crm/orders-list.stories.jsx",
+      "route": "#/orders",
+      "resolvedRecord": null
+    },
+    {
+      "pageId": "order-detail",
+      "object": "orders",
+      "objectApiName": "Order",
+      "mode": "detail",
+      "shell": "SchemaRecordDetail",
+      "recordSelector": "first",
+      "recordId": "ORD-10471",
+      "patternIds": [
+        "PAT-HDR-001",
+        "PAT-HDR-002"
+      ],
+      "patterns": [
+        {
+          "patternId": "PAT-HDR-001",
+          "name": "page-header",
+          "shell": "AppShell/PageHeader",
+          "componentIds": "AppShell/PageHeader"
+        },
+        {
+          "patternId": "PAT-HDR-002",
+          "name": "highlights-panel",
+          "shell": "PageHeader",
+          "componentIds": "PageHeader"
+        }
+      ],
+      "state": "Details",
+      "density": "comfy",
+      "viewports": [
+        "1280x800",
+        "390x844"
+      ],
+      "metaTitle": "CRM/order-detail",
+      "storyId": "crm-order-detail--details",
+      "storyFile": "src/stories/crm/order-detail.stories.jsx",
+      "route": "#/orders/ORD-10471/show",
+      "resolvedRecord": {
+        "id": "ORD-10471",
+        "name": "ORD-2026-10471"
+      }
+    },
+    {
+      "pageId": "account-detail",
+      "object": "accounts",
+      "objectApiName": "Account",
+      "mode": "detail",
+      "shell": "SchemaRecordDetail",
+      "recordSelector": "first",
+      "recordId": "ACC-northgate-medical-center",
+      "patternIds": [
+        "PAT-HDR-001",
+        "PAT-HDR-002"
+      ],
+      "patterns": [
+        {
+          "patternId": "PAT-HDR-001",
+          "name": "page-header",
+          "shell": "AppShell/PageHeader",
+          "componentIds": "AppShell/PageHeader"
+        },
+        {
+          "patternId": "PAT-HDR-002",
+          "name": "highlights-panel",
+          "shell": "PageHeader",
+          "componentIds": "PageHeader"
+        }
+      ],
+      "state": "Details",
+      "density": "comfy",
+      "viewports": [
+        "1280x800",
+        "390x844"
+      ],
+      "metaTitle": "CRM/account-detail",
+      "storyId": "crm-account-detail--details",
+      "storyFile": "src/stories/crm/account-detail.stories.jsx",
+      "route": "#/accounts/ACC-northgate-medical-center/show",
+      "resolvedRecord": {
+        "id": "ACC-northgate-medical-center",
+        "name": "Northgate Medical Center"
+      }
+    }
+  ]
+}
