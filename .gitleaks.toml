@@ -14,7 +14,7 @@ regexes = ['''^[0-9a-f]{64}$''']
 # Synthetic image alt-text keys (alt.sku-*) in mock BFF data; not secrets.
 # Historical commits keep these lines, so allowlist by path + value shape.
 [[allowlists]]
-description = "Synthetic alt-text keys in mock BFF home data"
+description = "Synthetic alt-text keys in mock BFF home and search data"
 condition = "AND"
-paths = ['''^src/data/mock-bff/home\.json$''']
+paths = ['''^src/data/mock-bff/(home|search)\.json$''']
 regexes = ['''^alt\.[a-z0-9-]+$''']
