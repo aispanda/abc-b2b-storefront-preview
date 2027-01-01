@@ -28,7 +28,7 @@ await build({
 
 fs.mkdirSync(path.join(root, 'storybook-static'), { recursive: true });
 fs.writeFileSync(path.join(root, 'storybook-static', 'mock-site.html'), html);
-for (const f of ['sitemap.xml', 'robots.txt']) {
+for (const f of ['sitemap.xml', 'robots.txt', 'llms.txt']) {
   fs.copyFileSync(path.join(root, 'public', f), path.join(root, 'storybook-static', f));
   console.log(`WROTE storybook-static/${f}`);
 }

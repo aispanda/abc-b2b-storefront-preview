@@ -9,7 +9,7 @@ const root = new URL('..', import.meta.url).pathname;
 export const SOURCE_COLUMNS = ['sourceId','topic','claim','title','publisher','sourceType','url',
   'supportsScreens','supportsComponents','supportsAssets','keywords','appliesTo',
   'implementationRule','unknowns','status','dateChecked'];
-export const REQUIRED_TOPICS = ['quantity-rules','quantity-selector','uom','trash-remove','trash-icon','cart-api','baymard-cart-quantity','baymard-plp','baymard-forms','baymard-checkout','baymard-findability'];
+export const REQUIRED_TOPICS = ['quantity-rules','quantity-selector','uom','trash-remove','trash-icon','cart-api','baymard-cart-quantity','baymard-plp','baymard-forms','baymard-checkout','baymard-findability','seo-llms-txt'];
 const ALLOWED_HOSTS = ['help.salesforce.com','developer.salesforce.com','v1.lightningdesignsystem.com','www.lightningdesignsystem.com','baymard.com','medium.com'];
 function parseCsv(text) {
   const rows = []; let row = [], cell = '', q = false;

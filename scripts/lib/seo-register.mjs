@@ -1,7 +1,12 @@
 // Site-wide SEO framework: fixtures/registers/seo-metadata.csv is the ONE
 // register for every screen (30 screens; Phase 1 = 16). CSV is human-edited;
 // src/generated/seo-metadata.json + public/sitemap.xml + public/robots.txt
-// are generated (scripts/generate-seo.mjs), never hand-edited.
+// + public/llms.txt are generated (scripts/generate-seo.mjs), never hand-edited.
+// llms.txt follows the llmstxt.org structure Salesforce uses at
+// developer.salesforce.com/docs/llms.txt (SRC-SEO-001): H1, blockquote
+// summary, detail notes, then ## sections of [Name](absolute URL): notes.
+// It complements robots.txt/sitemap.xml for LLM agents; it never replaces
+// them, and it lists ONLY the indexable public catalog.
 // Indexable = public catalog only (Home/Category/Product). Search is
 // noindex,follow with a clean canonical. Every private/auth/transaction
 // screen is noindex,nofollow, no canonical, never in the sitemap.
@@ -104,5 +109,62 @@ export function checkSitemapRobots({ rows, sitemap, robots }) {
   }
   if (!sitemap.includes(`${SEO_ORIGIN}/product/`)) f.push('VQA-SEO-009 sitemap missing product URLs');
   if (!robots.includes(`Sitemap: ${SEO_ORIGIN}/sitemap.xml`)) f.push('VQA-SEO-010 robots.txt missing Sitemap line');
+  return f;
+}
+
+export function buildLlmsTxt({ rows, products }) {
+  const indexable = rows.filter((r) => r.indexable === 'true' && r.sitemapInclude === 'true');
+  if (!indexable.length) return '# Synthetic Storefront\n';
+  const cats = [...new Set(products.map((x) => x.category))];
+  const lines = [
+    '# Synthetic Storefront',
+    '',
+    '> Medical and facility supplies storefront: browse categories and products with SKUs, pack sizes (unit of measure), stock status and pricing. Public catalog only; cart, checkout, account and order pages require a buyer session and are not listed here.',
+    '',
+    'Generated from fixtures/registers/seo-metadata.csv by scripts/generate-seo.mjs; never hand-edit. Origin is a placeholder; production host substitutes the real domain and expands category/product instances from the live catalog. For crawlers use robots.txt and sitemap.xml; this file is the LLM-agent index of the same public catalog.',
+    '',
+    '## Catalog',
+    '',
+    `- [Home](${SEO_ORIGIN}/): storefront home, top categories and featured products.`,
+    `- [Category index](${SEO_ORIGIN}/category): all product categories.`,
+    ...cats.map((c) => `- [${c}](${SEO_ORIGIN}/category/${slug(c)}): products in ${c}, filterable by brand and price.`),
+    '',
+    '## Products',
+    '',
+    ...products.map((x) => `- [${x.name} (${x.id})](${SEO_ORIGIN}/product/${slug(x.id)}): ${x.brand}, ${x.category}, sold by ${x.uom}.`),
+    '',
+    '## Optional',
+    '',
+    `- [Sitemap](${SEO_ORIGIN}/sitemap.xml): every indexable catalog URL.`,
+    `- [Robots](${SEO_ORIGIN}/robots.txt): crawler rules; private routes are disallowed.`,
+    '',
+  ];
+  return lines.join('\n');
+}
+
+export function checkLlmsTxt({ rows, products, llms }) {
+  const f = [];
+  const text = String(llms || '');
+  if (!/^# \S/m.test(text)) f.push('VQA-SEO-011 llms.txt missing H1 title');
+  if (!/^> \S/m.test(text)) f.push('VQA-SEO-011 llms.txt missing blockquote summary');
+  for (const section of ['## Catalog', '## Products', '## Optional'])
+    if (!text.includes(section)) f.push(`VQA-SEO-011 llms.txt missing section ${section}`);
+  const links = [...text.matchAll(/^- \[[^\]]+\]\(([^)]+)\)/gm)].map((m) => m[1]);
+  if (!links.length) f.push('VQA-SEO-011 llms.txt has no markdown links');
+  for (const url of links)
+    if (!url.startsWith(`${SEO_ORIGIN}/`)) f.push(`VQA-SEO-011 llms.txt link not absolute origin URL: ${url}`);
+  if (/SCR-\d|CMP-\d|Lorem|TBD/.test(text)) f.push('VQA-SEO-011 llms.txt carries internal ID/placeholder');
+  // Agreement with register: every indexable instance listed, nothing private.
+  for (const c of [...new Set(products.map((x) => x.category))])
+    if (!links.includes(`${SEO_ORIGIN}/category/${slug(c)}`)) f.push(`VQA-SEO-012 llms.txt missing category ${c}`);
+  for (const x of products)
+    if (!links.includes(`${SEO_ORIGIN}/product/${slug(x.id)}`)) f.push(`VQA-SEO-012 llms.txt missing product ${x.id}`);
+  if (!links.includes(`${SEO_ORIGIN}/sitemap.xml`)) f.push('VQA-SEO-012 llms.txt missing sitemap link');
+  for (const r of rows.filter((x) => x.indexable !== 'true')) {
+    const path = r.routePath.replace(/\/\{[^}]+\}.*$/, '');
+    if (path && path !== '/' && r.screenId !== 'SCR-015' &&
+        links.some((u) => u === `${SEO_ORIGIN}${path}` || u.startsWith(`${SEO_ORIGIN}${path}/`)))
+      f.push(`VQA-SEO-012 llms.txt lists private route: ${path}`);
+  }
   return f;
 }

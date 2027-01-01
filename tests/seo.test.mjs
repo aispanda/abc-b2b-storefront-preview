@@ -40,3 +40,14 @@ test('VQA-SEO site-wide: home Organization/WebSite, search + private noindex', (
     assert.ok(seo.title.length <= 60 && !/SCR-/.test(seo.title), id);
   }
 });
+import { parseCsv, buildLlmsTxt, checkLlmsTxt } from '../scripts/lib/seo-register.mjs';
+test('VQA-SEO llms.txt: llmstxt structure, public catalog only, checker catches private link', () => {
+  const rows = parseCsv(fs.readFileSync(new URL('../fixtures/registers/seo-metadata.csv', import.meta.url), 'utf8'));
+  const llms = buildLlmsTxt({ rows, products });
+  assert.match(llms, /^# Synthetic Storefront\n\n> /);
+  assert.match(llms, /## Catalog[\s\S]*## Products[\s\S]*## Optional/);
+  assert.equal(fs.readFileSync(new URL('../public/llms.txt', import.meta.url), 'utf8'), llms);
+  assert.deepEqual(checkLlmsTxt({ rows, products, llms }), []);
+  const bad = llms + '- [Cart](https://storefront.example.com/cart): private\n';
+  assert.ok(checkLlmsTxt({ rows, products, llms: bad }).some((x) => x.startsWith('VQA-SEO-012')));
+});
