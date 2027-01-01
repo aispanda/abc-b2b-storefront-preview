@@ -3,8 +3,9 @@ import React from 'react';
 // SLDS sprite reuse: one <symbol> sprite (IconSprite, mounted once per
 // app/screen root), every icon is <svg><use href="#ico-name"/></svg>.
 // 24 viewBox, currentColor, 16px, decorative (text label accompanies).
-// Register: fixtures/icons.csv. Checker: scripts/check-icons.mjs
-// (VQA-ICO + VQA-IMG). Brand blue stays #0176d3 (owner lock), not #066AFE.
+// Register: fixtures/registers/assets.csv type=icon (single asset
+// register; icons are assets). Checker: scripts/check-registers.mjs
+// (REG-AST + VQA-ICO + VQA-IMG). Brand blue stays #0176d3 (owner lock), not #066AFE.
 const PATHS = {
   star: 'M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9l-5.4 2.9 1.1-6.1L3.2 9.4l6.1-.8z',
   trash: 'M3 6h18M8 6V4h8v2m1 0-1 14H8L7 6m4 4v6m4-6v6',
