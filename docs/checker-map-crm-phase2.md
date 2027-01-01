@@ -38,6 +38,10 @@ code is inside their scan scope where noted below.
   orphan record collections fail REG-OBJ-005/001 (N11/N12). Explicit
   schema highlightFields + searchPlaceholderKey are reference-checked
   (N13/N10).
+- REG-MOB-001..004 (check-mobile-tables, seeded) + admin-mobile.spec.js
+  gate mobile 390px list and related-list tables: stacked labelled cells,
+  no clipped columns, no hidden horizontal scroll, accessible hidden
+  header row, and no page-level overflow.
 
 ## Expansion rule
 New CRM/Phase 2 object = objects-schema.json entry + records in

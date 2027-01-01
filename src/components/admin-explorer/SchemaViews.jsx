@@ -59,8 +59,13 @@ function Column({ objectName, fieldName }) {
   const field = obj.fields[fieldName];
   return (
     <DataTable.Col source={fieldName} label={copy(field.labelKey)}>
-      <FieldCell objectName={objectName} fieldName={fieldName}
-        link={fieldName === obj.titleField} />
+      {/* data-label lets the <=640px stacked-card layout (admin-theme.css,
+          REG-MOB-001) name every value once the header row is hidden, so
+          no column is clipped or loses its meaning on a phone. */}
+      <span className="schema-cell" data-label={copy(field.labelKey)}>
+        <FieldCell objectName={objectName} fieldName={fieldName}
+          link={fieldName === obj.titleField} />
+      </span>
     </DataTable.Col>
   );
 }
@@ -105,7 +110,7 @@ export function SchemaListView({ objectName }) {
       actions={<span className="text-sm text-muted-foreground">{copy('storybook.admin.viewOnly')}</span>}>
       <FilterPills objectName={objectName} />
       <RecordCount />
-      <DataTable rowClick="show" bulkActionButtons={false}>
+      <DataTable rowClick="show" bulkActionButtons={false} className="schema-datatable">
         {columnsFor(objectName).map((fieldName) => (
           <Column key={fieldName} objectName={objectName} fieldName={fieldName} />
         ))}
@@ -157,7 +162,7 @@ function RelatedList({ objectName, related }) {
       <h3 className="font-semibold mb-2">{copy(related.titleKey)}</h3>
       <ReferenceManyField reference={related.childResource} target={related.foreignKey}
         label={copy(related.titleKey)} pagination={false}>
-        <DataTable rowClick="show" bulkActionButtons={false}>
+        <DataTable rowClick="show" bulkActionButtons={false} className="schema-datatable">
           {columnsFor(related.childResource, related.columns).map((fieldName) => (
             <Column key={fieldName} objectName={related.childResource} fieldName={fieldName} />
           ))}

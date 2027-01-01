@@ -92,5 +92,49 @@ body {
    in the vendored sidebar class list. */
 @utility rail-reset { translate: 0; }
 
-/* Keep long schema-driven search placeholders readable on mobile and desktop. */
-.schema-search { width: min(30rem, calc(100vw - 4rem)); }
+/* Keep long schema-driven search placeholders readable on mobile and desktop.
+   border-box + max-width: no preflight here, so padding/border otherwise
+   push the input past a 390px viewport (REG-MOB-004). */
+.schema-search { box-sizing: border-box; max-width: 100%; width: min(30rem, calc(100vw - 4rem)); }
+.schema-search input { box-sizing: border-box; max-width: 100%; }
+
+/* REG-MOB-001..004: list + related tables never clip a column on a
+   phone. The vendored table container scrolls sideways invisibly
+   (no scrollbar affordance on touch), which read as cut-off Product /
+   Carrier columns at 390px. Existing pattern first: the same generic
+   DataTable, reflowed to stacked cards at <=640px with the schema
+   label beside every value (data-label from SchemaViews Column).
+   Tokens only; no new component, no shadcn addition. */
+.schema-datatable,
+.schema-datatable *,
+.schema-datatable *::before,
+.schema-datatable *::after { box-sizing: border-box; }
+.schema-datatable { max-width: 100%; min-width: 0; }
+
+@media (max-width: 640px) {
+  .schema-datatable [data-slot="table-container"] { overflow-x: visible; }
+  .schema-datatable table,
+  .schema-datatable tbody,
+  .schema-datatable tr,
+  .schema-datatable td { display: block; width: 100%; }
+  /* Header row: visually hidden, still in the accessibility tree;
+     each cell carries its own label via data-label. */
+  .schema-datatable thead {
+    position: absolute; width: 1px; height: 1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+  }
+  .schema-datatable tr {
+    padding: var(--space-2) var(--space-3);
+    border-bottom: 1px solid var(--color-line);
+  }
+  .schema-datatable td { white-space: normal; padding: 4px 0; border: 0; }
+  .schema-cell {
+    display: flex; justify-content: space-between; align-items: baseline;
+    gap: var(--space-4); text-align: right; overflow-wrap: anywhere;
+  }
+  .schema-cell::before {
+    content: attr(data-label); flex: 0 0 38%; text-align: left;
+    color: var(--color-ink-muted); font-size: 12px; font-weight: 500;
+  }
+  .schema-datatable td:first-child .schema-cell { font-weight: 600; }
+}
