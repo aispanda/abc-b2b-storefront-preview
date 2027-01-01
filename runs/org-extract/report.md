@@ -1,20 +1,27 @@
 # Extraction report — ORGFARM slice 1 (patch revision 2)
 
-- **Task:** `apply-extraction-patch-rev2-and-org-run`
+- **Task:** `perfect-record-detail-and-list-view` — checkpoint (a) setup + org extraction
 - **Branch:** `feat/org-extract` (from preview `b834f6f`)
 - **Procedure:** coordinator-approved extraction procedure; Q1 viewport decision set to **BOTH** (1280x800 desktop + 390x844 mobile; mobile reported, never blocking).
-- **Patch:** `extraction-preview.patch` REVISION 2 (78,287 bytes) applied cleanly to `b834f6f`; revision 1 was not used.
-- **Patch's own check:** `tools/org-extract/check.mjs` is **not present in revision 2** (only `extract.mjs` and `lib.mjs` are in the patch). The patch's actual seeded checker, `node scripts/check-parity.mjs --seeded`, was run instead and reported `PASS seeded REG-PAR caught=7/7 clean=0`.
+- **Patch:** `extraction-preview.patch` REVISION 2 applied cleanly to `b834f6f`; revision 1 not used.
+- **Patch's own check:** `tools/org-extract/check.mjs` is absent from revision 2; the seeded checker `node scripts/check-parity.mjs --seeded` passed 7/7, and `npm run check:parity` passes on this tree.
 
-## Summary of results
+## Checkpoint (a) — sample-data enrichment and org extraction
 
-- **Org extractor (`--side org`):** exit `1` because of missing parts; **measured 280 / 344** expected property values across both viewports; **missing 64** values from **5 parked parts** (10 `GAP` lines = 5 parts × 2 viewports); **unstable: 0 reported** (the revision-2 tool has no separate unstable counter; captures containing missing parts exhausted the 30s settle timeout, all other captures settled with two identical measurements).
-- **Verified parts:** 18 of 23 `status=verified-org`; 5 remain `candidate` (parked, below). Gate counts unchanged: `report=9`, `block=0`, `off=14`.
-- **Replica extractor (`--side replica`):** exit `0`; `ORG-001/Record` 5/5 parts (35 values) and `ORG-003/List` 4/4 parts (31 values) at each viewport; total **132 values**, **problems=0**.
-- **Pixel check (`npm run org:diff`):** exit `1`; `pairs=4 failed=2`; **SIZE** on `PageHeader` and `SchemaListView` at 1280x800 (blocking) and at 390x844 (printed, non-blocking); `PathBar` is `UNBUILT` at both viewports because its gate is `off` and no replica diff image is made. No pixel percentage was produced for the SIZE pairs.
-- **Token reconciliation (`npm run org:tokens`, report only, not applied):** `CONFIRMED=3`, `CHANGED=2`, `REVIEW=1`, `LOCKED=0`, `CONFLICT=0`; candidate tokens `91 -> 86`. `CHANGED`: `--density-comfy-row-height` 40px→36.58px, `--state-hover-bg` #eef4ff→#f3f3f3. `REVIEW`: `--shadow-1` org `none`. No token rows were modified in this branch.
+Sample data added in ORGFARM only, under owner write authority:
+- Opportunity advanced one stage from Prospecting to **Qualification** (StageName set via the org path action; org's second stage value).
+- One Activity Task created on the sample Account: `Sample Task - Org Reference Capture` — created successfully; the Account Activity timeline now renders the item.
+- One Chatter feed post created on the sample Account: `Sample Chatter post - Org Reference Capture` — shared successfully; the Account Chatter feed now contains it (plus the automatic Task feed item).
+- No other objects or orgs were modified.
 
-## Per-part extractor counts
+Org extractor result after enrichment (`node tools/org-extract/extract.mjs --side org`):
+- **measured 334 / 344** expected property values; **missing 10** (5 props × 2 viewports) from **1 parked part**.
+- **22 of 23 parts verified-org**; **1 candidate** (`PageHeader.icon`).
+- **unstable: 0 reported** (revision-2 tool has no separate unstable counter; captures with all parts found settled with two identical measurements).
+- **GAP lines: 2** — `PageHeader.icon` at 1280x800 and 390x844 only.
+- Gate counts unchanged: `report=9`, `block=0`, `off=14`.
+
+### Per-part extractor counts
 
 Expected = properties per viewport from `selectors.csv`. Desktop = 1280x800, Mobile = 390x844.
 
@@ -28,7 +35,7 @@ Expected = properties per viewport from `selectors.csv`. Desktop = 1280x800, Mob
 | `PathBar` | ORG-002/Record | 9 | 9 | 9 | verified-org | off |
 | `PathBar.current` | ORG-002/Record | 10 | 10 | 10 | verified-org | off |
 | `PathBar.currentChevron` | ORG-002/Record | 3 | 3 | 3 | verified-org | off |
-| `PathBar.complete` | ORG-002/Record | 3 | 0 | 0 | candidate | off |
+| `PathBar.complete` | ORG-002/Record | 3 | 3 | 3 | verified-org | off |
 | `PathBar.incomplete` | ORG-002/Record | 3 | 3 | 3 | verified-org | off |
 | `SchemaListView` | ORG-003/List | 7 | 7 | 7 | verified-org | report |
 | `SchemaListView.headCell` | ORG-003/List | 13 | 13 | 13 | verified-org | report |
@@ -38,161 +45,34 @@ Expected = properties per viewport from `selectors.csv`. Desktop = 1280x800, Mob
 | `SchemaRecordDetail.fieldLabel` | ORG-001/Record | 5 | 5 | 5 | verified-org | off |
 | `SchemaRecordDetail.fieldValue` | ORG-001/Record | 10 | 10 | 10 | verified-org | off |
 | `SchemaRecordDetail.tabActive` | ORG-001/Record | 11 | 11 | 11 | verified-org | off |
-| `Activity` | ORG-001/Activity | 5 | 0 | 0 | candidate | off |
-| `Activity.item` | ORG-001/Activity | 9 | 0 | 0 | candidate | off |
-| `Feed.item` | ORG-001/Feed | 10 | 0 | 0 | candidate | off |
+| `Activity` | ORG-001/Activity | 5 | 5 | 5 | verified-org | off |
+| `Activity.item` | ORG-001/Activity | 9 | 9 | 9 | verified-org | off |
+| `Feed.item` | ORG-001/Feed | 10 | 10 | 10 | verified-org | off |
 | `AnalyticsCanvas.reportHeadCell` | ORG-004/Report | 11 | 11 | 11 | verified-org | off |
 | `AnalyticsCanvas.dashboardCard` | ORG-005/Dashboard | 8 | 8 | 8 | verified-org | off |
 
-Measured totals: 280 rows in `fixtures/registers/org-measurements.csv` (140 per viewport). Missing totals: 64 prop-values (32 per viewport).
+### What the enrichment un-parked
 
-## Selector and capture corrections made from the live org DOM
+- `PathBar.complete` — now measured at both viewports after the Opportunity moved to Qualification (first path step renders `slds-is-complete`).
+- `Activity` and `Activity.item` — now measured at both viewports after the sample Task existed; `Activity` selector was corrected on the live DOM to `.skip-timeline-wrapper` (the candidate `.slds-timeline` container does not exist in the org Activity tab).
+- `Feed.item` — now measured at both viewports after the sample Chatter post.
 
-- `ORG-001/Record`: `activate` set to the **Details** tab (`role=tab[name="Details"]`) so `SchemaRecordDetail.fieldLabel` and `SchemaRecordDetail.fieldValue` measure the record-detail fields (the default Related landing tab has no `.slds-form-element__label`/`.slds-form-element__static` nodes).
-- `SchemaListView.headCell`: org selector corrected to `table.slds-table thead th lightning-primitive-header-factory` (the visible header renderer lives inside the `th`; the `th` itself is zero-height under SLDS 2).
-- `ORG-004/Report`: frame selector corrected to `iframe#waveApexPage`; `AnalyticsCanvas.reportHeadCell` corrected to `table.data-grid-table th.data-grid-header-cell`.
-- `ORG-005/Dashboard`: frame selector corrected to `iframe#waveApexPage`; `AnalyticsCanvas.dashboardCard` corrected to `article.dashGridItem` (the `.widget` wrapper contains it).
-- All remaining verified selectors matched the live org as supplied in revision 2.
+### Parked part (X7)
 
-## Parked parts (X7)
+- `PageHeader.icon` (ORG-001/Record, both viewports): **genuinely parked**. The org Account header icon is a slotted `force-social-record-avatar-wrapper` containing `force-record-avatar` (with an inner `.record-avatar-container`), not the candidate `.slds-icon-standard-account` node. No selector was forced; the part remains `candidate` and no value is fabricated.
 
-These 5 parts are parked as `status=candidate`; no values are fabricated and their gates remain as supplied (`PageHeader.icon` report; the other four are `off`):
+### Selector and capture corrections retained in this branch
 
-1. `PageHeader.icon` — the Account header renders a slotted `force-social-record-avatar-wrapper` / `force-record-avatar` component, not the candidate `.slds-icon-standard-account` element; no equivalent computed-style icon node was available to map to `--obj-account`.
-2. `PathBar.complete` — the sample Opportunity is at the first stage (`Prospecting`); the active path renders no `slds-is-complete` step (all later steps are `slds-is-incomplete`).
-3. `Activity` — the Account Activity tab renders no `.slds-timeline` element (no activities on the sample Account).
-4. `Activity.item` — no `.slds-timeline__item_expandable` items render (same empty activity state).
-5. `Feed.item` — the Account Chatter feed has no `.slds-feed__item` posts.
+- `ORG-001/Record`: `activate` set to the **Details** tab (`role=tab[name="Details"]`) so `SchemaRecordDetail.fieldLabel` and `fieldValue` measure record-detail fields.
+- `SchemaListView.headCell`: `table.slds-table thead th lightning-primitive-header-factory`.
+- `Activity`: `.skip-timeline-wrapper`.
+- `ORG-004/Report` and `ORG-005/Dashboard`: frame selector `iframe#waveApexPage`; report header `table.data-grid-table th.data-grid-header-cell`; dashboard card `article.dashGridItem`.
 
-## Replica and visual diff details
+### Org evidence — Q2 Analytics API configuration
 
-- Replica measured stories: `crm-account-detail--details` (5 gate-enabled parts) and `crm-orders-list--default` (4 gate-enabled parts), at both viewports.
-- Diff landmark images: `org` and `replica` under `diff/{org,replica}/{1280x800,390x844}/`; no `result` image was written because both paired landmarks hit `SIZE` before pixel comparison.
-- `visual-ratchet.csv` remains header-only (no completed pixel pair).
-- The replication fixes for the two SIZE landmarks are not part of this extraction-only branch; they are reported as open differences for coordinator review.
+Report `Orders by Status` (SUMMARY, Orders/OrderList; columns ORDER_NUMBER, ACCOUNT_NAME, ORDER_TOTAL_AMOUNT; grouping ORDER_STATUS Asc; aggregate RowCount; filters []) and dashboard `Orders Overview` (one Report component, Bar visualization, source report `Orders by Status`, grouping ORDER_STATUS, aggregate RowCount). The raw configuration with record/folder IDs is parked only in the private Drive inbox (`q2-analytics-config.json`); the public repo keeps the sanitised facts above, per coordinator ruling.
 
-## ORG evidence — Q2 Analytics API configuration (captured via authenticated Analytics API `describe`)
+### Checkpoint status
 
-The report and dashboard were created in ORGFARM per owner decision Q2 (16:55 EST). Their driving definitions were captured from the live Analytics API describe responses; IDs/owner/folder coordinates are omitted from this public-repo report.
-
-```json
-{
-  "report": {
-    "name": "Orders by Status",
-    "reportFormat": "SUMMARY",
-    "reportType": {
-      "label": "Orders",
-      "type": "OrderList"
-    },
-    "detailColumns": [
-      "ORDER_NUMBER",
-      "ACCOUNT_NAME",
-      "ORDER_TOTAL_AMOUNT"
-    ],
-    "groupingsDown": [
-      {
-        "dateGranularity": "None",
-        "name": "ORDER_STATUS",
-        "sortAggregate": null,
-        "sortOrder": "Asc"
-      }
-    ],
-    "groupingsAcross": [],
-    "aggregates": [
-      "RowCount"
-    ],
-    "reportFilters": [],
-    "standardFilters": null,
-    "standardDateFilter": {
-      "column": "ORDER_EFFECTIVE_DATE",
-      "durationValue": "CUSTOM",
-      "endDate": null,
-      "startDate": null
-    },
-    "sortBy": [],
-    "chart": null,
-    "dashboardSetting": null
-  },
-  "dashboard": {
-    "name": "Orders Overview",
-    "dashboardType": "SpecifiedUser",
-    "chartTheme": "light",
-    "colorPalette": "unity",
-    "filters": [],
-    "layout": {
-      "numColumns": 12,
-      "rowHeight": 36,
-      "components": [
-        {
-          "colspan": 4,
-          "column": 0,
-          "row": 0,
-          "rowspan": 8
-        }
-      ]
-    },
-    "components": [
-      {
-        "aggregates": [
-          {
-            "name": "RowCount"
-          }
-        ],
-        "componentFilters": [],
-        "filterColumns": [],
-        "groupings": [
-          {
-            "inheritedReportSort": null,
-            "name": "ORDER_STATUS",
-            "sortAggregate": null,
-            "sortOrder": "Asc"
-          }
-        ],
-        "ignoreDashboardFilters": false,
-        "maxRows": null,
-        "reportFormat": "SUMMARY",
-        "useReportChart": false,
-        "visualizationType": "Bar",
-        "visualizationProperties": {
-          "axisRange": {
-            "max": null,
-            "min": null,
-            "rangeType": "auto"
-          },
-          "decimalPrecision": -1,
-          "displayUnits": "auto",
-          "groupByType": "none",
-          "legendPosition": "Bottom",
-          "referenceLineColors": [],
-          "referenceLineValues": [],
-          "showChatterPhotos": false
-        },
-        "type": "Report",
-        "header": "Orders by Status",
-        "sourceReport": "Orders by Status"
-      }
-    ]
-  }
-}
-```
-
-## Files landed in the branch
-
-- `fixtures/registers/org-captures.csv` (8 rows; frame fixes for ORG-004/005, Details activation for ORG-001/Record)
-- `fixtures/registers/selectors.csv` (23 rows; 4 selector corrections as above; 18 verified-org, 5 candidate)
-- `fixtures/registers/org-measurements.csv` (280 measured property rows)
-- `fixtures/registers/visual-ratchet.csv` (header only; no completed pixel pair)
-- patch code, tests and template checks from `extraction-preview.patch` revision 2
-- this report at `templates/extraction-report.md` (and mirrored at `runs/org-extract/report.md`)
-
-## Verification commands (branch)
-
-- `npm ci` — exit 0
-- `node scripts/check-parity.mjs && node scripts/check-parity.mjs --seeded` — `PASS REG-PAR parts=23 verified-org=18 block=0 report=9 measurements=280`; `PASS seeded REG-PAR caught=7/7 clean=0`
-- `npm run check:all` — exit 0 (26 checks; includes `check:parity`, `check:evidence`, `check:screenshots`)
-- `npm run generate:check` — exit 0
-- `npm test` — exit 0 (219 passed)
-- `npm run test:automation-v2` — exit 0 (`stories=694 contractStories=666 additionalStories=28 errors=0`, seeds 40 caught, artifact failures 0)
-- `npm run build-storybook` — exit 0
-- `npm run org:extract -- --side org` — exit 1 (10 GAP lines; see table above)
-- `npm run org:diff` (`--side replica` + visual-diff) — replica exit 0; visual-diff exit 1 (4 pairs, 2 desktop SIZE failures)
+- Checkpoint (a) lands the enrichment-driven **org-measurements.csv** rows (334), selector statuses (22 verified-org / 1 parked), and this report.
+- Token application, layout/SIZE fixes, replica re-measure and side-by-side owner-gate evidence are **not** in this checkpoint; they follow in checkpoint (b) and (c) per the coordinator's split.
