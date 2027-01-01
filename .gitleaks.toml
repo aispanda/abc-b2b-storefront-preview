@@ -1,0 +1,12 @@
+title = "Storefront preview gitleaks config"
+
+[extend]
+useDefault = true
+
+# Asset register sha256 column: public image content hashes, not secrets.
+# Both the path and a 64-hex value must match.
+[[allowlists]]
+description = "Public product image sha256 hashes in assets register"
+condition = "AND"
+paths = ['''^fixtures/registers/assets\.csv$''']
+regexes = ['''^[0-9a-f]{64}$''']

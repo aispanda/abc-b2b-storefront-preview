@@ -1,6 +1,6 @@
 # ui-copy duplicate-text ask list
 
-Rajeev direction 2026-12-31: ask before merging duplicates; semantic/context
+Owner direction 2026-12-31: ask before merging duplicates; semantic/context
 variants may legitimately share text. Checker REG-COPY-013 fails if a
 duplicate text is not listed here as an open ask (heading form: the text in
 double quotes). Resolved entries below deliberately do not use that form, so

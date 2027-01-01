@@ -102,22 +102,32 @@ if (!seeded) {
   if (findings.length) { findings.forEach((x) => console.error(`ERROR ${x}`)); process.exit(1); }
   console.log(`PASS check-tokens tokens=${parseCsv(real.csvText).length - 1} findings=0`);
 } else {
+  // Self-contained fixture: seeded mutations must not depend on the live
+  // register contents, and each asserts its exact finding message.
+  const base = {
+    csvText: 'name,value,role,source,notes\n--seed-text,#111111,seed body,x,y\n--seed-panel,#222222,seed panel,x,y\n',
+    cssText: ':root{--font-family-sans: sans; --color-accent: #0176d3; --seed-text: #111111; --seed-panel: #222222;}',
+    specFileExists: false,
+    importTexts: {},
+    usageText: 'var(--seed-text) var(--seed-panel)',
+  };
+  if (check(base).length) { console.error(`SEEDED BASE NOT CLEAN: ${JSON.stringify(check(base))}`); process.exit(1); }
   const mutations = [
-    { ...real, specFileExists: true },
-    { ...real, csvText: real.csvText.replace('name,value', 'name,val') },
-    { ...real, csvText: `${real.csvText}--spec-text,#111111,other role,x,y\n` },
-    { ...real, csvText: `${real.csvText}--spec-text-2,#222222,body text (high emphasis neutral),x,y\n` },
-    { ...real, csvText: `${real.csvText}--spec-dup,#2e2e2e,another role,x,y\n` },
-    { ...real, cssText: real.cssText.replace('--spec-text: #2e2e2e;', '--spec-text: #000000;') },
-    { ...real, csvText: `${real.csvText}--spec-unused,#123456,unused role,x,y\n`, cssText: `${real.cssText}\n:root{--spec-unused: #123456;}` },
-    { ...real, cssText: `${real.cssText}\n:root{--font-family-sans: serif;}` },
-    { ...real, importTexts: { ...real.importTexts, 'src/styles/x.css': ':root{--spec-x: 1px;}' } },
+    [{ ...base, specFileExists: true }, 'REG-TOK-001 second token file'],
+    [{ ...base, csvText: base.csvText.replace('name,value', 'name,val') }, 'REG-TOK-002 tokens.csv header name,val,role,source,notes'],
+    [{ ...base, csvText: `${base.csvText}--seed-text,#333333,other role,x,y\n` }, 'REG-TOK-003 duplicate token name --seed-text'],
+    [{ ...base, csvText: `${base.csvText}--seed-text-2,#333333,seed body,x,y\n` }, 'REG-TOK-004 duplicate role "seed body"'],
+    [{ ...base, csvText: `${base.csvText}--seed-dup,#111111,another role,x,y\n` }, 'REG-TOK-005 literal #111111 repeated'],
+    [{ ...base, cssText: base.cssText.replace('--seed-text: #111111;', '--seed-text: #000000;') }, 'REG-TOK-006 --seed-text missing/drifted'],
+    [{ ...base, csvText: `${base.csvText}--seed-unused,#123456,unused role,x,y\n`, cssText: `${base.cssText}\n:root{--seed-unused: #123456;}` }, 'REG-TOK-007 unused token --seed-unused'],
+    [{ ...base, cssText: `${base.cssText}\n:root{--font-family-sans: serif;}` }, 'REG-TOK-008 --font-family-sans defined 2 times'],
+    [{ ...base, importTexts: { 'src/styles/x.css': ':root{--spec-x: 1px;}' } }, 'REG-TOK-009 token definition outside tokens.generated.css in src/styles/x.css'],
   ];
   let caught = 0;
-  mutations.forEach((m, i) => {
+  mutations.forEach(([m, expected], i) => {
     const f = check(m);
-    if (f.some((x) => x.includes(`REG-TOK-00${i + 1}`))) caught += 1;
-    else console.error(`SEEDED MISS REG-TOK-00${i + 1}: ${JSON.stringify(f)}`);
+    if (f.some((x) => x.includes(expected))) caught += 1;
+    else console.error(`SEEDED MISS REG-TOK-00${i + 1} want "${expected}": ${JSON.stringify(f)}`);
   });
   if (caught !== mutations.length) process.exit(1);
   console.log(`PASS check-tokens --seeded findings=${caught}`);

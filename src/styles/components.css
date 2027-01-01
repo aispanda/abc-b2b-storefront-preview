@@ -162,6 +162,8 @@
   gap: var(--space-4);
 }
 
+/* Global by design (not slice-scoped): every screen preview uses the same
+   one-level border instead of shadow; nested children flatten below. */
 .screen-component {
   box-sizing: border-box;
   display: grid;
