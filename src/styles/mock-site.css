@@ -56,3 +56,6 @@ table.ms-table{width:100%;border-collapse:collapse;background:#fff}table.ms-tabl
 :focus-visible{outline:2px solid #0b5cab;outline-offset:2px}
 @media(max-width:900px){.ms-grid{grid-template-columns:repeat(2,1fr)}.ms-layout,.ms-pdp,.ms-cart,.ms-cols{grid-template-columns:1fr}.ms-filters,.ms-rail{position:static}}
 @media(max-width:560px){.ms-wrap{padding:0 16px}.ms-grid,.ms-grid2{grid-template-columns:1fr}.ms-line{grid-template-columns:72px 1fr}.ms-line img{width:72px}}
+
+/* VQA-NEST: nested grouping is flat; notices/badges/controls/tables exempt. */
+.ms-panel .ms-panel,.ms-panel .ms-card,.ms-card .ms-card,.ms-card .ms-panel,.ms-hero .ms-card,.ms-hero .ms-panel{border:0;border-radius:0;padding:0;background:transparent;box-shadow:none}

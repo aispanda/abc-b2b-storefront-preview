@@ -175,10 +175,46 @@
   color: var(--color-ink);
 }
 
+/* VQA-NEST: one bordered grouping level only. Child components inside a
+   bordered parent are flat sections (gap + heading + field dividers),
+   never a second card. GAP placeholders keep a dashed diagnostic outline
+   (documented exception, not a buyer surface). */
 .screen-component .screen-component {
   box-shadow: none;
-  border: 1px solid var(--color-line);
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  background: transparent;
+}
+.screen-component .screen-component--gap {
+  border: 1px dashed var(--color-line-strong);
+  border-radius: var(--radius-md, 0.25rem);
   padding: var(--space-4);
+  background: var(--color-surface-2);
+}
+/* Ancestors of real product/filter cards flatten so those cards are the
+   sole bordered level (Storybook component framing included). */
+.screen-component:has(.slice-product, .slice-filters) {
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+/* Component framing flattens when the content already carries its own
+   surface (media placeholder, bundle rows, action example, notice,
+   quantity card): inner fill is the one separation. */
+.component-preview:has(> .media-placeholder, .bundle-list, .screen-action-example, > .state-notice, .quantity-card) {
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+/* Action example nested in a card: soft fill only, no second border. */
+.screen-component .screen-action-example,
+.component-preview .screen-action-example {
+  border: 0;
 }
 
 .screen-component-head {

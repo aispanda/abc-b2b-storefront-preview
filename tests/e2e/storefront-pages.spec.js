@@ -477,3 +477,21 @@ test('VQA-SEO-001..004 slice head contract', async ({ page }) => {
   h = await head();
   expect(h.robots).toContain('noindex'); expect(h.canonical).toBeNull();
 });
+
+test('VQA-NEST: no nested card on slice and generic pages', async ({ page }) => {
+  for (const [screenId, stateId] of [['SCR-013','populated'],['SCR-015','available'],['SCR-001','populated'],['SCR-002','populated'],['SCR-027','populated']]) {
+    const screen = pagesCatalog.pages.find((p) => p.id === screenId);
+    if (!screen.states.some((s) => s.stateId === stateId)) continue;
+    await openPage(page, screen, stateId);
+    const bad = await page.evaluate(() => {
+      const sel = '.screen-component,.component-preview,.quantity-card,.slice-product,.slice-filters,.media-placeholder,.bundle-list li,.screen-action-example';
+      const bordered = (n) => { const s = getComputedStyle(n); return parseFloat(s.borderTopWidth) > 0 && s.borderTopStyle !== 'none' && s.borderTopStyle !== 'dashed'; };
+      const filled = (n) => n.matches('.media-placeholder,.bundle-list li,.screen-action-example');
+      return [...document.querySelectorAll(sel)]
+        .filter((n) => bordered(n) || filled(n))
+        .filter((n) => { const a = n.parentElement?.closest(sel); return a && bordered(a); })
+        .map((n) => `${n.className} inside ${n.parentElement.closest(sel).className}`);
+    });
+    expect(bad, `${screenId}/${stateId}`).toEqual([]);
+  }
+});

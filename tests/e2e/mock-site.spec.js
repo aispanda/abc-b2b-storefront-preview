@@ -147,3 +147,17 @@ test('no top banner or mock disclaimer; single footer note only', async ({ page 
     await expect(page.locator('footer')).toHaveText('Prices and availability are sample data.');
   }
 });
+
+test('VQA-NEST: no nested card/panel on any mock screen', async ({ page }) => {
+  for (const [hash] of ROUTES) {
+    await page.goto(`/mock-site.html${hash}`);
+    const bad = await page.evaluate(() => {
+      const sel = '.ms-card,.ms-panel,.ms-hero';
+      const bordered = (n) => { const s = getComputedStyle(n); return parseFloat(s.borderTopWidth) > 0 && s.borderTopStyle !== 'none'; };
+      return [...document.querySelectorAll(sel)].filter(bordered)
+        .filter((n) => n.parentElement?.closest(sel) && bordered(n.parentElement.closest(sel)))
+        .map((n) => `${n.className} inside ${n.parentElement.closest(sel).className}`);
+    });
+    expect(bad, hash).toEqual([]);
+  }
+});
