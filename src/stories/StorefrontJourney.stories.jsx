@@ -6,6 +6,7 @@ import {
 } from '../components/StorefrontJourney.jsx';
 import { copy } from '../lib/ui-copy.js';
 import { OrderSummary } from '../components/OrderSummary.jsx';
+import { computeCartTotals } from '../lib/commercial-rules.js';
 import '../styles/mock-site.css';
 
 // Canonical interactive components: the clickable mock renders these
@@ -14,7 +15,7 @@ const meta = { title: 'Phase 1/Journey Components', parameters: { layout: 'fulls
 export default meta;
 const noop = () => {};
 const subtotal = journeyProducts[0].price * 2;
-const totals = { subtotal, disc: 0, tax: subtotal * 0.08, total: subtotal * 1.08 };
+const totals = computeCartTotals({ lines: [{ quantity: 2, unitPrice: journeyProducts[0].price }] });
 const cart = [{ sku: journeyProducts[0].id, quantity: 2 }];
 
 export const JourneyApp = { render: () => <StorefrontJourneyApp /> };
@@ -49,7 +50,7 @@ export const Address = { render: () => <AddressForm go={noop} onSave={noop} /> }
 export const OrderSummaryRows = { render: () => (
   <OrderSummary rows={[
     { label: copy('mock.common.subtotal'), value: subtotal },
-    { label: copy('mock.common.shipping'), value: copy('mock.common.free') },
+    { label: copy('mock.common.shipping'), value: totals.shipping || copy('mock.common.free') },
     { label: copy('mock.common.tax'), value: totals.tax },
     { label: copy('mock.common.total'), value: totals.total, grand: true },
   ]} />) };
@@ -58,3 +59,8 @@ export const OrderSummarySlice = { render: () => (
     { label: copy('mock.common.subtotal'), value: subtotal },
     { label: copy('mock.common.total'), value: totals.total, grand: true },
   ]} />) };
+
+export const QuoteRequest = {
+  render: () => <QuotePanel user={null} onClose={noop}
+    items={[{ sku: journeyProducts[4].id, name: journeyProducts[4].name, quantity: 1 }]} />,
+};

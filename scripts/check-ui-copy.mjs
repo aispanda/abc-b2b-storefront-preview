@@ -9,11 +9,17 @@ import { join } from 'node:path';
 import { parseCsv } from './lib/seo-register.mjs';
 const root = new URL('..', import.meta.url).pathname;
 // Data/code literals that are not labels: mock order/coupon codes,
-// fixture user name, address-type option values, currency.
-const ALLOW = new Set(['WELCOME10', 'ORD-10501', 'ORD-2026-10501', 'Jordan Ellis',
+// address-type option values, currency. (Persona name removed from
+// this allowlist 2027-01-01: AuthPage reads it from the profile
+// fixture now — Grok PR28 M2.)
+const ALLOW = new Set(['ORD-10501', 'ORD-2026-10501', 'Enter', // keyboard key name, not a label
   'Shipping', 'Billing', 'USD', 'US',
   // Fixture data-point names used as lookup keys (values are ui-copy):
   'Cart line product name', 'Cart line total', 'Cart line quantity',
+  // LWR component-name lookup keys (src/lib/page-applicability.js,
+  // matched against register data, never rendered as labels):
+  'Button', 'Checkout Button', 'Request Quote', 'Reorder Button',
+  'Cart Items', 'Remove cart line',
   'Coupon code placeholder', 'Applied promotion adjustment',
   'Cart product subtotal', 'Cart quote help',
   // Quantity story fixture state keys:
@@ -61,7 +67,7 @@ export function checkUiCopy({ csvText, generatedText, sources, askText = '' }) {
     // Generated story meta titles are screen-title register data, not labels.
     const raw = /src\/stories\/(pages|screens)\//.test(file) ? raw0.replace(/^\s*title:.*$/gm, '') : raw0;
     const src = raw.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/[^\n]*/g, '') // strip block+line comments
-      .replace(/new Error\(`[^`]*`\)/g, ''); // developer errors, not buyer labels
+      .replace(/new Error\((?:`[^`]*`|'[^']*'|"[^"]*")\)/g, ''); // developer errors, not buyer labels
     for (const m of src.matchAll(/copy\('([^']+)'/g)) {
       used.add(m[1]);
       if (!keys.has(m[1])) f.push(`REG-COPY-006 ${file} uses missing ui-copy key ${m[1]}`);
@@ -100,9 +106,12 @@ const files = () => ({
   generatedText: existsSync(join(root, 'src/generated/ui-copy.json')) ? read('src/generated/ui-copy.json') : '',
   sources: Object.fromEntries([
     'src/mock-site.jsx', 'src/mock-site-config.js',
-    ...readdirSync(join(root, 'src/components')).filter((x) => x.endsWith('.jsx')).map((x) => `src/components/${x}`),
+    // Recursive components + all of src/lib (Grok PR28 M1/M2).
+    ...['src/components', 'src/lib'].flatMap((dir) => readdirSync(join(root, dir), { recursive: true })
+      .map((x) => `${dir}/${String(x).replaceAll('\\', '/')}`)
+      .filter((x) => x.endsWith('.jsx') || x.endsWith('.js'))),
     'src/stories/Phase1Interactions.stories.jsx', 'src/stories/QuantitySelector.stories.jsx',
-    'src/stories/StorefrontComponents.stories.jsx', 'src/stories/StorefrontJourney.stories.jsx', 'src/lib/seo.js',
+    'src/stories/StorefrontComponents.stories.jsx', 'src/stories/StorefrontJourney.stories.jsx',
     ...['pages', 'screens'].flatMap((d) => readdirSync(join(root, 'src/stories', d))
       .filter((x) => x.endsWith('.stories.jsx')).map((x) => `src/stories/${d}/${x}`)),
   ].map((f) => [f, read(f)])),

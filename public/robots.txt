@@ -17,6 +17,7 @@ Disallow: /checkout/split-shipment
 Disallow: /forgot-password
 Disallow: /lists
 Disallow: /login
+Disallow: /order
 Disallow: /order-templates
 Disallow: /orders
 Disallow: /profile

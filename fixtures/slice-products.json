@@ -46,9 +46,9 @@
         "latexFree": true
       },
       "quantityRule": {
-        "min": 1,
+        "min": 2,
         "max": 50,
-        "step": 1
+        "step": 2
       },
       "imageUrl": "assets/products/sku-msk-50.webp",
       "imageAlt": "Surgical face mask with earloops"

@@ -17,12 +17,12 @@ Generated from fixtures/registers/seo-metadata.csv by scripts/generate-seo.mjs; 
 
 ## Products
 
-- [Nitrile Exam Gloves, Powder-Free, Medium (SKU-NIT-100)](https://storefront.example.com/product/sku-nit-100): MedSupply Pro, PPE / Gloves, sold by box of 100.
-- [Surgical Face Mask, Earloop (SKU-MSK-50)](https://storefront.example.com/product/sku-msk-50): SafeAir, PPE / Masks, sold by box of 50.
-- [Luer-Lock Syringe 10 mL, Sterile (SKU-SYR-10)](https://storefront.example.com/product/sku-syr-10): ClinicalWorks, Injection, sold by pack of 50.
-- [Alcohol Prep Pads, Medium (SKU-PAD-100)](https://storefront.example.com/product/sku-pad-100): ClinicalWorks, Wound Care, sold by box of 100.
-- [N95 Respirator, Fit-Tested (SKU-MSK-N95)](https://storefront.example.com/product/sku-msk-n95): SafeAir, PPE / Respiratory, sold by box of 20.
-- [Isolation Gown, Level 2 (SKU-GWN-10)](https://storefront.example.com/product/sku-gwn-10): MedSupply Pro, PPE / Gowns, sold by pack of 10.
+- [Nitrile Exam Gloves, Powder-Free, Medium (SKU-NIT-100)](https://storefront.example.com/product/SKU-NIT-100): MedSupply Pro, PPE / Gloves, sold by box of 100.
+- [Surgical Face Mask, Earloop (SKU-MSK-50)](https://storefront.example.com/product/SKU-MSK-50): SafeAir, PPE / Masks, sold by box of 50.
+- [Luer-Lock Syringe 10 mL, Sterile (SKU-SYR-10)](https://storefront.example.com/product/SKU-SYR-10): ClinicalWorks, Injection, sold by pack of 50.
+- [Alcohol Prep Pads, Medium (SKU-PAD-100)](https://storefront.example.com/product/SKU-PAD-100): ClinicalWorks, Wound Care, sold by box of 100.
+- [N95 Respirator, Fit-Tested (SKU-MSK-N95)](https://storefront.example.com/product/SKU-MSK-N95): SafeAir, PPE / Respiratory, sold by box of 20.
+- [Isolation Gown, Level 2 (SKU-GWN-10)](https://storefront.example.com/product/SKU-GWN-10): MedSupply Pro, PPE / Gowns, sold by pack of 10.
 
 ## Optional
 

@@ -12,7 +12,7 @@ const { products } = JSON.parse(readFileSync(join(root, 'fixtures/slice-products
 const sitemap = readFileSync(join(root, 'public/sitemap.xml'), 'utf8');
 const robots = readFileSync(join(root, 'public/robots.txt'), 'utf8');
 const llms = readFileSync(join(root, 'public/llms.txt'), 'utf8');
-const findings = [...checkSeoRegister({ rows, screenIds }), ...checkSitemapRobots({ rows, sitemap, robots }), ...checkLlmsTxt({ rows, products, llms })];
+const findings = [...checkSeoRegister({ rows, screenIds }), ...checkSitemapRobots({ rows, products, sitemap, robots }), ...checkLlmsTxt({ rows, products, llms })];
 if (sitemap !== buildSitemap({ rows, products })) findings.push('VQA-SEO-009 sitemap.xml drift from register (regenerate)');
 if (robots !== buildRobots({ rows })) findings.push('VQA-SEO-010 robots.txt drift from register (regenerate)');
 if (llms !== buildLlmsTxt({ rows, products })) findings.push('VQA-SEO-011 llms.txt drift from register (regenerate)');
@@ -24,11 +24,19 @@ if (process.argv.includes('--seeded')) {
   bad.find((r) => r.screenId === 'SCR-015' && r.indexable === 'true').jsonLdSchemaType = 'none';
   bad.splice(bad.findIndex((r) => r.screenId === 'SCR-027'), 1);          // missing screen
   const seeded = [...checkSeoRegister({ rows: bad, screenIds }),
-    ...checkSitemapRobots({ rows, sitemap: sitemap.replace('</urlset>', '<url><loc>https://storefront.example.com/cart</loc></url></urlset>'), robots: robots.replace('Disallow: /orders\n', '') }),
+    // Lowercase SKU in sitemap + /order Disallow line removed while
+    // /orders stays (substring match used to pass this — Grok M6).
+    ...checkSitemapRobots({ rows, products,
+      sitemap: sitemap.replace('/product/SKU-', '/product/sku-')
+        .replace('</urlset>', '<url><loc>https://storefront.example.com/cart</loc></url></urlset>'),
+      robots: robots.replace('Disallow: /order\n', '') }),
     ...checkLlmsTxt({ rows, products, llms: llms.replace(/^# .*$/m, 'Synthetic Storefront')
-      .replace('## Products', '## Items') + '- [Cart](https://storefront.example.com/cart): private\n' })];
+      .replace('## Products', '## Items').replace('/product/SKU-', '/product/sku-')
+      + '- [Cart](https://storefront.example.com/cart): private\n' })];
   const ok = ['VQA-SEO-001', 'VQA-SEO-004', 'VQA-SEO-005', 'VQA-SEO-006', 'VQA-SEO-007', 'VQA-SEO-009', 'VQA-SEO-010', 'VQA-SEO-011', 'VQA-SEO-012']
-    .every((c) => seeded.some((x) => x.startsWith(c)));
+    .every((c) => seeded.some((x) => x.startsWith(c)))
+    && seeded.some((x) => x.includes('verbatim-case product URL'))
+    && seeded.some((x) => x === 'VQA-SEO-010 private route not disallowed in robots.txt: /order');
   console.log(ok ? `PASS seeded VQA-SEO findings=${seeded.length}` : `FAIL seeded ${seeded.join('; ')}`);
   process.exit(ok && !findings.length ? 0 : 1);
 }
