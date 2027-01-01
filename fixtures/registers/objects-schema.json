@@ -57,6 +57,17 @@
       },
       "relatedLists": [
         {
+          "titleKey": "mock.nav.orders",
+          "childResource": "orders",
+          "foreignKey": "accountId",
+          "columns": [
+            "orderedDate",
+            "status",
+            "grandTotalAmount",
+            "poNumber"
+          ]
+        },
+        {
           "titleKey": "storybook.admin.contacts",
           "childResource": "contacts",
           "foreignKey": "accountId",
@@ -213,7 +224,19 @@
           "apiName": "ContactType"
         }
       },
-      "relatedLists": []
+      "relatedLists": [
+        {
+          "titleKey": "mock.nav.orders",
+          "childResource": "orders",
+          "foreignKey": "contactId",
+          "columns": [
+            "orderedDate",
+            "status",
+            "grandTotalAmount",
+            "poNumber"
+          ]
+        }
+      ]
     },
     "addresses": {
       "apiName": "ContactPointAddress",
@@ -309,7 +332,30 @@
           "apiName": "IsDefault"
         }
       },
-      "relatedLists": []
+      "relatedLists": [
+        {
+          "titleKey": "storybook.admin.shippingOrders",
+          "childResource": "orders",
+          "foreignKey": "shippingAddressId",
+          "columns": [
+            "orderedDate",
+            "status",
+            "grandTotalAmount",
+            "poNumber"
+          ]
+        },
+        {
+          "titleKey": "storybook.admin.billingOrders",
+          "childResource": "orders",
+          "foreignKey": "billingAddressId",
+          "columns": [
+            "orderedDate",
+            "status",
+            "grandTotalAmount",
+            "poNumber"
+          ]
+        }
+      ]
     },
     "orders": {
       "apiName": "Order",
@@ -469,7 +515,13 @@
           "titleKey": "storybook.admin.totals"
         }
       ],
-      "titleField": "orderNumber"
+      "titleField": "orderNumber",
+      "highlightFields": [
+        "accountId",
+        "status",
+        "grandTotalAmount"
+      ],
+      "searchPlaceholderKey": "storybook.admin.ordersSearchPlaceholder"
     },
     "orderItems": {
       "apiName": "OrderItem",

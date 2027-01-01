@@ -59,8 +59,13 @@ function Column({ objectName, fieldName }) {
   const field = obj.fields[fieldName];
   return (
     <DataTable.Col source={fieldName} label={copy(field.labelKey)}>
-      <FieldCell objectName={objectName} fieldName={fieldName}
-        link={fieldName === obj.titleField} />
+      {/* data-label lets the <=640px stacked-card layout (admin-theme.css,
+          REG-MOB-001) name every value once the header row is hidden, so
+          no column is clipped or loses its meaning on a phone. */}
+      <span className="schema-cell" data-label={copy(field.labelKey)}>
+        <FieldCell objectName={objectName} fieldName={fieldName}
+          link={fieldName === obj.titleField} />
+      </span>
     </DataTable.Col>
   );
 }
@@ -96,14 +101,16 @@ export function SchemaListView({ objectName }) {
   const obj = objectOf(objectName);
   const fields = (obj.searchFields || []).slice(0, 2)
     .map((fieldName) => copy(obj.fields[fieldName].labelKey));
-  const searchPlaceholder = copy('storybook.admin.searchPlaceholder', { fields: fields.join(', ') });
+  const searchPlaceholder = obj.searchPlaceholderKey
+    ? copy(obj.searchPlaceholderKey)
+    : copy('storybook.admin.searchPlaceholder', { fields: fields.join(', ') });
   return (
     <List resource={objectName} title={copy(obj.pluralLabelKey)}
       filters={[<SearchInput key="q" source="q" alwaysOn className="schema-search" placeholder={searchPlaceholder} />]}
       actions={<span className="text-sm text-muted-foreground">{copy('storybook.admin.viewOnly')}</span>}>
       <FilterPills objectName={objectName} />
       <RecordCount />
-      <DataTable rowClick="show" bulkActionButtons={false}>
+      <DataTable rowClick="show" bulkActionButtons={false} className="schema-datatable">
         {columnsFor(objectName).map((fieldName) => (
           <Column key={fieldName} objectName={objectName} fieldName={fieldName} />
         ))}
@@ -123,7 +130,7 @@ function HighlightsPanel({ objectName }) {
         <p className="text-sm text-muted-foreground">{copy(obj.labelKey)}</p>
         <p className="text-xl font-bold">{String(record[obj.titleField] ?? record.id)}</p>
       </div>
-      {obj.listColumns.slice(1, 4).map((fieldName) => (
+      {(obj.highlightFields?.length ? obj.highlightFields : obj.listColumns.slice(1, 4)).map((fieldName) => (
         <div key={fieldName}>
           <p className="text-sm text-muted-foreground">{copy(obj.fields[fieldName].labelKey)}</p>
           <FieldCell objectName={objectName} fieldName={fieldName} />
@@ -155,7 +162,7 @@ function RelatedList({ objectName, related }) {
       <h3 className="font-semibold mb-2">{copy(related.titleKey)}</h3>
       <ReferenceManyField reference={related.childResource} target={related.foreignKey}
         label={copy(related.titleKey)} pagination={false}>
-        <DataTable rowClick="show" bulkActionButtons={false}>
+        <DataTable rowClick="show" bulkActionButtons={false} className="schema-datatable">
           {columnsFor(related.childResource, related.columns).map((fieldName) => (
             <Column key={fieldName} objectName={related.childResource} fieldName={fieldName} />
           ))}
@@ -176,7 +183,7 @@ export function SchemaRecordDetail({ objectName }) {
           <Section key={section.titleKey} objectName={objectName} section={section} />
         ))}
         {obj.relatedLists.map((related) => (
-          <RelatedList key={related.titleKey} objectName={objectName} related={related} />
+          <RelatedList key={`${related.childResource}-${related.foreignKey}`} objectName={objectName} related={related} />
         ))}
       </div>
     </Show>

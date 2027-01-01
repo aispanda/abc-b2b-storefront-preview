@@ -9,6 +9,7 @@
 //  REG-OBJ-005 keyboard-openable record links (title column links)
 //  REG-OBJ-006 schema fields honored: apiName + idField + searchFields
 //  REG-OBJ-007 order -> account/contact/address link integrity
+//  REG-OBJ-008 admin contacts agree with populated storefront profiles
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseCsv } from './lib/seo-register.mjs';
@@ -23,23 +24,23 @@ const roundTo = (value, digits = 2) => {
   return Math.round((value + Number.EPSILON) * factor) / factor;
 };
 
-export function checkObjects({ schema, records, uiCopyKeys, iconNames, componentFiles, adminSources }) {
+export function checkObjects({ schema, records, uiCopyKeys, iconNames, componentFiles, adminSources, profileFixtures = [] }) {
   const f = [];
   const objects = schema?.objects || {};
   for (const [name, obj] of Object.entries(objects)) {
     const fields = obj.fields || {};
-    const labelKeys = [obj.labelKey, obj.pluralLabelKey,
+    const labelKeys = [obj.labelKey, obj.pluralLabelKey, obj.searchPlaceholderKey,
       ...Object.values(fields).map((x) => x.labelKey),
       ...(obj.sections || []).map((s) => s.titleKey),
       ...(obj.relatedLists || []).map((r) => r.titleKey)];
     for (const k of labelKeys)
-      if (!uiCopyKeys.has(k)) f.push(`REG-OBJ-001 ${name} labelKey ${k} not in ui-copy.csv`);
+      if (k && !uiCopyKeys.has(k)) f.push(`REG-OBJ-001 ${name} labelKey ${k} not in ui-copy.csv`);
     if (!iconNames.has(obj.iconName))
       f.push(`REG-OBJ-001 ${name} iconName ${obj.iconName} not in assets.csv`);
     if (!obj.apiName || !API_NAME.test(obj.apiName))
       f.push(`REG-OBJ-006 ${name} missing/invalid object apiName`);
     const refs = [...(obj.listColumns || []), ...(obj.searchFields || []),
-      ...(obj.filterFields || []),
+      ...(obj.filterFields || []), ...(obj.highlightFields || []),
       ...(obj.sections || []).flatMap((s) => s.fields || [])];
     for (const r of refs)
       if (!fields[r]) f.push(`REG-OBJ-001 ${name} field ${r} not in fields{}`);
@@ -55,6 +56,8 @@ export function checkObjects({ schema, records, uiCopyKeys, iconNames, component
       f.push(`REG-OBJ-005 ${name} titleField ${obj.titleField} missing from fields{}`);
     else if (!(obj.listColumns || []).includes(obj.titleField))
       f.push(`REG-OBJ-005 ${name} titleField ${obj.titleField} missing from listColumns (no keyboard link column)`);
+    if (obj.titleField && fields[obj.titleField]?.type === 'lookup')
+      f.push(`REG-OBJ-005 ${name} titleField ${obj.titleField} is a lookup (nested record links)`);
     if (!obj.idField) f.push(`REG-OBJ-006 ${name} missing idField`);
     if (!Array.isArray(obj.searchFields) || obj.searchFields.length === 0)
       f.push(`REG-OBJ-006 ${name} missing searchFields`);
@@ -93,6 +96,10 @@ export function checkObjects({ schema, records, uiCopyKeys, iconNames, component
       }
     }
   }
+
+  for (const collection of Object.keys(records || {}))
+    if (!objects[collection])
+      f.push(`REG-OBJ-001 records collection ${collection} has no schema object (orphan)`);
 
   // Generic referential integrity: every non-null lookup on every object
   // must resolve in its target using the target's idField.
@@ -141,7 +148,10 @@ export function checkObjects({ schema, records, uiCopyKeys, iconNames, component
       .find((r) => String(r?.[idFieldOf(objects[objectName])]) === String(id));
     for (const order of records.orders || []) {
       const orderId = order?.[idFieldOf(orderSchema)] ?? order?.id;
-      if (order.accountId == null) continue;
+      if (order.accountId == null || order.accountId === '') {
+        f.push(`REG-OBJ-007 order ${orderId} accountId is null (every order needs a customer)`);
+        continue;
+      }
       const account = byId('accounts', order.accountId);
       if (!account) f.push(`REG-OBJ-007 order ${orderId} accountId ${order.accountId} unresolved`);
       for (const [fieldName, targetName] of [['contactId', 'contacts'], ['shippingAddressId', 'addresses'], ['billingAddressId', 'addresses']]) {
@@ -159,6 +169,25 @@ export function checkObjects({ schema, records, uiCopyKeys, iconNames, component
           f.push(`REG-OBJ-007 order ${orderId} billingAddressId ${order[fieldName]} is ${target.addressType}`);
       }
     }
+  }
+
+  // REG-OBJ-008: copied admin contacts must not drift from the
+  // populated storefront profile fixtures they were copied from.
+  for (const profile of profileFixtures) {
+    if (profile?.state !== 'populated' || !profile.email) continue;
+    const fullName = `${profile.firstName} ${profile.lastName}`;
+    const contact = (records.contacts || []).find((c) => c.name === fullName);
+    if (!contact) {
+      f.push(`REG-OBJ-008 profile ${profile.fixtureId} ${fullName} has no admin contact`);
+      continue;
+    }
+    if (contact.email !== profile.email)
+      f.push(`REG-OBJ-008 contact ${contact.id} email ${contact.email} != profile ${profile.fixtureId} ${profile.email}`);
+    if (profile.phoneNumber && contact.phoneNumber !== profile.phoneNumber)
+      f.push(`REG-OBJ-008 contact ${contact.id} phone ${contact.phoneNumber} != profile ${profile.fixtureId} ${profile.phoneNumber}`);
+    const account = (records.accounts || []).find((a) => String(a.id) === String(contact.accountId));
+    if (profile.accountName && account?.name !== profile.accountName)
+      f.push(`REG-OBJ-008 contact ${contact.id} account ${account?.name ?? contact.accountId} != profile ${profile.fixtureId} ${profile.accountName}`);
   }
 
   // REG-OBJ-003: generic engine only; no object-specific view files.
@@ -211,6 +240,7 @@ function files() {
   return {
     schema: JSON.parse(read('fixtures/registers/objects-schema.json')),
     records: adminRecords,
+    profileFixtures: JSON.parse(read('src/data/mock-bff/profile.json')).fixtures || [],
     uiCopyKeys: new Set(parseCsv(read('fixtures/registers/ui-copy.csv')).map((r) => r.key)),
     iconNames: new Set(parseCsv(read('fixtures/registers/assets.csv'))
       .filter((r) => r.type === 'icon').map((r) => r.name)),
@@ -229,6 +259,8 @@ if (isMain) {
     schema.objects.orderItems.fields.productId.lookupTarget = 'ghosts';
     delete schema.objects.products.titleField; // REG-OBJ-005
     schema.objects.accounts.fields.city.apiName = ''; // REG-OBJ-006
+    schema.objects.contacts.titleField = 'accountId'; // REG-OBJ-005 lookup title (nested links)
+    schema.objects.orders.highlightFields = ['ghostHighlight']; // REG-OBJ-001
     schema.objects.orders.fields.ghostField = { type: 'text', labelKey: 'storybook.admin.name', apiName: 'GhostField' };
     const badOrder = structuredClone(base.records.orders[0]);
     badOrder.id = 'seed-order-link';
@@ -236,21 +268,28 @@ if (isMain) {
     const badTotal = structuredClone(base.records.orders[0]);
     badTotal.id = 'seed-order-total';
     badTotal.grandTotalAmount = Number(badTotal.grandTotalAmount) + 1;
+    const nullAccount = structuredClone(base.records.orders[0]);
+    nullAccount.id = 'seed-order-null-account';
+    nullAccount.accountId = null; // REG-OBJ-007
+    const driftedContacts = base.records.contacts.map((c) =>
+      c.name === 'Jordan Ellis' ? { ...c, email: 'drifted at example.com' } : c); // REG-OBJ-008
     const seeded = checkObjects({ ...base, schema,
       records: { ...base.records,
-        orders: [...base.records.orders, badOrder, badTotal],
+        contacts: driftedContacts,
+        ghostCollection: [{ id: 'seed-orphan' }], // REG-OBJ-001 orphan collection
+        orders: [...base.records.orders, badOrder, badTotal, nullAccount],
         orderItems: [...base.records.orderItems,
           { ...base.records.orderItems[0], id: 'seed-1', orderId: 'ORD-GHOST', productId: 'SKU-GHOST' }] },
       componentFiles: [...base.componentFiles, 'src/components/admin-explorer/OrderListView.jsx'],
       adminSources: { ...base.adminSources,
         'src/admin.jsx': '<Resource name="orders" edit={X} /> dataProvider.delete() <ReferenceField source="x" />' } });
-    const codes = ['REG-OBJ-001', 'REG-OBJ-002', 'REG-OBJ-003', 'REG-OBJ-004', 'REG-OBJ-005', 'REG-OBJ-006', 'REG-OBJ-007'];
+    const codes = ['REG-OBJ-001', 'REG-OBJ-002', 'REG-OBJ-003', 'REG-OBJ-004', 'REG-OBJ-005', 'REG-OBJ-006', 'REG-OBJ-007', 'REG-OBJ-008'];
     const ok = codes.every((c) => seeded.some((x) => x.startsWith(c)));
     console.log(ok ? `PASS seeded REG-OBJ findings=${seeded.length}`
       : `FAIL seeded ${seeded.join('; ')}`);
     process.exit(ok && !findings.length ? 0 : 1);
   }
   console.log(findings.length ? `FAIL\n${findings.join('\n')}`
-    : `PASS REG-OBJ findings=0 objects=${Object.keys(base.schema.objects).length} orders=${base.records.orders.length} products=${base.records.products.length} orderItems=${base.records.orderItems.length} shipmentGroups=${base.records.shipmentGroups.length}`);
+    : `PASS REG-OBJ findings=0 objects=${Object.keys(base.schema.objects).length} ${Object.keys(base.schema.objects).map((n) => `${n}=${base.records[n]?.length ?? 0}`).join(' ')}`);
   process.exit(findings.length ? 1 : 0);
 }

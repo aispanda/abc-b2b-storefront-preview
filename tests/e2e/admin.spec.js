@@ -85,7 +85,7 @@ test('back-office search honors schema searchFields/lookup labels and shipmentGr
   await expect(page.getByText('Luer-Lock Syringe 10 mL, Sterile').first()).toBeVisible();
 
   await page.goto('/admin.html#/orders');
-  const orderSearch = page.getByPlaceholder(/Order #/);
+  const orderSearch = page.getByPlaceholder(/Search order, PO/);
   await orderSearch.fill('Northgate');
   await expect(page.getByText('4 records')).toBeVisible();
   await orderSearch.fill('Lakeside');

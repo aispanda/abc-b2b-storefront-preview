@@ -171,6 +171,10 @@ npm test                   # full pipeline including Playwright and axe
    by the harness, not by repeating manual work screen by screen.
 3. Reuse first: existing component, pattern, label, token and asset before
    creating anything. New register rows only for genuinely new concepts.
+   Phase 2 must gel with the existing design system: existing patterns
+   first; shadcn only for genuine primitive gaps, wrapped in existing
+   tokens/labels/icons and checker-gated (owner rule, 2027-01-01;
+   see docs/checker-map-crm-phase2.md).
 4. Human gate per slice: one sample reviewed and locked, then populate,
    bot-test, quick human look, frontier validation, human validates again.
 5. Automated reviewers run in parallel on the pull request; the coordinator

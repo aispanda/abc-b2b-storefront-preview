@@ -332,6 +332,9 @@
     "storybook.admin.nextOrderDate": "Next Order Date",
     "storybook.admin.lastOrderDate": "Last Order Date",
     "storybook.admin.startDate": "Start Date",
-    "storybook.admin.recurringAmount": "Recurring Amount"
+    "storybook.admin.recurringAmount": "Recurring Amount",
+    "storybook.admin.shippingOrders": "Shipping Orders",
+    "storybook.admin.billingOrders": "Billing Orders",
+    "storybook.admin.ordersSearchPlaceholder": "Search order, PO, customer or contact"
   }
 }
