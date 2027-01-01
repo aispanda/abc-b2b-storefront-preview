@@ -22,7 +22,8 @@
     "check:baymard": "node scripts/check-baymard.mjs && node scripts/check-baymard.mjs --seeded",
     "check:csv": "node scripts/check-csv-consistency.mjs && node scripts/check-csv-consistency.mjs --seeded",
     "check:registers": "node scripts/check-registers.mjs && node scripts/check-registers.mjs --seeded",
-    "check:home-category": "node scripts/check-home-category.mjs && node scripts/check-home-category.mjs --seeded"
+    "check:home-category": "node scripts/check-home-category.mjs && node scripts/check-home-category.mjs --seeded",
+    "check:cart-layout": "node scripts/check-cart-layout.mjs && node scripts/check-cart-layout.mjs --seeded"
   },
   "dependencies": {
     "react": "18.3.1",

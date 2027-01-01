@@ -107,3 +107,26 @@ table.ms-table{width:100%;border-collapse:collapse;background:#fff}table.ms-tabl
  .ms-qty .ms-remove{width:44px;height:44px}
  .ms-chip{min-height:44px}
 }
+
+/* Cart placement/size/color audit (Baymard + Salesforce cart pattern,
+   owner locks kept: blue #0176d3, trash-only remove, one separation).
+   Hierarchy: title 16/22 semibold link-blue; SKU 12 mono muted;
+   unit price/UoM 13 ink tabular (darker than SKU: price is decision
+   data, SKU is reference); line total 16/22 700 navy tabular pinned
+   right on the title row at every width; summary total 18 (existing);
+   Checkout primary 44px full width, quote secondary outline. */
+.ms-line-main{min-width:0}
+.ms-line-title{display:block;font-size:16px;line-height:22px;font-weight:600;color:#0176d3}
+.ms-line-meta{display:flex;flex-wrap:wrap;gap:2px 8px;margin-top:2px;align-items:baseline}
+.ms-line-unit{font-size:13px;line-height:18px;color:#2e2e2e;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ms-line-total{font-size:16px;line-height:22px;font-weight:700;color:#032d60;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ms-coupon-toggle{display:block;border:0;background:none;padding:8px 0;margin:4px 0;color:#0176d3;font:inherit;font-size:14px;font-weight:600;text-decoration:underline;cursor:pointer}
+.ms-coupon-row{display:flex;gap:8px;margin:12px 0}
+.ms-checkout-btn{width:100%;min-height:44px}
+@media(max-width:560px){
+ /* Total stays right on the title row (was dropping below-left with
+    wasted space); smaller thumb buys title/meta room. */
+ .ms-line{grid-template-columns:64px minmax(0,1fr) auto;gap:12px}
+ .ms-line img{width:64px}
+ .ms-line-title{font-size:15px;line-height:20px}
+}

@@ -148,6 +148,7 @@ function App() {
   const [sort, setSort] = useState('relevance');
   const [cart, setCart] = useState([{ sku: 'SKU-NIT-100', quantity: 2 }]);
   const [coupon, setCoupon] = useState('');
+  const [couponOpen, setCouponOpen] = useState(false); // Baymard: coupon collapsed by default
   const [discount, setDiscount] = useState(0);
   const [user, setUser] = useState(null);
   const [notice, setNotice] = useState('');
@@ -234,8 +235,9 @@ function App() {
     : <div className="ms-cart"><section className="ms-panel">
         {cart.map((l) => { const p = bySku(l.sku); return (
           <div className="ms-line" key={l.sku}><ProductImage product={p} className="" />
-            <div><a href={routeHref(`/product/${p.id}`)}><strong>{p.name}</strong></a>
-              <div className="ms-sku">{p.id} · {money(p.price)} / {p.uom}</div>
+            <div className="ms-line-main"><a className="ms-line-title" href={routeHref(`/product/${p.id}`)}>{p.name}</a>
+              <div className="ms-line-meta"><span className="ms-sku">{p.id}</span>
+                <span className="ms-line-unit">{money(p.price)} / {p.uom}</span></div>
               <div className="ms-qty">
                 <QtyStepper p={p} qty={l.quantity} rule={p.quantityRule || { min: 1, max: 100, step: 1 }}
                   allowZero debounceMs={250}
@@ -243,20 +245,23 @@ function App() {
                     : setCart(cart.map((x) => x.sku === l.sku ? { ...x, quantity: Number(q) } : x)))} />
                 <button className="ms-remove" title="Remove" aria-label={`Remove ${p.name} from cart`} onClick={() => removeLine(l.sku)}><Icon name="trash" /></button>
               </div></div>
-            <strong>{money(p.price * l.quantity)}</strong></div>); })}
+            <strong className="ms-line-total" aria-label={`Line total ${money(p.price * l.quantity)}`}>{money(p.price * l.quantity)}</strong></div>); })}
       </section>
       <aside className="ms-rail"><section className="ms-panel"><h2>Order Summary</h2>
-        <div className="ms-tot"><span>Subtotal</span><span>{money(totals.subtotal)}</span></div>
+        <div className="ms-tot"><span>Subtotal ({count} {count === 1 ? 'item' : 'items'})</span><span>{money(totals.subtotal)}</span></div>
         {totals.disc > 0 && <div className="ms-tot"><span>Promotion (WELCOME10)</span><span>−{money(totals.disc)}</span></div>}
         <div className="ms-tot"><span>Shipping</span><span>Free</span></div>
         <div className="ms-tot"><span>Tax</span><span>{money(totals.tax)}</span></div>
         <div className="ms-tot grand"><span>Total</span><span>{money(totals.total)}</span></div>
-        <div style={{ display: 'flex', gap: 8, margin: '12px 0' }}>
+        {!couponOpen && !discount
+          ? <button type="button" className="ms-coupon-toggle" aria-expanded="false"
+              onClick={() => setCouponOpen(true)}>Have a coupon code?</button>
+          : <div className="ms-coupon-row">
           <input aria-label="Coupon code" placeholder="Coupon code" value={coupon}
             onChange={(e) => setCoupon(e.target.value)} style={{ flex: 1, padding: 9, border: '1px solid #747474', borderRadius: 4 }} />
           <button className="btn2" onClick={() => { setDiscount(coupon.trim().toUpperCase() === 'WELCOME10' ? 1 : 0);
-            setNotice(coupon.trim().toUpperCase() === 'WELCOME10' ? 'Coupon applied: 10% off.' : 'Coupon not recognized.'); }}>Apply</button></div>
-        <button className="btn" style={{ width: '100%' }} onClick={() => go('/checkout')}>Checkout</button>
+            setNotice(coupon.trim().toUpperCase() === 'WELCOME10' ? 'Coupon applied: 10% off.' : 'Coupon not recognized.'); }}>Apply</button></div>}
+        <button className="btn ms-checkout-btn" onClick={() => go('/checkout')}>Checkout</button>
         <button className="btn2" style={{ width: '100%', marginTop: 8 }} onClick={() => go('/checkout')}>Request quote</button>
       </section></aside></div>}</>);
 
@@ -429,7 +434,7 @@ function Checkout({ cart, totals, go, user, onPlace }) {
     <aside className="ms-panel"><h2>Review &amp; Place Order</h2>
       {cart.map((l) => { const p = bySku(l.sku); return (
         <div className="ms-tot" key={l.sku}><span>{p.name} × {l.quantity}</span><span>{money(p.price * l.quantity)}</span></div>); })}
-      <div className="ms-tot"><span>Subtotal</span><span>{money(totals.subtotal)}</span></div>
+      <div className="ms-tot"><span>Subtotal ({cart.reduce((n, l) => n + l.quantity, 0)} {cart.reduce((n, l) => n + l.quantity, 0) === 1 ? 'item' : 'items'})</span><span>{money(totals.subtotal)}</span></div>
       {totals.disc > 0 && <div className="ms-tot"><span>Promotion</span><span>−{money(totals.disc)}</span></div>}
       <div className="ms-tot"><span>Shipping</span><span>{shipFee ? money(shipFee) : 'Free'}</span></div>
       <div className="ms-tot"><span>Tax</span><span>{money(totals.tax)}</span></div>

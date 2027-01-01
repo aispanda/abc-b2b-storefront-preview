@@ -49,7 +49,8 @@ test('journey category -> product -> cart -> checkout -> confirmation -> orders'
   await page.getByRole('button', { name: 'Add to cart' }).click();
   await expect(page.locator('[data-mock-route="cart"]')).toBeVisible();
   await expect(page.getByLabel(/Quantity for Nitrile/)).toHaveValue('5'); // 2 seeded + 3
-  // coupon + checkout
+  // coupon (collapsed by default, Baymard) + checkout
+  await page.getByRole('button', { name: 'Have a coupon code?' }).click();
   await page.getByLabel('Coupon code').fill('WELCOME10');
   await page.getByRole('button', { name: 'Apply' }).click();
   await expect(page.getByText(/Coupon applied/)).toBeVisible();
