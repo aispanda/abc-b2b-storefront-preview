@@ -47,9 +47,8 @@ body {
 
 .quantity-card {
   background: var(--color-surface);
-  border: 0;
+  border: 1px solid var(--color-line);
   border-radius: var(--radius-md, 0.25rem);
-  box-shadow: var(--shadow-card, 0 0 2px 0 #18181814, 0 2px 4px 1px #18181828);
   padding: var(--space-5);
 }
 

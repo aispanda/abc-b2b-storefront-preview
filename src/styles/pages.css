@@ -318,7 +318,7 @@
 .storefront-product-state .component-preview {
   padding: 0;
   background: transparent;
-  box-shadow: none;
+  border: 0;
 }
 
 .storefront-product-state .state-notice {

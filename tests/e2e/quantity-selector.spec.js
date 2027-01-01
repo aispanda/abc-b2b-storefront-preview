@@ -93,8 +93,10 @@ for (const fixture of fixtures.states) {
     expect(computed.body.color).toBe('rgb(3, 45, 96)');
     expect(computed.body.background).toBe('rgb(243, 243, 243)');
     expect(computed.card.background).toBe('rgb(255, 255, 255)');
-    expect(computed.card.borderStyle).toBe('none');
-    expect(computed.card.boxShadow).toBe('rgba(24, 24, 24, 0.08) 0px 0px 2px 0px, rgba(24, 24, 24, 0.157) 0px 2px 4px 1px');
+    // One separation rule: flush card uses a 1px border, no shadow.
+    expect(computed.card.borderStyle).toBe('solid');
+    expect(computed.card.borderWidth).toBe('1px');
+    expect(computed.card.boxShadow).toBe('none');
     expect(computed.disclaimer.background).toBe('rgb(238, 244, 255)');
     expect(computed.disclaimer.color).toBe('rgb(3, 45, 96)');
     expect(computed.input.width).toBe('88px');

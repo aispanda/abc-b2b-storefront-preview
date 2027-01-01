@@ -1,14 +1,14 @@
 /* Storefront component preview styles. Uses the generated SLDS semantic token layer only. */
 .component-preview {
   background: var(--color-surface);
+  border: 1px solid var(--color-line);
   border-radius: var(--radius-md, 0.25rem);
-  box-shadow: var(--shadow-card, 0 0 2px 0 #18181814, 0 2px 4px 1px #18181828);
   padding: var(--space-5);
   color: var(--color-ink);
 }
 
 .component-preview .quantity-card {
-  box-shadow: none;
+  border: 0;
   padding: 0;
   border-radius: 0;
   background: transparent;
@@ -171,7 +171,6 @@
   background: var(--color-surface);
   border: 1px solid var(--color-line);
   border-radius: var(--radius-md, 0.25rem);
-  box-shadow: var(--shadow-card);
   padding: var(--space-5);
   color: var(--color-ink);
 }
@@ -318,7 +317,7 @@
 /* PDP: gallery/buy-box are columns, not cards (spec); bundle is a
    border-top section. Price panel surface and stage border stay. */
 [data-page-screen="SCR-015"] .product-page-grid .component-preview,
-[data-page-screen="SCR-015"] .product-page-bundle .component-preview{padding:0;background:transparent;box-shadow:none;border-radius:0}
+[data-page-screen="SCR-015"] .product-page-bundle .component-preview{padding:0;background:transparent;border:0;border-radius:0}
 [data-page-screen="SCR-015"] .product-page-bundle{border-top:1px solid var(--spec-border-card,#c9c9c9);padding-top:24px}
 @media (max-width:700px){[data-screen="SCR-013"].screen-component--buyer>.screen-children{grid-template-columns:1fr}}
 /* Product photos: 1/1 contain on panel surface (spec) — never cover,
