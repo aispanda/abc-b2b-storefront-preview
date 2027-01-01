@@ -40,7 +40,7 @@ test('journey category -> product -> cart -> checkout -> confirmation -> orders'
   // filter narrows, clear restores
   await page.getByLabel(/PPE \/ Gloves/).check();
   await expect(page.getByText('1 products')).toBeVisible();
-  await page.getByRole('button', { name: 'Clear all' }).click();
+  await page.getByRole('button', { name: 'Clear all', exact: true }).click();
   await expect(page.getByText('6 products')).toBeVisible();
   // product page, quantity, add
   await page.getByRole('link', { name: /Nitrile Exam Gloves/ }).first().click();

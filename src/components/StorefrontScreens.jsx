@@ -88,6 +88,18 @@ function SliceFilters() {
           </label>
         ))}
       </fieldset>
+      {hasSelection && (
+        <div className="slice-filter-chips" aria-label="Applied filters">
+          {[...selected.category, ...selected.brand, ...(selected.price ? [selected.price] : [])].map((value) => (
+            <button type="button" key={value} className="slice-filter-chip" aria-label={`Remove filter ${value}`}
+              onClick={() => setSelected((current) => ({
+                category: current.category.filter((item) => item !== value),
+                brand: current.brand.filter((item) => item !== value),
+                price: current.price === value ? '' : current.price,
+              }))}>{value} <Icon name="close" /></button>
+          ))}
+        </div>
+      )}
       <button type="button" className="slice-filter-clear" onClick={clearAll} disabled={!hasSelection}>
         Clear all filters
       </button>
@@ -119,7 +131,7 @@ function SliceProductCard({ prod }) {
           <span className="slice-stepper">
             <button type="button" aria-label={`Decrease quantity for ${prod.name}`} disabled={qty <= rule.min} onClick={() => stepBy(-1)}>−</button>
             <input aria-label={`Quantity for ${prod.name}`} type="number" inputMode="numeric" min={rule.min} max={rule.max} step={rule.step}
-              value={qty} onChange={(e) => setQty(e.target.value === '' ? '' : Number(e.target.value))} />
+              value={qty} onFocus={(e) => e.target.select()} onChange={(e) => setQty(e.target.value === '' ? '' : Number(e.target.value))} />
             <button type="button" aria-label={`Increase quantity for ${prod.name}`} disabled={qty >= rule.max} onClick={() => stepBy(1)}>+</button>
           </span>)}
         <button type="button" disabled={state === 'out-of-stock' || (state === 'available' && !valid)}

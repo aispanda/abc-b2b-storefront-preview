@@ -16,10 +16,12 @@ for (const width of [1280, 390]) {
     expect(await remove.locator('svg').count()).toBe(1);
     const sBox = await stepper.boundingBox();
     const rBox = await remove.boundingBox();
-    expect(Math.round(sBox.height)).toBe(32);
-    expect(sBox.width).toBeLessThan(130); // [-][qty][+] segmented, not 3 boxes
-    expect(Math.round(rBox.width)).toBe(32);
-    expect(Math.round(rBox.height)).toBe(32);
+    // Desktop compact 32px; mobile Baymard tap targets >=44px.
+    const target = width === 390 ? 46 : 32;
+    expect(Math.round(sBox.height)).toBe(target);
+    expect(sBox.width).toBeLessThan(width === 390 ? 160 : 130);
+    expect(Math.round(rBox.width)).toBe(width === 390 ? 44 : 32);
+    expect(Math.round(rBox.height)).toBe(width === 390 ? 44 : 32);
     // Same row, inline: vertical centres align, remove right of stepper.
     expect(Math.abs((sBox.y + sBox.height / 2) - (rBox.y + rBox.height / 2))).toBeLessThan(2);
     expect(rBox.x).toBeGreaterThan(sBox.x + sBox.width);

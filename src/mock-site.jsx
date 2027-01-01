@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { ProductImage } from './components/ProductImage.jsx';
 import { Icon, IconSprite } from './components/Icon.jsx';
@@ -33,14 +33,38 @@ const badge = (p) => p.price == null ? <span className="ms-badge req">Price on r
 // One elegant quantity control everywhere: segmented [-][editable qty][+],
 // single border, same height as Add. No pill card, no shadow, no Remove
 // here — Remove (trash) exists on the cart line only.
-function QtyStepper({ p, qty, setQty, rule, size = '' }) {
-  const stepBy = (d) => setQty(Math.min(rule.max, Math.max(rule.min, (Number(qty) || rule.min) + d * rule.step)));
+// Baymard cart rules: typing commits after 250ms debounce (typing "21"
+// must not fire on "2"), focus auto-selects, "-" at minimum goes to 0
+// (cart only, allowZero) which removes the line with Undo.
+function QtyStepper({ p, qty, setQty, rule, size = '', allowZero = false, debounceMs = 0 }) {
+  const [draft, setDraft] = useState(qty);
+  const timer = useRef(null);
+  useEffect(() => { setDraft(qty); }, [qty]);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  const commit = (v) => { clearTimeout(timer.current); setDraft(v); setQty(v); };
+  const stepBy = (d) => {
+    const cur = Number(draft) || rule.min;
+    if (d < 0 && allowZero && cur <= rule.min) return commit(0);
+    commit(Math.min(rule.max, Math.max(rule.min, cur + d * rule.step)));
+  };
+  const onType = (e) => {
+    const raw = e.target.value;
+    setDraft(raw);
+    if (!debounceMs) return setQty(raw === '' ? '' : Number(raw));
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => {
+      if (raw === '') return setDraft(qty);
+      const v = Number(raw);
+      if (Number.isFinite(v)) setQty(allowZero && v <= 0 ? 0 : Math.min(rule.max, Math.max(rule.min, v)));
+    }, debounceMs);
+  };
   return (<span className={`ms-stepper ${size}`}>
-    <button type="button" aria-label={`Decrease quantity for ${p.name}`} disabled={qty <= rule.min} onClick={() => stepBy(-1)}>−</button>
+    <button type="button" aria-label={`Decrease quantity for ${p.name}`} disabled={!allowZero && draft <= rule.min} onClick={() => stepBy(-1)}>−</button>
     <input aria-label={`Quantity for ${p.name}`} type="number" inputMode="numeric"
-      min={rule.min} max={rule.max} step={rule.step} value={qty}
-      onChange={(e) => setQty(e.target.value === '' ? '' : Number(e.target.value))} />
-    <button type="button" aria-label={`Increase quantity for ${p.name}`} disabled={qty >= rule.max} onClick={() => stepBy(1)}>+</button>
+      min={allowZero ? 0 : rule.min} max={rule.max} step={rule.step} value={draft}
+      onFocus={(e) => e.target.select()} onChange={onType}
+      onBlur={() => { if (draft === '') setDraft(qty); }} />
+    <button type="button" aria-label={`Increase quantity for ${p.name}`} disabled={draft >= rule.max} onClick={() => stepBy(1)}>+</button>
   </span>);
 }
 const qtyValid = (qty, rule) => Number.isFinite(qty) && qty >= rule.min && qty <= rule.max && (qty - rule.min) % rule.step === 0;
@@ -71,10 +95,14 @@ function Filters({ cats, brands, sel, setSel }) {
           setSel({ ...sel, [key]: e.target.checked ? [...sel[key], v] : sel[key].filter((x) => x !== v) })} />{v}
       </label><span>{n}</span></div>))}</fieldset>);
   const count = (k, v) => PRODUCTS.filter((p) => p[k] === v).length;
-  return (<aside className="ms-panel ms-filters" aria-label="Filters"><h2><Icon name="filter" /> Filters</h2>
+  const [open, setOpen] = useState(false);
+  const applied = sel.category.length + sel.brand.length;
+  return (<><button type="button" className="btn2 ms-filters-toggle" aria-expanded={open}
+      onClick={() => setOpen(!open)}><Icon name="filter" /> Filters{applied ? ` (${applied})` : ''}</button>
+    <aside className={`ms-panel ms-filters${open ? ' ms-filters--open' : ''}`} aria-label="Filters"><h2><Icon name="filter" /> Filters</h2>
     {group('Category', cats.map((c) => [c, count('category', c)]), 'category')}
     {group('Brand', brands.map((b) => [b, count('brand', b)]), 'brand')}
-    <button className="btn2" onClick={() => setSel({ category: [], brand: [] })}>Clear all</button></aside>);
+    <button className="btn2" onClick={() => setSel({ category: [], brand: [] })}>Clear all</button></aside></>);
 }
 
 function Listing({ title, items, add, go, sort, setSort }) {
@@ -92,6 +120,16 @@ function Listing({ title, items, add, go, sort, setSort }) {
         <label><Icon name="sort" /> Sort by <select aria-label="Sort by" value={sort} onChange={(e) => setSort(e.target.value)}>
           {searchFx.sortOptions.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
         </select></label></div>
+        {(sel.category.length > 0 || sel.brand.length > 0) && (
+          <div className="ms-chips" aria-label="Applied filters">
+            {['category', 'brand'].flatMap((key) => sel[key].map((v) => (
+              <button type="button" key={`${key}-${v}`} className="ms-chip"
+                aria-label={`Remove filter ${v}`}
+                onClick={() => setSel({ ...sel, [key]: sel[key].filter((x) => x !== v) })}>
+                {v} <Icon name="close" /></button>)))}
+            <button type="button" className="ms-chip-clear" aria-label="Clear all filters"
+              onClick={() => setSel({ category: [], brand: [] })}>Clear all</button>
+          </div>)}
         {list.length ? <div className="ms-grid2">{list.map((p) => <Card key={p.id} p={p} add={add} go={go} />)}</div>
           : <div className="ms-panel"><p>{searchFx.noResultsMessage}</p>
             <button className="btn2" onClick={() => setSel({ category: [], brand: [] })}>Clear filters</button></div>}
@@ -123,6 +161,7 @@ function App() {
     return [...seen.values()].slice(0, 4);
   });
   const [lastOrder, setLastOrder] = useState(null);
+  const [removed, setRemoved] = useState(null); // Baymard Undo: {line,index,name}
   const route = resolveMockSiteRoute(path, cart.reduce((n, l) => n + l.quantity, 0));
   const go = (p) => { window.location.hash = routeHref(p); };
   useEffect(() => {
@@ -140,6 +179,18 @@ function App() {
       ? c.map((l) => l.sku === p.id ? { ...l, quantity: l.quantity + qty } : l)
       : [...c, { sku: p.id, quantity: qty }]);
     setNotice(`${p.name} added to cart.`);
+  };
+  const removeLine = (sku, restoreQty) => {
+    const index = cart.findIndex((x) => x.sku === sku);
+    if (index < 0) return;
+    const line = restoreQty ? { ...cart[index], quantity: restoreQty } : cart[index];
+    setRemoved({ line, index, name: bySku(sku)?.name || sku });
+    setCart(cart.filter((x) => x.sku !== sku));
+  };
+  const undoRemove = () => {
+    if (!removed) return;
+    const next = [...cart]; next.splice(Math.min(removed.index, next.length), 0, removed.line);
+    setCart(next); setRemoved(null);
   };
   const totals = useMemo(() => {
     const subtotal = cart.reduce((n, l) => n + (bySku(l.sku)?.price || 0) * l.quantity, 0);
@@ -174,6 +225,9 @@ function App() {
   else if (route.key === 'product') body = <ProductPage sku={route.param || 'SKU-NIT-100'} add={add} go={go} />;
   else if (route.key === 'cart') body = (<>
     <h1 id="mock-site-page-title" tabIndex={-1}>Cart</h1>
+    {removed && <div className="ms-undo" role="status"><span>{removed.name} was removed from your cart.</span>
+      <button type="button" className="ms-undo-btn" onClick={undoRemove}>Undo</button>
+      <button type="button" aria-label="Dismiss" className="ms-undo-x" onClick={() => setRemoved(null)}><Icon name="close" /></button></div>}
     {!cart.length ? <div className="ms-panel"><p>Your cart is empty.</p>
       <a className="btn" href={routeHref('/category')}>Browse Catalog</a></div>
     : <div className="ms-cart"><section className="ms-panel">
@@ -183,9 +237,10 @@ function App() {
               <div className="ms-sku">{p.id} · {money(p.price)} / {p.uom}</div>
               <div className="ms-qty">
                 <QtyStepper p={p} qty={l.quantity} rule={p.quantityRule || { min: 1, max: 100, step: 1 }}
-                  setQty={(q) => setCart(cart.map((x) => x.sku === l.sku
-                    ? { ...x, quantity: Math.max(1, Number(q) || 1) } : x))} />
-                <button className="ms-remove" title="Remove" aria-label={`Remove ${p.name} from cart`} onClick={() => setCart(cart.filter((x) => x.sku !== l.sku))}><Icon name="trash" /></button>
+                  allowZero debounceMs={250}
+                  setQty={(q) => (Number(q) <= 0 ? removeLine(l.sku, (p.quantityRule || { min: 1 }).min)
+                    : setCart(cart.map((x) => x.sku === l.sku ? { ...x, quantity: Number(q) } : x)))} />
+                <button className="ms-remove" title="Remove" aria-label={`Remove ${p.name} from cart`} onClick={() => removeLine(l.sku)}><Icon name="trash" /></button>
               </div></div>
             <strong>{money(p.price * l.quantity)}</strong></div>); })}
       </section>

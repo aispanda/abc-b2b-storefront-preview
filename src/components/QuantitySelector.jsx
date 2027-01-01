@@ -72,6 +72,7 @@ export function QuantitySelector({
               max={rule?.maximum}
               step={rule?.increment}
               value={quantity}
+              onFocus={(event) => event.target.select()}
               onChange={(event) => setQuantity(event.target.value)}
               disabled={!editable}
               aria-label={quantityLabel}

@@ -29,7 +29,7 @@ export function checkBuyRow({ mockJsx, mockCss, screensJsx, componentsCss, quant
   if (!/quantity-stepper/.test(quantityJsx) || !/Decrease quantity/.test(quantityJsx) || !/Increase quantity/.test(quantityJsx)
       || !/\.quantity-stepper \{[^}]*height: 40px/.test(previewCss))
     findings.push('VQA-BUY-009 Storybook QuantitySelector is not a segmented stepper');
-  if (!/type="number"[^>]*value=\{qty\}/.test(mockJsx) && !/value=\{qty\}/.test(mockJsx))
+  if (!/type="number"/.test(mockJsx) || !/value=\{(qty|draft)\}/.test(mockJsx))
     findings.push('VQA-BUY-010 quantity is not directly editable');
   if (/#066afe/i.test(mockCss + componentsCss + previewCss))
     findings.push('VQA-BUY-011 brand blue drift #066AFE, owner lock #0176d3');
