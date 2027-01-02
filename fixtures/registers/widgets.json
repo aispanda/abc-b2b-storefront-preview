@@ -1,6 +1,6 @@
 {
   "widgets": {
-    "WGT-OPS-ORDERS-BY-STATUS": {
+    "WGT-ANALYTICS-CARD": {
       "structure": {
         "type": "block",
         "definition": "tile/widget",
@@ -53,7 +53,7 @@
                     "type": "block",
                     "definition": "tile/chart",
                     "attributes": {
-                      "chartType": "column",
+                      "chartType": "{!$attrs.chartType}",
                       "series": "{!$attrs.series}",
                       "measureLabel": "{!$attrs.measureLabel}"
                     },

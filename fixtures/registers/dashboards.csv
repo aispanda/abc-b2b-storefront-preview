@@ -1,2 +1,6 @@
 dashboardId,nameKey,runningUserMode,refreshCadence,status
-DB-OPS,storybook.analytics.dbOps,viewer,static,Candidate
+DB-BUYER,storybook.analytics.dbBuyer,viewer,static,Verified
+DB-COMMERCIAL,storybook.analytics.dbCommercial,viewer,static,Verified
+DB-OPS,storybook.analytics.dbOps,viewer,static,Verified
+DB-FINANCE,storybook.analytics.dbFinance,viewer,static,Verified
+DB-TRUST,storybook.analytics.dbTrust,viewer,static,Verified

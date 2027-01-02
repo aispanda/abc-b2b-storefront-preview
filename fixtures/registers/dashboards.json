@@ -1,23 +1,247 @@
 {
   "dashboards": {
-    "DB-OPS": {
+    "DB-BUYER": {
+      "nameKey": "storybook.analytics.dbBuyer",
       "components": [
         {
-          "componentId": "CMP-OPS-ORDERS-BY-STATUS",
+          "componentId": "CMP-BUYER-KPI-001",
+          "reportId": "RPT-REPEAT-ORDERS-BY-DATE",
+          "kpiId": "KPI-001",
+          "chartType": "line",
+          "titleKey": "storybook.analytics.repeatOrdersByDate",
+          "kpiTitleKey": "storybook.analytics.kpi.001",
+          "measure": "grandTotalAmount",
+          "grouping": "orderedDate",
+          "countField": "orderCount",
+          "widgetId": "WGT-ANALYTICS-CARD",
+          "layout": {
+            "col": 1,
+            "row": 1,
+            "w": 6,
+            "h": 4
+          },
+          "mobileOrder": 1
+        },
+        {
+          "componentId": "CMP-BUYER-KPI-002",
+          "reportId": "RPT-ORDERS-BY-PAYMENT-METHOD",
+          "kpiId": "KPI-002",
+          "chartType": "donut",
+          "titleKey": "storybook.analytics.ordersByPaymentMethod",
+          "kpiTitleKey": "storybook.analytics.kpi.002",
+          "measure": "grandTotalAmount",
+          "grouping": "paymentMethodLabel",
+          "countField": "orderCount",
+          "widgetId": "WGT-ANALYTICS-CARD",
+          "layout": {
+            "col": 7,
+            "row": 1,
+            "w": 6,
+            "h": 4
+          },
+          "mobileOrder": 2
+        },
+        {
+          "componentId": "CMP-BUYER-KPI-004",
+          "reportId": "RPT-PRODUCTS-BY-CATEGORY",
+          "kpiId": "KPI-004",
+          "chartType": "pie",
+          "titleKey": "storybook.analytics.productsByCategory",
+          "kpiTitleKey": "storybook.analytics.kpi.004",
+          "measure": "listPrice",
+          "grouping": "category",
+          "countField": "productCount",
+          "widgetId": "WGT-ANALYTICS-CARD",
+          "layout": {
+            "col": 1,
+            "row": 5,
+            "w": 6,
+            "h": 4
+          },
+          "mobileOrder": 3
+        },
+        {
+          "componentId": "CMP-BUYER-KPI-007",
+          "reportId": "RPT-SAVED-CARTS-BY-STATUS",
+          "kpiId": "KPI-007",
+          "chartType": "funnel",
+          "titleKey": "storybook.analytics.savedCartsByStatus",
+          "kpiTitleKey": "storybook.analytics.kpi.007",
+          "measure": "subtotal",
+          "grouping": "status",
+          "countField": "cartCount",
+          "widgetId": "WGT-ANALYTICS-CARD",
+          "layout": {
+            "col": 7,
+            "row": 5,
+            "w": 6,
+            "h": 4
+          },
+          "mobileOrder": 4
+        },
+        {
+          "componentId": "CMP-BUYER-KPI-008",
+          "reportId": "RPT-ORDER-ITEMS-BY-STATUS",
+          "kpiId": "KPI-008",
+          "chartType": "column",
+          "titleKey": "storybook.analytics.orderItemsByStatus",
+          "kpiTitleKey": "storybook.analytics.kpi.008",
+          "measure": "totalPrice",
+          "grouping": "status",
+          "countField": "lineCount",
+          "widgetId": "WGT-ANALYTICS-CARD",
+          "layout": {
+            "col": 1,
+            "row": 9,
+            "w": 12,
+            "h": 4
+          },
+          "mobileOrder": 5
+        }
+      ],
+      "filters": []
+    },
+    "DB-COMMERCIAL": {
+      "nameKey": "storybook.analytics.dbCommercial",
+      "components": [
+        {
+          "componentId": "CMP-COMMERCIAL-KPI-003",
+          "reportId": "RPT-ACCOUNTS-BY-REGION",
+          "kpiId": "KPI-003",
+          "chartType": "bar",
+          "titleKey": "storybook.analytics.accountsByRegion",
+          "kpiTitleKey": "storybook.analytics.kpi.003",
+          "measure": "accountCount",
+          "grouping": "region",
+          "countField": "accountCount",
+          "widgetId": "WGT-ANALYTICS-CARD",
+          "layout": {
+            "col": 1,
+            "row": 1,
+            "w": 6,
+            "h": 4
+          },
+          "mobileOrder": 1
+        },
+        {
+          "componentId": "CMP-COMMERCIAL-KPI-006",
+          "reportId": "RPT-PRODUCTS-BY-BRAND",
+          "kpiId": "KPI-006",
+          "chartType": "bar",
+          "titleKey": "storybook.analytics.productsByBrand",
+          "kpiTitleKey": "storybook.analytics.kpi.006",
+          "measure": "listPrice",
+          "grouping": "brand",
+          "countField": "productCount",
+          "widgetId": "WGT-ANALYTICS-CARD",
+          "layout": {
+            "col": 7,
+            "row": 1,
+            "w": 6,
+            "h": 4
+          },
+          "mobileOrder": 2
+        },
+        {
+          "componentId": "CMP-COMMERCIAL-KPI-009",
+          "reportId": "RPT-QUOTES-BY-STATUS",
+          "kpiId": "KPI-009",
+          "chartType": "column",
+          "titleKey": "storybook.analytics.quotesByStatus",
+          "kpiTitleKey": "storybook.analytics.kpi.009",
+          "measure": "grandTotalAmount",
+          "grouping": "status",
+          "countField": "quoteCount",
+          "widgetId": "WGT-ANALYTICS-CARD",
+          "layout": {
+            "col": 1,
+            "row": 5,
+            "w": 6,
+            "h": 4
+          },
+          "mobileOrder": 3
+        }
+      ],
+      "filters": []
+    },
+    "DB-OPS": {
+      "nameKey": "storybook.analytics.dbOps",
+      "components": [
+        {
+          "componentId": "CMP-OPS-KPI-010",
+          "reportId": "RPT-SHIPMENTS-BY-STATUS",
+          "kpiId": "KPI-010",
+          "chartType": "donut",
+          "titleKey": "storybook.analytics.shipmentsByStatus",
+          "kpiTitleKey": "storybook.analytics.kpi.010",
+          "measure": "shipmentCount",
+          "grouping": "status",
+          "countField": "shipmentCount",
+          "widgetId": "WGT-ANALYTICS-CARD",
+          "layout": {
+            "col": 1,
+            "row": 1,
+            "w": 6,
+            "h": 4
+          },
+          "mobileOrder": 1
+        },
+        {
+          "componentId": "CMP-OPS-KPI-011",
           "reportId": "RPT-ORDERS-BY-STATUS",
           "kpiId": "KPI-011",
           "chartType": "column",
           "titleKey": "storybook.analytics.ordersByStatus",
+          "kpiTitleKey": "storybook.analytics.kpiLabel",
           "measure": "grandTotalAmount",
           "grouping": "status",
+          "countField": "orderCount",
+          "widgetId": "WGT-ANALYTICS-CARD",
           "layout": {
-            "col": 1,
+            "col": 7,
             "row": 1,
-            "w": 12,
+            "w": 6,
             "h": 4
           },
-          "mobileOrder": 1,
-          "widgetId": "WGT-OPS-ORDERS-BY-STATUS"
+          "mobileOrder": 2
+        },
+        {
+          "componentId": "CMP-OPS-KPI-012",
+          "reportId": "RPT-SHIPMENTS-BY-CARRIER",
+          "kpiId": "KPI-012",
+          "chartType": "bar",
+          "titleKey": "storybook.analytics.shipmentsByCarrier",
+          "kpiTitleKey": "storybook.analytics.kpi.012",
+          "measure": "shipmentCount",
+          "grouping": "carrier",
+          "countField": "shipmentCount",
+          "widgetId": "WGT-ANALYTICS-CARD",
+          "layout": {
+            "col": 1,
+            "row": 5,
+            "w": 6,
+            "h": 4
+          },
+          "mobileOrder": 3
+        },
+        {
+          "componentId": "CMP-OPS-KPI-013",
+          "reportId": "RPT-PRODUCTS-BY-UOM",
+          "kpiId": "KPI-013",
+          "chartType": "bar",
+          "titleKey": "storybook.analytics.productsByUom",
+          "kpiTitleKey": "storybook.analytics.kpi.013",
+          "measure": "price",
+          "grouping": "uom",
+          "countField": "productCount",
+          "widgetId": "WGT-ANALYTICS-CARD",
+          "layout": {
+            "col": 7,
+            "row": 5,
+            "w": 6,
+            "h": 4
+          },
+          "mobileOrder": 4
         }
       ],
       "filters": [
@@ -32,6 +256,94 @@
           }
         }
       ]
+    },
+    "DB-FINANCE": {
+      "nameKey": "storybook.analytics.dbFinance",
+      "components": [
+        {
+          "componentId": "CMP-FINANCE-KPI-014",
+          "reportId": "RPT-TAX-TOTAL",
+          "kpiId": "KPI-014",
+          "chartType": "metric",
+          "titleKey": "storybook.analytics.taxTotalTitle",
+          "kpiTitleKey": "storybook.analytics.kpi.014",
+          "measure": "taxTotal",
+          "grouping": null,
+          "countField": null,
+          "widgetId": "WGT-ANALYTICS-CARD",
+          "layout": {
+            "col": 1,
+            "row": 1,
+            "w": 6,
+            "h": 4
+          },
+          "mobileOrder": 1
+        }
+      ],
+      "filters": []
+    },
+    "DB-TRUST": {
+      "nameKey": "storybook.analytics.dbTrust",
+      "components": [
+        {
+          "componentId": "CMP-TRUST-KPI-005",
+          "reportId": "RPT-PRODUCTS-BY-STOCK",
+          "kpiId": "KPI-005",
+          "chartType": "bar",
+          "titleKey": "storybook.analytics.productsByStock",
+          "kpiTitleKey": "storybook.analytics.kpi.005",
+          "measure": "productCount",
+          "grouping": "stock",
+          "countField": "productCount",
+          "widgetId": "WGT-ANALYTICS-CARD",
+          "layout": {
+            "col": 1,
+            "row": 1,
+            "w": 6,
+            "h": 4
+          },
+          "mobileOrder": 1
+        },
+        {
+          "componentId": "CMP-TRUST-KPI-015",
+          "reportId": "RPT-CONTACTS-BY-TYPE",
+          "kpiId": "KPI-015",
+          "chartType": "donut",
+          "titleKey": "storybook.analytics.contactsByType",
+          "kpiTitleKey": "storybook.analytics.kpi.015",
+          "measure": "contactCount",
+          "grouping": "contactType",
+          "countField": "contactCount",
+          "widgetId": "WGT-ANALYTICS-CARD",
+          "layout": {
+            "col": 7,
+            "row": 1,
+            "w": 6,
+            "h": 4
+          },
+          "mobileOrder": 2
+        },
+        {
+          "componentId": "CMP-TRUST-KPI-016",
+          "reportId": "RPT-WISHLISTS-BY-VISIBILITY",
+          "kpiId": "KPI-016",
+          "chartType": "pie",
+          "titleKey": "storybook.analytics.wishlistsByVisibility",
+          "kpiTitleKey": "storybook.analytics.kpi.016",
+          "measure": "itemCount",
+          "grouping": "visibility",
+          "countField": "wishlistCount",
+          "widgetId": "WGT-ANALYTICS-CARD",
+          "layout": {
+            "col": 1,
+            "row": 5,
+            "w": 6,
+            "h": 4
+          },
+          "mobileOrder": 3
+        }
+      ],
+      "filters": []
     }
   }
 }

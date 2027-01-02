@@ -36,3 +36,32 @@
   .analytics-table td { display: flex; justify-content: space-between; border-bottom: none; }
   .analytics-table td::before { content: attr(data-label); color: var(--spec-text-muted); }
 }
+
+/* Multi-KPI dashboard grid and hand-drawn SVG chart variants. */
+.analytics-dashboard-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
+.analytics-component { min-width: 0; }
+.analytics-component--w12 { grid-column: span 12; }
+.analytics-component--w6 { grid-column: span 6; }
+.chart-bar-5 { fill: var(--chart-5); } .chart-bar-6 { fill: var(--chart-6); }
+.chart-bar-7 { fill: var(--chart-7); } .chart-bar-8 { fill: var(--chart-8); }
+.chart-line { stroke: var(--color-accent); stroke-width: 3; }
+.chart-dot { stroke: var(--color-surface); stroke-width: 2; }
+.chart-dot-1 { fill: var(--chart-1); } .chart-dot-2 { fill: var(--chart-2); }
+.chart-dot-3 { fill: var(--chart-3); } .chart-dot-4 { fill: var(--chart-4); }
+.chart-dot-5 { fill: var(--chart-5); } .chart-dot-6 { fill: var(--chart-6); }
+.chart-dot-7 { fill: var(--chart-7); } .chart-dot-8 { fill: var(--chart-8); }
+.chart-slice-1 { fill: var(--chart-1); stroke: var(--chart-1); }
+.chart-slice-2 { fill: var(--chart-2); stroke: var(--chart-2); }
+.chart-slice-3 { fill: var(--chart-3); stroke: var(--chart-3); }
+.chart-slice-4 { fill: var(--chart-4); stroke: var(--chart-4); }
+.chart-slice-5 { fill: var(--chart-5); stroke: var(--chart-5); }
+.chart-slice-6 { fill: var(--chart-6); stroke: var(--chart-6); }
+.chart-slice-7 { fill: var(--chart-7); stroke: var(--chart-7); }
+.chart-slice-8 { fill: var(--chart-8); stroke: var(--chart-8); }
+.analytics-pie .chart-label, .analytics-pie .chart-value { fill: var(--spec-text); font-size: 13px; }
+.analytics-metric { display: flex; flex-direction: column; gap: 4px; padding: 8px 0; }
+.analytics-metric-label { color: var(--spec-text-muted); font-size: 14px; }
+.analytics-metric-value { color: var(--color-ink); font-size: 40px; line-height: 1.2; }
+@media (max-width: 900px) {
+  .analytics-component--w6, .analytics-component--w12 { grid-column: span 12; }
+}

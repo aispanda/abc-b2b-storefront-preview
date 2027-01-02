@@ -25,7 +25,7 @@ export const TILE_SUBSET = new Set(['tile/widget', 'tile/container',
   'tile/table', 'tile/progress', 'tile/icon']);
 // $attrs keys the report engine fills (report-engine.js widgetData).
 export const ENGINE_ATTRS = new Set(['title', 'kpiLabel', 'measureLabel',
-  'series', 'columns', 'rows']);
+  'series', 'columns', 'rows', 'chartType']);
 // Chart shells actually implemented; chart-types.csv `implemented`
 // column (when W0-C/integrator adds it) overrides this set.
 export const IMPLEMENTED_CHARTS = new Set(['column', 'table']);

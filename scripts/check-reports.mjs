@@ -61,6 +61,7 @@ export function checkReports({ reportsCsv, reports, dashboardsCsv, dashboards,
       else if (chart.needsMeasure === 'true' && !c.measure)
         f.push(`REG-RPT-004 ${id} ${c.chartType} needs measure`);
       if (!uiCopyKeys.has(c.titleKey)) f.push(`REG-RPT-007 ${id} titleKey ${c.titleKey} not in ui-copy.csv`);
+      if (c.kpiTitleKey && !uiCopyKeys.has(c.kpiTitleKey)) f.push(`REG-RPT-007 ${id} kpiTitleKey ${c.kpiTitleKey} not in ui-copy.csv`);
       if (index[c.reportId] && c.kpiId !== index[c.reportId].kpiId)
         f.push(`REG-RPT-007 ${id} component kpiId ${c.kpiId} != report kpiId ${index[c.reportId].kpiId}`);
       const l = c.layout || {};

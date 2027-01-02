@@ -9,7 +9,7 @@
     {"rule": "REG-TOK-003", "kind": "chartColourMissing", "remove": "--chart-1"},
     {"rule": "REG-TOK-004", "kind": "cosmosBlue", "source": ".seed { color: #066AFE; }"},
     {"rule": "REG-RPT-008", "kind": "unsupportedReportField", "field": "rowLimit", "value": 5},
-    {"rule": "REG-RPT-009", "kind": "unimplementedChart", "chartType": "pie"},
+    {"rule": "REG-RPT-009", "kind": "unimplementedChart", "chartType": "scatter"},
     {"rule": "REG-RPT-010", "kind": "componentNoKpiNoGap"},
     {"rule": "REG-WIDGET-001", "kind": "unknownTile", "definition": "tile/mystery"},
     {"rule": "REG-WIDGET-002", "kind": "unresolvedBinding", "binding": "{!$attrs.unresolvedSeed}"},

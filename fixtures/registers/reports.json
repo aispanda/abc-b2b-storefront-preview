@@ -1,5 +1,395 @@
 {
   "reports": {
+    "RPT-REPEAT-ORDERS-BY-DATE": {
+      "columns": [
+        {
+          "field": "orderedDate",
+          "type": "date",
+          "labelKey": "mock.common.orderDate"
+        },
+        {
+          "field": "orderCount",
+          "type": "number",
+          "labelKey": "storybook.analytics.orderCount"
+        },
+        {
+          "field": "grandTotalAmount",
+          "type": "currency",
+          "labelKey": "storybook.admin.grandTotal"
+        }
+      ],
+      "groupRows": [
+        "orderedDate"
+      ],
+      "summaryFields": [
+        {
+          "field": "id",
+          "agg": "count",
+          "as": "orderCount"
+        },
+        {
+          "field": "grandTotalAmount",
+          "agg": "sum",
+          "as": "grandTotalAmount"
+        }
+      ],
+      "sort": {
+        "field": "orderedDate",
+        "dir": "asc"
+      },
+      "groupColumns": [],
+      "filters": [],
+      "calculatedFields": [],
+      "blocks": []
+    },
+    "RPT-ORDERS-BY-PAYMENT-METHOD": {
+      "columns": [
+        {
+          "field": "paymentMethodLabel",
+          "type": "text",
+          "labelKey": "storybook.admin.paymentMethod"
+        },
+        {
+          "field": "orderCount",
+          "type": "number",
+          "labelKey": "storybook.analytics.orderCount"
+        },
+        {
+          "field": "grandTotalAmount",
+          "type": "currency",
+          "labelKey": "storybook.admin.grandTotal"
+        }
+      ],
+      "groupRows": [
+        "paymentMethodLabel"
+      ],
+      "summaryFields": [
+        {
+          "field": "id",
+          "agg": "count",
+          "as": "orderCount"
+        },
+        {
+          "field": "grandTotalAmount",
+          "agg": "sum",
+          "as": "grandTotalAmount"
+        }
+      ],
+      "sort": {
+        "field": "paymentMethodLabel",
+        "dir": "asc"
+      },
+      "groupColumns": [],
+      "filters": [],
+      "calculatedFields": [],
+      "blocks": []
+    },
+    "RPT-ACCOUNTS-BY-REGION": {
+      "columns": [
+        {
+          "field": "region",
+          "type": "text",
+          "labelKey": "storybook.admin.region"
+        },
+        {
+          "field": "accountCount",
+          "type": "number",
+          "labelKey": "storybook.analytics.accountCount"
+        }
+      ],
+      "groupRows": [
+        "region"
+      ],
+      "summaryFields": [
+        {
+          "field": "id",
+          "agg": "count",
+          "as": "accountCount"
+        }
+      ],
+      "sort": {
+        "field": "region",
+        "dir": "asc"
+      },
+      "groupColumns": [],
+      "filters": [],
+      "calculatedFields": [],
+      "blocks": []
+    },
+    "RPT-PRODUCTS-BY-CATEGORY": {
+      "columns": [
+        {
+          "field": "category",
+          "type": "text",
+          "labelKey": "mock.common.category"
+        },
+        {
+          "field": "productCount",
+          "type": "number",
+          "labelKey": "storybook.admin.productCount"
+        },
+        {
+          "field": "listPrice",
+          "type": "currency",
+          "labelKey": "storybook.admin.listPrice"
+        }
+      ],
+      "groupRows": [
+        "category"
+      ],
+      "summaryFields": [
+        {
+          "field": "id",
+          "agg": "count",
+          "as": "productCount"
+        },
+        {
+          "field": "listPrice",
+          "agg": "sum",
+          "as": "listPrice"
+        }
+      ],
+      "sort": {
+        "field": "category",
+        "dir": "asc"
+      },
+      "groupColumns": [],
+      "filters": [],
+      "calculatedFields": [],
+      "blocks": []
+    },
+    "RPT-PRODUCTS-BY-STOCK": {
+      "columns": [
+        {
+          "field": "stock",
+          "type": "text",
+          "labelKey": "storybook.admin.stock"
+        },
+        {
+          "field": "productCount",
+          "type": "number",
+          "labelKey": "storybook.admin.productCount"
+        }
+      ],
+      "groupRows": [
+        "stock"
+      ],
+      "summaryFields": [
+        {
+          "field": "id",
+          "agg": "count",
+          "as": "productCount"
+        }
+      ],
+      "sort": {
+        "field": "stock",
+        "dir": "asc"
+      },
+      "groupColumns": [],
+      "filters": [],
+      "calculatedFields": [],
+      "blocks": []
+    },
+    "RPT-PRODUCTS-BY-BRAND": {
+      "columns": [
+        {
+          "field": "brand",
+          "type": "text",
+          "labelKey": "mock.common.brand"
+        },
+        {
+          "field": "productCount",
+          "type": "number",
+          "labelKey": "storybook.admin.productCount"
+        },
+        {
+          "field": "listPrice",
+          "type": "currency",
+          "labelKey": "storybook.admin.listPrice"
+        }
+      ],
+      "groupRows": [
+        "brand"
+      ],
+      "summaryFields": [
+        {
+          "field": "id",
+          "agg": "count",
+          "as": "productCount"
+        },
+        {
+          "field": "listPrice",
+          "agg": "sum",
+          "as": "listPrice"
+        }
+      ],
+      "sort": {
+        "field": "brand",
+        "dir": "asc"
+      },
+      "groupColumns": [],
+      "filters": [],
+      "calculatedFields": [],
+      "blocks": []
+    },
+    "RPT-SAVED-CARTS-BY-STATUS": {
+      "columns": [
+        {
+          "field": "status",
+          "type": "text",
+          "labelKey": "mock.common.status"
+        },
+        {
+          "field": "cartCount",
+          "type": "number",
+          "labelKey": "storybook.analytics.cartCount"
+        },
+        {
+          "field": "subtotal",
+          "type": "currency",
+          "labelKey": "mock.common.subtotal"
+        }
+      ],
+      "groupRows": [
+        "status"
+      ],
+      "summaryFields": [
+        {
+          "field": "id",
+          "agg": "count",
+          "as": "cartCount"
+        },
+        {
+          "field": "subtotal",
+          "agg": "sum",
+          "as": "subtotal"
+        }
+      ],
+      "sort": {
+        "field": "status",
+        "dir": "asc"
+      },
+      "groupColumns": [],
+      "filters": [],
+      "calculatedFields": [],
+      "blocks": []
+    },
+    "RPT-ORDER-ITEMS-BY-STATUS": {
+      "columns": [
+        {
+          "field": "status",
+          "type": "text",
+          "labelKey": "mock.common.status"
+        },
+        {
+          "field": "lineCount",
+          "type": "number",
+          "labelKey": "storybook.analytics.lineCount"
+        },
+        {
+          "field": "totalPrice",
+          "type": "currency",
+          "labelKey": "storybook.analytics.totalPrice"
+        }
+      ],
+      "groupRows": [
+        "status"
+      ],
+      "summaryFields": [
+        {
+          "field": "id",
+          "agg": "count",
+          "as": "lineCount"
+        },
+        {
+          "field": "totalPrice",
+          "agg": "sum",
+          "as": "totalPrice"
+        }
+      ],
+      "sort": {
+        "field": "status",
+        "dir": "asc"
+      },
+      "groupColumns": [],
+      "filters": [],
+      "calculatedFields": [],
+      "blocks": []
+    },
+    "RPT-QUOTES-BY-STATUS": {
+      "columns": [
+        {
+          "field": "status",
+          "type": "text",
+          "labelKey": "mock.common.status"
+        },
+        {
+          "field": "quoteCount",
+          "type": "number",
+          "labelKey": "storybook.analytics.quoteCount"
+        },
+        {
+          "field": "grandTotalAmount",
+          "type": "currency",
+          "labelKey": "storybook.admin.grandTotal"
+        }
+      ],
+      "groupRows": [
+        "status"
+      ],
+      "summaryFields": [
+        {
+          "field": "id",
+          "agg": "count",
+          "as": "quoteCount"
+        },
+        {
+          "field": "grandTotalAmount",
+          "agg": "sum",
+          "as": "grandTotalAmount"
+        }
+      ],
+      "sort": {
+        "field": "status",
+        "dir": "asc"
+      },
+      "groupColumns": [],
+      "filters": [],
+      "calculatedFields": [],
+      "blocks": []
+    },
+    "RPT-SHIPMENTS-BY-STATUS": {
+      "columns": [
+        {
+          "field": "status",
+          "type": "text",
+          "labelKey": "mock.common.status"
+        },
+        {
+          "field": "shipmentCount",
+          "type": "number",
+          "labelKey": "storybook.analytics.shipmentCount"
+        }
+      ],
+      "groupRows": [
+        "status"
+      ],
+      "summaryFields": [
+        {
+          "field": "id",
+          "agg": "count",
+          "as": "shipmentCount"
+        }
+      ],
+      "sort": {
+        "field": "status",
+        "dir": "asc"
+      },
+      "groupColumns": [],
+      "filters": [],
+      "calculatedFields": [],
+      "blocks": []
+    },
     "RPT-ORDERS-BY-STATUS": {
       "columns": [
         {
@@ -21,8 +411,6 @@
       "groupRows": [
         "status"
       ],
-      "groupColumns": [],
-      "filters": [],
       "summaryFields": [
         {
           "field": "id",
@@ -35,11 +423,183 @@
           "as": "grandTotalAmount"
         }
       ],
-      "calculatedFields": [],
       "sort": {
         "field": "status",
         "dir": "asc"
       },
+      "groupColumns": [],
+      "filters": [],
+      "calculatedFields": [],
+      "blocks": []
+    },
+    "RPT-SHIPMENTS-BY-CARRIER": {
+      "columns": [
+        {
+          "field": "carrier",
+          "type": "text",
+          "labelKey": "storybook.admin.carrier"
+        },
+        {
+          "field": "shipmentCount",
+          "type": "number",
+          "labelKey": "storybook.analytics.shipmentCount"
+        }
+      ],
+      "groupRows": [
+        "carrier"
+      ],
+      "summaryFields": [
+        {
+          "field": "id",
+          "agg": "count",
+          "as": "shipmentCount"
+        }
+      ],
+      "sort": {
+        "field": "carrier",
+        "dir": "asc"
+      },
+      "groupColumns": [],
+      "filters": [],
+      "calculatedFields": [],
+      "blocks": []
+    },
+    "RPT-PRODUCTS-BY-UOM": {
+      "columns": [
+        {
+          "field": "uom",
+          "type": "text",
+          "labelKey": "storybook.admin.unitOfMeasure"
+        },
+        {
+          "field": "productCount",
+          "type": "number",
+          "labelKey": "storybook.admin.productCount"
+        },
+        {
+          "field": "price",
+          "type": "currency",
+          "labelKey": "storybook.analytics.productPrice"
+        }
+      ],
+      "groupRows": [
+        "uom"
+      ],
+      "summaryFields": [
+        {
+          "field": "id",
+          "agg": "count",
+          "as": "productCount"
+        },
+        {
+          "field": "price",
+          "agg": "sum",
+          "as": "price"
+        }
+      ],
+      "sort": {
+        "field": "uom",
+        "dir": "asc"
+      },
+      "groupColumns": [],
+      "filters": [],
+      "calculatedFields": [],
+      "blocks": []
+    },
+    "RPT-TAX-TOTAL": {
+      "columns": [
+        {
+          "field": "taxTotal",
+          "type": "currency",
+          "labelKey": "mock.common.tax"
+        }
+      ],
+      "groupRows": [],
+      "summaryFields": [
+        {
+          "field": "taxTotal",
+          "agg": "sum",
+          "as": "taxTotal"
+        }
+      ],
+      "sort": null,
+      "groupColumns": [],
+      "filters": [],
+      "calculatedFields": [],
+      "blocks": []
+    },
+    "RPT-CONTACTS-BY-TYPE": {
+      "columns": [
+        {
+          "field": "contactType",
+          "type": "text",
+          "labelKey": "storybook.admin.contactType"
+        },
+        {
+          "field": "contactCount",
+          "type": "number",
+          "labelKey": "storybook.analytics.contactCount"
+        }
+      ],
+      "groupRows": [
+        "contactType"
+      ],
+      "summaryFields": [
+        {
+          "field": "id",
+          "agg": "count",
+          "as": "contactCount"
+        }
+      ],
+      "sort": {
+        "field": "contactType",
+        "dir": "asc"
+      },
+      "groupColumns": [],
+      "filters": [],
+      "calculatedFields": [],
+      "blocks": []
+    },
+    "RPT-WISHLISTS-BY-VISIBILITY": {
+      "columns": [
+        {
+          "field": "visibility",
+          "type": "text",
+          "labelKey": "storybook.admin.visibility"
+        },
+        {
+          "field": "wishlistCount",
+          "type": "number",
+          "labelKey": "storybook.analytics.wishlistCount"
+        },
+        {
+          "field": "itemCount",
+          "type": "number",
+          "labelKey": "storybook.admin.itemCount"
+        }
+      ],
+      "groupRows": [
+        "visibility"
+      ],
+      "summaryFields": [
+        {
+          "field": "id",
+          "agg": "count",
+          "as": "wishlistCount"
+        },
+        {
+          "field": "itemCount",
+          "agg": "sum",
+          "as": "itemCount"
+        }
+      ],
+      "sort": {
+        "field": "visibility",
+        "dir": "asc"
+      },
+      "groupColumns": [],
+      "filters": [],
+      "calculatedFields": [],
       "blocks": []
     }
   }

@@ -408,3 +408,46 @@ storybook.admin.picklist.opportunities.stage.proposal-price-quote,Proposal/Price
 storybook.admin.picklist.opportunities.stage.negotiation-review,Negotiation/Review,SCR-027;SCR-028,SchemaRecordDetail,ORG-001/ORG-002 Path configuration measured 2027-01-02
 storybook.admin.picklist.opportunities.stage.closed,Closed,SCR-027;SCR-028,SchemaRecordDetail,ORG-001/ORG-002 Path configuration measured 2027-01-02
 storybook.admin.listRefreshed,Updated just now,SCR-027;SCR-028,SchemaListView,Native list refresh view control visible status
+storybook.analytics.dbBuyer,Buyer experience,SCR-027;SCR-028,AnalyticsDashboard,Analytics KPI report/dashboard register 2027-01-02
+storybook.analytics.dbCommercial,Commercial,SCR-027;SCR-028,AnalyticsDashboard,Analytics KPI report/dashboard register 2027-01-02
+storybook.analytics.dbFinance,Finance,SCR-027;SCR-028,AnalyticsDashboard,Analytics KPI report/dashboard register 2027-01-02
+storybook.analytics.dbTrust,Trust and admin,SCR-027;SCR-028,AnalyticsDashboard,Analytics KPI report/dashboard register 2027-01-02
+storybook.analytics.cartCount,Cart Count,SCR-027;SCR-028,AnalyticsDashboard,Analytics KPI report/dashboard register 2027-01-02
+storybook.analytics.lineCount,Line Count,SCR-027;SCR-028,AnalyticsDashboard,Analytics KPI report/dashboard register 2027-01-02
+storybook.analytics.accountCount,Account Count,SCR-027;SCR-028,AnalyticsDashboard,Analytics KPI report/dashboard register 2027-01-02
+storybook.analytics.quoteCount,Quote Count,SCR-027;SCR-028,AnalyticsDashboard,Analytics KPI report/dashboard register 2027-01-02
+storybook.analytics.shipmentCount,Shipment Count,SCR-027;SCR-028,AnalyticsDashboard,Analytics KPI report/dashboard register 2027-01-02
+storybook.analytics.contactCount,Contact Count,SCR-027;SCR-028,AnalyticsDashboard,Analytics KPI report/dashboard register 2027-01-02
+storybook.analytics.wishlistCount,Wishlist Count,SCR-027;SCR-028,AnalyticsDashboard,Analytics KPI report/dashboard register 2027-01-02
+storybook.analytics.productPrice,Product Price,SCR-027;SCR-028,AnalyticsDashboard,Analytics KPI report/dashboard register 2027-01-02
+storybook.analytics.totalPrice,Total Price,SCR-027;SCR-028,AnalyticsDashboard,Analytics KPI report/dashboard register 2027-01-02
+storybook.analytics.repeatOrdersByDate,Repeat Orders by Date,SCR-027;SCR-028,AnalyticsDashboard,Analytics KPI report/dashboard register 2027-01-02
+storybook.analytics.ordersByPaymentMethod,Orders by Payment Method,SCR-027;SCR-028,AnalyticsDashboard,Analytics KPI report/dashboard register 2027-01-02
+storybook.analytics.productsByCategory,Products by Category,SCR-027;SCR-028,AnalyticsDashboard,Analytics KPI report/dashboard register 2027-01-02
+storybook.analytics.savedCartsByStatus,Saved Carts by Status,SCR-027;SCR-028,AnalyticsDashboard,Analytics KPI report/dashboard register 2027-01-02
+storybook.analytics.orderItemsByStatus,Order Items by Status,SCR-027;SCR-028,AnalyticsDashboard,Analytics KPI report/dashboard register 2027-01-02
+storybook.analytics.accountsByRegion,Accounts by Region,SCR-027;SCR-028,AnalyticsDashboard,Analytics KPI report/dashboard register 2027-01-02
+storybook.analytics.productsByBrand,Products by Brand,SCR-027;SCR-028,AnalyticsDashboard,Analytics KPI report/dashboard register 2027-01-02
+storybook.analytics.quotesByStatus,Quotes by Status,SCR-027;SCR-028,AnalyticsDashboard,Analytics KPI report/dashboard register 2027-01-02
+storybook.analytics.shipmentsByStatus,Shipments by Status,SCR-027;SCR-028,AnalyticsDashboard,Analytics KPI report/dashboard register 2027-01-02
+storybook.analytics.shipmentsByCarrier,Shipments by Carrier,SCR-027;SCR-028,AnalyticsDashboard,Analytics KPI report/dashboard register 2027-01-02
+storybook.analytics.productsByUom,Products by Unit of Measure,SCR-027;SCR-028,AnalyticsDashboard,Analytics KPI report/dashboard register 2027-01-02
+storybook.analytics.taxTotalTitle,Tax Total,SCR-027;SCR-028,AnalyticsDashboard,Analytics KPI report/dashboard register 2027-01-02
+storybook.analytics.productsByStock,Products by Stock Level,SCR-027;SCR-028,AnalyticsDashboard,Analytics KPI report/dashboard register 2027-01-02
+storybook.analytics.contactsByType,Contacts by Type,SCR-027;SCR-028,AnalyticsDashboard,Analytics KPI report/dashboard register 2027-01-02
+storybook.analytics.wishlistsByVisibility,Wishlists by Visibility,SCR-027;SCR-028,AnalyticsDashboard,Analytics KPI report/dashboard register 2027-01-02
+storybook.analytics.kpi.001,KPI-001 Repeat order speed,SCR-027;SCR-028,AnalyticsDashboard,Analytics KPI report/dashboard register 2027-01-02
+storybook.analytics.kpi.002,KPI-002 Buyer self service,SCR-027;SCR-028,AnalyticsDashboard,Analytics KPI report/dashboard register 2027-01-02
+storybook.analytics.kpi.003,KPI-003 Buyer activation time,SCR-027;SCR-028,AnalyticsDashboard,Analytics KPI report/dashboard register 2027-01-02
+storybook.analytics.kpi.004,KPI-004 Product findability,SCR-027;SCR-028,AnalyticsDashboard,Analytics KPI report/dashboard register 2027-01-02
+storybook.analytics.kpi.005,KPI-005 Catalog readiness,SCR-027;SCR-028,AnalyticsDashboard,Analytics KPI report/dashboard register 2027-01-02
+storybook.analytics.kpi.006,KPI-006 Contract price and discount accuracy,SCR-027;SCR-028,AnalyticsDashboard,Analytics KPI report/dashboard register 2027-01-02
+storybook.analytics.kpi.007,KPI-007 Cart progression,SCR-027;SCR-028,AnalyticsDashboard,Analytics KPI report/dashboard register 2027-01-02
+storybook.analytics.kpi.008,KPI-008 Checkout reliability,SCR-027;SCR-028,AnalyticsDashboard,Analytics KPI report/dashboard register 2027-01-02
+storybook.analytics.kpi.009,KPI-009 Quote responsiveness,SCR-027;SCR-028,AnalyticsDashboard,Analytics KPI report/dashboard register 2027-01-02
+storybook.analytics.kpi.010,KPI-010 Delivery on time in full,SCR-027;SCR-028,AnalyticsDashboard,Analytics KPI report/dashboard register 2027-01-02
+storybook.analytics.kpi.012,KPI-012 Service and return timeliness,SCR-027;SCR-028,AnalyticsDashboard,Analytics KPI report/dashboard register 2027-01-02
+storybook.analytics.kpi.013,KPI-013 Product quality escalation,SCR-027;SCR-028,AnalyticsDashboard,Analytics KPI report/dashboard register 2027-01-02
+storybook.analytics.kpi.014,"KPI-014 Billing, tax and payment exceptions",SCR-027;SCR-028,AnalyticsDashboard,Analytics KPI report/dashboard register 2027-01-02
+storybook.analytics.kpi.015,KPI-015 Buyer data protection,SCR-027;SCR-028,AnalyticsDashboard,Analytics KPI report/dashboard register 2027-01-02
+storybook.analytics.kpi.016,KPI-016 Measurement trust,SCR-027;SCR-028,AnalyticsDashboard,Analytics KPI report/dashboard register 2027-01-02
