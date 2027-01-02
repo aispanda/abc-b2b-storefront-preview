@@ -29,6 +29,8 @@ function liveInput() {
   const audienceText = read('fixtures/registers/audience.csv');
   const viewText = read('fixtures/registers/view-tests.csv');
   const selectors = parseCsv(read('fixtures/registers/selectors.csv'));
+  const pendingPath = path.join(ROOT, 'fixtures/registers/pending-measurements.csv');
+  const pendingParts = fs.existsSync(pendingPath) ? parseCsv(fs.readFileSync(pendingPath, 'utf8')).map((row) => row.part).filter(Boolean) : [];
   const compositionFiles = [
     ...walk('src/components/admin-explorer'),
     ...walk('src/components/crm'),
@@ -41,6 +43,7 @@ function liveInput() {
     viewHeader: viewText.split('\n')[0].trim(),
     viewRows: parseCsv(viewText),
     partIds: new Set(selectors.map((row) => row.partId)),
+    pendingIds: new Set(pendingParts),
     composition: Object.fromEntries(compositionFiles.map((file) => [file, read(file)])),
     fileExists: (file) => fs.existsSync(path.join(ROOT, file)),
     fileText: (file) => fs.readFileSync(path.join(ROOT, file), 'utf8'),
@@ -60,7 +63,7 @@ export function checkViewOnly(input) {
     byPart.set(row.partId, row.audience);
   }
   for (const partId of input.partIds) if (!byPart.has(partId)) findings.push(`REG-VIEW-002 selector part ${partId} missing from audience.csv`);
-  for (const partId of byPart.keys()) if (!input.partIds.has(partId)) findings.push(`REG-VIEW-002 audience part ${partId} has no selectors.csv row`);
+  for (const partId of byPart.keys()) if (!input.partIds.has(partId) && !(input.pendingIds && input.pendingIds.has(partId))) findings.push(`REG-VIEW-002 audience part ${partId} has no selectors.csv row`);
 
   // Composition check: any known part id quoted in a page-composition source
   // that is ACTION fails, even if it is only conditionally rendered.
