@@ -11,13 +11,18 @@ export function StatusPathBar({ path, value, onStepSelect = null }) {
   if (!path || !Array.isArray(path.steps) || !path.steps.length) return null;
   const states = pathStates(path, value);
   const lastIndex = path.steps.length - 1;
+  const partByState = {
+    complete: 'PathBar.complete',
+    current: 'PathBar.current',
+    incomplete: 'PathBar.incomplete',
+  };
   return (
     <div data-part="PathBar" className="schema-path">
       <ol className="schema-path__list" aria-label={copy('storybook.admin.pathOptions')}>
         {states.map(({ step, state }, index) => {
           const label = copy(step.labelKey);
           return (
-            <li key={step.value} data-part={`PathBar.${state}`}
+            <li key={step.value} data-part={partByState[state]}
               className={`schema-path__item schema-path__item--${state}${index === 0 ? ' schema-path__item--first' : ''}${index === lastIndex ? ' schema-path__item--last' : ''}`}>
               <button type="button" className="schema-path__link"
                 title={label} aria-current={state === 'current' ? 'step' : undefined}

@@ -425,7 +425,7 @@ function DataTableHeadCell<
         <FieldTitle label={label} source={source} resource={resource} />
       )}
       {handleSort && sort && !disableSort && source ? (
-        <span className="schema-sort-caret" aria-hidden="true" />
+        <span className={`schema-sort-caret${sort.field === source ? ` schema-sort-caret--${sort.order.toLowerCase()}` : ''}`} aria-hidden="true" />
       ) : null}
     </TableHead>
   );

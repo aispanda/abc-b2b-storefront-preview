@@ -373,6 +373,7 @@ body {
   cursor: pointer;
 }
 [data-crm-page] .schema-list-controls {
+  position: relative;
   display: flex;
   align-items: center;
   height: 34px;
@@ -462,6 +463,45 @@ body {
   color: var(--color-line);
   cursor: default;
 }
+[data-crm-page] .schema-list-controls__updated {
+  margin-left: var(--space-2);
+  color: var(--color-ink-muted);
+}
+[data-crm-page] .schema-list-menu {
+  position: absolute;
+  top: 34px;
+  right: 0;
+  z-index: 20;
+  min-width: 220px;
+  padding: var(--space-1) 0;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-disabled-line);
+  border-radius: var(--spec-radius-card);
+  box-shadow: var(--shadow-2);
+}
+[data-crm-page] .schema-list-menu__item {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  background-color: transparent;
+  color: var(--color-ink);
+  font-family: inherit;
+  font-size: var(--org-table-font-size);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--org-table-line-height);
+  text-align: left;
+  border: 0;
+  cursor: pointer;
+}
+[data-crm-page] .schema-list-menu__item:hover { background-color: var(--state-hover-bg); }
+[data-crm-page] .schema-list-menu__item[aria-checked="true"] { color: var(--org-list-icon-ink); font-weight: var(--font-weight-semibold); }
 [data-crm-page] .schema-list-table-container {
   box-sizing: border-box;
   flex: 1 1 auto;
@@ -547,6 +587,12 @@ body {
   border-right: 2px solid currentColor;
   border-bottom: 2px solid currentColor;
   transform: rotate(45deg) translate(-2px, -2px);
+}
+[data-crm-page] .schema-datatable--native thead th .schema-sort-caret--asc::after {
+  transform: rotate(225deg) translate(-2px, -2px);
+}
+[data-crm-page] .schema-datatable--native thead th .schema-sort-caret--desc::after {
+  transform: rotate(45deg) translate(2px, 2px);
 }
 [data-crm-page] .schema-datatable--native thead th:has([role="checkbox"]) {
   box-sizing: border-box;

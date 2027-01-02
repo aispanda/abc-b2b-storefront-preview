@@ -1,0 +1,38 @@
+partId,audience,notes
+AppShell.header,DISPLAY,display-only state/content
+PageHeader,DISPLAY,display-only state/content
+PageHeader.title,DISPLAY,display-only state/content
+PageHeader.icon,DISPLAY,"display icon; parked for selector mismatch, not an action"
+PageHeader.label,DISPLAY,display-only state/content
+PathBar,DISPLAY,display-only state/content
+PathBar.current,DISPLAY,display-only state/content
+PathBar.currentChevron,DISPLAY,display-only state/content
+PathBar.complete,DISPLAY,display-only state/content
+PathBar.incomplete,DISPLAY,display-only state/content
+PageHeader.actions,ACTION,excluded from page compositions in view-only stage; parked for later EDIT version
+Chatter.publisher,ACTION,excluded from page compositions in view-only stage; parked for later EDIT version
+Feed.interactions,ACTION,excluded from page compositions in view-only stage; parked for later EDIT version
+Feed.commentBox,ACTION,excluded from page compositions in view-only stage; parked for later EDIT version
+PathBar.actionButton,ACTION,excluded from page compositions in view-only stage; parked for later EDIT version
+SchemaListView,DISPLAY,display-only state/content
+SchemaListView.headCell,DISPLAY,display-only state/content
+SchemaListView.row,DISPLAY,display-only state/content
+SchemaListView.rowHover,DISPLAY,display-only state/content
+SchemaListView.headerBar,DISPLAY,display-only state/content
+SchemaListView.listTitle,DISPLAY,display-only state/content
+SchemaListView.controlsRow,DISPLAY,display-only state/content
+SchemaListView.searchBox,VIEW,"view control: filters displayed rows, no data write"
+SchemaListView.controlButton,VIEW,"view controls: list view menu, column sort menu, refresh; wired client-side; Edit/Charts/Filters dead controls removed"
+SchemaListView.card,DISPLAY,display-only state/content
+SchemaListView.tableContainer,DISPLAY,display-only state/content
+SchemaListView.sortCaret,VIEW,view control: column header sort asc/desc with caret state
+SchemaListView.rowCheckbox,VIEW,"view control: row selection checkbox, no mutation/bulk action"
+SchemaRecordDetail.card,DISPLAY,display-only state/content
+SchemaRecordDetail.fieldLabel,DISPLAY,display-only state/content
+SchemaRecordDetail.fieldValue,DISPLAY,display-only state/content
+SchemaRecordDetail.tabActive,DISPLAY,display-only state/content
+Activity,ACTION,excluded from page compositions in view-only stage; parked for later EDIT version
+Activity.item,ACTION,excluded from page compositions in view-only stage; parked for later EDIT version
+Feed.item,DISPLAY,read-only feed history display
+AnalyticsCanvas.reportHeadCell,DISPLAY,display-only state/content
+AnalyticsCanvas.dashboardCard,DISPLAY,display-only state/content

@@ -377,11 +377,8 @@ storybook.admin.tab.related,Related,SCR-027;SCR-028,SchemaListView;SchemaRecordD
 storybook.admin.listView.recentlyViewed,Recently Viewed,SCR-027;SCR-028,SchemaListView;SchemaRecordDetail,ORG-003 Orders list default view title
 storybook.admin.listSearchPlaceholder,Search this list...,SCR-027;SCR-028,SchemaListView,ORG-003 native list search-list placeholder
 storybook.admin.listViewControls,List View Controls,SCR-027;SCR-028,SchemaListView,ORG-003 native list control button label
-storybook.admin.selectListDisplay,Select list display,SCR-027;SCR-028,SchemaListView,ORG-003 native list display switcher label
 storybook.admin.refresh,Refresh,SCR-027;SCR-028,SchemaListView,ORG-003 native list refresh control label
 storybook.admin.columnSort,Column sort,SCR-027;SCR-028,SchemaListView,ORG-003 native list column sort control label
-storybook.admin.editList,Edit List,SCR-027;SCR-028,SchemaListView,ORG-003 native list edit control label
-storybook.admin.charts,Charts,SCR-027;SCR-028,SchemaListView,ORG-003 native list charts control label
 storybook.admin.selectListView,Select a list view,SCR-027;SCR-028,SchemaListView,ORG-003 list view switcher accessible name
 storybook.admin.listPinned,This list is pinned.,SCR-027;SCR-028,SchemaListView,ORG-003 pinned list indicator accessible name
 storybook.admin.selectAllRows,Select all rows,SCR-027;SCR-028,SchemaListView,ORG-003 list checkbox column accessible name
@@ -410,3 +407,4 @@ storybook.admin.picklist.opportunities.stage.perception-analysis,Perception Anal
 storybook.admin.picklist.opportunities.stage.proposal-price-quote,Proposal/Price Quote,SCR-027;SCR-028,SchemaRecordDetail,ORG-001/ORG-002 Path configuration measured 2027-01-02
 storybook.admin.picklist.opportunities.stage.negotiation-review,Negotiation/Review,SCR-027;SCR-028,SchemaRecordDetail,ORG-001/ORG-002 Path configuration measured 2027-01-02
 storybook.admin.picklist.opportunities.stage.closed,Closed,SCR-027;SCR-028,SchemaRecordDetail,ORG-001/ORG-002 Path configuration measured 2027-01-02
+storybook.admin.listRefreshed,Updated just now,SCR-027;SCR-028,SchemaListView,Native list refresh view control visible status

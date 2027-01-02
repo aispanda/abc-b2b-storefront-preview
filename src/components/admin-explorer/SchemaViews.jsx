@@ -1,5 +1,5 @@
 import React from 'react';
-import { LinkBase, ListBase, useCreatePath, useListContext, useRecordContext } from 'ra-core';
+import { LinkBase, ListBase, useCreatePath, useListContext, useRecordContext, useRefresh } from 'ra-core';
 import {
   BadgeField, DataTable, DateField, List, RecordField, ReferenceField,
   ReferenceManyField, SearchInput, Show, TextField, ToggleFilterButton,
@@ -99,28 +99,35 @@ function RecordCount() {
   return <p className="text-sm text-muted-foreground">{copy('storybook.admin.recordsCount', { count: total ?? 0 })}</p>;
 }
 
-const NATIVE_LIST_CONTROLS = [
-  { labelKey: 'storybook.admin.listViewControls', icon: 'list', wide: true },
-  { labelKey: 'storybook.admin.selectListDisplay', icon: 'catalog', wide: true },
-  { labelKey: 'storybook.admin.refresh', icon: 'repeat', wide: false },
-  { labelKey: 'storybook.admin.columnSort', icon: 'sort', wide: false },
-  { labelKey: 'storybook.admin.editList', icon: 'file', wide: false },
-  { labelKey: 'storybook.admin.charts', icon: 'layers', wide: false, disabled: true },
-  { labelKey: 'mock.common.filters', icon: 'filter', wide: false, disabled: true },
-];
-
 function NativeListHeaderBar({ objectName }) {
   const obj = objectOf(objectName);
-  const listView = (obj.listViews && obj.listViews[0]) || {};
-  const { total, filterValues, setFilters } = useListContext();
-  const listTitle = copy(listView.nameKey || obj.pluralLabelKey);
+  const listViews = obj.listViews || [];
+  const [activeViewId, setActiveViewId] = React.useState(listViews[0]?.id || '');
+  const activeListView = listViews.find((view) => view.id === activeViewId) || listViews[0] || {};
+  const [menu, setMenu] = React.useState(null);
+  const [refreshed, setRefreshed] = React.useState(false);
+  const refresh = useRefresh();
+  const { total, filterValues, setFilters, sort, setSort } = useListContext();
+  const listTitle = copy(activeListView.nameKey || obj.pluralLabelKey);
   const searchPlaceholder = copy('storybook.admin.listSearchPlaceholder');
   const searchValue = filterValues?.q ?? '';
+  const sortableColumns = activeListView.columns || obj.listColumns || [];
   const handleSearch = (event) => {
     const value = event.target.value;
     const next = { ...(filterValues || {}) };
     if (value) next.q = value; else delete next.q;
     setFilters(next);
+  };
+  const toggleMenu = (name) => setMenu((current) => (current === name ? null : name));
+  const chooseView = (id) => { setActiveViewId(id); setMenu(null); };
+  const chooseSort = (fieldName) => {
+    const nextOrder = sort?.field === fieldName && sort?.order === 'ASC' ? 'DESC' : 'ASC';
+    setSort({ field: fieldName, order: nextOrder });
+    setMenu(null);
+  };
+  const handleRefresh = () => {
+    refresh();
+    setRefreshed(true);
   };
   return (
     <div data-part="SchemaListView.headerBar" className="schema-list-header">
@@ -134,7 +141,9 @@ function NativeListHeaderBar({ objectName }) {
             <div className="schema-list-header__title-row">
               <span data-part="SchemaListView.listTitle" className="schema-list-header__title">{listTitle}</span>
               <button type="button" className="schema-list-header__switcher"
-                aria-label={copy('storybook.admin.selectListView')} title={copy('storybook.admin.selectListView')}>
+                aria-label={copy('storybook.admin.selectListView')} title={copy('storybook.admin.selectListView')}
+                aria-haspopup="menu" aria-expanded={menu === 'views'}
+                onClick={() => toggleMenu('views')}>
                 <span className="schema-list-header__switcher-caret" aria-hidden="true" />
               </button>
               <button type="button" className="schema-list-header__pin"
@@ -148,6 +157,7 @@ function NativeListHeaderBar({ objectName }) {
       <div data-part="SchemaListView.controlsRow" className="schema-list-controls">
         <p className="schema-list-controls__count">
           {copy('storybook.admin.recordsCount', { count: total ?? 0 })}
+          {refreshed ? <span className="schema-list-controls__updated">{copy('storybook.admin.listRefreshed')}</span> : null}
         </p>
         <div className="schema-list-controls__search">
           <span className="schema-list-controls__search-icon" aria-hidden="true">
@@ -158,14 +168,49 @@ function NativeListHeaderBar({ objectName }) {
             value={searchValue} onChange={handleSearch} />
         </div>
         <div className="schema-list-controls__buttons">
-          {NATIVE_LIST_CONTROLS.map((control) => (
-            <button key={control.labelKey} type="button" data-part="SchemaListView.controlButton"
-              className={`schema-list-controls__button${control.wide ? ' schema-list-controls__button--wide' : ''}${control.disabled ? ' schema-list-controls__button--disabled' : ''}`}
-              aria-label={copy(control.labelKey)} title={copy(control.labelKey)}>
-              <Icon name={control.icon} size={16} />
-            </button>
-          ))}
+          <button type="button" data-part="SchemaListView.controlButton"
+            className="schema-list-controls__button schema-list-controls__button--wide"
+            aria-label={copy('storybook.admin.listViewControls')} title={copy('storybook.admin.listViewControls')}
+            aria-haspopup="menu" aria-expanded={menu === 'views'}
+            onClick={() => toggleMenu('views')}>
+            <Icon name="list" size={16} />
+          </button>
+          <button type="button" data-part="SchemaListView.controlButton"
+            className="schema-list-controls__button schema-list-controls__button--wide"
+            aria-label={copy('storybook.admin.columnSort')} title={copy('storybook.admin.columnSort')}
+            aria-haspopup="menu" aria-expanded={menu === 'sort'}
+            onClick={() => toggleMenu('sort')}>
+            <Icon name="sort" size={16} />
+          </button>
+          <button type="button" data-part="SchemaListView.controlButton"
+            className="schema-list-controls__button"
+            aria-label={copy('storybook.admin.refresh')} title={copy('storybook.admin.refresh')}
+            onClick={handleRefresh}>
+            <Icon name="repeat" size={16} />
+          </button>
         </div>
+        {menu === 'views' ? (
+          <div className="schema-list-menu" role="menu" aria-label={copy('storybook.admin.listViewControls')}>
+            {listViews.map((view) => (
+              <button key={view.id} type="button" role="menuitemradio"
+                aria-checked={view.id === activeViewId} className="schema-list-menu__item"
+                onClick={() => chooseView(view.id)}>
+                {copy(view.nameKey)}
+              </button>
+            ))}
+          </div>
+        ) : null}
+        {menu === 'sort' ? (
+          <div className="schema-list-menu" role="menu" aria-label={copy('storybook.admin.columnSort')}>
+            {sortableColumns.map((fieldName) => (
+              <button key={fieldName} type="button" role="menuitemradio"
+                aria-checked={sort?.field === fieldName} className="schema-list-menu__item"
+                onClick={() => chooseSort(fieldName)}>
+                {copy(obj.fields[fieldName].labelKey)}
+              </button>
+            ))}
+          </div>
+        ) : null}
       </div>
     </div>
   );

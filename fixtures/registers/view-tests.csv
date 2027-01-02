@@ -1,0 +1,7 @@
+partId,control,testFile,testTitle,result
+SchemaListView.searchBox,search,tests/e2e/crm-native.spec.js,CRM VIEW search filters and clears rows,pass
+SchemaListView.controlButton,refresh,tests/e2e/crm-native.spec.js,CRM VIEW refresh updates the visible status and re-renders rows,pass
+SchemaListView.controlButton,list-view-controls,tests/e2e/crm-native.spec.js,CRM VIEW list view control opens and selects a view,pass
+SchemaListView.controlButton,column-sort,tests/e2e/crm-native.spec.js,CRM VIEW column sort control opens and sorts,pass
+SchemaListView.sortCaret,column-headers,tests/e2e/crm-native.spec.js,CRM VIEW column headers sort both directions with caret state,pass
+SchemaListView.rowCheckbox,row-and-select-all,tests/e2e/crm-native.spec.js,CRM VIEW header select-all and row checkbox select rows,pass
