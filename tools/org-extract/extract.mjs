@@ -51,6 +51,40 @@ async function printOutline(root) {
 // Reports are public: no org address or record id may reach the console.
 const redact = (text) => String(text).split('\n')[0].replace(/https?:\/\/\S+/g, '<url>');
 
+// Table landmarks are compared as header + first body row. A live org table
+// element can exclude its sticky header from its own box, while the replica
+// contains every fixture row; comparing the whole table therefore reports a
+// data-count SIZE instead of a style diff.
+async function screenshotLandmark(page, root, locator, file) {
+  if (root !== page || await locator.evaluate((el) => el.tagName !== 'TABLE')) {
+    await locator.screenshot({ path: file, style: NEUTRAL_CSS });
+    return;
+  }
+  const clip = await locator.evaluate((table) => {
+    const rect = (el) => el.getBoundingClientRect();
+    const visible = (el) => { const r = rect(el); return r.width > 0 && r.height > 0; };
+    const header = [];
+    const thead = table.querySelector('thead');
+    if (thead) {
+      for (const th of thead.querySelectorAll('th')) {
+        if (visible(th)) header.push(rect(th));
+        else for (const child of th.querySelectorAll('*')) if (visible(child)) header.push(rect(child));
+      }
+      if (!header.length && visible(thead)) header.push(rect(thead));
+    }
+    const firstRow = table.querySelector('tbody tr');
+    const rowBox = firstRow && visible(firstRow) ? rect(firstRow) : null;
+    const boxes = rowBox ? [...header, rowBox] : header;
+    if (!boxes.length) return null;
+    const tableBox = rect(table);
+    const top = Math.min(...boxes.map((r) => r.top));
+    const bottom = Math.max(...boxes.map((r) => r.bottom));
+    return { x: tableBox.x, y: top, width: tableBox.width, height: bottom - top };
+  });
+  if (!clip) { await locator.screenshot({ path: file, style: NEUTRAL_CSS }); return; }
+  await page.screenshot({ path: file, clip, style: NEUTRAL_CSS });
+}
+
 async function main() {
   if (!['org', 'replica'].includes(side)) throw new Error('--side org|replica is required');
   const isOrg = side === 'org';
@@ -91,9 +125,10 @@ async function main() {
         const { rows, missing } = await measureSettled(page, root, mine, selectorOf);
         missing.forEach((id) => problems.push(`${name} ${id}: no visible match`));
         measured.push(...rows.map((r) => ({ ...r, viewport, capturedAt })));
-        for (const part of mine.filter((p) => isLandmark(p) && p.tier === 'exact' && !missing.includes(p.partId)))
-          await root.locator(splitPseudo(selectorOf(part)).selector).filter({ visible: true }).first()
-            .screenshot({ path: path.join(diffDir, `${part.partId}.png`), style: NEUTRAL_CSS });
+        for (const part of mine.filter((p) => isLandmark(p) && p.tier === 'exact' && !missing.includes(p.partId))) {
+          const landmark = root.locator(splitPseudo(selectorOf(part)).selector).filter({ visible: true }).first();
+          await screenshotLandmark(page, root, landmark, path.join(diffDir, `${part.partId}.png`));
+        }
         if (isOrg) {
           const dir = path.join(library, 'salesforce-reference', capture.orgPageId, 'page', width < 768 ? 'mobile' : 'desktop');
           fs.mkdirSync(dir, { recursive: true });

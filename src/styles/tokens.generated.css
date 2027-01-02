@@ -80,7 +80,7 @@
   --space-7: 3rem; /* spacing step 7 (48px) */
   --density-comfy-pad: 20px; /* comfy density card padding */
   --density-compact-pad: 12px; /* compact density card padding */
-  --density-comfy-row-height: 40px; /* comfy table row height */
+  --density-comfy-row-height: 36.58px; /* comfy table row height */
   --density-compact-row-height: 32px; /* compact table row height */
   --density-comfy-header-height: 56px; /* comfy page header height */
   --density-compact-header-height: 44px; /* compact page header height */
@@ -115,7 +115,7 @@
   --focus-ring-color: var(--color-focus); /* focus ring colour */
   --focus-ring-width: 2px; /* focus ring width */
   --focus-ring-offset: 2px; /* focus ring offset */
-  --state-hover-bg: var(--color-surface-2); /* hover state background */
+  --state-hover-bg: #f3f3f3; /* hover state background */
   --state-selected-bg: var(--color-surface-2); /* selected state background */
   --state-selected-ink: var(--color-ink); /* selected state text */
   --state-disabled-bg: var(--color-disabled-bg); /* disabled state background */
@@ -183,4 +183,15 @@
   --badge-wound-care: var(--spec-badge-out-bg); /* picklist badge wound-care */
   --badge-fedex: var(--spec-surface-panel); /* picklist badge fedex */
   --badge-ups: var(--spec-surface-panel); /* picklist badge ups */
+  --org-record-title-ink: #03234d; /* record title ink */
+  --org-record-title-line-height: 35px; /* record title line height */
+  --org-field-label-line-height: 15px; /* record field label line height */
+  --org-record-card-radius: 20px; /* record detail card radius */
+  --org-table-font-size: 13px; /* list table font size */
+  --org-table-line-height: 19.5px; /* list table line height */
+  --org-table-head-height: 32px; /* list table head cell height */
+  --org-row-hover-ink: #000000; /* list row hover ink */
+  --org-page-header-height: 152px; /* page header block height */
+  --org-page-header-primary-height: 48px; /* page header primary row height */
+  --org-page-header-secondary-height: 72px; /* page header secondary row height */
 }

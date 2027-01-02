@@ -28,7 +28,7 @@ name,value,role,source,notes
 --space-7,3rem,spacing step 7 (48px),candidate,Extends SLDS scale; verify against org DOM dump EVD-002..009; unused pending Wave 2 shell
 --density-comfy-pad,20px,comfy density card padding,candidate,Brief 20px step lives here not base scale; verify EVD-001 Account card; unused pending Wave 2 shell
 --density-compact-pad,12px,compact density card padding,candidate,Verify org compact density dump; unused pending Wave 2 shell
---density-comfy-row-height,40px,comfy table row height,candidate,Verify ORG-001 list view dump; unused pending Wave 2 shell
+--density-comfy-row-height,36.58px,comfy table row height,verified-org,Verify ORG-001 list view dump; unused pending Wave 2 shell; org 2027-01-01
 --density-compact-row-height,32px,compact table row height,candidate,Earlier Lightning review candidate; verify ORG-001; unused pending Wave 2 shell
 --density-comfy-header-height,56px,comfy page header height,candidate,Verify ORG-001/002 header dump; unused pending Wave 2 shell
 --density-compact-header-height,44px,compact page header height,candidate,Verify org dump; unused pending Wave 2 shell
@@ -51,19 +51,19 @@ name,value,role,source,notes
 --line-height-base,1.5,line height base,candidate,Body; verify SLDS doc; unused pending Wave 2 shell
 --surface-1,var(--color-surface),surface level 1 white,verified-slds-doc,Alias SLDS neutral-base-100 already generated; unused pending Wave 2 shell
 --surface-2,var(--color-bg),surface level 2 grey,verified-slds-doc,Alias SLDS neutral-base-95 already generated; unused pending Wave 2 shell
---surface-container-1,var(--color-surface),container surface level 1,candidate,Card on grey page; alias so hex lives once; unused pending Wave 2 shell
+--surface-container-1,var(--color-surface),container surface level 1,verified-org,Card on grey page; alias so hex lives once; unused pending Wave 2 shell; org 2027-01-01
 --surface-container-2,var(--color-surface-2),container surface level 2 tinted,candidate,Alias brand-base-95 generated value; unused pending Wave 2 shell
 --surface-container-3,var(--color-surface-3),container surface level 3 grey,candidate,Alias neutral-base-95 generated value; unused pending Wave 2 shell
 --page-bg,var(--color-bg),CRM page background,candidate,EVD-001 grey-blue page; alias pending org dump; unused pending Wave 2 shell
---header-bg,var(--color-surface),CRM global header background,candidate,EVD-001 white header; alias pending org dump; unused pending Wave 2 shell
---header-detail-bg,var(--color-surface-3),record highlights band background,candidate,EVD-001 light grey-blue band; verify dump; unused pending Wave 2 shell
+--header-bg,var(--color-surface),CRM global header background,verified-org,EVD-001 white header; alias pending org dump; unused pending Wave 2 shell; org 2027-01-01
+--header-detail-bg,var(--color-surface-3),record highlights band background,verified-org,EVD-001 light grey-blue band; verify dump; unused pending Wave 2 shell; org 2027-01-01
 --shadow-1,var(--shadow-card),elevation level 1 card,verified-slds-doc,Alias generated SLDS shadow-1; unused pending Wave 2 shell
 --shadow-2,"0 2px 8px 0 rgba(24,24,24,0.16)",elevation level 2 popover,candidate,Verify SLDS doc/org dump; unused pending Wave 2 shell
 --shadow-3,"0 8px 24px 0 rgba(24,24,24,0.24)",elevation level 3 modal,candidate,Verify SLDS doc/org dump; unused pending Wave 2 shell
 --focus-ring-color,var(--color-focus),focus ring colour,verified-slds-doc,Alias generated SLDS brand-base-40 focus; unused pending Wave 2 shell
 --focus-ring-width,2px,focus ring width,candidate,Verify org keyboard focus dump; unused pending Wave 2 shell
 --focus-ring-offset,2px,focus ring offset,candidate,Verify org keyboard focus dump; unused pending Wave 2 shell
---state-hover-bg,var(--color-surface-2),hover state background,candidate,Alias brand-base-95; verify org dump; unused pending Wave 2 shell
+--state-hover-bg,#f3f3f3,hover state background,verified-org,Alias brand-base-95; verify org dump; unused pending Wave 2 shell; org 2027-01-01
 --state-selected-bg,var(--color-surface-2),selected state background,candidate,Same value as hover today; role split kept; unused pending Wave 2 shell
 --state-selected-ink,var(--color-ink),selected state text,candidate,Alias SLDS brand-base-20 ink; unused pending Wave 2 shell
 --state-disabled-bg,var(--color-disabled-bg),disabled state background,verified-slds-doc,Alias generated neutral-base-95 disabled; unused pending Wave 2 shell
@@ -131,3 +131,14 @@ name,value,role,source,notes
 --badge-wound-care,var(--spec-badge-out-bg),picklist badge wound-care,candidate,Alias existing palette token; candidate until org evidence
 --badge-fedex,var(--spec-surface-panel),picklist badge fedex,candidate,Alias existing palette token; candidate until org evidence
 --badge-ups,var(--spec-surface-panel),picklist badge ups,candidate,Alias existing palette token; candidate until org evidence
+--org-record-title-ink,#03234d,record title ink,verified-org,ORG-001 PageHeader.title color 2027-01-01
+--org-record-title-line-height,35px,record title line height,verified-org,ORG-001 PageHeader.title line-height 2027-01-01
+--org-field-label-line-height,15px,record field label line height,verified-org,ORG-001 PageHeader.label line-height 2027-01-01
+--org-record-card-radius,20px,record detail card radius,verified-org,ORG-001 SchemaRecordDetail.card border-radius 2027-01-01
+--org-table-font-size,13px,list table font size,verified-org,ORG-003 SchemaListView font-size 2027-01-01
+--org-table-line-height,19.5px,list table line height,verified-org,ORG-003 SchemaListView line-height 2027-01-01
+--org-table-head-height,32px,list table head cell height,verified-org,ORG-003 SchemaListView.headCell height 2027-01-01
+--org-row-hover-ink,#000000,list row hover ink,verified-org,ORG-003 SchemaListView.rowHover color 2027-01-01
+--org-page-header-height,152px,page header block height,verified-org,ORG-001 PageHeader box height 2027-01-01
+--org-page-header-primary-height,48px,page header primary row height,verified-org,ORG-001 primaryFieldRow box height 2027-01-01
+--org-page-header-secondary-height,72px,page header secondary row height,verified-org,ORG-001 secondaryFields box height 2027-01-01

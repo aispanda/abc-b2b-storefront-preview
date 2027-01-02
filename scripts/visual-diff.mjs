@@ -10,6 +10,10 @@ const SLACK = 0.2; // percentage points, covers antialiasing noise
 const library = process.env.SCREENSHOT_LIBRARY;
 if (!library) { console.error('STOP SCREENSHOT_LIBRARY is not set'); process.exit(3); }
 const dir = (side, viewport) => path.join(library, 'diff', side, viewport);
+const pngDims = (file) => {
+  const b = fs.readFileSync(file);
+  return `${b.readUInt32BE(16)}x${b.readUInt32BE(20)}`;
+};
 const best = new Map(readRegister('visual-ratchet').map((r) => [`${r.partId}|${r.viewport}`, r]));
 let failed = 0; let pairs = 0;
 const files = ORG_VIEWPORTS.flatMap((viewport) => (fs.existsSync(dir('org', viewport))
@@ -23,7 +27,11 @@ for (const { viewport, file } of files) {
   pairs += 1;
   const r = await compare(path.join(dir('org', viewport), file), replica, path.join(dir('result', viewport), file),
     { threshold: 0.1, antialiasing: true, failOnLayoutDiff: true });
-  if (!r.match && r.reason === 'layout-diff') { console.log(`SIZE\t${partId}\t${viewport}\tbox differs; fix the measured height or width first`); if (gated) failed += 1; continue; }
+  if (!r.match && r.reason === 'layout-diff') {
+    console.log(`SIZE\t${partId}\t${viewport}\tbox differs; org(expected) ${pngDims(path.join(dir('org', viewport), file))} replica(actual) ${pngDims(replica)}; fix the measured height or width first`);
+    if (gated) failed += 1;
+    continue;
+  }
   const pct = r.match ? 0 : Math.round(r.diffPercentage * 100) / 100;
   const key = `${partId}|${viewport}`;
   const was = best.has(key) ? Number(best.get(key).diffPercent) : null;

@@ -138,3 +138,97 @@ body {
   }
   .schema-datatable td:first-child .schema-cell { font-weight: 600; }
 }
+
+/* Live-org parity bindings for CRM shell pages. Scoped to the generated
+   CRM stories (`data-crm-page`) so the storefront and generic admin
+   stories keep their existing layout. Values come from tokens.csv only. */
+[data-crm-page] [data-slot="sidebar"] { display: none; }
+[data-crm-page] [data-slot="sidebar-wrapper"] > main {
+  width: 100% !important;
+  margin-left: 0 !important;
+}
+[data-crm-page] [data-part="PageHeader"] {
+  display: grid;
+  grid-template-columns: auto repeat(5, max-content);
+  justify-content: start;
+  grid-template-rows: var(--org-page-header-primary-height) var(--org-page-header-secondary-height);
+  column-gap: var(--space-4);
+  row-gap: var(--space-4);
+  align-items: center;
+  height: var(--org-page-header-height);
+  background-color: var(--header-detail-bg);
+  border: 0;
+  border-radius: var(--radius-sm);
+  margin-bottom: 0;
+  padding: var(--space-4);
+  box-shadow: none;
+}
+[data-crm-page] [data-part="PageHeader"] > span { grid-row: 1; grid-column: 1; }
+[data-crm-page] [data-part="PageHeader"] > div:nth-child(2) {
+  grid-row: 1;
+  grid-column: 2 / -1;
+}
+[data-crm-page] [data-part="PageHeader"] > div:nth-child(2) > p:first-child {
+  margin: 0;
+  font-size: var(--font-size-xs);
+  line-height: var(--space-4);
+}
+[data-crm-page] [data-part="PageHeader"] > div:nth-child(n+3) { grid-row: 2; }
+[data-crm-page] [data-part="PageHeader.title"] {
+  color: var(--org-record-title-ink);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--org-record-title-line-height);
+  margin: 0;
+}
+[data-crm-page] [data-part="PageHeader.label"] {
+  font-size: var(--font-size-xs);
+  line-height: var(--org-field-label-line-height);
+  margin: 0;
+}
+[data-crm-page] [data-part="SchemaRecordDetail.card"] {
+  padding: 0;
+  border-top-color: transparent;
+  border-radius: var(--org-record-card-radius);
+  margin-bottom: 0;
+}
+[data-crm-page] .schema-datatable {
+  border-left-width: 2px;
+  border-right-width: 2px;
+}
+[data-crm-page] .schema-datatable table {
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-disabled-line);
+  font-size: var(--org-table-font-size);
+  line-height: var(--org-table-line-height);
+}
+[data-crm-page] .schema-datatable thead th {
+  background-color: var(--color-bg);
+  color: var(--color-ink-muted);
+  font-size: var(--org-table-font-size);
+  font-weight: var(--font-weight-semibold);
+  line-height: normal;
+  height: var(--org-table-head-height);
+  padding: 0;
+  border-bottom-width: 0;
+  text-transform: none;
+}
+[data-crm-page] .schema-datatable thead th button {
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+}
+@media (min-width: 641px) {
+  [data-crm-page] .schema-datatable tbody tr {
+    height: var(--density-comfy-row-height);
+    border-bottom-width: 0;
+  }
+  [data-crm-page] .schema-datatable tbody td {
+    color: var(--org-row-hover-ink);
+    padding: var(--space-2);
+  }
+  [data-crm-page] .schema-datatable tbody tr:hover td {
+    background-color: var(--state-hover-bg);
+  }
+}
