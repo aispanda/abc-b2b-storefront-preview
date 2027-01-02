@@ -146,3 +146,7 @@ name,value,role,source,notes
 --org-list-control-radius,240px,list control button corner radius,verified-org,ORG-003 list chrome; org 2027-01-02
 --org-list-title-line-height,49px,list view title line height,verified-org,ORG-003 list chrome; org 2027-01-02
 --org-list-card-radius,20px,list frame card corner radius,verified-org,alias org record card radius; ORG-003 list chrome; org 2027-01-02
+--org-path-complete-bg,#acf3e4,Path complete segment background,verified-org,ORG-002 path chevron background 2027-01-02; org 2027-01-01
+--org-path-complete-ink,#056764,Path complete label and check ink,candidate,ORG-002 path complete label ink observed 2027-01-02
+--org-path-current-bg,var(--color-ink),Path current segment background,verified-org,alias SLDS ink #032d60; ORG-002 path current 2027-01-02; org 2027-01-01
+--org-path-incomplete-bg,var(--spec-border-soft),Path future segment background,candidate,alias soft border #e5e5e5; ORG-002 path future 2027-01-02

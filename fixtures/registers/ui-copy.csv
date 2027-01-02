@@ -386,3 +386,27 @@ storybook.admin.selectListView,Select a list view,SCR-027;SCR-028,SchemaListView
 storybook.admin.listPinned,This list is pinned.,SCR-027;SCR-028,SchemaListView,ORG-003 pinned list indicator accessible name
 storybook.admin.selectAllRows,Select all rows,SCR-027;SCR-028,SchemaListView,ORG-003 list checkbox column accessible name
 storybook.admin.selectRow,Select row,SCR-027;SCR-028,SchemaListView,ORG-003 row checkbox accessible name
+storybook.admin.accountType,Account Type,SCR-027;SCR-028,SchemaRecordDetail,ORG-001/ORG-002 Path configuration measured 2027-01-02
+storybook.admin.stage,Stage,SCR-027;SCR-028,SchemaRecordDetail,ORG-001/ORG-002 Path configuration measured 2027-01-02
+storybook.admin.amount,Amount,SCR-027;SCR-028,SchemaRecordDetail,ORG-001/ORG-002 Path configuration measured 2027-01-02
+storybook.admin.closeDate,Close Date,SCR-027;SCR-028,SchemaRecordDetail,ORG-001/ORG-002 Path configuration measured 2027-01-02
+storybook.admin.opportunity,Opportunity,SCR-027;SCR-028,SchemaRecordDetail,ORG-001/ORG-002 Path configuration measured 2027-01-02
+storybook.admin.opportunities,Opportunities,SCR-027;SCR-028,SchemaRecordDetail,ORG-001/ORG-002 Path configuration measured 2027-01-02
+storybook.admin.opportunityInformation,Opportunity Information,SCR-027;SCR-028,SchemaRecordDetail,ORG-001/ORG-002 Path configuration measured 2027-01-02
+storybook.admin.pathOptions,Path Options,SCR-027;SCR-028,SchemaRecordDetail,ORG-001/ORG-002 Path configuration measured 2027-01-02
+storybook.admin.picklist.accounts.type.prospect,Prospect,SCR-027;SCR-028,SchemaRecordDetail,ORG-001/ORG-002 Path configuration measured 2027-01-02
+storybook.admin.picklist.accounts.type.customer-direct,Customer - Direct,SCR-027;SCR-028,SchemaRecordDetail,ORG-001/ORG-002 Path configuration measured 2027-01-02
+storybook.admin.picklist.accounts.type.customer-channel,Customer - Channel,SCR-027;SCR-028,SchemaRecordDetail,ORG-001/ORG-002 Path configuration measured 2027-01-02
+storybook.admin.picklist.accounts.type.channel-partner-reseller,Channel Partner / Reseller,SCR-027;SCR-028,SchemaRecordDetail,ORG-001/ORG-002 Path configuration measured 2027-01-02
+storybook.admin.picklist.accounts.type.installation-partner,Installation Partner,SCR-027;SCR-028,SchemaRecordDetail,ORG-001/ORG-002 Path configuration measured 2027-01-02
+storybook.admin.picklist.accounts.type.technology-partner,Technology Partner,SCR-027;SCR-028,SchemaRecordDetail,ORG-001/ORG-002 Path configuration measured 2027-01-02
+storybook.admin.picklist.accounts.type.other,Other,SCR-027;SCR-028,SchemaRecordDetail,ORG-001/ORG-002 Path configuration measured 2027-01-02
+storybook.admin.picklist.opportunities.stage.prospecting,Prospecting,SCR-027;SCR-028,SchemaRecordDetail,ORG-001/ORG-002 Path configuration measured 2027-01-02
+storybook.admin.picklist.opportunities.stage.qualification,Qualification,SCR-027;SCR-028,SchemaRecordDetail,ORG-001/ORG-002 Path configuration measured 2027-01-02
+storybook.admin.picklist.opportunities.stage.needs-analysis,Needs Analysis,SCR-027;SCR-028,SchemaRecordDetail,ORG-001/ORG-002 Path configuration measured 2027-01-02
+storybook.admin.picklist.opportunities.stage.value-proposition,Value Proposition,SCR-027;SCR-028,SchemaRecordDetail,ORG-001/ORG-002 Path configuration measured 2027-01-02
+storybook.admin.picklist.opportunities.stage.id-decision-makers,Id. Decision Makers,SCR-027;SCR-028,SchemaRecordDetail,ORG-001/ORG-002 Path configuration measured 2027-01-02
+storybook.admin.picklist.opportunities.stage.perception-analysis,Perception Analysis,SCR-027;SCR-028,SchemaRecordDetail,ORG-001/ORG-002 Path configuration measured 2027-01-02
+storybook.admin.picklist.opportunities.stage.proposal-price-quote,Proposal/Price Quote,SCR-027;SCR-028,SchemaRecordDetail,ORG-001/ORG-002 Path configuration measured 2027-01-02
+storybook.admin.picklist.opportunities.stage.negotiation-review,Negotiation/Review,SCR-027;SCR-028,SchemaRecordDetail,ORG-001/ORG-002 Path configuration measured 2027-01-02
+storybook.admin.picklist.opportunities.stage.closed,Closed,SCR-027;SCR-028,SchemaRecordDetail,ORG-001/ORG-002 Path configuration measured 2027-01-02

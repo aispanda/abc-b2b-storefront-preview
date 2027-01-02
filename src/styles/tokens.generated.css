@@ -198,4 +198,8 @@
   --org-list-control-radius: 240px; /* list control button corner radius */
   --org-list-title-line-height: 49px; /* list view title line height */
   --org-list-card-radius: 20px; /* list frame card corner radius */
+  --org-path-complete-bg: #acf3e4; /* Path complete segment background */
+  --org-path-complete-ink: #056764; /* Path complete label and check ink */
+  --org-path-current-bg: var(--color-ink); /* Path current segment background */
+  --org-path-incomplete-bg: var(--spec-border-soft); /* Path future segment background */
 }

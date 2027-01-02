@@ -615,4 +615,157 @@ body {
     text-align: left;
   }
   [data-crm-page] .schema-datatable--native .schema-sort-caret { display: none; }
+  [data-crm-page] [data-part="PageHeader"] {
+    display: flex;
+    flex-wrap: wrap;
+    height: auto;
+    row-gap: var(--space-2);
+  }
+  [data-crm-page] [data-part="PageHeader"] > div:nth-child(2) { min-width: 0; flex: 1 1 auto; }
+  [data-crm-page] [data-part="PageHeader"] > div:nth-child(n+3) { max-width: 100%; }
+}
+
+/* Data-driven record Path chevron bar (ORG-002 measured tokens). The
+   component renders only the chevron bar; the org guidance panel and
+   stage-field duplication are intentionally out of this view-only build. */
+[data-crm-page] .schema-path {
+  box-sizing: border-box;
+  width: auto;
+  height: 32px;
+  margin: 0 13px;
+  padding: 0;
+  overflow-x: auto;
+  background-color: transparent;
+  border-top: 0 solid transparent;
+  border-radius: 0;
+}
+[data-crm-page] .schema-path__list {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+[data-crm-page] .schema-path__item {
+  box-sizing: border-box;
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 32px;
+  margin: 0 0 0 6px;
+  padding: 0;
+  color: var(--color-ink-muted);
+  font-size: var(--org-table-font-size);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--org-table-line-height);
+}
+[data-crm-page] .schema-path__item--first {
+  margin-left: 0;
+  border-radius: 32px 0 0 32px;
+}
+[data-crm-page] .schema-path__item--last {
+  border-radius: 0 32px 32px 0;
+}
+[data-crm-page] .schema-path__item::before,
+[data-crm-page] .schema-path__item::after {
+  content: '';
+  position: absolute;
+  left: -4px;
+  right: -5px;
+  display: block;
+  border-radius: 0;
+  pointer-events: none;
+}
+[data-crm-page] .schema-path__item::before {
+  top: 0;
+  bottom: 15.5px;
+  height: 16.5px;
+  transform: skewX(28deg);
+  transform-origin: center;
+}
+[data-crm-page] .schema-path__item::after {
+  top: 16px;
+  bottom: 0;
+  height: 16px;
+  transform: skewX(-30deg);
+  transform-origin: center;
+}
+[data-crm-page] .schema-path__item--first::before,
+[data-crm-page] .schema-path__item--first::after {
+  left: 18px;
+}
+[data-crm-page] .schema-path__item--last::before,
+[data-crm-page] .schema-path__item--last::after {
+  right: 18px;
+}
+[data-crm-page] .schema-path__item--complete,
+[data-crm-page] .schema-path__item--complete::before,
+[data-crm-page] .schema-path__item--complete::after {
+  background-color: var(--org-path-complete-bg);
+}
+[data-crm-page] .schema-path__item--current,
+[data-crm-page] .schema-path__item--current::before,
+[data-crm-page] .schema-path__item--current::after {
+  background-color: var(--org-path-current-bg);
+}
+[data-crm-page] .schema-path__item--incomplete,
+[data-crm-page] .schema-path__item--incomplete::before,
+[data-crm-page] .schema-path__item--incomplete::after {
+  background-color: var(--org-path-incomplete-bg);
+}
+[data-crm-page] .schema-path__link {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  width: 100%;
+  height: 32px;
+  margin: 0;
+  padding: 8px 4px 8px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background-color: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  border: 0;
+  cursor: default;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+[data-crm-page] .schema-path__link:disabled { opacity: 1; }
+[data-crm-page] .schema-path__item--first .schema-path__link { padding-left: 18px; }
+[data-crm-page] .schema-path__item--last .schema-path__link { padding-right: 18px; }
+[data-crm-page] .schema-path__item--current .schema-path__link { color: var(--color-on-accent); }
+[data-crm-page] .schema-path__item--incomplete .schema-path__link { color: var(--spec-text); }
+[data-crm-page] .schema-path__item--complete .schema-path__link { color: var(--org-path-complete-ink); }
+[data-crm-page] .schema-path__stage {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+[data-crm-page] .schema-path__stage:empty { display: none; }
+[data-crm-page] .schema-path__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+[data-crm-page] .schema-path__item--complete .schema-path__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
 }

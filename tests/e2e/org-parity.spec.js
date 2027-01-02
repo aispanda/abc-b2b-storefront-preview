@@ -13,7 +13,7 @@ for (const viewport of ORG_VIEWPORTS) for (const capture of readRegister('org-ca
   const mine = parts.filter((p) => p.orgPageId === capture.orgPageId && p.stateId === capture.stateId
     && p.gate !== 'off' && facts.some((m) => m.partId === p.partId && m.viewport === viewport));
   if (!mine.length) continue;
-  test(`org parity ${capture.storyId} ${viewport}`, async ({ page }) => {
+  test(`org parity ${capture.orgPageId}/${capture.stateId} ${capture.storyId} ${viewport}`, async ({ page }) => {
     const [width, height] = viewport.split('x').map(Number);
     await page.setViewportSize({ width, height });
     await page.goto(`/iframe.html?id=${capture.storyId}&viewMode=story`);

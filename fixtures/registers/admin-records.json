@@ -5,42 +5,48 @@
       "name": "Northgate Medical Center",
       "city": "Austin",
       "region": "TX",
-      "country": "US"
+      "country": "US",
+      "type": "Customer - Direct"
     },
     {
       "id": "ACC-lakeside-surgical-center",
       "name": "Lakeside Surgical Center",
       "city": "Chicago",
       "region": "IL",
-      "country": "US"
+      "country": "US",
+      "type": "Prospect"
     },
     {
       "id": "ACC-riverside-family-clinic",
       "name": "Riverside Family Clinic",
       "city": "Norcross",
       "region": "GA",
-      "country": "US"
+      "country": "US",
+      "type": "Prospect"
     },
     {
       "id": "ACC-northgate-dental-group",
       "name": "Northgate Dental Group",
       "city": "Atlanta",
       "region": "GA",
-      "country": "US"
+      "country": "US",
+      "type": "Prospect"
     },
     {
       "id": "ACC-harborview-medical-center",
       "name": "Harborview Medical Center",
       "city": "Savannah",
       "region": "GA",
-      "country": "US"
+      "country": "US",
+      "type": "Prospect"
     },
     {
       "id": "ACC-lakeside-urgent-care",
       "name": "Lakeside Urgent Care",
       "city": "Alpharetta",
       "region": "GA",
-      "country": "US"
+      "country": "US",
+      "type": "Prospect"
     }
   ],
   "contacts": [
@@ -1362,6 +1368,16 @@
       "nextOrderDate": null,
       "lastOrderDate": "2026-11-15",
       "startDate": "2026-08-15"
+    }
+  ],
+  "opportunities": [
+    {
+      "id": "OPP-PATH-0001",
+      "name": "Sample Opportunity - Path Evidence",
+      "stageName": "Qualification",
+      "amount": 25000,
+      "closeDate": "2027-01-31",
+      "accountId": "ACC-northgate-medical-center"
     }
   ]
 }

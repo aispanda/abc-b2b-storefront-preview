@@ -5,10 +5,12 @@ import {
   ReferenceManyField, SearchInput, Show, TextField, ToggleFilterButton,
 } from '@/components/admin';
 import schema from '../../../fixtures/registers/objects-schema.json';
+import pathsRegister from '../../../fixtures/registers/paths.json';
 import { adminRecords } from '../../lib/admin-records.js';
 import { copy } from '../../lib/ui-copy.js';
 import { formatMoney } from '../../lib/format.js';
 import { Icon } from '../Icon.jsx';
+import { StatusPathBar } from '../crm/StatusPathBar.jsx';
 
 // ONE generic engine driven by fixtures/registers/objects-schema.json.
 // Adding an object = schema + generic records register, zero new JSX
@@ -276,13 +278,21 @@ function RelatedList({ objectName, related }) {
   );
 }
 
-export function SchemaRecordDetail({ objectName }) {
+function RecordPathBar({ objectName }) {
+  const record = useRecordContext();
+  const path = (pathsRegister.paths || []).find((entry) => entry.active && entry.object === objectName);
+  if (!path || !record) return null;
+  return <StatusPathBar path={path} value={record[path.picklist]} />;
+}
+
+export function SchemaRecordDetail({ objectName, nativeRecord = false }) {
   const obj = objectOf(objectName);
   return (
     <Show resource={objectName}
       actions={<span className="text-sm text-muted-foreground">{copy('storybook.admin.viewOnly')}</span>}>
       <div className="flex flex-col gap-2">
         <HighlightsPanel objectName={objectName} />
+        {nativeRecord ? <RecordPathBar objectName={objectName} /> : null}
         {obj.sections.map((section) => (
           <Section key={section.titleKey} objectName={objectName} section={section} />
         ))}

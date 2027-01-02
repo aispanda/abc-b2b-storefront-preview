@@ -194,6 +194,110 @@
           "value": "Cancelled"
         }
       ]
+    },
+    {
+      "active": true,
+      "celebrations": false,
+      "guidanceLabelKeys": [],
+      "id": "path-accounts",
+      "keyFields": [],
+      "object": "accounts",
+      "picklist": "type",
+      "recordType": null,
+      "steps": [
+        {
+          "labelKey": "storybook.admin.picklist.accounts.type.prospect",
+          "terminal": false,
+          "value": "Prospect"
+        },
+        {
+          "labelKey": "storybook.admin.picklist.accounts.type.customer-direct",
+          "terminal": false,
+          "value": "Customer - Direct"
+        },
+        {
+          "labelKey": "storybook.admin.picklist.accounts.type.customer-channel",
+          "terminal": false,
+          "value": "Customer - Channel"
+        },
+        {
+          "labelKey": "storybook.admin.picklist.accounts.type.channel-partner-reseller",
+          "terminal": false,
+          "value": "Channel Partner / Reseller"
+        },
+        {
+          "labelKey": "storybook.admin.picklist.accounts.type.installation-partner",
+          "terminal": false,
+          "value": "Installation Partner"
+        },
+        {
+          "labelKey": "storybook.admin.picklist.accounts.type.technology-partner",
+          "terminal": false,
+          "value": "Technology Partner"
+        },
+        {
+          "labelKey": "storybook.admin.picklist.accounts.type.other",
+          "terminal": true,
+          "value": "Other"
+        }
+      ]
+    },
+    {
+      "active": true,
+      "celebrations": false,
+      "guidanceLabelKeys": [],
+      "id": "path-opportunities",
+      "keyFields": [],
+      "object": "opportunities",
+      "picklist": "stageName",
+      "recordType": null,
+      "steps": [
+        {
+          "labelKey": "storybook.admin.picklist.opportunities.stage.prospecting",
+          "terminal": false,
+          "value": "Prospecting"
+        },
+        {
+          "labelKey": "storybook.admin.picklist.opportunities.stage.qualification",
+          "terminal": false,
+          "value": "Qualification"
+        },
+        {
+          "labelKey": "storybook.admin.picklist.opportunities.stage.needs-analysis",
+          "terminal": false,
+          "value": "Needs Analysis"
+        },
+        {
+          "labelKey": "storybook.admin.picklist.opportunities.stage.value-proposition",
+          "terminal": false,
+          "value": "Value Proposition"
+        },
+        {
+          "labelKey": "storybook.admin.picklist.opportunities.stage.id-decision-makers",
+          "terminal": false,
+          "value": "Id. Decision Makers"
+        },
+        {
+          "labelKey": "storybook.admin.picklist.opportunities.stage.perception-analysis",
+          "terminal": false,
+          "value": "Perception Analysis"
+        },
+        {
+          "labelKey": "storybook.admin.picklist.opportunities.stage.proposal-price-quote",
+          "terminal": false,
+          "value": "Proposal/Price Quote"
+        },
+        {
+          "labelKey": "storybook.admin.picklist.opportunities.stage.negotiation-review",
+          "terminal": false,
+          "value": "Negotiation/Review"
+        },
+        {
+          "labelKey": "storybook.admin.picklist.opportunities.stage.closed",
+          "terminal": true,
+          "value": "Closed"
+        }
+      ]
     }
   ]
 }

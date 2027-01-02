@@ -21,7 +21,7 @@ export function BackOfficeExplorer({ crmPage = false }) {
               String(record[schema.objects[objectName].titleField]
                 ?? record[schema.objects[objectName].idField || 'id'])}
             list={() => <SchemaListView objectName={objectName} nativeFrame={crmPage} />}
-            show={() => <SchemaRecordDetail objectName={objectName} />} />
+            show={() => <SchemaRecordDetail objectName={objectName} nativeRecord={crmPage} />} />
         ))}
       </Admin>
     </>
