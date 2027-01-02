@@ -124,6 +124,21 @@ Dashboard `Orders Overview`: one Bar component, source report `Orders by Status`
 - `node tools/org-extract/extract.mjs --side org` — exit 1 only for parked `PageHeader.icon`; 334 values, 2 GAP lines.
 - `npm run org:diff` — replica exit 0 (132 values, 0 problems); visual-diff exit 1 with `pairs=4 failed=1` (desktop PageHeader 1px rounding); SchemaListView desktop 1.76% OK.
 
+
+## Checkpoint (c) — owner-gate side-by-side evidence (desktop 1280x800)
+
+Pair 1 — **Account record detail page**:
+- Org: `salesforce-reference/ORG-001/page/desktop/2027-01-01__org__Record__1280x800.png` — 1280x800, 107,285 bytes, sha256 `93b6e7aa0dfe099ccf448adb54584faa89988fbfd05267ce70fec01bb46addfb` (Details tab active; sample Task visible in Activity).
+- Replica after fix: `playwright/account-detail/page/desktop/2027-01-01__pr41__crm-account-detail--details__1280x800.png` — 1280x800, 74,028 bytes, sha256 `c9ff29cc1bbd54f9b399e394f55a731750a29498d12d49bc17737b94632da216`.
+- Pre-fix finding preserved: `diff/before/pre-fix__account-detail__crm-account-detail--details__1280x800.png`.
+
+Pair 2 — **Orders list view**:
+- Org: `salesforce-reference/ORG-003/page/desktop/2027-01-01__org__List__1280x800.png` — 1280x800, 47,604 bytes, sha256 `8f61b55722d02edb42dda80944b99e0f3db19dced296e7d87863d44d2f591df1`.
+- Replica after fix: `playwright/orders-list/page/desktop/2027-01-01__pr41__crm-orders-list--default__1280x800.png` — 1280x800, 96,895 bytes, sha256 `c69a13ac1f1009ea0533b5012007991ab71ececae6389749e7c7b07624250d1d`.
+- Pre-fix finding preserved: `diff/before/pre-fix__orders-list__crm-orders-list--default__1280x800.png`.
+
+All pair captures are viewport-sized 1280x800; the screen folders contain only capture files (no index/clutter). The parking inventory above covers every work product; absolute library and private-folder paths are in the Drive result only.
+
 ## RECOMMENDATION
 
 Proceed to the owner gate using the desktop Account record and Orders list pair, then stop polishing the vertical layout. Evidence: desktop org-parity reports zero mismatches, token reconciliation has no CHANGED/CONFLICT rows, and the normalised list diff is 1.76%. This unblocks owner visual sign-off on both priority surfaces. Cost: one short owner review; mobile retains non-blocking differences.
