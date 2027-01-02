@@ -1009,7 +1009,7 @@
           ],
           "filter": [],
           "id": "all",
-          "nameKey": "storybook.admin.listView.all",
+          "nameKey": "storybook.admin.listView.recentlyViewed",
           "pinned": true,
           "sort": {
             "direction": "asc",

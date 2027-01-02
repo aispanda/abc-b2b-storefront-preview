@@ -1,5 +1,5 @@
 import React from 'react';
-import { LinkBase, useCreatePath, useListContext, useRecordContext } from 'ra-core';
+import { LinkBase, ListBase, useCreatePath, useListContext, useRecordContext } from 'ra-core';
 import {
   BadgeField, DataTable, DateField, List, RecordField, ReferenceField,
   ReferenceManyField, SearchInput, Show, TextField, ToggleFilterButton,
@@ -97,7 +97,105 @@ function RecordCount() {
   return <p className="text-sm text-muted-foreground">{copy('storybook.admin.recordsCount', { count: total ?? 0 })}</p>;
 }
 
-export function SchemaListView({ objectName }) {
+const NATIVE_LIST_CONTROLS = [
+  { labelKey: 'storybook.admin.listViewControls', icon: 'list', wide: true },
+  { labelKey: 'storybook.admin.selectListDisplay', icon: 'catalog', wide: true },
+  { labelKey: 'storybook.admin.refresh', icon: 'repeat', wide: false },
+  { labelKey: 'storybook.admin.columnSort', icon: 'sort', wide: false },
+  { labelKey: 'storybook.admin.editList', icon: 'file', wide: false },
+  { labelKey: 'storybook.admin.charts', icon: 'layers', wide: false, disabled: true },
+  { labelKey: 'mock.common.filters', icon: 'filter', wide: false, disabled: true },
+];
+
+function NativeListHeaderBar({ objectName }) {
+  const obj = objectOf(objectName);
+  const listView = (obj.listViews && obj.listViews[0]) || {};
+  const { total, filterValues, setFilters } = useListContext();
+  const listTitle = copy(listView.nameKey || obj.pluralLabelKey);
+  const searchPlaceholder = copy('storybook.admin.listSearchPlaceholder');
+  const searchValue = filterValues?.q ?? '';
+  const handleSearch = (event) => {
+    const value = event.target.value;
+    const next = { ...(filterValues || {}) };
+    if (value) next.q = value; else delete next.q;
+    setFilters(next);
+  };
+  return (
+    <div data-part="SchemaListView.headerBar" className="schema-list-header">
+      <div className="schema-list-header__top">
+        <div className="schema-list-header__identity">
+          <span className="schema-list-header__icon" aria-hidden="true">
+            <Icon name={obj.iconName} size={20} />
+          </span>
+          <div className="schema-list-header__titles">
+            <p className="schema-list-header__eyebrow">{copy(obj.pluralLabelKey)}</p>
+            <div className="schema-list-header__title-row">
+              <span data-part="SchemaListView.listTitle" className="schema-list-header__title">{listTitle}</span>
+              <button type="button" className="schema-list-header__switcher"
+                aria-label={copy('storybook.admin.selectListView')} title={copy('storybook.admin.selectListView')}>
+                <span className="schema-list-header__switcher-caret" aria-hidden="true" />
+              </button>
+              <button type="button" className="schema-list-header__pin"
+                aria-label={copy('storybook.admin.listPinned')} title={copy('storybook.admin.listPinned')}>
+                <Icon name="pin" size={14} />
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-part="SchemaListView.controlsRow" className="schema-list-controls">
+        <p className="schema-list-controls__count">
+          {copy('storybook.admin.recordsCount', { count: total ?? 0 })}
+        </p>
+        <div className="schema-list-controls__search">
+          <span className="schema-list-controls__search-icon" aria-hidden="true">
+            <Icon name="search" size={14} />
+          </span>
+          <input data-part="SchemaListView.searchBox" className="schema-list-controls__input"
+            type="search" aria-label={searchPlaceholder} placeholder={searchPlaceholder}
+            value={searchValue} onChange={handleSearch} />
+        </div>
+        <div className="schema-list-controls__buttons">
+          {NATIVE_LIST_CONTROLS.map((control) => (
+            <button key={control.labelKey} type="button" data-part="SchemaListView.controlButton"
+              className={`schema-list-controls__button${control.wide ? ' schema-list-controls__button--wide' : ''}${control.disabled ? ' schema-list-controls__button--disabled' : ''}`}
+              aria-label={copy(control.labelKey)} title={copy(control.labelKey)}>
+              <Icon name={control.icon} size={16} />
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function NativeSchemaListView({ objectName }) {
+  const obj = objectOf(objectName);
+  const listView = (obj.listViews && obj.listViews[0]) || {};
+  const sort = listView.sort || {};
+  return (
+    <ListBase resource={objectName} sort={{ field: sort.field || obj.titleField, order: sort.direction === 'desc' ? 'DESC' : 'ASC' }}>
+      <div className="schema-list-page">
+        <div data-part="SchemaListView.card" className="schema-list-card">
+          <NativeListHeaderBar objectName={objectName} />
+          <div data-part="SchemaListView.tableContainer" className="schema-list-table-container">
+            <DataTable rowClick="show"
+              className="schema-datatable schema-datatable--native"
+              bulkActionsToolbar={false}
+              selectAllLabel={copy('storybook.admin.selectAllRows')}
+              selectRowLabel={() => copy('storybook.admin.selectRow')}>
+              {columnsFor(objectName).map((fieldName) => (
+                <Column key={fieldName} objectName={objectName} fieldName={fieldName} />
+              ))}
+            </DataTable>
+          </div>
+        </div>
+      </div>
+    </ListBase>
+  );
+}
+
+function LegacySchemaListView({ objectName }) {
   const obj = objectOf(objectName);
   const fields = (obj.searchFields || []).slice(0, 2)
     .map((fieldName) => copy(obj.fields[fieldName].labelKey));
@@ -117,6 +215,12 @@ export function SchemaListView({ objectName }) {
       </DataTable>
     </List>
   );
+}
+
+export function SchemaListView({ objectName, nativeFrame = false }) {
+  return nativeFrame
+    ? <NativeSchemaListView objectName={objectName} />
+    : <LegacySchemaListView objectName={objectName} />;
 }
 
 function HighlightsPanel({ objectName }) {

@@ -41,11 +41,11 @@ name,value,role,source,notes
 --font-size-md,16px,font scale base,verified-slds-doc,Registering generated SLDS font-size-base; no value change
 --font-size-lg,18px,font scale large,candidate,Card heading candidate; verify EVD-001; unused pending Wave 2 shell
 --font-size-xl,22px,font scale extra large,candidate,Already used as 1.375rem fallback in components.css; registering
---font-size-2xl,28px,font scale record title,candidate,EVD-001 title estimate 24-28px; verify dump; unused pending Wave 2 shell
+--font-size-2xl,28px,font scale record title,verified-org,EVD-001 title estimate 24-28px; verify dump; unused pending Wave 2 shell; org 2027-01-02
 --font-size-3xl,32px,font scale display,candidate,Top of brief 12-32 scale; verify SLDS doc; unused pending Wave 2 shell
---font-weight-regular,400,font weight regular,candidate,Verify SLDS doc; unused pending Wave 2 shell
+--font-weight-regular,400,font weight regular,verified-org,Verify SLDS doc; unused pending Wave 2 shell; org 2027-01-02
 --font-weight-medium,500,font weight medium,candidate,Verify SLDS doc; unused pending Wave 2 shell
---font-weight-semibold,600,font weight semibold,candidate,Used in slice headings; verify SLDS doc; unused pending Wave 2 shell
+--font-weight-semibold,600,font weight semibold,verified-org,Used in slice headings; verify SLDS doc; unused pending Wave 2 shell; org 2027-01-02
 --font-weight-bold,700,font weight bold,verified-slds-doc,Matches dxp strong text weight 700 in generated layer; unused pending Wave 2 shell
 --line-height-tight,1.25,line height tight,candidate,Headings; verify SLDS doc; unused pending Wave 2 shell
 --line-height-base,1.5,line height base,candidate,Body; verify SLDS doc; unused pending Wave 2 shell
@@ -142,3 +142,7 @@ name,value,role,source,notes
 --org-page-header-height,152px,page header block height,verified-org,ORG-001 PageHeader box height 2027-01-01
 --org-page-header-primary-height,48px,page header primary row height,verified-org,ORG-001 primaryFieldRow box height 2027-01-01
 --org-page-header-secondary-height,72px,page header secondary row height,verified-org,ORG-001 secondaryFields box height 2027-01-01
+--org-list-icon-ink,#0250d9,list control and caret icon ink,verified-org,ORG-003 list chrome; org 2027-01-02
+--org-list-control-radius,240px,list control button corner radius,verified-org,ORG-003 list chrome; org 2027-01-02
+--org-list-title-line-height,49px,list view title line height,verified-org,ORG-003 list chrome; org 2027-01-02
+--org-list-card-radius,20px,list frame card corner radius,verified-org,alias org record card radius; ORG-003 list chrome; org 2027-01-02

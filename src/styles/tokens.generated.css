@@ -194,4 +194,8 @@
   --org-page-header-height: 152px; /* page header block height */
   --org-page-header-primary-height: 48px; /* page header primary row height */
   --org-page-header-secondary-height: 72px; /* page header secondary row height */
+  --org-list-icon-ink: #0250d9; /* list control and caret icon ink */
+  --org-list-control-radius: 240px; /* list control button corner radius */
+  --org-list-title-line-height: 49px; /* list view title line height */
+  --org-list-card-radius: 20px; /* list frame card corner radius */
 }

@@ -374,3 +374,15 @@ storybook.admin.related.empty,No related records,SCR-027;SCR-028,SchemaListView;
 storybook.admin.tab.activity,Activity,SCR-027;SCR-028,SchemaListView;SchemaRecordDetail,W0-C proposal; merged; source Lightning vocabulary/evidence pending
 storybook.admin.tab.details,Details,SCR-027;SCR-028,SchemaListView;SchemaRecordDetail,W0-C proposal; merged; source Lightning vocabulary/evidence pending
 storybook.admin.tab.related,Related,SCR-027;SCR-028,SchemaListView;SchemaRecordDetail,W0-C proposal; merged; source Lightning vocabulary/evidence pending
+storybook.admin.listView.recentlyViewed,Recently Viewed,SCR-027;SCR-028,SchemaListView;SchemaRecordDetail,ORG-003 Orders list default view title
+storybook.admin.listSearchPlaceholder,Search this list...,SCR-027;SCR-028,SchemaListView,ORG-003 native list search-list placeholder
+storybook.admin.listViewControls,List View Controls,SCR-027;SCR-028,SchemaListView,ORG-003 native list control button label
+storybook.admin.selectListDisplay,Select list display,SCR-027;SCR-028,SchemaListView,ORG-003 native list display switcher label
+storybook.admin.refresh,Refresh,SCR-027;SCR-028,SchemaListView,ORG-003 native list refresh control label
+storybook.admin.columnSort,Column sort,SCR-027;SCR-028,SchemaListView,ORG-003 native list column sort control label
+storybook.admin.editList,Edit List,SCR-027;SCR-028,SchemaListView,ORG-003 native list edit control label
+storybook.admin.charts,Charts,SCR-027;SCR-028,SchemaListView,ORG-003 native list charts control label
+storybook.admin.selectListView,Select a list view,SCR-027;SCR-028,SchemaListView,ORG-003 list view switcher accessible name
+storybook.admin.listPinned,This list is pinned.,SCR-027;SCR-028,SchemaListView,ORG-003 pinned list indicator accessible name
+storybook.admin.selectAllRows,Select all rows,SCR-027;SCR-028,SchemaListView,ORG-003 list checkbox column accessible name
+storybook.admin.selectRow,Select row,SCR-027;SCR-028,SchemaListView,ORG-003 row checkbox accessible name

@@ -376,6 +376,18 @@
     "storybook.admin.related.empty": "No related records",
     "storybook.admin.tab.activity": "Activity",
     "storybook.admin.tab.details": "Details",
-    "storybook.admin.tab.related": "Related"
+    "storybook.admin.tab.related": "Related",
+    "storybook.admin.listView.recentlyViewed": "Recently Viewed",
+    "storybook.admin.listSearchPlaceholder": "Search this list...",
+    "storybook.admin.listViewControls": "List View Controls",
+    "storybook.admin.selectListDisplay": "Select list display",
+    "storybook.admin.refresh": "Refresh",
+    "storybook.admin.columnSort": "Column sort",
+    "storybook.admin.editList": "Edit List",
+    "storybook.admin.charts": "Charts",
+    "storybook.admin.selectListView": "Select a list view",
+    "storybook.admin.listPinned": "This list is pinned.",
+    "storybook.admin.selectAllRows": "Select all rows",
+    "storybook.admin.selectRow": "Select row"
   }
 }

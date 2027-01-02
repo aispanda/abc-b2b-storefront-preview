@@ -13,7 +13,7 @@ function CrmShellPage({ state }) {
   return (
     <div data-crm-page={page.pageId} data-crm-shell={page.shell}
       data-crm-patterns={page.patternIds.join(';')} data-crm-density={page.density}>
-      <BackOfficeExplorer />
+      <BackOfficeExplorer crmPage />
     </div>
   );
 }

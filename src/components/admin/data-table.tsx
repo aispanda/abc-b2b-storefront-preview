@@ -95,6 +95,8 @@ export function DataTable<RecordType extends RaRecord = RaRecord>(
     rowClassName,
     bulkActionButtons = defaultBulkActionButtons,
     bulkActionsToolbar,
+    selectAllLabel,
+    selectRowLabel,
     ...rest
   } = props;
   const hasBulkActions = !!bulkActionsToolbar || bulkActionButtons !== false;
@@ -115,9 +117,9 @@ export function DataTable<RecordType extends RaRecord = RaRecord>(
       <div className={cn("rounded-md border", className)}>
         <Table>
           <DataTableRenderContext.Provider value="header">
-            <DataTableHead>{columns}</DataTableHead>
+            <DataTableHead selectAllLabel={selectAllLabel}>{columns}</DataTableHead>
           </DataTableRenderContext.Provider>
-          <DataTableBody<RecordType> rowClassName={rowClassName}>
+          <DataTableBody<RecordType> rowClassName={rowClassName} selectRowLabel={selectRowLabel}>
             {columns}
           </DataTableBody>
         </Table>
@@ -140,7 +142,7 @@ export function DataTable<RecordType extends RaRecord = RaRecord>(
 DataTable.Col = DataTableColumn;
 DataTable.NumberCol = DataTableNumberColumn;
 
-const DataTableHead = ({ children }: { children: ReactNode }) => {
+const DataTableHead = ({ children, selectAllLabel }: { children: ReactNode; selectAllLabel?: string }) => {
   const data = useDataTableDataContext();
   const { hasBulkActions = false } = useDataTableConfigContext();
   const { onSelect } = useDataTableCallbacksContext();
@@ -167,6 +169,7 @@ const DataTableHead = ({ children }: { children: ReactNode }) => {
         {hasBulkActions ? (
           <TableHead className="w-8">
             <Checkbox
+              aria-label={selectAllLabel}
               onCheckedChange={handleToggleSelectAll}
               checked={
                 selectedIds &&
@@ -187,9 +190,11 @@ const DataTableHead = ({ children }: { children: ReactNode }) => {
 const DataTableBody = <RecordType extends RaRecord = RaRecord>({
   children,
   rowClassName,
+  selectRowLabel,
 }: {
   children: ReactNode;
   rowClassName?: (record: RecordType) => string | undefined;
+  selectRowLabel?: (record: RecordType) => string;
 }) => {
   const data = useDataTableDataContext();
   return (
@@ -199,7 +204,7 @@ const DataTableBody = <RecordType extends RaRecord = RaRecord>({
           value={record}
           key={record.id ?? `row${rowIndex}`}
         >
-          <DataTableRow className={rowClassName?.(record)}>
+          <DataTableRow className={rowClassName?.(record)} selectRowLabel={selectRowLabel}>
             {children}
           </DataTableRow>
         </RecordContextProvider>
@@ -211,9 +216,11 @@ const DataTableBody = <RecordType extends RaRecord = RaRecord>({
 const DataTableRow = ({
   children,
   className,
+  selectRowLabel,
 }: {
   children: ReactNode;
   className?: string;
+  selectRowLabel?: (record: RaRecord) => string;
 }) => {
   const { rowClick, handleToggleItem } = useDataTableCallbacksContext();
   const selectedIds = useDataTableSelectedIdsContext();
@@ -271,6 +278,7 @@ const DataTableRow = ({
       {hasBulkActions ? (
         <TableCell className="flex w-8" onClick={handleToggle}>
           <Checkbox
+            aria-label={record && selectRowLabel ? selectRowLabel(record) : undefined}
             checked={selectedIds?.includes(record.id)}
             onClick={handleToggle}
           />
@@ -301,6 +309,8 @@ export interface DataTableProps<
   rowClassName?: (record: RecordType) => string | undefined;
   bulkActionButtons?: ReactNode;
   bulkActionsToolbar?: ReactNode;
+  selectAllLabel?: string;
+  selectRowLabel?: (record: RecordType) => string;
 }
 
 export function DataTableColumn<
@@ -414,6 +424,9 @@ function DataTableHeadCell<
       ) : (
         <FieldTitle label={label} source={source} resource={resource} />
       )}
+      {handleSort && sort && !disableSort && source ? (
+        <span className="schema-sort-caret" aria-hidden="true" />
+      ) : null}
     </TableHead>
   );
 }

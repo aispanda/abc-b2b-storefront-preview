@@ -8,7 +8,7 @@ import { IconSprite } from '../Icon.jsx';
 import { SchemaListView, SchemaRecordDetail } from './SchemaViews.jsx';
 
 // View-only: every Resource defines list + show only (REG-OBJ-004).
-export function BackOfficeExplorer() {
+export function BackOfficeExplorer({ crmPage = false }) {
   return (
     <>
       <IconSprite />
@@ -20,7 +20,7 @@ export function BackOfficeExplorer() {
             recordRepresentation={(record) =>
               String(record[schema.objects[objectName].titleField]
                 ?? record[schema.objects[objectName].idField || 'id'])}
-            list={() => <SchemaListView objectName={objectName} />}
+            list={() => <SchemaListView objectName={objectName} nativeFrame={crmPage} />}
             show={() => <SchemaRecordDetail objectName={objectName} />} />
         ))}
       </Admin>
