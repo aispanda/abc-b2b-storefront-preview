@@ -84,7 +84,7 @@ const stressProduct = {
 };
 
 // Stress: 90-char title, $12,450.00, broken image -> box-icon fallback
-// (ICO-011 utility:package), 12 active filter chips. No horizontal overflow.
+// (ICO-011 package glyph), 12 active filter chips. No horizontal overflow.
 export const StressCardAndChips = {
   render: () => (
     <main style={{ maxWidth: 390, padding: 16, boxSizing: 'border-box' }}>

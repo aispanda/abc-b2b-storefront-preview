@@ -10,8 +10,8 @@ export const SOURCE_COLUMNS = ['sourceId','topic','claim','title','publisher','s
   'supportsScreens','supportsComponents','supportsAssets','keywords','appliesTo',
   'implementationRule','unknowns','status','dateChecked'];
 export const REQUIRED_TOPICS = ['quantity-rules','quantity-selector','uom','trash-remove','trash-icon','cart-api','baymard-cart-quantity','baymard-plp','baymard-forms','baymard-checkout','baymard-findability','seo-llms-txt','seo-structured-data','wcag-2-1-aa','flux-image-generation'];
-const TOPIC_HOSTS = { 'seo-structured-data': 'developers.google.com', 'wcag-2-1-aa': 'www.w3.org', 'flux-image-generation': 'huggingface.co' };
-const ALLOWED_HOSTS = ['help.salesforce.com','developer.salesforce.com','v1.lightningdesignsystem.com','www.lightningdesignsystem.com','baymard.com','medium.com','developers.google.com','www.w3.org','huggingface.co'];
+const TOPIC_HOSTS = { 'trash-icon': 'lucide.dev', 'iconography': 'lucide.dev', 'seo-structured-data': 'developers.google.com', 'wcag-2-1-aa': 'www.w3.org', 'flux-image-generation': 'huggingface.co' };
+const ALLOWED_HOSTS = ['help.salesforce.com','developer.salesforce.com','v1.lightningdesignsystem.com','www.lightningdesignsystem.com','baymard.com','medium.com','developers.google.com','www.w3.org','huggingface.co','lucide.dev','tabler.io'];
 function parseCsv(text) {
   const rows = []; let row = [], cell = '', q = false;
   for (let i = 0; i < text.length; i++) { const c = text[i];
@@ -61,8 +61,8 @@ const assets = parseCsv(readFileSync(join(root, 'fixtures/registers/assets.csv')
 const assetIds = new Set(assets.map((a) => a.assetId));
 const trashAsset = assets.find((a) => a.assetId === 'ICO-002');
 const findings = checkSources({ head, rows, assetIds });
-if (!trashAsset || trashAsset.sldsIcon !== 'utility:delete')
-  findings.push('REG-SRC-008 ICO-002 is not utility:delete in assets.csv');
+if (!trashAsset || trashAsset.glyph !== 'trash-2' || trashAsset.iconSet !== 'lucide')
+  findings.push('REG-SRC-008 ICO-002 is not lucide trash-2 in assets.csv');
 if (process.argv.includes('--seeded')) {
   const bad = structuredClone(rows);
   bad[0].url = 'https://example.com/blog'; bad[1].keywords = 'qty'; bad[2].unknowns = '';

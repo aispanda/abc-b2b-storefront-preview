@@ -2,10 +2,12 @@
 
 Registers of record (checked, do not duplicate):
 - `assets.csv` — ONE register for icons + images (`type` column; icons are
-  assets, no separate icons.csv). 19 rows = 7 product + 12 icon; zero
+  assets, no separate icons.csv). 34 rows = 7 product + 27 icon; zero
   category/hero/logo/placeholder rows yet (specs exist in PAT-IMG-001).
-  Checked by `scripts/check-registers.mjs` (REG-AST + VQA-ICO incl.
-  VQA-ICO-008 PATHS parity + VQA-IMG).
+  Icon rows are name-only (role, set, glyph, where used; no artwork fields,
+  paths, hashes or generation prompts). Checked by
+  `scripts/check-registers.mjs` (REG-AST + VQA-ICO incl. VQA-ICO-008 ICONS
+  parity, VQA-ICO-009 no vendored artwork + VQA-IMG).
 - `patterns.csv` — one row per reusable consistency pattern (quantity
   stepper, remove-line, buy row, product card, filters, form, checkout,
   navigation/search, icon, SEO, product-image) — 11 patterns incl.

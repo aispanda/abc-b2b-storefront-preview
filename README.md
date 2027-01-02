@@ -63,6 +63,15 @@ The compact embed (`embed.html`, built by `vite.embed.config.js`) reuses the sam
 
 The fixture quantity rule is synthetic candidate data: min 2, max 10, step 2 (allowed 2, 4, 6, 8, 10; invalid example 5). The generated JSON records its upstream data point IDs and renders the buyer rule text from `storefront.pdp.quantity.rule`; the generator selects `storefront.pdp.quantity.ruleNoMax` when there is no maximum and removes the step phrase when the step is 1.
 
+## Icons
+
+No icon artwork is vendored in this repository. Icons come from the open-source
+`lucide-react` package dependency (Lucide, ISC; Feather-derived subset MIT);
+Tabler (MIT) is reserve only and any use must be flagged in the asset register.
+The name-only icon register lives in `fixtures/registers/assets.csv` (`type=icon`).
+See [docs/ICON-GUIDE.md](docs/ICON-GUIDE.md) and
+[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+
 ## Disclaimer
 
 ABC Med is fictional. The people and data are invented for demonstration and learning. This repository contains no approved client requirements. Treat a claim about behavior in a Salesforce environment as unverified unless a result file records the test and its evidence.

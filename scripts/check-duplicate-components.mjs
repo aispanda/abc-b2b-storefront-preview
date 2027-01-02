@@ -94,7 +94,7 @@ export function checkDuplicateComponents({ mock, components, journeyStories = ''
       f.push(`REG-DUP-004 ${file} re-implements stock badge markup (use <StockBadge>)`);
     if (!file.endsWith('/QtyStepper.jsx') && stepperMarkup.test(src) && !/<QtyStepper[\s>]/.test(src))
       f.push(`REG-DUP-004 ${file} re-implements qty stepper markup (use <QtyStepper>)`);
-    if (!file.endsWith('/Icon.jsx') && !file.endsWith('/analytics/WidgetRenderer.jsx') && /<svg[\s/>]/.test(src)) // chart SVG is data viz, not an icon; icons still <Icon> only
+    if (!file.endsWith('/analytics/WidgetRenderer.jsx') && /<svg[\s/>]/.test(src)) // chart SVG is data viz, not an icon; icons come from lucide-react only
       f.push(`REG-DUP-004 ${file} inline <svg> (use <Icon>)`);
     // Renamed-duplicate bypass (Grok post-merge): a CatalogTile copy
     // of ProductCard/Filters evades name checks, so card/filter
